@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardano česky</title>
-<meta name="description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování a bezpečný začátek.">
+<meta name="description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování, síť Midnight a bezpečný začátek.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap">
 <style>
 body{margin:0}
@@ -29,6 +29,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
 <a href="#staking" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Staking</a>
 <a href="#ery" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Éry</a>
 <a href="#sprava" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Správa</a>
+<a href="#midnight" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Midnight</a>
 <a href="#zacit" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Jak začít</a>
 </nav>
 </header>
@@ -237,7 +238,55 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
 </div>
 </section>
 
-<section id="zacit" style="background: #1A34C4; color: #FFFFFF">
+<section id="midnight" style="background: #0F1530; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em; text-wrap: balance">Midnight, sousední síť pro soukromá data</h2>
+<p style="margin: 0; max-width: 34em; color: #E4E9FF">Na Cardanu vidí transakce každý. Midnight je samostatná partnerská síť, kde můžete něco dokázat, aniž byste ukázali podklady. Používá k tomu důkazy s nulovou znalostí. S Cardanem ji spojuje most pro převod aktiv.</p>
+<p style="margin: 0; max-width: 34em; color: #E4E9FF">Kontrakty se píší v jazyce Compact, který vychází z TypeScriptu.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Příklad: důkaz plnoletosti</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 4px">
+<div style="background: #222B50; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; color: #C3CDFF">Zůstává ve vašem zařízení</div>
+<div>Jméno a příjmení</div>
+<div>Datum narození</div>
+<div>Číslo dokladu</div>
+</div>
+<div style="background: #FFD84A; color: #0F1530; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700">Uvidí síť</div>
+<div style="font-size: 26px; line-height: 1.2; font-weight: 720; font-stretch: 108%">Starší 18 let: ano</div>
+<div>a důkaz, že to platí</div>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 40px 48px">
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #8FA0F5; padding-top: 20px">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">NIGHT</h3>
+<p style="margin: 0; color: #E4E9FF">Veřejný token sítě, celkem 24 miliard. Existuje i jako nativní token na Cardanu. Jeho převody nejsou skryté.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #8FA0F5; padding-top: 20px">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">DUST</h3>
+<p style="margin: 0; color: #E4E9FF">Skrytý zdroj na poplatky. Vzniká držením NIGHT a časem se obnovuje. Nejde převést ani prodat a nepoužitý se rozpadá.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #8FA0F5; padding-top: 20px">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Kdo ji provozuje</h3>
+<p style="margin: 0; color: #E4E9FF">Hlavní síť běží od března 2026. Bloky zatím tvoří vybraní provozovatelé, pooly Cardana se mají připojit později.</p>
+</div>
+</div>
+
+<div style="background: #222B50; padding: 24px 28px; border-radius: 4px; max-width: 52em; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFD84A">Máte nárok z Glacier Dropu?</h3>
+<p style="margin: 0">NIGHT z rozdělení se uvolňují po čtvrtinách, poslední do 4. prosince 2026. Pak běží 90denní ochranná lhůta a portál se zavře. Každou čtvrtinu je potřeba vybrat ručně. Adresu portálu midnight.gd napište do prohlížeče sami a nikam nezadávejte slova obnovy.</p>
+</div>
+</div>
+</section>
+
+<section id="zacit"style="background: #1A34C4; color: #FFFFFF">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
 <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Jak začít bezpečně</h2>
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 36px 48px">
@@ -267,6 +316,8 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
 <a class="pale" href="https://cardano.org" style="color: #1A34C4; font-weight: 600; padding: 9px 0">cardano.org</a>
 <a class="pale" href="https://docs.cardano.org" style="color: #1A34C4; font-weight: 600; padding: 9px 0">docs.cardano.org</a>
 <a class="pale" href="https://developers.cardano.org" style="color: #1A34C4; font-weight: 600; padding: 9px 0">developers.cardano.org</a>
+<a class="pale" href="https://midnight.network" style="color: #1A34C4; font-weight: 600; padding: 9px 0">midnight.network</a>
+<a class="pale" href="https://docs.midnight.network" style="color: #1A34C4; font-weight: 600; padding: 9px 0">docs.midnight.network</a>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; border-top: 2px solid #0F1530">
@@ -293,7 +344,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
 <footer style="background: #0F1530; color: #C9D0E8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 64px; font-size: 16px">
 <div style="color: #FFFFFF; font-weight: 700; font-stretch: 115%; font-size: 20px">Cardano česky</div>
-<p style="margin: 0; flex: 0 1 46em">Nezávislý vzdělávací web bez vazby na organizace, které Cardano vyvíjejí. Obsah není investiční doporučení. Parametry sítě se mohou měnit hlasováním.</p>
+<p style="margin: 0; flex: 0 1 46em">Nezávislý vzdělávací web bez vazby na organizace, které vyvíjejí Cardano a Midnight. Obsah není investiční doporučení. Parametry sítí se mohou měnit hlasováním.</p>
 </div>
 </footer>
 
