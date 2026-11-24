@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardano česky</title>
+<meta name="description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování a bezpečný začátek.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1A34C4}a:hover{color:#0F1530}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD84A;outline-offset:3px}
+.pale:focus-visible{outline-color:#1A34C4}
+@keyframes swayX{from{transform:rotateX(50deg) rotateZ(-8deg)}to{transform:rotateX(70deg) rotateZ(10deg)}}
+@keyframes swayY{from{transform:rotateY(38deg)}to{transform:rotateY(66deg)}}
+.ringA{animation:swayX 13s ease-in-out infinite alternate}
+.ringB{animation:swayY 9s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.ringA,.ringB{animation:none}}
+</style>
+</head>
+<body>
+<div style="background: #0F1530; color: #0F1530; font-family: Archivo, 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.55">
+
+<div style="background: #1A34C4; color: #FFFFFF">
+<header style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+<div style="font-size: 20px; font-weight: 700; font-stretch: 115%">Cardano česky</div>
+<nav aria-label="Hlavní" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a href="#jak" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Jak funguje</a>
+<a href="#staking" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Staking</a>
+<a href="#ery" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Éry</a>
+<a href="#sprava" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Správa</a>
+<a href="#zacit" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Jak začít</a>
+</nav>
+</header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<h1 style="margin: 0; font-size: clamp(38px, 5vw, 70px); line-height: 1.04; font-weight: 750; font-stretch: 116%; letter-spacing: -0.02em; text-wrap: balance">Blockchain, který si nejdřív napsal důkaz</h1>
+<p style="margin: 0; font-size: 21px; line-height: 1.5; max-width: 34em; color: #E4E9FF">Cardano je veřejná síť pro převody, tokeny a chytré kontrakty. Běží od roku 2017, obejde se bez těžby a o jejích pravidlech hlasují držitelé mince ADA.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#zacit" style="background: #FFD84A; color: #0F1530; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: 4px">Jak začít</a>
+<a href="#jak" style="color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 13px 24px; border: 2px solid #C3CDFF; border-radius: 4px">Jak síť funguje</a>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 20px">
+<div style="position: relative; width: min(100%, 540px); aspect-ratio: 1 / 1; perspective: 1100px">
+<svg viewBox="0 0 560 560" role="img" aria-label="Průběh aktuální epochy sítě Cardano" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<g transform="rotate(-90 280 280)" fill="none">
+<circle cx="280" cy="280" r="250" stroke="#8FA0F5" stroke-width="12" stroke-dasharray="1.5 11.59"></circle>
+<circle cx="280" cy="280" r="250" stroke="#FFFFFF" stroke-width="30" stroke-dasharray="3 311.159"></circle>
+<circle cx="280" cy="280" r="226" stroke="#3F58DC" stroke-width="10"></circle>
+<circle cx="280" cy="280" r="226" stroke="#FFD84A" stroke-width="10" id="epoch-arc" stroke-dasharray="0 1420"></circle>
+</g>
+</svg>
+<div style="position: absolute; inset: 13%; transform-style: preserve-3d">
+<div class="ringA" style="position: absolute; inset: 0; box-sizing: border-box; border: 9px solid #E4E9FF; border-radius: 50%; transform-style: preserve-3d; transform: rotateX(60deg)">
+<div class="ringB" style="position: absolute; inset: 7%; box-sizing: border-box; border: 7px solid #8FA0F5; border-radius: 50%; transform: rotateY(52deg)"></div>
+</div>
+</div>
+<div style="position: absolute; inset: 25%; z-index: 2; border-radius: 50%; background: #0F1530; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center">
+<div style="font-size: clamp(14px, 1.4vw, 19px); line-height: 1.2; color: #C3CDFF">epocha</div>
+<div style="font-size: clamp(44px, 5.8vw, 84px); line-height: 1.05; font-weight: 750; font-stretch: 110%; font-variant-numeric: tabular-nums"><span id="epoch-number">&ndash;</span></div>
+<div style="font-size: clamp(15px, 1.5vw, 21px); line-height: 1.3; font-weight: 600; color: #FFD84A; font-variant-numeric: tabular-nums"><span id="epoch-left">&ndash;</span></div>
+<div style="font-size: clamp(14px, 1.2vw, 16px); line-height: 1.2; color: #C3CDFF">do konce</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; text-align: center; max-width: 30em; color: #E4E9FF">Žlutý oblouk ukazuje, kolik z pětidenní epochy už uběhlo. Počítá se z času vašeho zařízení.</p>
+</div>
+</section>
+</div>
+
+<section style="background: #F1F3F8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em; max-width: 20em; text-wrap: balance">Matematik, programátorka a básníci</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 40px 48px">
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #0F1530; padding-top: 20px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700">Gerolamo Cardano</h3>
+<div style="color: #1A34C4; font-weight: 600">1501–1576, dal jméno síti</div>
+<p style="margin: 0">Italský lékař a matematik. V díle Ars magna zveřejnil řešení kubických rovnic a popsal závěs, který drží kompas vodorovně, i když se loď naklání. Jeho prstence vidíte nahoře.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #0F1530; padding-top: 20px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700">Ada Lovelace</h3>
+<div style="color: #1A34C4; font-weight: 600">1815–1852, dala jméno minci</div>
+<p style="margin: 0">Autorka programu pro Babbageův analytický stroj. Mince se jmenuje ADA a nejmenší jednotka lovelace. Jedna ADA má milion lovelace.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #0F1530; padding-top: 20px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700">Lord Byron a další</h3>
+<div style="color: #1A34C4; font-weight: 600">dali jména érám vývoje</div>
+<p style="margin: 0">První éra nese jméno po Byronovi, otci Ady Lovelace. Po něm přišli Shelley, Goguen, Bašó a Voltaire.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="jak" style="background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 64px">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Jak síť funguje</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Bloky se losují</h3>
+<p style="margin: 0; max-width: 34em">Protokol Ouroboros vybírá tvůrce bloků podle toho, kolik ADA jim lidé svěřili. Výpočetní výkon nerozhoduje. Bezpečnost protokolu popisují recenzované vědecké práce.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Výsledek transakce znáte předem</h3>
+<p style="margin: 0; max-width: 34em">Model eUTXO pracuje s mincemi jako s bankovkami. Transakce přesně určí, které spotřebuje a které vzniknou, takže poplatek i výsledek lze spočítat ještě před odesláním.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Tokeny bez kontraktu</h3>
+<p style="margin: 0; max-width: 34em">Vlastní tokeny a NFT vede přímo účetní kniha vedle ADA. K obyčejnému převodu tokenu není potřeba chytrý kontrakt.</p>
+</div>
+</div>
+
+<dl style="margin: 0; display: flex; flex-direction: column; align-self: start; border-top: 2px solid #0F1530">
+<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #C4CAdA">
+<dt style="font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 720; font-stretch: 112%; color: #1A34C4">1 s</dt>
+<dd style="margin: 0">jeden slot, tedy okno, ve kterém může vzniknout blok</dd>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #C4CADA">
+<dt style="font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 720; font-stretch: 112%; color: #1A34C4">asi 20 s</dt>
+<dd style="margin: 0">průměrný rozestup mezi bloky</dd>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #C4CADA">
+<dt style="font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 720; font-stretch: 112%; color: #1A34C4">5 dní</dt>
+<dd style="margin: 0">jedna epocha, 432 000 slotů; po ní se vyplácejí odměny</dd>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #C4CADA">
+<dt style="font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 720; font-stretch: 112%; color: #1A34C4">45 miliard</dt>
+<dd style="margin: 0">nejvyšší možný počet ADA</dd>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #C4CADA">
+<dt style="font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 720; font-stretch: 112%; color: #1A34C4">1 000 000</dt>
+<dd style="margin: 0">lovelace v jedné ADA</dd>
+</div>
+</dl>
+</div>
+</section>
+
+<section id="staking" style="background: #FFD84A">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 44px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px 64px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Kdy přijde první odměna</h2>
+<p style="margin: 0; max-width: 34em">Při delegování zůstávají ADA ve vaší peněžence a můžete je kdykoli utratit. Síť ale počítá po celých epochách, proto se na první odměnu čeká 15 až 20 dní.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; justify-self: start">
+<label for="deleg-date" style="font-weight: 700">Den, kdy delegujete</label>
+<input id="deleg-date" class="pale" type="date" style="font: inherit; color: #0F1530; background: #FFFFFF; border: 2px solid #0F1530; border-radius: 4px; padding: 10px 14px; min-height: 48px; box-sizing: border-box">
+</div>
+</div>
+
+<div aria-hidden="true" style="display: flex; gap: 4px; height: 28px">
+<div id="seg1" style="flex: 5 1 0px; background: #FFFFFF"></div>
+<div id="seg2" style="flex: 5 1 0px; background: #6E82EC"></div>
+<div id="seg3" style="flex: 5 1 0px; background: #1A34C4"></div>
+</div>
+
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 36px">
+<li style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #0F1530; padding-top: 16px">
+<div style="font-size: 26px; line-height: 1.2; font-weight: 720; font-stretch: 108%"><span id="d1"></span></div>
+<div style="font-weight: 600">epocha <span id="e1"></span></div>
+<div><span id="t1"></span></div>
+</li>
+<li style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #0F1530; padding-top: 16px">
+<div style="font-size: 26px; line-height: 1.2; font-weight: 720; font-stretch: 108%"><span id="d2"></span></div>
+<div style="font-weight: 600">epocha <span id="e2"></span></div>
+<div><span id="t2"></span></div>
+</li>
+<li style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #0F1530; padding-top: 16px">
+<div style="font-size: 26px; line-height: 1.2; font-weight: 720; font-stretch: 108%"><span id="d3"></span></div>
+<div style="font-weight: 600">epocha <span id="e3"></span></div>
+<div><span id="t3"></span></div>
+</li>
+<li style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #0F1530; padding-top: 16px">
+<div style="font-size: 26px; line-height: 1.2; font-weight: 720; font-stretch: 108%"><span id="d4"></span></div>
+<div style="font-weight: 600">epocha <span id="e4"></span></div>
+<div><span id="t4"></span></div>
+</li>
+</ol>
+<p style="margin: 0; font-size: 16px; max-width: 46em">Odměna není zaručená. Závisí na tom, jestli vybraný pool v dané epoše vyrobil bloky a kolik si účtuje. Před výběrem odměn po vás síť může chtít zvolit zástupce pro hlasování.</p>
+</div>
+</section>
+
+<section id="ery" style="background: #F1F3F8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 44px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Pět ér vývoje</h2>
+<div style="display: flex; flex-direction: column; border-top: 2px solid #0F1530">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 6px 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #C4CADA">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Byron</h3>
+<div style="color: #414A69">George Byron, básník</div>
+<div>2017: spuštění sítě a převody ADA. Bloky zatím tvoří zakladatelé.</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 6px 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #C4CADA">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Shelley</h3>
+<div style="color: #414A69">Percy Bysshe Shelley, básník</div>
+<div>2020: tvorbu bloků přebírají nezávislé pooly, začíná staking.</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 6px 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #C4CADA">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Goguen</h3>
+<div style="color: #414A69">Joseph Goguen, informatik</div>
+<div>2021: nativní tokeny a chytré kontrakty v jazyce Plutus.</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 6px 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #C4CADA">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Bašó</h3>
+<div style="color: #414A69">Macuo Bašó, básník haiku</div>
+<div>Od 2022: vyšší propustnost, úsporné kontrakty a druhá vrstva Hydra.</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 6px 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #C4CADA">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Voltaire</h3>
+<div style="color: #414A69">Voltaire, filozof</div>
+<div>Od 2024: hlasování o pravidlech a pokladně přímo na blockchainu.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sprava" style="background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Kdo rozhoduje</h2>
+<p style="margin: 0; max-width: 32em">Návrh na změnu pravidel nebo výdaj ze společné pokladny může podat kdokoli, kdo složí vratnou zálohu. Schvalují ho tři skupiny, každá u jiných typů návrhů. Hranice jim určuje ústava schválená držiteli ADA.</p>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<dt style="font-size: 22px; font-weight: 700">Zástupci držitelů (DRep)</dt>
+<dd style="margin: 0; max-width: 34em">Hlasují silou ADA, kterou jim lidé svěřili. Zástupcem můžete být i vy sami.</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<dt style="font-size: 22px; font-weight: 700">Provozovatelé poolů (SPO)</dt>
+<dd style="margin: 0; max-width: 34em">Tvoří bloky a hlasují hlavně o technických změnách sítě.</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<dt style="font-size: 22px; font-weight: 700">Ústavní výbor</dt>
+<dd style="margin: 0; max-width: 34em">Posuzuje, jestli je návrh v souladu s ústavou.</dd>
+</div>
+</dl>
+</div>
+</section>
+
+<section id="zacit" style="background: #1A34C4; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Jak začít bezpečně</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 36px 48px">
+<li style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700"><span style="color: #FFD84A">1.</span> Nainstalujte peněženku</h3>
+<p style="margin: 0; color: #E4E9FF">Používají se například Lace, Eternl, Yoroi nebo Vespr. Adresu webu napište ručně, ve vyhledávání bývají podvodné reklamy.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700"><span style="color: #FFD84A">2.</span> Opište si slova obnovy</h3>
+<p style="margin: 0; color: #E4E9FF">Na papír, nikdy do fotek ani do cloudu. Kdo má tato slova, má vaše mince. U větší částky zvažte hardwarovou peněženku.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700"><span style="color: #FFD84A">3.</span> Vyzkoušejte malou částku</h3>
+<p style="margin: 0; color: #E4E9FF">Pošlete nejdřív pár ADA a ověřte, že dorazily. Teprve potom převádějte zbytek a vybírejte pool.</p>
+</li>
+</ol>
+<p style="margin: 0; background: #0F1530; padding: 24px 28px; border-radius: 4px; max-width: 52em; box-sizing: border-box"><strong style="color: #FFD84A">Nikdo poctivý po vás slova obnovy nechce.</strong> Ani podpora peněženky, ani soutěž, která slibuje poslat zpět dvojnásobek ADA. Takové nabídky jsou vždy podvod.</p>
+</div>
+</section>
+
+<section style="background: #F1F3F8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Časté otázky</h2>
+<p style="margin: 0; max-width: 28em">Podrobnosti najdete u zdroje, v angličtině:</p>
+<div style="display: flex; flex-direction: column; align-items: flex-start">
+<a class="pale" href="https://cardano.org" style="color: #1A34C4; font-weight: 600; padding: 9px 0">cardano.org</a>
+<a class="pale" href="https://docs.cardano.org" style="color: #1A34C4; font-weight: 600; padding: 9px 0">docs.cardano.org</a>
+<a class="pale" href="https://developers.cardano.org" style="color: #1A34C4; font-weight: 600; padding: 9px 0">developers.cardano.org</a>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 2px solid #0F1530">
+<details open style="border-bottom: 1px solid #C4CADA">
+<summary class="pale" style="font-size: 20px; font-weight: 700; padding: 18px 0; cursor: pointer">Jaký je rozdíl mezi Cardano a ADA?</summary>
+<p style="margin: 0; padding: 0 0 22px; max-width: 34em">Cardano je síť, ADA je její mince. Platí se s ní poplatky, deleguje se a hlasuje.</p>
+</details>
+<details style="border-bottom: 1px solid #C4CADA">
+<summary class="pale" style="font-size: 20px; font-weight: 700; padding: 18px 0; cursor: pointer">Kolik stojí transakce?</summary>
+<p style="margin: 0; padding: 0 0 22px; max-width: 34em">Běžný převod obvykle méně než čtvrt ADA. Poplatek se počítá z velikosti transakce, u kontraktů i z náročnosti výpočtu.</p>
+</details>
+<details style="border-bottom: 1px solid #C4CADA">
+<summary class="pale" style="font-size: 20px; font-weight: 700; padding: 18px 0; cursor: pointer">Můžu stakingem o ADA přijít?</summary>
+<p style="margin: 0; padding: 0 0 22px; max-width: 34em">Delegované ADA neopouštějí peněženku a síť je za chyby poolu nestrhává. Při první registraci se skládá vratná záloha. Cena ADA se ale může výrazně změnit.</p>
+</details>
+<details style="border-bottom: 1px solid #C4CADA">
+<summary class="pale" style="font-size: 20px; font-weight: 700; padding: 18px 0; cursor: pointer">Musím mít celou ADA?</summary>
+<p style="margin: 0; padding: 0 0 22px; max-width: 34em">ADA se dělí na miliontiny. Síť ale vyžaduje, aby každý převod nesl určité minimum, obvykle kolem jedné ADA.</p>
+</details>
+</div>
+</div>
+</section>
+
+<footer style="background: #0F1530; color: #C9D0E8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 64px; font-size: 16px">
+<div style="color: #FFFFFF; font-weight: 700; font-stretch: 115%; font-size: 20px">Cardano česky</div>
+<p style="margin: 0; flex: 0 1 46em">Nezávislý vzdělávací web bez vazby na organizace, které Cardano vyvíjejí. Obsah není investiční doporučení. Parametry sítě se mohou měnit hlasováním.</p>
+</div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var START = 1596059091000, LEN = 432000000, FIRST = 208, DAY = 86400000;
+  var C = 2 * Math.PI * 226;
+  var $ = function (id) { return document.getElementById(id); };
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var epochOf = function (t) { return FIRST + Math.floor((t - START) / LEN); };
+  var startOf = function (n) { return START + (n - FIRST) * LEN; };
+  var dayValue = function (t) {
+    var d = new Date(t);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  };
+  var fmt = function (t) { return new Date(t).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long' }); };
+  var texts = [
+    'Vyberete pool a v peněžence potvrdíte delegaci.',
+    'Síť si uloží snímek, kdo komu deleguje.',
+    'Vaše ADA začnou poolu pomáhat v losování bloků.',
+    'Připíše se první odměna, další pak po každé epoše.'
+  ];
+
+  function tick() {
+    var now = Date.now(), n = epochOf(now);
+    var left = Math.floor((startOf(n + 1) - now) / 1000);
+    var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    $('epoch-number').textContent = n;
+    $('epoch-left').textContent = d + ' d ' + pad(h) + ':' + pad(m) + ':' + pad(s);
+    $('epoch-arc').setAttribute('stroke-dasharray', ((now - startOf(n)) / LEN * C).toFixed(1) + ' ' + C.toFixed(1));
+  }
+
+  function plan() {
+    var now = Date.now(), t = now, picked = $('deleg-date').value;
+    if (picked && picked !== dayValue(now)) {
+      var parsed = new Date(picked + 'T12:00:00').getTime();
+      if (!isNaN(parsed) && parsed > START) t = parsed;
+    }
+    var n = epochOf(t);
+    [[t, n], [startOf(n + 1), n + 1], [startOf(n + 2), n + 2], [startOf(n + 4), n + 4]].forEach(function (row, i) {
+      $('d' + (i + 1)).textContent = fmt(row[0]);
+      $('e' + (i + 1)).textContent = row[1];
+      $('t' + (i + 1)).textContent = texts[i];
+    });
+    $('seg1').style.flexGrow = ((startOf(n + 1) - t) / DAY).toFixed(2);
+    $('seg2').style.flexGrow = 5;
+    $('seg3').style.flexGrow = 10;
+  }
+
+  $('deleg-date').value = dayValue(Date.now());
+  $('deleg-date').addEventListener('change', plan);
+  plan();
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
