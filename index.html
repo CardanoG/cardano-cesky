@@ -5,379 +5,757 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardano česky</title>
 <meta name="description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování, síť Midnight, denní shrnutí z X a bezpečný začátek.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
 <style>
-body{margin:0}
-a{color:#1A34C4}a:hover{color:#0F1530}
-a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD84A;outline-offset:3px}
-.pale:focus-visible{outline-color:#1A34C4}
-.brief h3{margin:22px 0 8px;font-size:20px;line-height:1.3}
+/* Layout: one dark sky, two chains. Cardano sections glow blue, Midnight sections glow violet; glass panels only where an object stands apart. */
+:root{
+  --bg:#060A1A; --bg2:#0A1030; --panel:rgba(120,145,255,.07); --panel2:rgba(120,145,255,.12); --line:rgba(150,170,255,.18);
+  --fg:#ECEFFF; --muted:#A7B0D4; --ada:#6A91FF; --night:#B79CFF; --signal:#FFD84A; --warn:#FF9C8A;
+  --fd:'Unbounded','Segoe UI',system-ui,sans-serif; --fb:'Manrope','Segoe UI',system-ui,sans-serif; --fm:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+body{margin:0;background:var(--bg)}
+[hidden]{display:none!important}
+.dc{background:var(--bg);color:var(--fg);font-family:var(--fb);font-size:17px;line-height:1.65;overflow-x:clip;position:relative}
+.dc *{box-sizing:border-box}
+.dc p{margin:0}
+.dc a{color:var(--ada);text-underline-offset:3px}
+.dc a:hover{color:var(--fg)}
+.dc a:focus-visible,.dc summary:focus-visible,.dc input:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));position:relative;z-index:1}
+.sec{padding-block:112px;position:relative;border-top:1px solid var(--line)}
+.alt{background:var(--bg2)}
+.stack{display:flex;flex-direction:column}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px 64px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.g2>*,.g3>*,.g4>*{min-width:0}
+.eyebrow{font-family:var(--fm);font-size:13px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--ada);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 14px currentColor;flex:none}
+.eyebrow.n{color:var(--night)}
+.eyebrow.s{color:var(--signal)}
+.dc h1,.dc h2,.dc h3,.dc h4{margin:0;font-family:var(--fd);letter-spacing:-.02em;text-wrap:balance}
+.h1{font-size:clamp(38px,5.4vw,74px);line-height:1.04;font-weight:600}
+.h2{font-size:clamp(30px,3.6vw,50px);line-height:1.1;font-weight:600}
+.h3{font-size:21px;line-height:1.3;font-weight:500}
+.lead{font-size:19px;line-height:1.65;color:var(--muted);max-width:40em}
+.muted{color:var(--muted)}
+.small{font-size:15px;line-height:1.55}
+.mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.grad{background:linear-gradient(95deg,var(--ada),var(--night));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
+.panel.n{background:rgba(183,156,255,.08);border-color:rgba(183,156,255,.28)}
+.panel.s{background:rgba(255,216,74,.08);border-color:rgba(255,216,74,.4)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px;min-height:48px}
+.btn.p{background:linear-gradient(95deg,var(--ada),var(--night));color:#060A1A}
+.btn.p:hover{color:#060A1A;filter:brightness(1.1)}
+.btn.o{color:var(--fg);border:1px solid var(--line);background:var(--panel)}
+.chip{display:inline-block;font-family:var(--fm);font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(20px);z-index:0}
+.gridbg{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000,transparent);mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000,transparent)}
+.kv{margin:0;display:flex;flex-direction:column}
+.kv>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.kv dt{font-family:var(--fm);font-size:clamp(20px,2vw,26px);font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
+.kv dd{margin:0;color:var(--muted)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:20px}
+.tbl{width:100%;border-collapse:collapse;min-width:620px}
+.tbl th,.tbl td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl thead th{font-family:var(--fm);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--panel)}
+.tbl tbody tr:last-child>*{border-bottom:none}
+.tbl tbody th{font-weight:700}
+.y{color:var(--ada);font-weight:700}
+.x{color:var(--muted)}
+.code{font-family:var(--fm);font-size:14px;line-height:1.7;background:#030614;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:0;overflow-x:auto;color:#D8DEFF;white-space:pre}
+.code .c{color:#7B86B3}.code .k{color:var(--night)}.code .f{color:var(--ada)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;list-style:none;margin:0;padding:0;counter-reset:f}
+.flow>li{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:8px;counter-increment:f}
+.flow>li::before{content:counter(f,decimal-leading-zero);font-family:var(--fm);font-size:13px;color:var(--night)}
+.flow.a>li::before{color:var(--ada)}
+.qa{border-bottom:1px solid var(--line)}
+.qa>summary{font-weight:700;font-size:19px;padding:20px 36px 20px 0;cursor:pointer;list-style:none;position:relative}
+.qa>summary::-webkit-details-marker{display:none}
+.qa>summary::after{content:"+";position:absolute;right:4px;top:16px;font-family:var(--fm);font-size:22px;color:var(--ada)}
+.qa[open]>summary::after{content:"–"}
+.qa>p{padding:0 0 22px;color:var(--muted);max-width:44em}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl>li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px 32px;padding:18px 0 18px 28px;border-left:1px solid var(--line);position:relative}
+.tl>li::before{content:"";position:absolute;left:-6px;top:26px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--ada)}
+.tl>li.era::before{background:var(--ada);box-shadow:0 0 16px var(--ada)}
+.tl .when{font-family:var(--fm);font-size:14px;color:var(--muted);padding-top:3px}
+.range{width:100%;accent-color:var(--ada);min-height:32px}
+.brief h3{margin:22px 0 8px;font-size:19px;line-height:1.35;font-family:var(--fd);font-weight:500}
 .brief h3:first-child{margin-top:0}
-.brief h4{margin:16px 0 6px;font-size:18px}
+.brief h4{margin:16px 0 6px;font-size:17px}
 .brief p{margin:0 0 12px}
 .brief ul,.brief ol{margin:0 0 12px;padding-left:22px}
 .brief li{margin:4px 0}
 .brief>:last-child{margin-bottom:0}
-.brief-dark p,.brief-dark li{color:#E4E9FF}
-.brief-dark a{color:#FFD84A}
-@keyframes swayX{from{transform:rotateX(50deg) rotateZ(-8deg)}to{transform:rotateX(70deg) rotateZ(10deg)}}
+.brief-key{background:linear-gradient(135deg,rgba(106,145,255,.16),rgba(183,156,255,.12));border:1px solid var(--line);border-radius:20px;padding:28px}
+.brief-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.brief-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px;min-width:0}
+.brief-card>h3:first-child{font-size:22px;margin-bottom:14px}
+.brief-night{background:rgba(183,156,255,.08);border-color:rgba(183,156,255,.3)}
+.brief-night a{color:var(--night)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;align-self:flex-start;background:var(--panel)}
+.tab{font:inherit;font-weight:700;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{background:linear-gradient(95deg,var(--ada),var(--night));color:#060A1A}
+.tab:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.arch{border-bottom:1px solid var(--line)}
+.arch>summary{padding:18px 0;cursor:pointer;font-size:19px;font-weight:700}
+@keyframes swayX{from{transform:rotateX(52deg) rotateZ(-8deg)}to{transform:rotateX(72deg) rotateZ(10deg)}}
 @keyframes swayY{from{transform:rotateY(38deg)}to{transform:rotateY(66deg)}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
 .ringA{animation:swayX 13s ease-in-out infinite alternate}
 .ringB{animation:swayY 9s ease-in-out infinite alternate}
-@media (prefers-reduced-motion:reduce){.ringA,.ringB{animation:none}}
+.live::before{animation:pulse 2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ringA,.ringB,.live::before{animation:none}}
+@media (max-width:640px){.sec{padding-block:80px}.tl>li{grid-template-columns:minmax(0,1fr)}.kv>div{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
 </head>
 <body>
-<div style="background: #0F1530; color: #0F1530; font-family: Archivo, 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.55">
+<div class="dc">
 
-<div style="background: #1A34C4; color: #FFFFFF">
-<header style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
-<div style="font-size: 20px; font-weight: 700; font-stretch: 115%">Cardano česky</div>
-<nav aria-label="Hlavní" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
-<a href="#zpravy" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Denní zprávy</a>
-<a href="#jak" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Jak funguje</a>
-<a href="#staking" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Staking</a>
-<a href="#ery" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Éry</a>
-<a href="#sprava" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Správa</a>
-<a href="#midnight" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Midnight</a>
-<a href="#zacit" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Jak začít</a>
+<div style="position: relative">
+<div class="gridbg" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true" style="width: 720px; height: 720px; left: -260px; top: -280px; background: radial-gradient(circle, rgba(106,145,255,.28), transparent 65%)"></div>
+<div class="glow" aria-hidden="true" style="width: 620px; height: 620px; right: -220px; top: 160px; background: radial-gradient(circle, rgba(183,156,255,.22), transparent 65%)"></div>
+
+<header class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-block: 22px">
+<a href="#" style="display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; font-family: var(--fd); font-weight: 600; font-size: 18px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#6A91FF" stroke-width="2"></circle><circle cx="14" cy="14" r="5" fill="#B79CFF"></circle></svg>
+Cardano česky</a>
+<nav aria-label="Hlavní" style="display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 15px; font-weight: 600">
+<a href="#zpravy" style="color: var(--fg); text-decoration: none; padding: 10px 0">Zprávy</a>
+<a href="#jak" style="color: var(--fg); text-decoration: none; padding: 10px 0">Technologie</a>
+<a href="#ekonomika" style="color: var(--fg); text-decoration: none; padding: 10px 0">Ekonomika</a>
+<a href="#staking" style="color: var(--fg); text-decoration: none; padding: 10px 0">Staking</a>
+<a href="#ery" style="color: var(--fg); text-decoration: none; padding: 10px 0">Historie</a>
+<a href="#sprava" style="color: var(--fg); text-decoration: none; padding: 10px 0">Správa</a>
+<a href="#midnight" style="color: var(--night); text-decoration: none; padding: 10px 0">Midnight</a>
+<a href="#zacit" style="color: var(--fg); text-decoration: none; padding: 10px 0">Začít</a>
 </nav>
 </header>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 28px">
-<h1 style="margin: 0; font-size: clamp(38px, 5vw, 70px); line-height: 1.04; font-weight: 750; font-stretch: 116%; letter-spacing: -0.02em; text-wrap: balance">Blockchain, který si nejdřív napsal důkaz</h1>
-<p style="margin: 0; font-size: 21px; line-height: 1.5; max-width: 34em; color: #E4E9FF">Cardano je veřejná síť pro převody, tokeny a chytré kontrakty. Běží od roku 2017, obejde se bez těžby a o jejích pravidlech hlasují držitelé mince ADA.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<a href="#zacit" style="background: #FFD84A; color: #0F1530; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: 4px">Jak začít</a>
-<a href="#jak" style="color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 13px 24px; border: 2px solid #C3CDFF; border-radius: 4px">Jak síť funguje</a>
+<section class="wrap" style="padding-block: 40px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 56px; align-items: center">
+<div class="stack" style="gap: 28px; min-width: 0">
+<div class="eyebrow">Nezávislý český průvodce · Cardano + Midnight</div>
+<h1 class="h1">Blockchain, který si nejdřív <span class="grad">napsal důkaz</span></h1>
+<p class="lead">Cardano je veřejná síť proof‑of‑stake pro převody, tokeny a chytré kontrakty. Midnight je její partnerská síť pro data, která nemají být veřejná. Tady zjistíte, jak obě fungují, od losování bloků po důkazy s nulovou znalostí.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a class="btn p" href="#jak">Prozkoumat síť</a>
+<a class="btn o" href="#zacit">Jak začít bezpečně</a>
 </div>
 </div>
 
-<div style="display: flex; flex-direction: column; align-items: center; gap: 20px">
-<div style="position: relative; width: min(100%, 540px); aspect-ratio: 1 / 1; perspective: 1100px">
+<div class="stack" style="align-items: center; gap: 18px; min-width: 0">
+<div style="position: relative; width: min(100%, 520px); aspect-ratio: 1 / 1; perspective: 1100px">
 <svg viewBox="0 0 560 560" role="img" aria-label="Průběh aktuální epochy sítě Cardano" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A91FF"></stop><stop offset="1" stop-color="#B79CFF"></stop></linearGradient></defs>
 <g transform="rotate(-90 280 280)" fill="none">
-<circle cx="280" cy="280" r="250" stroke="#8FA0F5" stroke-width="12" stroke-dasharray="1.5 11.59"></circle>
-<circle cx="280" cy="280" r="250" stroke="#FFFFFF" stroke-width="30" stroke-dasharray="3 311.159"></circle>
-<circle cx="280" cy="280" r="226" stroke="#3F58DC" stroke-width="10"></circle>
-<circle cx="280" cy="280" r="226" stroke="#FFD84A" stroke-width="10" id="epoch-arc" stroke-dasharray="0 1420"></circle>
+<circle cx="280" cy="280" r="252" stroke="#33407A" stroke-width="10" stroke-dasharray="1.5 11.59"></circle>
+<circle cx="280" cy="280" r="252" stroke="#ECEFFF" stroke-width="26" stroke-dasharray="2 314.159"></circle>
+<circle cx="280" cy="280" r="226" stroke="#18214A" stroke-width="12"></circle>
+<circle cx="280" cy="280" r="226" stroke="url(#eg)" stroke-width="12" stroke-linecap="round" id="epoch-arc" stroke-dasharray="0 1420"></circle>
 </g>
 </svg>
 <div style="position: absolute; inset: 13%; transform-style: preserve-3d">
-<div class="ringA" style="position: absolute; inset: 0; box-sizing: border-box; border: 9px solid #E4E9FF; border-radius: 50%; transform-style: preserve-3d; transform: rotateX(60deg)">
-<div class="ringB" style="position: absolute; inset: 7%; box-sizing: border-box; border: 7px solid #8FA0F5; border-radius: 50%; transform: rotateY(52deg)"></div>
+<div class="ringA" style="position: absolute; inset: 0; border: 2px solid rgba(106,145,255,.7); border-radius: 50%; transform-style: preserve-3d; transform: rotateX(60deg); box-shadow: 0 0 24px rgba(106,145,255,.35)">
+<div class="ringB" style="position: absolute; inset: 7%; border: 2px solid rgba(183,156,255,.75); border-radius: 50%; transform: rotateY(52deg); box-shadow: 0 0 24px rgba(183,156,255,.35)"></div>
 </div>
 </div>
-<div style="position: absolute; inset: 25%; z-index: 2; border-radius: 50%; background: #0F1530; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center">
-<div style="font-size: clamp(14px, 1.4vw, 19px); line-height: 1.2; color: #C3CDFF">epocha</div>
-<div style="font-size: clamp(44px, 5.8vw, 84px); line-height: 1.05; font-weight: 750; font-stretch: 110%; font-variant-numeric: tabular-nums"><span id="epoch-number">&ndash;</span></div>
-<div style="font-size: clamp(15px, 1.5vw, 21px); line-height: 1.3; font-weight: 600; color: #FFD84A; font-variant-numeric: tabular-nums"><span id="epoch-left">&ndash;</span></div>
-<div style="font-size: clamp(14px, 1.2vw, 16px); line-height: 1.2; color: #C3CDFF">do konce</div>
+<div style="position: absolute; inset: 25%; z-index: 2; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #121B44, #060A1A 70%); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px">
+<div class="mono" style="font-size: clamp(11px, 1vw, 13px); letter-spacing: .16em; text-transform: uppercase; color: var(--muted)">epocha</div>
+<div style="font-family: var(--fd); font-size: clamp(42px, 5.4vw, 76px); line-height: 1.05; font-weight: 600; font-variant-numeric: tabular-nums"><span id="epoch-number">&ndash;</span></div>
+<div class="mono" style="font-size: clamp(14px, 1.4vw, 19px); font-weight: 600; color: var(--signal)"><span id="epoch-left">&ndash;</span></div>
+<div class="mono" style="font-size: clamp(11px, 1vw, 13px); color: var(--muted)">do konce</div>
 </div>
 </div>
-<p style="margin: 0; font-size: 16px; line-height: 1.45; text-align: center; max-width: 30em; color: #E4E9FF">Žlutý oblouk ukazuje, kolik z pětidenní epochy už uběhlo. Počítá se z času vašeho zařízení.</p>
 </div>
 </section>
+
+<div class="wrap" style="padding-block: 0 88px">
+<div class="g4" style="gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden">
+<div style="background: var(--bg); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<div class="eyebrow live" style="font-size: 11px">Slot v epoše</div>
+<div class="mono" style="font-size: 26px; font-weight: 600"><span id="h-slotEpoch">&ndash;</span></div>
+<div class="small muted">z 432 000, jeden za sekundu</div>
+</div>
+<div style="background: var(--bg); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<div class="eyebrow live" style="font-size: 11px">Absolutní slot</div>
+<div class="mono" style="font-size: 26px; font-weight: 600"><span id="h-slotAbs">&ndash;</span></div>
+<div class="small muted">počítáno od spuštění sítě</div>
+</div>
+<div style="background: var(--bg); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<div class="eyebrow live" style="font-size: 11px">Průběh epochy</div>
+<div class="mono" style="font-size: 26px; font-weight: 600"><span id="h-pct">&ndash;</span> %</div>
+<div class="small muted">epocha trvá přesně 5 dní</div>
+</div>
+<div style="background: var(--bg); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<div class="eyebrow" style="font-size: 11px">Nový blok</div>
+<div class="mono" style="font-size: 26px; font-weight: 600">≈ 20 s</div>
+<div class="small muted">vyhrává zhruba 5 % slotů</div>
+</div>
+</div>
+<p class="small muted" style="margin-top: 14px">Živé hodnoty se počítají z času vašeho zařízení podle pevných parametrů sítě.</p>
+</div>
 </div>
 
-<section id="zpravy" style="background: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-direction: column; gap: 32px">
+<section id="zpravy" class="sec alt">
+<div class="wrap stack" style="gap: 32px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Denní zprávy</h2>
-<p id="x-updated" style="margin: 0; font-size: 16px; color: #414A69">Načítám…</p>
+<div class="stack" style="gap: 14px">
+<div class="eyebrow">Každé ráno · Cardano, Midnight a alty</div>
+<h2 class="h2">Denní zprávy</h2>
 </div>
-<p id="x-stale" hidden style="margin: 0; background: #FFF4C7; padding: 14px 18px; border-radius: 4px; font-size: 16px">Analýza je starší než dva dny. Denní aktualizace se asi nepovedla.</p>
+</div>
+<div role="tablist" aria-label="Denní analýzy" class="tabs">
+<button type="button" role="tab" id="tab-cm" aria-controls="panel-cm" aria-selected="true" class="tab">Cardano + Midnight</button>
+<button type="button" role="tab" id="tab-alt" aria-controls="panel-alt" aria-selected="false" tabindex="-1" class="tab">Alty</button>
+</div>
+<div id="panel-cm" role="tabpanel" aria-labelledby="tab-cm" class="stack" style="gap: 28px">
+<p id="x-updated" class="mono small muted">Načítám…</p>
+<p id="x-stale" hidden class="panel s small" style="padding: 14px 18px">Analýza je starší než dva dny. Denní aktualizace se asi nepovedla.</p>
 <details id="x-today" open>
-<summary class="pale" style="font-size: 26px; line-height: 1.25; font-weight: 720; font-stretch: 108%; padding: 4px 0 20px; cursor: pointer"><span id="x-today-title">Dnešní analýza</span></summary>
+<summary style="font-family: var(--fd); font-size: 24px; line-height: 1.3; font-weight: 500; padding: 4px 0 22px; cursor: pointer"><span id="x-today-title">Dnešní analýza</span></summary>
 <div id="x-brief" style="display: flex; flex-direction: column; gap: 24px">
 </div>
 </details>
 
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 720; font-stretch: 108%">Archiv za 14 dní</h3>
-<div id="x-archive" style="display: flex; flex-direction: column; border-top: 2px solid #0F1530">
+<div class="stack" style="gap: 8px">
+<h3 class="h3">Archiv za 14 dní</h3>
+<div id="x-archive" style="display: flex; flex-direction: column; border-top: 1px solid var(--line)">
 </div>
-<p id="x-archive-note" style="margin: 0; font-size: 16px; color: #414A69"></p>
+<p id="x-archive-note" class="small muted"></p>
 </div>
-<p style="margin: 0; font-size: 15px; color: #414A69; max-width: 52em">Analýzu každé ráno sám píše a nahrává model Grok podle dění na X a ve veřejných zdrojích. Nálada na sociální síti není fakt ani investiční doporučení a analýza může obsahovat chyby.</p>
+</div>
+<div id="panel-alt" role="tabpanel" aria-labelledby="tab-alt" class="stack" style="gap: 28px" hidden>
+<p id="a-updated" class="mono small muted">Načítám…</p>
+<p id="a-stale" hidden class="panel s small" style="padding: 14px 18px">Analýza je starší než dva dny. Denní aktualizace se asi nepovedla.</p>
+<details id="a-today" open>
+<summary style="font-family: var(--fd); font-size: 24px; line-height: 1.3; font-weight: 500; padding: 4px 0 22px; cursor: pointer"><span id="a-today-title">Dnešní analýza altů</span></summary>
+<div id="a-brief" style="display: flex; flex-direction: column; gap: 24px">
+</div>
+</details>
+
+<div class="stack" style="gap: 8px">
+<h3 class="h3">Archiv za 14 dní</h3>
+<div id="a-archive" style="display: flex; flex-direction: column; border-top: 1px solid var(--line)">
+</div>
+<p id="a-archive-note" class="small muted"></p>
+</div>
+</div>
+<p class="small muted" style="max-width: 52em">Obě analýzy každé ráno sám píše a nahrává model Grok podle dění na X a ve veřejných zdrojích. Nálada na sociální síti není fakt ani investiční doporučení a analýza může obsahovat chyby.</p>
 </div>
 </section>
 
-<section style="background: #F1F3F8">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em; max-width: 20em; text-wrap: balance">Matematik, programátorka a básníci</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 40px 48px">
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #0F1530; padding-top: 20px">
-<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700">Gerolamo Cardano</h3>
-<div style="color: #1A34C4; font-weight: 600">1501–1576, dal jméno síti</div>
-<p style="margin: 0">Italský lékař a matematik. V díle Ars magna zveřejnil řešení kubických rovnic a popsal závěs, který drží kompas vodorovně, i když se loď naklání. Jeho prstence vidíte nahoře.</p>
+<section class="sec">
+<div class="wrap stack" style="gap: 44px">
+<div class="stack" style="gap: 16px">
+<div class="eyebrow">Původ jmen</div>
+<h2 class="h2" style="max-width: 18em">Matematik, programátorka a básníci</h2>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #0F1530; padding-top: 20px">
-<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700">Ada Lovelace</h3>
-<div style="color: #1A34C4; font-weight: 600">1815–1852, dala jméno minci</div>
-<p style="margin: 0">Autorka programu pro Babbageův analytický stroj. Mince se jmenuje ADA a nejmenší jednotka lovelace. Jedna ADA má milion lovelace.</p>
+<div class="g3">
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">1501–1576</span>
+<h3 class="h3">Gerolamo Cardano</h3>
+<p class="muted">Italský lékař a matematik, dal jméno síti. V díle Ars magna zveřejnil řešení kubických rovnic a popsal závěs, který drží kompas vodorovně i na houpající se lodi. Jeho prstence se točí nahoře.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #0F1530; padding-top: 20px">
-<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700">Lord Byron a další</h3>
-<div style="color: #1A34C4; font-weight: 600">dali jména érám vývoje</div>
-<p style="margin: 0">První éra nese jméno po Byronovi, otci Ady Lovelace. Po něm přišli Shelley, Goguen, Bašó a Voltaire.</p>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">1815–1852</span>
+<h3 class="h3">Ada Lovelace</h3>
+<p class="muted">Autorka prvního programu pro Babbageův analytický stroj, dala jméno minci. ADA se dělí na milion lovelace, nejmenší jednotku sítě.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">éry vývoje</span>
+<h3 class="h3">Byron, Shelley a další</h3>
+<p class="muted">Éry nesou jména Byrona (otce Ady Lovelace), Shelleyho, informatika Josepha Goguena, básníka Bašóa a Voltaira. Jednotlivé tvrdé vidlice se jmenují po dalších osobnostech, třeba Alonzo Church nebo Vasil Dabov.</p>
 </div>
 </div>
 </div>
 </section>
 
-<section id="jak" style="background: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 64px">
-<div style="display: flex; flex-direction: column; gap: 32px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Jak síť funguje</h2>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Bloky se losují</h3>
-<p style="margin: 0; max-width: 34em">Protokol Ouroboros vybírá tvůrce bloků podle toho, kolik ADA jim lidé svěřili. Výpočetní výkon nerozhoduje. Bezpečnost protokolu popisují recenzované vědecké práce.</p>
+<section id="jak" class="sec alt">
+<div class="glow" aria-hidden="true" style="width: 700px; height: 700px; right: -300px; top: -120px; background: radial-gradient(circle, rgba(106,145,255,.16), transparent 65%)"></div>
+<div class="wrap stack" style="gap: 64px">
+<div class="g2" style="align-items: end">
+<div class="stack" style="gap: 16px">
+<div class="eyebrow">Cardano · technologie</div>
+<h2 class="h2">Jak síť funguje pod kapotou</h2>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Výsledek transakce znáte předem</h3>
-<p style="margin: 0; max-width: 34em">Model eUTXO pracuje s mincemi jako s bankovkami. Transakce přesně určí, které spotřebuje a které vzniknou, takže poplatek i výsledek lze spočítat ještě před odesláním.</p>
+<p class="lead">Na Cardanu dělí práci tři části. Konsenzus Ouroboros určuje, kdo smí vytvořit blok. Účetní model eUTXO určuje, jak vypadá transakce. Chytré kontrakty nic samy neprovádějí, jen u transakce ověří, jestli je povolená.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Tokeny bez kontraktu</h3>
-<p style="margin: 0; max-width: 34em">Vlastní tokeny a NFT vede přímo účetní kniha vedle ADA. K obyčejnému převodu tokenu není potřeba chytrý kontrakt.</p>
+
+<div class="g3">
+<article class="panel stack" style="gap: 14px">
+<span class="chip" style="align-self: flex-start">konsenzus</span>
+<h3 class="h3">Ouroboros Praos: bloky se losují</h3>
+<p class="muted">Každá sekunda je jeden slot. Každý pool si v něm tajně „hodí kostkou“ pomocí funkce VRF a šanci na výhru má úměrnou ADA, kterou spravuje. Vyhrává asi 5 % slotů (koeficient f = 0,05), proto blok vzniká průměrně každých 20 sekund. Výhru pool prokáže až zveřejněním bloku, takže útočník předem neví, na koho zaútočit.</p>
+<p class="small muted">Po 2 160 blocích (parametr k, asi 12 hodin) je blok prakticky nevratný. Bezpečnost protokolu popisují recenzované vědecké práce.</p>
+</article>
+<article class="panel stack" style="gap: 14px">
+<span class="chip" style="align-self: flex-start">účetní model</span>
+<h3 class="h3">eUTXO: mince jako bankovky</h3>
+<p class="muted">Peněženka nemá jeden zůstatek, ale hromádku nevyužitých výstupů (UTxO). Transakce některé spotřebuje a vytvoří nové. Výstup na adrese skriptu nese datum, tedy svůj stav, a transakce k němu přidává redeemer, tedy argument. Skript vidí celou transakci a odpoví jen ano, nebo ne.</p>
+<p class="small muted">Vstupy jsou dané předem, takže výsledek i poplatek znáte před odesláním. Neúspěšná transakce vás nic nestojí a nezávislé transakce se dají zpracovat souběžně.</p>
+</article>
+<article class="panel stack" style="gap: 14px">
+<span class="chip" style="align-self: flex-start">tokeny</span>
+<h3 class="h3">Nativní tokeny bez kontraktu</h3>
+<p class="muted">Tokeny a NFT vede účetní kniha stejně jako ADA. Každý token má policy ID, tedy otisk pravidel ražby, a název. Převod tokenu nespouští žádný kontrakt, a proto stojí stejně jako převod ADA.</p>
+<p class="small muted">Každý výstup musí nést minimum ADA podle své velikosti (4 310 lovelace za bajt). U výstupu s tokeny to bývá 1 až 1,5 ADA a s tokeny se zase přesune.</p>
+</article>
+</div>
+
+<div class="stack" style="gap: 20px">
+<h3 class="h3">Příklad transakce eUTXO</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; align-items: stretch">
+<div class="panel stack" style="gap: 12px">
+<div class="eyebrow" style="font-size: 11px">Vstupy · spotřebují se</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px"><span class="muted">UTxO #a3f…0</span><span class="mono">120,00 ADA</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span class="muted">UTxO #7c1…2</span><span class="mono">30,00 ADA</span></div>
+</div>
+<div class="panel stack" style="gap: 12px; background: var(--panel2); justify-content: center; text-align: center">
+<div class="eyebrow" style="font-size: 11px; justify-content: center">Transakce</div>
+<div class="mono" style="font-size: 22px">150,00 → 149,82</div>
+<div class="small muted">poplatek 0,18 ADA je známý ještě před podpisem</div>
+</div>
+<div class="panel stack" style="gap: 12px">
+<div class="eyebrow" style="font-size: 11px">Výstupy · vzniknou</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px"><span class="muted">příjemci</span><span class="mono">100,00 ADA</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span class="muted">zpět vám</span><span class="mono">49,82 ADA</span></div>
+</div>
 </div>
 </div>
 
-<dl style="margin: 0; display: flex; flex-direction: column; align-self: start; border-top: 2px solid #0F1530">
-<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #C4CAdA">
-<dt style="font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 720; font-stretch: 112%; color: #1A34C4">1 s</dt>
-<dd style="margin: 0">jeden slot, tedy okno, ve kterém může vzniknout blok</dd>
+<div class="g2" style="align-items: start">
+<div class="panel stack" style="gap: 20px; padding: 32px">
+<div class="stack" style="gap: 8px">
+<div class="eyebrow s">Kalkulačka</div>
+<h3 class="h3">Kolik zaplatíte za transakci</h3>
+<p class="small muted">Poplatek = 0,155381 ADA + 44 lovelace za každý bajt transakce.</p>
 </div>
-<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #C4CADA">
-<dt style="font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 720; font-stretch: 112%; color: #1A34C4">asi 20 s</dt>
-<dd style="margin: 0">průměrný rozestup mezi bloky</dd>
+<label for="fee-size" style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700"><span>Velikost transakce</span><span class="mono"><span id="h-feeBytes">&ndash;</span> B</span></label>
+<input id="fee-size" class="range" type="range" min="200" max="16384" step="50" value="400">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px">
+<span class="muted">Poplatek</span>
+<span class="mono grad" style="font-size: clamp(30px, 3.4vw, 42px); font-weight: 600"><span id="h-feeAda">&ndash;</span> ADA</span>
 </div>
-<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #C4CADA">
-<dt style="font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 720; font-stretch: 112%; color: #1A34C4">5 dní</dt>
-<dd style="margin: 0">jedna epocha, 432 000 slotů; po ní se vyplácejí odměny</dd>
+<p class="small muted">Běžný převod mívá 250 až 500 bajtů, maximum je 16 384. U chytrých kontraktů se k tomu připočítá cena výpočtu podle spotřebované paměti a kroků procesoru.</p>
 </div>
-<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #C4CADA">
-<dt style="font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 720; font-stretch: 112%; color: #1A34C4">45 miliard</dt>
-<dd style="margin: 0">nejvyšší možný počet ADA</dd>
-</div>
-<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #C4CADA">
-<dt style="font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 720; font-stretch: 112%; color: #1A34C4">1 000 000</dt>
-<dd style="margin: 0">lovelace v jedné ADA</dd>
-</div>
+<dl class="kv" style="border-top: 1px solid var(--line)">
+<div><dt>1 s</dt><dd>jeden slot, okno, ve kterém může vzniknout blok</dd></div>
+<div><dt>≈ 20 s</dt><dd>průměrný rozestup mezi bloky</dd></div>
+<div><dt>432 000</dt><dd>slotů v jedné epoše, tedy 5 dní; po epoše se rozdělují odměny</dd></div>
+<div><dt>k = 2 160</dt><dd>bloků, po kterých je blok prakticky nevratný</dd></div>
+<div><dt>88 kB</dt><dd>nejvyšší velikost těla bloku (90 112 bajtů)</dd></div>
+<div><dt>45 mld.</dt><dd>nejvyšší možný počet ADA, víc nikdy nevznikne</dd></div>
+<div><dt>1 000 000</dt><dd>lovelace v jedné ADA</dd></div>
 </dl>
 </div>
+
+<div class="stack" style="gap: 24px">
+<h3 class="h3">Co dalšího k síti patří</h3>
+<div class="g3">
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h4 style="font-size: 17px; font-weight: 500">Plutus a Aiken</h4>
+<p class="small muted">Kontrakty běží jako Plutus Core. Nejčastěji se dnes píšou v jazyce Aiken, dále v Plutusu (Haskell), Plutarchu, Heliosu nebo v Pythonu přes OpShin.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h4 style="font-size: 17px; font-weight: 500">Hydra</h4>
+<p class="small muted">Druhá vrstva. Skupina účastníků otevře „hlavu“, posílá si v ní transakce okamžitě a se stejnými pravidly jako na hlavní síti a výsledek pak zapíše zpět na Cardano.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h4 style="font-size: 17px; font-weight: 500">Mithril</h4>
+<p class="small muted">Prahové podpisy vážené podle stake. Uzel nebo lehká peněženka si stáhne ověřený snímek blockchainu za desítky minut, nemusí synchronizovat celou historii.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h4 style="font-size: 17px; font-weight: 500">Partner Chains</h4>
+<p class="small muted">Sada nástrojů pro samostatné sítě, které spolupracují s pooly Cardana a čtou jeho stav. Na ní stojí i Midnight.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h4 style="font-size: 17px; font-weight: 500">Další uzly</h4>
+<p class="small muted">Vedle původního uzlu v Haskellu vznikají nezávislé implementace, například Amaru v Rustu a Dingo v Go. Chyba v jednom programu pak neohrozí celou síť.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h4 style="font-size: 17px; font-weight: 500">Leios a Peras</h4>
+<p class="small muted">Výzkum na další roky. Ouroboros Leios má výrazně zvýšit propustnost souběžnou tvorbou bloků, Peras má zrychlit konečné potvrzení transakcí.</p>
+</div>
+</div>
+</div>
+</div>
 </section>
 
-<section id="staking" style="background: #FFD84A">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 44px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px 64px; align-items: end">
-<div style="display: flex; flex-direction: column; gap: 18px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Kdy přijde první odměna</h2>
-<p style="margin: 0; max-width: 34em">Při delegování zůstávají ADA ve vaší peněžence a můžete je kdykoli utratit. Síť ale počítá po celých epochách, proto se na první odměnu čeká 15 až 20 dní.</p>
+<section id="ekonomika" class="sec">
+<div class="wrap stack" style="gap: 56px">
+<div class="g2" style="align-items: end">
+<div class="stack" style="gap: 16px">
+<div class="eyebrow">Cardano · ekonomika</div>
+<h2 class="h2">Odkud se berou odměny</h2>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px; justify-self: start">
+<p class="lead">Nových ADA nevzniká libovolně mnoho. Zbytek z 45 miliard leží v rezervě a každou epochu se z ní uvolní 0,3 % toho, co v ní ještě zbývá. Rezerva se tak zmenšuje, a s ní pomalu klesají i odměny. Roční výnos ze stakingu se dnes pohybuje kolem 2 až 3 %.</p>
+</div>
+
+<ol class="flow a" aria-label="Tok odměn za jednu epochu">
+<li><strong>Rezerva</strong><span class="small muted">Zatím nevydané ADA. Každou epochu se uvolní 0,3 % zbytku.</span></li>
+<li><strong>+ poplatky</strong><span class="small muted">Všechny poplatky z transakcí za epochu se přičtou.</span></li>
+<li><strong>Fond odměn</strong><span class="small muted">Celkem k rozdělení za danou epochu.</span></li>
+<li><strong>20 % do pokladny</strong><span class="small muted">O výdajích z ní hlasuje komunita (viz Správa).</span></li>
+<li><strong>80 % poolům</strong><span class="small muted">Podle vyrobených bloků. Pool si vezme fixní poplatek a marži, zbytek dostanou delegátoři.</span></li>
+</ol>
+
+<div class="tblwrap">
+<table class="tbl">
+<thead><tr><th>Parametr</th><th>Hodnota</th><th>Co znamená</th></tr></thead>
+<tbody>
+<tr><th>Saturace (k)</th><td class="mono">500</td><td class="muted">Síť je navržená pro aspoň 500 stejně velkých poolů. Nad bodem saturace (zhruba 70 až 80 milionů ADA) už odměna poolu neroste.</td></tr>
+<tr><th>Vliv pledge (a0)</th><td class="mono">0,3</td><td class="muted">Pool, do kterého vloží provozovatel víc vlastních ADA, dostane o něco vyšší odměnu. Ztěžuje to útok mnoha falešnými pooly.</td></tr>
+<tr><th>Min. fixní poplatek</th><td class="mono">170 ADA</td><td class="muted">Nejnižší částka, kterou si pool smí za epochu strhnout na provoz, než se odměna dělí.</td></tr>
+<tr><th>Záloha za stake klíč</th><td class="mono">2 ADA</td><td class="muted">Platí se jednou při první delegaci a vrací se po zrušení registrace.</td></tr>
+<tr><th>Záloha za pool</th><td class="mono">500 ADA</td><td class="muted">Vratná záloha při registraci poolu.</td></tr>
+<tr><th>Záloha za DRepa</th><td class="mono">500 ADA</td><td class="muted">Vratná záloha při registraci zástupce pro hlasování.</td></tr>
+<tr><th>Záloha za návrh</th><td class="mono">100 000 ADA</td><td class="muted">Vrací se po skončení hlasování, ať návrh projde, nebo ne. Odrazuje od spamu.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="staking" class="sec alt">
+<div class="glow" aria-hidden="true" style="width: 640px; height: 640px; left: -280px; bottom: -200px; background: radial-gradient(circle, rgba(106,145,255,.16), transparent 65%)"></div>
+<div class="wrap stack" style="gap: 48px">
+<div class="g2" style="align-items: end">
+<div class="stack" style="gap: 16px">
+<div class="eyebrow">Cardano · staking</div>
+<h2 class="h2">Kdy přijde první odměna</h2>
+<p class="lead">ADA při delegování neopouštějí vaši peněženku a můžete je kdykoli utratit. Síť ale počítá po celých epochách, proto se na první odměnu čeká 15 až 20 dní.</p>
+</div>
+<div class="stack" style="gap: 8px; justify-self: start">
 <label for="deleg-date" style="font-weight: 700">Den, kdy delegujete</label>
-<input id="deleg-date" class="pale" type="date" style="font: inherit; color: #0F1530; background: #FFFFFF; border: 2px solid #0F1530; border-radius: 4px; padding: 10px 14px; min-height: 48px; box-sizing: border-box">
+<input id="deleg-date" type="date" style="font: inherit; color: var(--fg); background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; min-height: 48px">
 </div>
 </div>
 
-<div aria-hidden="true" style="display: flex; gap: 4px; height: 28px">
-<div id="seg1" style="flex: 5 1 0px; background: #FFFFFF"></div>
-<div id="seg2" style="flex: 5 1 0px; background: #6E82EC"></div>
-<div id="seg3" style="flex: 5 1 0px; background: #1A34C4"></div>
+<div aria-hidden="true" style="display: flex; gap: 4px; height: 10px">
+<div id="seg1" style="flex: 5 1 0px; background: rgba(236,239,255,.35); border-radius: 999px"></div>
+<div id="seg2" style="flex: 5 1 0px; background: rgba(106,145,255,.55); border-radius: 999px"></div>
+<div id="seg3" style="flex: 5 1 0px; background: linear-gradient(90deg, var(--ada), var(--night)); border-radius: 999px"></div>
 </div>
 
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 36px">
-<li style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #0F1530; padding-top: 16px">
-<div style="font-size: 26px; line-height: 1.2; font-weight: 720; font-stretch: 108%"><span id="d1"></span></div>
-<div style="font-weight: 600">epocha <span id="e1"></span></div>
-<div><span id="t1"></span></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px">
+<li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
+<div style="font-family: var(--fd); font-size: 22px; line-height: 1.2; font-weight: 500"><span id="d1"></span></div>
+<div class="mono small" style="color: var(--ada)">epocha <span id="e1"></span></div>
+<div class="muted"><span id="t1"></span></div>
 </li>
-<li style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #0F1530; padding-top: 16px">
-<div style="font-size: 26px; line-height: 1.2; font-weight: 720; font-stretch: 108%"><span id="d2"></span></div>
-<div style="font-weight: 600">epocha <span id="e2"></span></div>
-<div><span id="t2"></span></div>
+<li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
+<div style="font-family: var(--fd); font-size: 22px; line-height: 1.2; font-weight: 500"><span id="d2"></span></div>
+<div class="mono small" style="color: var(--ada)">epocha <span id="e2"></span></div>
+<div class="muted"><span id="t2"></span></div>
 </li>
-<li style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #0F1530; padding-top: 16px">
-<div style="font-size: 26px; line-height: 1.2; font-weight: 720; font-stretch: 108%"><span id="d3"></span></div>
-<div style="font-weight: 600">epocha <span id="e3"></span></div>
-<div><span id="t3"></span></div>
+<li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
+<div style="font-family: var(--fd); font-size: 22px; line-height: 1.2; font-weight: 500"><span id="d3"></span></div>
+<div class="mono small" style="color: var(--ada)">epocha <span id="e3"></span></div>
+<div class="muted"><span id="t3"></span></div>
 </li>
-<li style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #0F1530; padding-top: 16px">
-<div style="font-size: 26px; line-height: 1.2; font-weight: 720; font-stretch: 108%"><span id="d4"></span></div>
-<div style="font-weight: 600">epocha <span id="e4"></span></div>
-<div><span id="t4"></span></div>
+<li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
+<div style="font-family: var(--fd); font-size: 22px; line-height: 1.2; font-weight: 500"><span id="d4"></span></div>
+<div class="mono small" style="color: var(--ada)">epocha <span id="e4"></span></div>
+<div class="muted"><span id="t4"></span></div>
 </li>
 </ol>
-<p style="margin: 0; font-size: 16px; max-width: 46em">Odměna není zaručená. Závisí na tom, jestli vybraný pool v dané epoše vyrobil bloky a kolik si účtuje. Před výběrem odměn po vás síť může chtít zvolit zástupce pro hlasování.</p>
-</div>
-</section>
 
-<section id="ery" style="background: #F1F3F8">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 44px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Pět ér vývoje</h2>
-<div style="display: flex; flex-direction: column; border-top: 2px solid #0F1530">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 6px 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #C4CADA">
-<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Byron</h3>
-<div style="color: #414A69">George Byron, básník</div>
-<div>2017: spuštění sítě a převody ADA. Bloky zatím tvoří zakladatelé.</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 6px 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #C4CADA">
-<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Shelley</h3>
-<div style="color: #414A69">Percy Bysshe Shelley, básník</div>
-<div>2020: tvorbu bloků přebírají nezávislé pooly, začíná staking.</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 6px 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #C4CADA">
-<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Goguen</h3>
-<div style="color: #414A69">Joseph Goguen, informatik</div>
-<div>2021: nativní tokeny a chytré kontrakty v jazyce Plutus.</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 6px 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #C4CADA">
-<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Bašó</h3>
-<div style="color: #414A69">Macuo Bašó, básník haiku</div>
-<div>Od 2022: vyšší propustnost, úsporné kontrakty a druhá vrstva Hydra.</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 6px 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #C4CADA">
-<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Voltaire</h3>
-<div style="color: #414A69">Voltaire, filozof</div>
-<div>Od 2024: hlasování o pravidlech a pokladně přímo na blockchainu.</div>
-</div>
-</div>
-</div>
-</section>
-
-<section id="sprava" style="background: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px">
-<div style="display: flex; flex-direction: column; gap: 18px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Kdo rozhoduje</h2>
-<p style="margin: 0; max-width: 32em">Návrh na změnu pravidel nebo výdaj ze společné pokladny může podat kdokoli, kdo složí vratnou zálohu. Schvalují ho tři skupiny, každá u jiných typů návrhů. Hranice jim určuje ústava schválená držiteli ADA.</p>
-</div>
-<dl style="margin: 0; display: flex; flex-direction: column; gap: 26px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<dt style="font-size: 22px; font-weight: 700">Zástupci držitelů (DRep)</dt>
-<dd style="margin: 0; max-width: 34em">Hlasují silou ADA, kterou jim lidé svěřili. Zástupcem můžete být i vy sami.</dd>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<dt style="font-size: 22px; font-weight: 700">Provozovatelé poolů (SPO)</dt>
-<dd style="margin: 0; max-width: 34em">Tvoří bloky a hlasují hlavně o technických změnách sítě.</dd>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<dt style="font-size: 22px; font-weight: 700">Ústavní výbor</dt>
-<dd style="margin: 0; max-width: 34em">Posuzuje, jestli je návrh v souladu s ústavou.</dd>
-</div>
+<div class="g2">
+<div class="stack" style="gap: 18px">
+<h3 class="h3">Jak vybrat pool</h3>
+<dl class="kv" style="border-top: 1px solid var(--line)">
+<div><dt style="font-family: var(--fb); font-size: 17px">Saturace</dt><dd>Držte se poolů pod 100 %. Přeplněný pool vyplácí méně.</dd></div>
+<div><dt style="font-family: var(--fb); font-size: 17px">Poplatky</dt><dd>Fixní poplatek (minimum 170 ADA za epochu) a marže v procentech. Nízká marže sama o sobě nestačí.</dd></div>
+<div><dt style="font-family: var(--fb); font-size: 17px">Pledge</dt><dd>Kolik vlastních ADA provozovatel vložil. Ukazuje, že mu na poolu záleží.</dd></div>
+<div><dt style="font-family: var(--fb); font-size: 17px">Spolehlivost</dt><dd>Porovnejte vyrobené bloky s očekávanými, například na průzkumníku sítě.</dd></div>
+<div><dt style="font-family: var(--fb); font-size: 17px">Decentralizace</dt><dd>Menší nezávislý pool posiluje síť víc než pool burzy nebo velkého provozovatele s desítkami poolů.</dd></div>
 </dl>
 </div>
+<div class="stack" style="gap: 16px">
+<div class="panel stack" style="gap: 10px">
+<h4 style="font-size: 17px; font-weight: 500">Žádné uzamčení, žádné strhávání</h4>
+<p class="small muted">Na Cardanu neexistuje slashing. Když pool selže, přijdete jen o odměnu za danou epochu, vložené ADA zůstávají vaše. Pool můžete kdykoli změnit a nová delegace platí od další epochy.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<h4 style="font-size: 17px; font-weight: 500">Odměny se samy úročí</h4>
+<p class="small muted">Odměny přistávají na účet odměn ve vaší peněžence a samy se počítají do delegace. Vybírat je nemusíte.</p>
+</div>
+<div class="panel s stack" style="gap: 10px">
+<h4 style="font-size: 17px; font-weight: 500">Před výběrem odměn zvolte DRepa</h4>
+<p class="small muted">Od tvrdé vidlice Plomin (2025) jde odměny vybrat jen tehdy, když máte hlas delegovaný na zástupce DRep nebo na jednu z automatických voleb. Odměna navíc není zaručená: záleží na tom, jestli pool v epoše vyrobil bloky.</p>
+</div>
+</div>
+</div>
+</div>
 </section>
 
-<section id="midnight" style="background: #0F1530; color: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 56px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em; text-wrap: balance">Midnight, sousední síť pro soukromá data</h2>
-<p style="margin: 0; max-width: 34em; color: #E4E9FF">Na Cardanu vidí transakce každý. Midnight je samostatná partnerská síť, kde můžete něco dokázat, aniž byste ukázali podklady. Používá k tomu důkazy s nulovou znalostí. S Cardanem ji spojuje most pro převod aktiv.</p>
-<p style="margin: 0; max-width: 34em; color: #E4E9FF">Kontrakty se píší v jazyce Compact, který vychází z TypeScriptu.</p>
+<section id="ery" class="sec">
+<div class="wrap stack" style="gap: 48px">
+<div class="g2" style="align-items: end">
+<div class="stack" style="gap: 16px">
+<div class="eyebrow">Cardano · historie</div>
+<h2 class="h2">Pět ér, devět tvrdých vidlic</h2>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Příklad: důkaz plnoletosti</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 4px">
-<div style="background: #222B50; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-weight: 700; color: #C3CDFF">Zůstává ve vašem zařízení</div>
+<p class="lead">Éry popisují cíl vývoje, tvrdé vidlice jsou konkrétní upgrady pravidel. Síť se při nich nezastavila a stará historie zůstala platná.</p>
+</div>
+<ol class="tl">
+<li class="era"><div class="when">29. 9. 2017</div><div class="stack" style="gap: 4px"><h3 class="h3">Byron <span class="chip">éra</span></h3><p class="muted">Spuštění sítě a převody ADA. Bloky tvoří uzly zakladatelů, sloty trvají 20 sekund.</p></div></li>
+<li class="era"><div class="when">29. 7. 2020</div><div class="stack" style="gap: 4px"><h3 class="h3">Shelley <span class="chip">éra</span></h3><p class="muted">Začíná staking a tvorbu bloků přebírají nezávislé pooly. Epocha 208, slot zkrácen na 1 sekundu.</p></div></li>
+<li class="era"><div class="when">16. 12. 2020</div><div class="stack" style="gap: 4px"><h3 class="h3">Allegra <span class="chip">Goguen</span></h3><p class="muted">Časové zámky ve skriptech, příprava na tokeny.</p></div></li>
+<li><div class="when">1. 3. 2021</div><div class="stack" style="gap: 4px"><h3 class="h3">Mary</h3><p class="muted">Nativní tokeny a NFT přímo v účetní knize.</p></div></li>
+<li><div class="when">12. 9. 2021</div><div class="stack" style="gap: 4px"><h3 class="h3">Alonzo</h3><p class="muted">Chytré kontrakty Plutus. Vznikají první decentralizované burzy a půjčovny.</p></div></li>
+<li class="era"><div class="when">22. 9. 2022</div><div class="stack" style="gap: 4px"><h3 class="h3">Vasil <span class="chip">Bašó</span></h3><p class="muted">Referenční vstupy, vložená data a skripty. Kontrakty jsou levnější a rychlejší.</p></div></li>
+<li><div class="when">14. 2. 2023</div><div class="stack" style="gap: 4px"><h3 class="h3">Valentine</h3><p class="muted">Podpora kryptografie SECP256k1, kterou používají Bitcoin a Ethereum. Usnadňuje mosty.</p></div></li>
+<li class="era"><div class="when">1. 9. 2024</div><div class="stack" style="gap: 4px"><h3 class="h3">Chang <span class="chip">Voltaire</span></h3><p class="muted">Začíná správa sítě přímo na blockchainu podle CIP‑1694.</p></div></li>
+<li><div class="when">29. 1. 2025</div><div class="stack" style="gap: 4px"><h3 class="h3">Plomin</h3><p class="muted">Plná správa: hlasují zástupci DRep, krátce nato je schválena ústava sítě.</p></div></li>
+</ol>
+<p class="small muted">Další upgrady protokolu a Ouroboros Leios se připravují. Termíny určí hlasování.</p>
+</div>
+</section>
+
+<section id="sprava" class="sec alt">
+<div class="wrap stack" style="gap: 56px">
+<div class="g2" style="align-items: end">
+<div class="stack" style="gap: 16px">
+<div class="eyebrow">Cardano · správa</div>
+<h2 class="h2">Kdo rozhoduje o pravidlech</h2>
+</div>
+<p class="lead">Návrh může podat kdokoli, kdo složí vratnou zálohu. Schvalují ho tři skupiny, každá u jiných typů návrhů. Hranice všem určuje ústava, kterou držitelé ADA schválili v roce 2025.</p>
+</div>
+
+<div class="g3">
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">DRep</span>
+<h3 class="h3">Zástupci držitelů</h3>
+<p class="small muted">Hlasují silou ADA, kterou jim lidé delegovali. Zástupcem se můžete stát i vy. Kdo nechce vybírat, může zvolit automatickou volbu „Abstain“ (zdržet se) nebo „No confidence“ (nedůvěra výboru).</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">SPO</span>
+<h3 class="h3">Provozovatelé poolů</h3>
+<p class="small muted">Tvoří bloky, a proto mají slovo hlavně u tvrdých vidlic a bezpečnostních parametrů. Jejich hlas váží delegovaný stake.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">CC</span>
+<h3 class="h3">Ústavní výbor</h3>
+<p class="small muted">Malá skupina zvolených členů. Neposuzuje, jestli je návrh dobrý, ale jestli je v souladu s ústavou. Komunita ho může odvolat vyslovením nedůvěry.</p>
+</div>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h3 class="h3">Kdo hlasuje o čem</h3>
+<div class="tblwrap">
+<table class="tbl">
+<thead><tr><th>Typ návrhu</th><th>DRep</th><th>SPO</th><th>Výbor</th></tr></thead>
+<tbody>
+<tr><th>Výdaj z pokladny</th><td class="y">ano</td><td class="x">ne</td><td class="y">ano</td></tr>
+<tr><th>Změna parametrů</th><td class="y">ano</td><td class="muted">jen bezpečnostní</td><td class="y">ano</td></tr>
+<tr><th>Tvrdá vidlice</th><td class="y">ano</td><td class="y">ano</td><td class="y">ano</td></tr>
+<tr><th>Nová ústava</th><td class="y">ano</td><td class="x">ne</td><td class="y">ano</td></tr>
+<tr><th>Nedůvěra výboru</th><td class="y">ano</td><td class="y">ano</td><td class="x">ne</td></tr>
+<tr><th>Změna výboru</th><td class="y">ano</td><td class="y">ano</td><td class="x">ne</td></tr>
+<tr><th>Informativní</th><td class="muted">bez účinku</td><td class="muted">bez účinku</td><td class="muted">bez účinku</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h3 class="h3">Cesta návrhu</h3>
+<ol class="flow a">
+<li><strong>Podání</strong><span class="small muted">Záloha 100 000 ADA a odkaz na zdůvodnění.</span></li>
+<li><strong>Hlasování</strong><span class="small muted">Nejdéle 6 epoch, tedy asi 30 dní.</span></li>
+<li><strong>Ratifikace</strong><span class="small muted">Vyhodnotí se na hranici epochy podle prahů pro daný typ.</span></li>
+<li><strong>Uzákonění</strong><span class="small muted">Změna začne platit o epochu později, záloha se vrátí.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="midnight" class="sec" style="background: linear-gradient(180deg, #0B0820, #060A1A)">
+<div class="glow" aria-hidden="true" style="width: 800px; height: 800px; right: -300px; top: -200px; background: radial-gradient(circle, rgba(183,156,255,.24), transparent 65%)"></div>
+<div class="glow" aria-hidden="true" style="width: 600px; height: 600px; left: -260px; top: 45%; background: radial-gradient(circle, rgba(183,156,255,.12), transparent 65%)"></div>
+<div class="wrap stack" style="gap: 72px">
+<div class="g2" style="align-items: end">
+<div class="stack" style="gap: 16px">
+<div class="eyebrow n">Midnight · síť pro soukromá data</div>
+<h2 class="h2">Dokázat, aniž byste <span style="color: var(--night)">ukázali</span></h2>
+</div>
+<div class="stack" style="gap: 16px">
+<p class="lead">Na Cardanu vidí každou transakci každý. Midnight je samostatná partnerská síť, kde můžete něco dokázat, aniž byste ukázali podklady. Používá k tomu důkazy s nulovou znalostí.</p>
+<p class="lead">Na rozdíl od klasických „privacy coinů“ neskrývá všechno. Vývojář v kontraktu určí, co bude veřejné a co zůstane jen u uživatele. Tomu se říká selektivní zveřejnění.</p>
+</div>
+</div>
+
+<div class="stack" style="gap: 18px">
+<h3 class="h3">Co se stane, když pošlete soukromou transakci</h3>
+<ol class="flow">
+<li><strong>Vaše zařízení</strong><span class="small muted">Soukromá data a lokální stav kontraktu nikdy neopustí počítač ani telefon.</span></li>
+<li><strong>Kontrakt běží u vás</strong><span class="small muted">Logika napsaná v jazyce Compact se spustí lokálně nad vašimi daty.</span></li>
+<li><strong>Vznikne důkaz</strong><span class="small muted">Lokální proof server vytvoří zk‑SNARK: matematický důkaz, že výpočet proběhl podle pravidel.</span></li>
+<li><strong>Do sítě jde jen důkaz</strong><span class="small muted">Plus změny veřejného stavu, které kontrakt výslovně povolil.</span></li>
+<li><strong>Síť ověří</strong><span class="small muted">Validátoři zkontrolují důkaz během milisekund. Vaše data přitom nikdy neuvidí.</span></li>
+</ol>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h3 class="h3">Příklad: důkaz plnoletosti</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Zůstává u vás</div>
 <div>Jméno a příjmení</div>
 <div>Datum narození</div>
 <div>Číslo dokladu</div>
 </div>
-<div style="background: #FFD84A; color: #0F1530; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-weight: 700">Uvidí síť</div>
-<div style="font-size: 26px; line-height: 1.2; font-weight: 720; font-stretch: 108%">Starší 18 let: ano</div>
-<div>a důkaz, že to platí</div>
+<div class="panel stack" style="gap: 10px; background: linear-gradient(135deg, rgba(183,156,255,.3), rgba(106,145,255,.2)); border-color: rgba(183,156,255,.5)">
+<div class="eyebrow n" style="font-size: 11px; color: var(--fg)">Uvidí síť</div>
+<div style="font-family: var(--fd); font-size: 22px; line-height: 1.25; font-weight: 500">Starší 18 let: ano</div>
+<div class="muted">a důkaz, že to platí</div>
 </div>
+</div>
+<p class="small muted">Stejný princip funguje pro občanství, splnění KYC, členství nebo výši příjmu nad hranicí.</p>
+</div>
+<div class="stack" style="gap: 14px">
+<h3 class="h3">Jak to vypadá v kódu</h3>
+<pre class="code"><span class="c">// Compact, zjednodušená ukázka</span>
+<span class="k">export ledger</span> verified: Boolean;      <span class="c">// veřejný stav</span>
+<span class="k">witness</span> <span class="f">birthYear</span>(): Uint&lt;16&gt;;       <span class="c">// soukromý vstup</span>
+
+<span class="k">export circuit</span> <span class="f">proveAdult</span>(year: Uint&lt;16&gt;): [] {
+  <span class="k">assert</span>(year - <span class="f">birthYear</span>() &gt;= 18, <span class="c">"Mladší 18 let"</span>);
+  verified = <span class="f">disclose</span>(true);          <span class="c">// zveřejní jen výsledek</span>
+}</pre>
+<p class="small muted">Na veřejnou stranu se dostane jen to, co kontrakt výslovně označí funkcí disclose(). Překladač hlídá, aby soukromá data neunikla omylem.</p>
+</div>
+</div>
+
+<div class="stack" style="gap: 20px">
+<h3 class="h3">Dva tokeny, dvě role</h3>
+<div class="g2" style="gap: 20px">
+<div class="panel n stack" style="gap: 12px; padding: 32px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h4 style="font-family: var(--fd); font-size: 30px; font-weight: 600">NIGHT</h4><span class="chip">veřejný · 24 mld.</span></div>
+<p class="muted">Hlavní token sítě. Existuje jako nativní token na Cardanu i na Midnightu a jeho převody jsou veřejné. Slouží ke správě sítě a k odměnám pro tvůrce bloků. Hlavně ale vyrábí DUST.</p>
+</div>
+<div class="panel n stack" style="gap: 12px; padding: 32px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h4 style="font-family: var(--fd); font-size: 30px; font-weight: 600">DUST</h4><span class="chip">stíněný · nepřenosný</span></div>
+<p class="muted">Palivo na poplatky. Držení NIGHT ho dobíjí jako baterii až do stropu podle množství NIGHT. Nejde převést ani prodat a bez NIGHT se vybije. Aplikace si mohou DUST vyrábět samy a platit poplatky za své uživatele, takže uživatel nemusí vlastnit žádný token.</p>
 </div>
 </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 40px 48px">
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #8FA0F5; padding-top: 20px">
-<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">NIGHT</h3>
-<p style="margin: 0; color: #E4E9FF">Veřejný token sítě, celkem 24 miliard. Existuje i jako nativní token na Cardanu. Jeho převody nejsou skryté.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #8FA0F5; padding-top: 20px">
-<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">DUST</h3>
-<p style="margin: 0; color: #E4E9FF">Skrytý zdroj na poplatky. Vzniká držením NIGHT a časem se obnovuje. Nejde převést ani prodat a nepoužitý se rozpadá.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #8FA0F5; padding-top: 20px">
-<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Kdo ji provozuje</h3>
-<p style="margin: 0; color: #E4E9FF">Hlavní síť běží od března 2026. Bloky zatím tvoří vybraní provozovatelé, pooly Cardana se mají připojit později.</p>
+<div class="stack" style="gap: 20px">
+<h3 class="h3">Technologie pod povrchem</h3>
+<div class="g4">
+<div class="stack" style="gap: 8px; border-top: 1px solid rgba(183,156,255,.35); padding-top: 18px"><h4 style="font-size: 17px; font-weight: 500">Kachina</h4><p class="small muted">Model soukromých chytrých kontraktů z výzkumu IOG. Odděluje veřejný stav na blockchainu od soukromého stavu u uživatele.</p></div>
+<div class="stack" style="gap: 8px; border-top: 1px solid rgba(183,156,255,.35); padding-top: 18px"><h4 style="font-size: 17px; font-weight: 500">Zswap</h4><p class="small muted">Stíněné převody a výměny tokenů. Odesílatel, příjemce ani částka nejsou z blockchainu vidět.</p></div>
+<div class="stack" style="gap: 8px; border-top: 1px solid rgba(183,156,255,.35); padding-top: 18px"><h4 style="font-size: 17px; font-weight: 500">zk‑SNARK</h4><p class="small muted">Krátké důkazy, které se ověřují v milisekundách. Midnight staví na rodině důkazových systémů Halo2 a PLONK.</p></div>
+<div class="stack" style="gap: 8px; border-top: 1px solid rgba(183,156,255,.35); padding-top: 18px"><h4 style="font-size: 17px; font-weight: 500">Compact</h4><p class="small muted">Jazyk kontraktů se syntaxí podobnou TypeScriptu. Překládá se do obvodů pro důkazy a do JavaScriptu pro aplikaci.</p></div>
 </div>
 </div>
 
-<div style="background: #222B50; padding: 24px 28px; border-radius: 4px; max-width: 52em; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFD84A">Máte nárok z Glacier Dropu?</h3>
-<p style="margin: 0">NIGHT z rozdělení se uvolňují po čtvrtinách, poslední do 4. prosince 2026. Pak běží 90denní ochranná lhůta a portál se zavře. Každou čtvrtinu je potřeba vybrat ručně. Adresu portálu midnight.gd napište do prohlížeče sami a nikam nezadávejte slova obnovy.</p>
+<div class="stack" style="gap: 16px">
+<h3 class="h3">Cardano a Midnight vedle sebe</h3>
+<div class="tblwrap">
+<table class="tbl">
+<thead><tr><th></th><th>Cardano</th><th>Midnight</th></tr></thead>
+<tbody>
+<tr><th>Účel</th><td>Veřejné převody, tokeny, DeFi, správa</td><td>Aplikace pracující s citlivými daty</td></tr>
+<tr><th>Viditelnost</th><td>Všechno veřejné</td><td>Veřejné jen to, co kontrakt zveřejní</td></tr>
+<tr><th>Konsenzus</th><td>Ouroboros Praos, přes tisíc aktivních poolů</td><td>Partnerská síť; bloky zatím tvoří vybraní provozovatelé, pooly Cardana se mají připojit</td></tr>
+<tr><th>Kontrakty</th><td>Plutus Core (Aiken, Plutus …)</td><td>Compact a důkazy zk‑SNARK</td></tr>
+<tr><th>Token</th><td>ADA</td><td>NIGHT (veřejný) + DUST (poplatky)</td></tr>
+<tr><th>Hlavní síť</th><td>od roku 2017</td><td>od roku 2026</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="g4">
+<div class="panel n stack" style="gap: 8px"><h4 style="font-size: 17px; font-weight: 500">Identita</h4><p class="small muted">Prokázat věk, občanství nebo kvalifikaci bez kopie dokladu.</p></div>
+<div class="panel n stack" style="gap: 8px"><h4 style="font-size: 17px; font-weight: 500">Hlasování</h4><p class="small muted">Tajná volba, jejíž výsledek si přesto může ověřit kdokoli.</p></div>
+<div class="panel n stack" style="gap: 8px"><h4 style="font-size: 17px; font-weight: 500">Finance s pravidly</h4><p class="small muted">Doložit splnění KYC a limitů, aniž by se údaje dostaly na veřejný blockchain.</p></div>
+<div class="panel n stack" style="gap: 8px"><h4 style="font-size: 17px; font-weight: 500">Citlivá data</h4><p class="small muted">Zdravotní nebo firemní údaje: sdílí se výsledek, ne podklady.</p></div>
+</div>
+
+<div class="panel s stack" style="gap: 10px; max-width: 54em; padding: 28px 32px">
+<div class="eyebrow s">Glacier Drop</div>
+<h3 class="h3">Máte nárok na NIGHT z rozdělení?</h3>
+<p class="muted">NIGHT z rozdělení se uvolňují po čtvrtinách, poslední do 4. prosince 2026. Pak běží 90denní ochranná lhůta a portál se zavře. Každou čtvrtinu je potřeba vybrat ručně. Adresu portálu midnight.gd napište do prohlížeče sami a nikam nezadávejte slova obnovy.</p>
 </div>
 </div>
 </section>
 
-<section id="zacit"style="background: #1A34C4; color: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Jak začít bezpečně</h2>
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 36px 48px">
-<li style="display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700"><span style="color: #FFD84A">1.</span> Nainstalujte peněženku</h3>
-<p style="margin: 0; color: #E4E9FF">Používají se například Lace, Eternl, Yoroi nebo Vespr. Adresu webu napište ručně, ve vyhledávání bývají podvodné reklamy.</p>
-</li>
-<li style="display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700"><span style="color: #FFD84A">2.</span> Opište si slova obnovy</h3>
-<p style="margin: 0; color: #E4E9FF">Na papír, nikdy do fotek ani do cloudu. Kdo má tato slova, má vaše mince. U větší částky zvažte hardwarovou peněženku.</p>
-</li>
-<li style="display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700"><span style="color: #FFD84A">3.</span> Vyzkoušejte malou částku</h3>
-<p style="margin: 0; color: #E4E9FF">Pošlete nejdřív pár ADA a ověřte, že dorazily. Teprve potom převádějte zbytek a vybírejte pool.</p>
-</li>
+<section id="zacit" class="sec alt">
+<div class="wrap stack" style="gap: 48px">
+<div class="g2" style="align-items: end">
+<div class="stack" style="gap: 16px">
+<div class="eyebrow s">Bezpečnost</div>
+<h2 class="h2">Jak začít bezpečně</h2>
+</div>
+<p class="lead">Na blockchainu není tlačítko „zrušit platbu“ ani podpora, která vrátí ukradené mince. Bezpečnost je proto hlavně na vás. Stačí dodržet pět kroků.</p>
+</div>
+<ol class="flow a">
+<li><strong>Nainstalujte peněženku</strong><span class="small muted">Například Lace, Eternl, Yoroi nebo Vespr. Adresu webu napište ručně, ve vyhledávání bývají podvodné reklamy. Pro Midnight potřebujete peněženku s jeho podporou, třeba Lace.</span></li>
+<li><strong>Opište slova obnovy</strong><span class="small muted">Obvykle 24 slov. Na papír nebo kovovou destičku, nikdy do fotek, poznámek ani cloudu.</span></li>
+<li><strong>Zvažte hardware</strong><span class="small muted">U větší částky použijte hardwarovou peněženku (Ledger, Trezor, Keystone). Klíč pak nikdy neopustí zařízení.</span></li>
+<li><strong>Vyzkoušejte malou částku</strong><span class="small muted">Pošlete nejdřív pár ADA a ověřte, že dorazily. Teprve potom převádějte zbytek.</span></li>
+<li><strong>Delegujte</strong><span class="small muted">Vyberte pool podle kritérií výše a zvolte DRepa nebo automatickou volbu hlasování.</span></li>
 </ol>
-<p style="margin: 0; background: #0F1530; padding: 24px 28px; border-radius: 4px; max-width: 52em; box-sizing: border-box"><strong style="color: #FFD84A">Nikdo poctivý po vás slova obnovy nechce.</strong> Ani podpora peněženky, ani soutěž, která slibuje poslat zpět dvojnásobek ADA. Takové nabídky jsou vždy podvod.</p>
+<div class="g2" style="gap: 20px">
+<div class="panel s stack" style="gap: 10px">
+<h3 class="h3" style="color: var(--signal)">Nikdo poctivý po vás slova obnovy nechce</h3>
+<p class="muted">Ani podpora peněženky, ani „ověření účtu“, ani soutěž, která slibuje poslat zpět dvojnásobek ADA. Takové nabídky jsou vždy podvod.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<h3 class="h3">Časté triky podvodníků</h3>
+<ul class="muted" style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
+<li>Falešné airdropy a NFT, které vás pošlou na podvodný web</li>
+<li>„Podpora“, která vám sama napíše do soukromé zprávy</li>
+<li>Napodobené domény s jedním písmenem navíc</li>
+<li>Žádosti o podpis transakce, které nerozumíte</li>
+</ul>
+</div>
+</div>
 </div>
 </section>
 
-<section style="background: #F1F3F8">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 64px">
-<div style="display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Časté otázky</h2>
-<p style="margin: 0; max-width: 28em">Podrobnosti najdete u zdroje, v angličtině:</p>
+<section class="sec">
+<div class="wrap g2">
+<div class="stack" style="gap: 20px">
+<div class="eyebrow">Otázky a zdroje</div>
+<h2 class="h2">Časté otázky</h2>
+<p class="muted" style="max-width: 28em">Podrobnosti najdete u zdroje, v angličtině:</p>
 <div style="display: flex; flex-direction: column; align-items: flex-start">
-<a class="pale" href="https://cardano.org" style="color: #1A34C4; font-weight: 600; padding: 9px 0">cardano.org</a>
-<a class="pale" href="https://docs.cardano.org" style="color: #1A34C4; font-weight: 600; padding: 9px 0">docs.cardano.org</a>
-<a class="pale" href="https://developers.cardano.org" style="color: #1A34C4; font-weight: 600; padding: 9px 0">developers.cardano.org</a>
-<a class="pale" href="https://midnight.network" style="color: #1A34C4; font-weight: 600; padding: 9px 0">midnight.network</a>
-<a class="pale" href="https://docs.midnight.network" style="color: #1A34C4; font-weight: 600; padding: 9px 0">docs.midnight.network</a>
+<a class="mono" href="https://cardano.org" style="padding: 8px 0">cardano.org</a>
+<a class="mono" href="https://docs.cardano.org" style="padding: 8px 0">docs.cardano.org</a>
+<a class="mono" href="https://developers.cardano.org" style="padding: 8px 0">developers.cardano.org</a>
+<a class="mono" href="https://www.intersectmbo.org" style="padding: 8px 0">intersectmbo.org</a>
+<a class="mono" href="https://midnight.network" style="padding: 8px 0">midnight.network</a>
+<a class="mono" href="https://docs.midnight.network" style="padding: 8px 0">docs.midnight.network</a>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; border-top: 2px solid #0F1530">
-<details open style="border-bottom: 1px solid #C4CADA">
-<summary class="pale" style="font-size: 20px; font-weight: 700; padding: 18px 0; cursor: pointer">Jaký je rozdíl mezi Cardano a ADA?</summary>
-<p style="margin: 0; padding: 0 0 22px; max-width: 34em">Cardano je síť, ADA je její mince. Platí se s ní poplatky, deleguje se a hlasuje.</p>
-</details>
-<details style="border-bottom: 1px solid #C4CADA">
-<summary class="pale" style="font-size: 20px; font-weight: 700; padding: 18px 0; cursor: pointer">Kolik stojí transakce?</summary>
-<p style="margin: 0; padding: 0 0 22px; max-width: 34em">Běžný převod obvykle méně než čtvrt ADA. Poplatek se počítá z velikosti transakce, u kontraktů i z náročnosti výpočtu.</p>
-</details>
-<details style="border-bottom: 1px solid #C4CADA">
-<summary class="pale" style="font-size: 20px; font-weight: 700; padding: 18px 0; cursor: pointer">Můžu stakingem o ADA přijít?</summary>
-<p style="margin: 0; padding: 0 0 22px; max-width: 34em">Delegované ADA neopouštějí peněženku a síť je za chyby poolu nestrhává. Při první registraci se skládá vratná záloha. Cena ADA se ale může výrazně změnit.</p>
-</details>
-<details style="border-bottom: 1px solid #C4CADA">
-<summary class="pale" style="font-size: 20px; font-weight: 700; padding: 18px 0; cursor: pointer">Musím mít celou ADA?</summary>
-<p style="margin: 0; padding: 0 0 22px; max-width: 34em">ADA se dělí na miliontiny. Síť ale vyžaduje, aby každý převod nesl určité minimum, obvykle kolem jedné ADA.</p>
-</details>
+<div style="display: flex; flex-direction: column; border-top: 1px solid var(--line)">
+<details class="qa" open><summary>Jaký je rozdíl mezi Cardano a ADA?</summary><p>Cardano je síť, ADA je její mince. Platí se s ní poplatky, deleguje se a hlasuje.</p></details>
+<details class="qa"><summary>Kolik stojí transakce?</summary><p>Běžný převod obvykle 0,17 až 0,2 ADA. Poplatek se počítá z velikosti transakce, u kontraktů i z náročnosti výpočtu. Vyzkoušejte kalkulačku v části Technologie.</p></details>
+<details class="qa"><summary>Můžu stakingem o ADA přijít?</summary><p>Delegované ADA neopouštějí peněženku a síť je za chyby poolu nestrhává. Při první registraci se skládá vratná záloha 2 ADA. Cena ADA se ale může výrazně změnit.</p></details>
+<details class="qa"><summary>Musím mít celou ADA?</summary><p>ADA se dělí na miliontiny. Každý výstup transakce ale musí nést minimum, obvykle kolem jedné ADA.</p></details>
+<details class="qa"><summary>Spotřebuje Cardano hodně energie?</summary><p>Ne. Bloky se losují podle stake, ne podle výpočetního výkonu, takže síť běží na běžných serverech. Spotřeba je zlomkem sítí s těžbou.</p></details>
+<details class="qa"><summary>Je Midnight anonymní měna jako Monero?</summary><p>Ne. Token NIGHT je veřejný a soukromí se týká dat v aplikacích. Vývojář určuje, co se zveřejní, takže jde splnit i regulatorní požadavky.</p></details>
+<details class="qa"><summary>Potřebuji pro Midnight ADA?</summary><p>Ne. Poplatky se na Midnightu platí v DUST, který vzniká držením NIGHT. Některé aplikace budou poplatky platit za uživatele.</p></details>
+<details class="qa"><summary>Co je DRep a musím ho mít?</summary><p>Zástupce, kterému svěříte hlasovací sílu svých ADA. Pro výběr odměn ze stakingu musíte zvolit DRepa nebo automatickou volbu Abstain či No confidence.</p></details>
 </div>
 </div>
 </section>
 
-<footer style="background: #0F1530; color: #C9D0E8">
-<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 64px; font-size: 16px">
-<div style="color: #FFFFFF; font-weight: 700; font-stretch: 115%; font-size: 20px">Cardano česky</div>
-<p style="margin: 0; flex: 0 1 46em">Nezávislý vzdělávací web bez vazby na organizace, které vyvíjejí Cardano a Midnight. Obsah není investiční doporučení. Parametry sítí se mohou měnit hlasováním.</p>
+<footer style="border-top: 1px solid var(--line); background: #04060F">
+<div class="wrap" style="padding-block: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 64px; font-size: 15px; color: var(--muted)">
+<div style="color: var(--fg); font-family: var(--fd); font-weight: 600; font-size: 18px">Cardano česky</div>
+<p style="flex: 0 1 46em">Nezávislý vzdělávací web bez vazby na organizace, které vyvíjejí Cardano a Midnight. Obsah není investiční doporučení. Parametry sítí se mohou měnit hlasováním.</p>
 </div>
 </footer>
 
@@ -388,6 +766,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
   var C = 2 * Math.PI * 226;
   var $ = function (id) { return document.getElementById(id); };
   var pad = function (n) { return String(n).padStart(2, '0'); };
+  var num = function (n) { return n.toLocaleString('cs-CZ'); };
   var epochOf = function (t) { return FIRST + Math.floor((t - START) / LEN); };
   var startOf = function (n) { return START + (n - FIRST) * LEN; };
   var dayValue = function (t) {
@@ -409,6 +788,16 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
     $('epoch-number').textContent = n;
     $('epoch-left').textContent = d + ' d ' + pad(h) + ':' + pad(m) + ':' + pad(s);
     $('epoch-arc').setAttribute('stroke-dasharray', ((now - startOf(n)) / LEN * C).toFixed(1) + ' ' + C.toFixed(1));
+    var inEpoch = now - startOf(n);
+    $('h-slotEpoch').textContent = num(Math.floor(inEpoch / 1000));
+    $('h-slotAbs').textContent = num(4492800 + Math.floor((now - START) / 1000));
+    $('h-pct').textContent = (inEpoch / LEN * 100).toLocaleString('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+
+  function fee() {
+    var size = Number($('fee-size').value) || 400;
+    $('h-feeBytes').textContent = num(size);
+    $('h-feeAda').textContent = ((155381 + 44 * size) / 1e6).toLocaleString('cs-CZ', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
   }
 
   function plan() {
@@ -428,6 +817,8 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
     $('seg3').style.flexGrow = 10;
   }
 
+  $('fee-size').addEventListener('input', fee);
+  fee();
   $('deleg-date').value = dayValue(Date.now());
   $('deleg-date').addEventListener('change', plan);
   plan();
@@ -494,16 +885,16 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
   function render(target, b) {
     target.textContent = '';
     if (b.intro.length) {
-      var box = el('div', 'background:#FFD84A;padding:28px', null, 'brief');
+      var box = el('div', '', null, 'brief brief-key');
       b.intro.forEach(function (n) { box.appendChild(n); });
       target.appendChild(box);
     }
     if (b.parts.length) {
-      var grid = el('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px');
+      var grid = el('div', '', null, 'brief-grid');
       b.parts.forEach(function (part) {
         var dark = /midnight/i.test(part.title);
-        var art = el('article', dark ? 'background:#0F1530;color:#FFFFFF;padding:32px' : 'background:#F1F3F8;padding:32px', null, dark ? 'brief brief-dark' : 'brief');
-        art.appendChild(el('h3', 'font-size:26px', part.title));
+        var art = el('article', '', null, dark ? 'brief brief-card brief-night' : 'brief brief-card');
+        art.appendChild(el('h3', '', part.title));
         part.nodes.forEach(function (n) { art.appendChild(n); });
         grid.appendChild(art);
       });
@@ -519,17 +910,17 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
     });
   }
 
-  function archive(latestText) {
-    var box = $('x-archive'), note = $('x-archive-note'), days = [];
+  function archive(px, base, latestText) {
+    var box = $(px + '-archive'), note = $(px + '-archive-note'), days = [];
     for (var i = 1; i <= DAYS; i++) days.push(pragueDay(Date.now() - i * 864e5));
     Promise.all(days.map(function (day) {
-      return get('briefing/' + day + '.html').then(function (r) { return { day: day, text: r.text }; }, function () { return null; });
+      return get(base + day + '.html').then(function (r) { return { day: day, text: r.text }; }, function () { return null; });
     })).then(function (items) {
       box.textContent = '';
       items = items.filter(function (x) { return x && x.text.trim() && x.text.trim() !== latestText; });
       items.forEach(function (x) {
-        var det = el('details', 'border-bottom:1px solid #C4CADA');
-        var sum = el('summary', 'padding:18px 0;cursor:pointer;font-size:20px;font-weight:700', longDate(x.day), 'pale');
+        var det = el('details', '', null, 'arch');
+        var sum = el('summary', '', longDate(x.day));
         var body = el('div', 'display:flex;flex-direction:column;gap:20px;padding-bottom:28px');
         det.appendChild(sum);
         det.appendChild(body);
@@ -541,30 +932,55 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
     });
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('[data-placeholder]'), function (n) { n.remove(); });
-  $('x-today-title').textContent = 'Dnešní analýza';
-  $('x-brief').appendChild(el('p', 'margin:0', 'Načítám analýzu…'));
+  function feed(px, base, fallbackTitle) {
+    $(px + '-today-title').textContent = fallbackTitle;
+    $(px + '-brief').appendChild(el('p', 'margin:0', 'Načítám analýzu…'));
+    get(base + 'latest.html?h=' + Math.floor(Date.now() / 36e5))
+      .then(function (r) {
+        var b = parse(r.text);
+        render($(px + '-brief'), b);
+        var t = r.modified ? new Date(r.modified) : null;
+        if (t && !isNaN(t)) {
+          $(px + '-updated').textContent = 'Aktualizováno ' + t.toLocaleString('cs-CZ', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+          $(px + '-stale').hidden = Date.now() - t.getTime() < 48 * 36e5;
+        } else {
+          $(px + '-updated').textContent = '';
+        }
+        $(px + '-today-title').textContent = b.title || fallbackTitle;
+        archive(px, base, r.text.trim());
+      })
+      .catch(function () {
+        $(px + '-updated').textContent = 'První analýzu sem Grok nahraje ráno.';
+        $(px + '-brief').textContent = '';
+        $(px + '-brief').appendChild(el('p', 'margin:0', 'Dnešní analýza zatím není k dispozici.'));
+        archive(px, base, '');
+      });
+  }
 
-  get('briefing/latest.html?h=' + Math.floor(Date.now() / 36e5))
-    .then(function (r) {
-      var b = parse(r.text);
-      render($('x-brief'), b);
-      var t = r.modified ? new Date(r.modified) : null;
-      if (t && !isNaN(t)) {
-        $('x-updated').textContent = 'Aktualizováno ' + t.toLocaleString('cs-CZ', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-        $('x-stale').hidden = Date.now() - t.getTime() < 48 * 36e5;
-      } else {
-        $('x-updated').textContent = '';
-      }
-      $('x-today-title').textContent = b.title || 'Dnešní analýza';
-      archive(r.text.trim());
-    })
-    .catch(function () {
-      $('x-updated').textContent = 'První analýzu sem Grok nahraje ráno.';
-      $('x-brief').textContent = '';
-      $('x-brief').appendChild(el('p', 'margin:0', 'Dnešní analýza zatím není k dispozici.'));
-      archive('');
+  /* Tabs: Cardano + Midnight / Alty */
+  var tabs = [$('tab-cm'), $('tab-alt')];
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on;
     });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      }
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-placeholder]'), function (n) { n.remove(); });
+  feed('x', 'briefing/', 'Dnešní analýza');
+  feed('a', 'briefing/alty/', 'Dnešní analýza altů');
 })();
 </script>
 </body>
