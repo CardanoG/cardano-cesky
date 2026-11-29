@@ -278,17 +278,12 @@ body{margin:0;background:var(--bg)}
   letter-spacing: -.035em;
 }
 .site-mark {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  place-items: center;
-  width: 27px;
-  height: 27px;
-  color: var(--ada);
-  transform: rotate(45deg);
+  flex: none;
+  width: 32px;
+  aspect-ratio: 376 / 347;
+  background-color: var(--ada);
+  mask: url('/assets/cardano-starburst-blue.png') center / contain no-repeat;
 }
-.site-mark span { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
-.site-mark span:nth-child(even) { width: 6px; height: 6px; }
-.site-mark span:nth-child(5) { width: 8px; height: 8px; }
 .site-nav {
   display: flex;
   justify-content: center;
