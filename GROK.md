@@ -1,8 +1,12 @@
-# Pro Groka: kam ukládat denní analýzu
+# Zadání pro Groka k vydávání denních zpráv
 
-Stránka https://45b.cz zobrazuje denní analýzy ve dvou záložkách. Anglické
-vydání je na https://45b.cz/#zpravy, české na https://45b.cz/cs/#zpravy.
-Každé ráno připrav obě jazykové verze se stejnými zdroji a odkazy.
+Každé ráno připrav dva přehledy pro 45b.cz, jeden o Cardanu a Midnightu
+a druhý o altcoinech. Každý napiš česky i anglicky. Obě jazykové verze
+mají stejné datum, zprávy a odkazy na konkrétní zdroje.
+
+## Kam zprávy uložit
+
+Publikuj do větve `main` repozitáře [CardanoG/cardano-cesky](https://github.com/CardanoG/cardano-cesky).
 
 | Jazyk | Záložka | Aktuální vydání | Archiv |
 |---|---|---|---|
@@ -11,15 +15,18 @@ Každé ráno připrav obě jazykové verze se stejnými zdroji a odkazy.
 | Čeština | Cardano + Midnight | `briefing/latest.html` | `briefing/YYYY-MM-DD.html` |
 | Čeština | Alty | `briefing/alty/latest.html` | `briefing/alty/YYYY-MM-DD.html` |
 
-Pro každý řádek ulož stejný obsah do aktuálního i datovaného souboru. Datum je
-podle pražského času. Web z datovaných souborů zobrazuje archiv za 14 dní.
-Starší soubory nemaž.
-
-Při vydávání analýz upravuj jen příslušné soubory ve složce `briefing/`.
+- Pro každý řádek ulož totožný obsah do `latest.html` i souboru `YYYY-MM-DD.html`.
+  Do názvu souboru i nadpisu použij datum vydání podle časového pásma `Europe/Prague`.
+- Všechny čtyři varianty je nejlepší zveřejnit společně v jednom commitu.
+  Každé vydání tak aktualizuje čtyři aktuální a čtyři datované soubory.
+- Upravuj jen příslušné soubory ve složce `briefing/`. Starší datované soubory
+  zachovej, web z nich načítá archiv za 14 dní.
+- Po nasazení zkontroluj obě záložky v [anglických zprávách](https://45b.cz/#zpravy)
+  a [českých zprávách](https://45b.cz/cs/#zpravy).
 
 ## Formát souboru
 
-Stejný pro obě záložky. Kus HTML (bez `<html>`, `<head>`, `<body>`), takto:
+Všechny čtyři varianty používají fragment HTML v UTF-8. Příklad českého vydání:
 
 ```html
 <h1 data-issue-date="2026-11-30">Denní analýza Cardano & Midnight – 30. listopadu 2026</h1>
@@ -35,10 +42,16 @@ Stejný pro obě záložky. Kus HTML (bez `<html>`, `<head>`, `<body>`), takto:
 <p>…</p>
 ```
 
+Anglická varianta téhož souboru začíná takto:
+
+```html
+<h1 data-issue-date="2026-11-30">Cardano &amp; Midnight daily briefing – November 30, 2026</h1>
+<p><strong>Key points</strong></p>
+```
+
 - `<h1>`: nadpis analýzy s datem vydání v atributu `data-issue-date` ve formátu `YYYY-MM-DD`. Anglické vydání má nadpis, podnadpisy i text v angličtině.
 - Text před prvním `<h2>`: přehled klíčových bodů.
 - Každé `<h2>`: jedna karta. Karta s „Midnight“ v nadpisu je fialová.
   U altů dej jedno `<h2>` na každou minci nebo téma, například `<h2>Solana</h2>`.
 - Povolené značky: `h1–h4, p, ul, ol, li, strong, b, em, i, br, a, blockquote`.
   Web z prvního nadpisu načte datum vydání. V zobrazeném textu zachová bezpečné odkazy s `https://`.
-- Kódování UTF-8.
