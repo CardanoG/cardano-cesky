@@ -1,5 +1,5 @@
-/* The language comes from the address: /cs/ is the Czech edition, everything else English. */
-const czech = /^\/cs(\/|$)/.test(location.pathname);
+/* The language comes from the address: /en/ is the English edition, everything else Czech. */
+const czech = !/^\/en(\/|$)/.test(location.pathname);
 const locale = czech ? 'cs-CZ' : 'en-GB';
 const copy = czech ? {
   pages: { zpravy: 'Denní zprávy', jak: 'Technologie', ekonomika: 'Ekonomika', staking: 'Staking', ery: 'Historie', sprava: 'Správa', midnight: 'Midnight', zacit: 'Jak začít', 'o-webu': 'O webu' },
@@ -378,7 +378,7 @@ const copy = czech ? {
         $(px + '-brief').appendChild(el('p', '', copy.unavailable));
         if (!czech) {
           var link = el('a', '', 'Read the Czech edition');
-          link.href = '/cs/#zpravy';
+          link.href = '/#zpravy';
           link.hreflang = 'cs';
           $(px + '-brief').appendChild(link);
         }

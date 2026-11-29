@@ -37,7 +37,7 @@ jobs:
       - name: Commit the rendered pages
         id: commit
         run: |
-          git add -A index.html cs/index.html sitemap.xml news cs/zpravy
+          git add -A index.html en/index.html sitemap.xml zpravy en/news
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0

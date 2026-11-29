@@ -3,25 +3,25 @@
   <url>
     <loc>https://45b.cz/</loc>
     <lastmod>2026-11-29</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/cs/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/"/>
   </url>
   <url>
-    <loc>https://45b.cz/cs/</loc>
+    <loc>https://45b.cz/en/</loc>
     <lastmod>2026-11-29</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/cs/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/"/>
   </url>
   <url>
-    <loc>https://45b.cz/news/2026-11-29/</loc>
+    <loc>https://45b.cz/zpravy/2026-11-29/</loc>
     <lastmod>2026-11-29</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/news/2026-11-29/"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/cs/zpravy/2026-11-29/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/zpravy/2026-11-29/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/news/2026-11-29/"/>
   </url>
   <url>
-    <loc>https://45b.cz/cs/zpravy/2026-11-29/</loc>
+    <loc>https://45b.cz/en/news/2026-11-29/</loc>
     <lastmod>2026-11-29</lastmod>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/cs/zpravy/2026-11-29/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/news/2026-11-29/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/news/2026-11-29/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/zpravy/2026-11-29/"/>
   </url>
 </urlset>
