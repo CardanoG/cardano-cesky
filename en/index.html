@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#060A1A">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/cardano-favicon.png">
+<title>Cardano in Focus</title>
+<meta name="description" content="An independent guide to Cardano: how it works, staking, development eras, governance, the Midnight network, daily roundups from X, and getting started safely.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cardano in Focus">
+<meta property="og:description" content="An independent guide to Cardano: how it works, staking, development eras, governance, the Midnight network, daily roundups from X, and getting started safely.">
+<meta property="og:url" content="https://45b.cz/en/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://45b.cz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/site.css?v=3">
+<link rel="canonical" href="https://45b.cz/en/">
+<link rel="alternate" hreflang="cs" href="https://45b.cz/">
+<link rel="alternate" hreflang="en" href="https://45b.cz/en/">
+<link rel="alternate" hreflang="x-default" href="https://45b.cz/">
+<noscript><style>.tabs { display: none; } .news-feed + .news-feed { margin-top: 56px; }</style></noscript>
+</head>
+<body>
+<div class="dc">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-brand" href="#">
+      <span class="site-mark" aria-hidden="true"></span>
+      Cardano in Focus
+    </a>
+    <nav id="main-nav" class="site-nav" aria-label="Main navigation">
+      <a href="#news">News</a>
+      <a href="#technology">Technology</a>
+      <a href="#economics">Economics</a>
+      <a href="#staking">Staking</a>
+      <a href="#history">History</a>
+      <a href="#governance">Governance</a>
+      <a href="#midnight">Midnight</a>
+      <a class="site-start" href="#get-started">Get started <span class="obs-arrow" aria-hidden="true"></span></a>
+    </nav>
+    <nav class="language-switch" aria-label="Language">
+      <a href="/en/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+      <a href="/" hreflang="cs" lang="cs" aria-label="Čeština">CZ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="observatory" data-view="home">
+  <div class="wrap">
+    <section class="obs-hero" aria-labelledby="home-title">
+      <div class="obs-art" aria-hidden="true"><canvas id="network-art"></canvas></div>
+      <div class="obs-intro">
+        <p class="obs-kicker">An independent guide to Cardano</p>
+        <h1 id="home-title">Cardano<br> <span>in Focus</span></h1>
+        <p class="obs-description">From how Cardano selects block producers to how Midnight keeps transactions private. Plus a daily roundup of what’s happening.</p>
+        <div class="obs-actions">
+          <a class="obs-primary" href="#news">Read daily news <span class="obs-arrow" aria-hidden="true"></span></a>
+          <a href="#technology">How Cardano works <span class="obs-arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="obs-epoch">
+        <dl aria-label="Cardano network clock based on your device time">
+          <div><dt>Epoch</dt><dd id="epoch-number">670</dd></div>
+          <div><dt>Time left</dt><dd id="epoch-left">–</dd></div>
+        </dl>
+        <progress id="epoch-progress" max="100" aria-label="Current epoch progress" value="78.4"></progress>
+      </div>
+    </section>
+
+    <section class="obs-topics" aria-labelledby="obs-topics-title">
+      <h2 id="obs-topics-title" class="h2">Explore Cardano</h2>
+      <div class="obs-topic-list">
+        <a href="#technology">Technology <span class="obs-arrow" aria-hidden="true"></span><span>Ouroboros and eUTXO</span></a>
+        <a href="#staking">Staking <span class="obs-arrow" aria-hidden="true"></span><span>Delegation and rewards</span></a>
+        <a href="#economics">Economics <span class="obs-arrow" aria-hidden="true"></span><span>ADA, reserves and the treasury</span></a>
+        <a href="#midnight">Midnight <span class="obs-arrow" aria-hidden="true"></span><span>Privacy and proofs</span></a>
+        <a href="#history">History <span class="obs-arrow" aria-hidden="true"></span><span>From Byron to Plomin</span></a>
+        <a href="#governance">Governance <span class="obs-arrow" aria-hidden="true"></span><span>Who makes network decisions</span></a>
+        <a href="#get-started">Get started <span class="obs-arrow" aria-hidden="true"></span><span>Wallets and first steps</span></a>
+        <a href="#news">Daily news <span class="obs-arrow" aria-hidden="true"></span><span>Roundup from X and archive</span></a>
+      </div>
+    </section>
+
+    <details class="epoch-details">
+      <summary>Epoch details</summary>
+      <dl class="kv">
+        <div><dt>Slot within the epoch</dt><dd><span id="h-slotEpoch">–</span> of 432,000, one per second</dd></div>
+        <div><dt>Absolute slot</dt><dd><span id="h-slotAbs">–</span>, counted from the network launch</dd></div>
+        <div><dt>Epoch progress</dt><dd><span id="h-pct">–</span> %. An epoch lasts 5 days.</dd></div>
+        <div><dt>New block</dt><dd>About every 20 seconds. Roughly 5% of slots produce a block.</dd></div>
+      </dl>
+      <p>Live values are calculated from your device time and the network parameters.</p>
+    </details>
+  </div>
+</div>
+
+<section id="news" data-view="zpravy" class="sec page"><span id="zpravy" class="anchor-alias"></span>
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">Every morning · Cardano, Midnight and altcoins</div>
+<h1 class="page-title">Daily news</h1>
+</div>
+</header>
+<div role="tablist" aria-label="Daily briefings" class="tabs">
+<button type="button" role="tab" id="tab-cm" aria-controls="panel-cm" aria-selected="true" class="tab">Cardano + Midnight</button>
+<button type="button" role="tab" id="tab-alt" aria-controls="panel-alt" aria-selected="false" tabindex="-1" class="tab">Altcoins</button>
+</div>
+<div id="panel-cm" role="tabpanel" aria-labelledby="tab-cm" class="stack news-feed">
+<p id="x-updated" class="mono small muted">Published Sunday 29 November · <a href="/en/news/2026-11-29/">permanent link</a></p>
+<p id="x-stale" hidden class="panel s small" style="padding: 14px 18px">This English briefing is more than two days old. <a href="/#zpravy" hreflang="cs">Read the Czech edition</a> for more recent updates.</p>
+<details class="news-today" open>
+<summary><span id="x-today-title">Cardano &amp; Midnight daily briefing – November 29, 2026</span></summary>
+<div id="x-brief" class="stack news-brief" data-issue-date="2026-11-29"><!--render:x-brief-->
+<div class="brief brief-key"><p><strong>Key points</strong></p><ul>
+<li>The Node 11.3 prerelease is approaching, with Leios and the full set of Dijkstra features. <a href="https://x.com/IntersectMBO" target="_blank" rel="noopener noreferrer nofollow">@IntersectMBO</a></li>
+<li>The Dijkstra hard fork targets Q1 2027, subject to Node 11.3 readiness. The Preview upgrade is planned for December. <a href="https://x.com/Cardano" target="_blank" rel="noopener noreferrer nofollow">@Cardano</a></li>
+<li>Brale launched custom USD stablecoin issuance using CIP-113. <a href="https://x.com/Cardano/status/2126759307572101498" target="_blank" rel="noopener noreferrer nofollow">Community Digest</a></li>
+<li>Five node implementations are already producing blocks on mainnet. <a href="https://x.com/Cardano" target="_blank" rel="noopener noreferrer nofollow">@Cardano</a></li>
+<li>Midnight: Monument Bank is tokenizing retail deposits worth up to £250 million. <a href="https://x.com/angrycryptoshow" target="_blank" rel="noopener noreferrer nofollow">Angry Crypto Show</a></li>
+<li>CPS-0040 covers sharding, and CAP-12 proposes constitutional amendments. <a href="https://x.com/Cardano/status/2126759303923073086" target="_blank" rel="noopener noreferrer nofollow">CIP/CPS update</a></li>
+</ul></div>
+<div class="brief-grid"><article class="brief brief-card"><h2>Cardano community and news</h2><h3>Main topics in the community</h3><p>The community is following development milestones for the Dijkstra era and Ouroboros Linear Leios. The main questions are whether Node 11.3 will arrive on time and whether the Preview fork can go ahead in December. <a href="https://x.com/IntersectMBO" target="_blank" rel="noopener noreferrer nofollow">@IntersectMBO</a></p><p>The community is also debating whether Charles Hoskinson’s focus on Midnight is drawing attention away from Cardano. Some holders see this as a risk to ADA’s near-term catalysts, while builders point to continued technical progress.</p><p>IOG researchers have proposed CPS-0040, “Horizontal Scaling through Sharding.” It is currently a problem statement rather than a finished design. <a href="https://x.com/Cardano/status/2126759303923073086" target="_blank" rel="noopener noreferrer nofollow">Cardano on CIP and CPS updates</a></p><p>The community is also watching the move to multiple node implementations. Five are now producing blocks on mainnet, which many see as a sign of network resilience. <a href="https://x.com/Cardano" target="_blank" rel="noopener noreferrer nofollow">@Cardano</a></p><h3>News and announcements</h3><p>In Upgrade Bulletin #44 on November 27, Intersect confirmed a Q1 2027 target for the Dijkstra mainnet hard fork, contingent on Node 11.3 readiness. The Node 11.3 prerelease is expected in the coming weeks. <a href="https://x.com/IntersectMBO" target="_blank" rel="noopener noreferrer nofollow">@IntersectMBO</a></p><p>Node 11.2.x already includes most Dijkstra features except Linear Leios (CIP-164) and fair minimum fees (CIP-23).</p><p>DijkstraNet (Node 11.2.1) and MusashiNet (release candidate 2026w47) are running. MusashiNet is testing Linear Leios and has around 155 registered SPOs, compared with 14 on DijkstraNet. <a href="https://x.com/Cardano" target="_blank" rel="noopener noreferrer nofollow">@Cardano</a></p><p>A Preview testnet upgrade is planned for December 2026, alongside plans for a constitutional amendment governance action on mainnet.</p><p>On November 24, Brale launched support for issuing custom USD stablecoins on Cardano via CIP-113. The stablecoins can be moved across dozens of chains. <a href="https://x.com/Cardano/status/2126759307572101498" target="_blank" rel="noopener noreferrer nofollow">Community Digest</a></p><p>The Cardano Foundation and Intersect are preparing CAP-12, which proposes constitutional updates for Dijkstra parameters and Leios. A survey for developers and SPOs is running through CIP-179.</p><p>LayerZero and Cardano finalized the endpoint specification, with deployment targeted for early Q1 2027. <a href="https://x.com/Cardano" target="_blank" rel="noopener noreferrer nofollow">@Cardano</a></p><h3>Governance</h3><p>Voting continues on treasury proposals. The community is following event budget proposals and Catalyst activity. DReps and SPOs are contributing to technical topics such as CAP-12 and the survey. <a href="https://x.com/Cardano" target="_blank" rel="noopener noreferrer nofollow">@Cardano</a></p><p>The Hard Fork Working Group plans a go/no-go vote on submitting a draft constitution to Preview during its December 1 call. CAP-12 version 6 has been available in the CAP portal since November 24. <a href="https://x.com/IntersectMBO" target="_blank" rel="noopener noreferrer nofollow">@IntersectMBO</a></p><p>There is also debate about CPS-0040 and how Dijkstra turns scaling into a “constitutional risk budget,” with operational limits becoming parameters subject to governance. <a href="https://x.com/Cardano/status/2126759303923073086" target="_blank" rel="noopener noreferrer nofollow">CIP/CPS update</a></p><h3>Community sentiment</h3><p>Mixed to slightly positive. Builders and developers welcome tangible progress on multiple node implementations, Brale stablecoins, Leios testing and the Dijkstra roadmap. Some ADA holders are skeptical about near-term catalysts and worry that attention is shifting to Midnight.</p><p>One side points to steady development and multiple node implementations as evidence of resilience. The other sees few clear signs of adoption and points to pressure on the price. The technical community is more positive, while the wider retail community remains cautious.</p></article><article class="brief brief-card brief-night"><h2>Midnight community and news</h2><h3>Main topics</h3><p>Midnight is focused on institutional applications of zero-knowledge technology, particularly privacy-preserving tokenization and selective disclosure. Discussion covers DUST as a shielded resource for transactions, the native NIGHT token on Cardano and the bridge between the networks.</p><h3>News and announcements</h3><p>Monument Bank launched the first UK interest-bearing tokenized retail deposits on Midnight, targeting up to £250 million with a fixed rate. <a href="https://x.com/angrycryptoshow" target="_blank" rel="noopener noreferrer nofollow">Angry Crypto Show</a></p><p>The Midnight Foundation signed a preliminary memorandum of understanding with an unnamed Japanese payments company. Nothing has gone live in Japan yet. OneAmXYZ’s Dominion is live on Midnight. <a href="https://x.com/OneAmXYZ" target="_blank" rel="noopener noreferrer nofollow">@OneAmXYZ</a></p><p>Compact contract development and partnerships are progressing. The Ledger 9 upgrade added contract-to-contract calls and improved composability. Nightshade DEX and other applications are live.</p><h3>Integration with Cardano</h3><p>The asset bridge is active, and NIGHT exists as a native Cardano token. Joint work on privacy, identity and selective disclosure is progressing, and Cardano pools are joining Midnight infrastructure.</p><h3>Community sentiment</h3><p>More positive than sentiment around ADA. The community welcomes institutional uses such as Monument Bank and technical progress. Activity is growing alongside institutional interest, a cautious approach to compliance and gradual Cardano ecosystem participation. Discussion focuses on how the two networks can complement one another.</p><p>Grok compiled this briefing from public sources and discussions over the past 24 hours. It is not investment advice.</p></article></div>
+<!--/render:x-brief-->
+</div>
+</details>
+
+<div class="stack" style="gap: 8px">
+<h2 class="section-title">14-day archive</h2>
+<div id="x-archive" style="display: flex; flex-direction: column; border-top: 1px solid var(--line)"><!--render:x-archive-->
+
+<!--/render:x-archive-->
+</div>
+<p id="x-archive-note" class="small muted">No older issues are available in the archive yet.</p>
+</div>
+</div>
+<div id="panel-alt" role="tabpanel" aria-labelledby="tab-alt" class="stack news-feed">
+<p id="a-updated" class="mono small muted">Published Sunday 29 November · <a href="/en/news/2026-11-29/">permanent link</a></p>
+<p id="a-stale" hidden class="panel s small" style="padding: 14px 18px">This English briefing is more than two days old. <a href="/#zpravy" hreflang="cs">Read the Czech edition</a> for more recent updates.</p>
+<details class="news-today" open>
+<summary><span id="a-today-title">Daily altcoin briefing – November 29, 2026</span></summary>
+<div id="a-brief" class="stack news-brief" data-issue-date="2026-11-29"><!--render:a-brief-->
+<div class="brief brief-key"><p><strong>Key points</strong></p><ul>
+<li>Strike Finance added USD1 and ADA staking support in its vaults and is continuing its Lorenzo partnership. <a href="https://x.com/strikeperps/status/2123842777532252420" target="_blank" rel="noopener noreferrer nofollow">Partnership announcement</a></li>
+<li>Indigo (INDY) turns four. Its DAO holds more than 8 million INDY, and work on synthetic assets continues. <a href="https://x.com/Indigo_protocol/status/2124934219444953196" target="_blank" rel="noopener noreferrer nofollow">Four years of Indigo</a></li>
+<li>Hosky remains the most widely held token. Its community is waiting for an Alpha Growth decision. <a href="https://x.com/hoskytoken/status/2125680478619328545" target="_blank" rel="noopener noreferrer nofollow">Alpha Growth application</a></li>
+<li>Surf is voting on delisting unused pools, including FLDT. <a href="https://x.com/surfcardano/status/2124488068187185535" target="_blank" rel="noopener noreferrer nofollow">Governance vote</a></li>
+<li>FluidTokens (FLDT) and LQ have seen less activity, and the community is watching how the tokens are used. <a href="https://x.com/surfcardano" target="_blank" rel="noopener noreferrer nofollow">@surfcardano</a></li>
+</ul></div>
+<div class="brief-grid"><article class="brief brief-card"><h2>Strike Finance (STRIKE)</h2><h3>Latest developments</h3><p>Strike Finance is a Cardano perpetual futures platform with substantial trading volume. It recently added support for USD1, described in the report as a Lorenzo stablecoin, in its liquidity vaults. It also lets users supply ADA as a credit line while retaining staking rewards. <a href="https://x.com/strikeperps" target="_blank" rel="noopener noreferrer nofollow">@strikeperps</a></p><p>The Lorenzo partnership includes an initial $2 million in BTC liquidity to deepen markets. <a href="https://x.com/strikeperps/status/2123842777532252420" target="_blank" rel="noopener noreferrer nofollow">Lorenzo partnership announcement</a></p><p>The platform plans to expand use of the STRIKE token with stronger USD pairs, including STRIKE/USDCx, and launch it on other networks. The community is discussing fair valuation and a possible breakout. Trading volume and fee generation remain strengths. <a href="https://x.com/strikeperps" target="_blank" rel="noopener noreferrer nofollow">@strikeperps</a></p></article><article class="brief brief-card"><h2>Indigo (INDY)</h2><h3>Latest developments</h3><p>Indigo Protocol marks four years on Cardano, with four DAO-approved upgrades, more than 159 proposals and thousands of liquidations. After a transfer under Proposal #149, the DAO holds around 8.14 million INDY, about 32.5% of supply. <a href="https://x.com/Indigo_protocol/status/2124934219444953196" target="_blank" rel="noopener noreferrer nofollow">Four years of Indigo</a></p><p>INDY governs synthetic iAssets such as iUSD and iETH. Activity is steady, but volumes remain low. The community values decentralization and ongoing cooperation through Cardano Prime. <a href="https://x.com/Indigo_protocol" target="_blank" rel="noopener noreferrer nofollow">@Indigo_protocol</a></p><p>The price is around $0.08 after a long decline from its all-time high.</p></article><article class="brief brief-card"><h2>Hosky</h2><h3>Latest developments</h3><p>Hosky remains one of the most widely held Cardano tokens, with more than 100,000 holders. The team says its Alpha Growth application, submitted two months ago, is still awaiting a response. Other major projects such as Minswap are in a similar position. <a href="https://x.com/hoskytoken/status/2125680478619328545" target="_blank" rel="noopener noreferrer nofollow">Alpha Growth application</a></p><p>Hosky has contributed to transaction records through Doggie Bowl campaigns. It is seen as a low-quality meme token with real on-chain activity. Liquidity is solid on several DEXs, and the price has moved in a narrow range. <a href="https://x.com/hoskytoken" target="_blank" rel="noopener noreferrer nofollow">@hoskytoken</a></p><p>The community is waiting to see whether the ecosystem will support its largest projects.</p></article><article class="brief brief-card"><h2>Surf (SURF) and FLDT</h2><h3>Latest developments</h3><p>The Surf lending protocol is voting on whether to delist unused pools. A bundled proposal failed, so votes now cover each asset separately. DJED, WBTC, MIN, FLDT and SPLASH are under consideration because of low or zero utilization. <a href="https://x.com/surfcardano/status/2124488068187185535" target="_blank" rel="noopener noreferrer nofollow">Surf governance vote</a></p><p>FluidTokens (FLDT) has around 11,500 holders but low trading volumes. The community is watching whether usage will recover or whether Surf will delist its pools. <a href="https://x.com/surfcardano" target="_blank" rel="noopener noreferrer nofollow">@surfcardano</a></p><p>LQ, likely Liqwid or a similarly named token, has seen very few mentions in recent days.</p></article><article class="brief brief-card"><h2>LQ and the broader picture</h2><p>There is little concrete news about LQ. Altcoin communities are waiting for bigger catalysts, including Dijkstra, Alpha Growth decisions and higher total value locked. Strike and Hosky have the most active communities. INDY is focused on governance and synthetic assets, while Surf and FLDT are dealing with pool utilization.</p><p>Grok compiled this briefing from public sources over the past 24 hours. It is not investment advice.</p></article></div>
+<!--/render:a-brief-->
+</div>
+</details>
+
+<div class="stack" style="gap: 8px">
+<h2 class="section-title">14-day archive</h2>
+<div id="a-archive" style="display: flex; flex-direction: column; border-top: 1px solid var(--line)"><!--render:a-archive-->
+
+<!--/render:a-archive-->
+</div>
+<p id="a-archive-note" class="small muted">No older issues are available in the archive yet.</p>
+</div>
+</div>
+<p class="small muted" style="max-width: 52em">Grok writes and publishes both daily briefings using discussions on X and other public sources. Social media sentiment may be inaccurate, and the briefings are neither verified facts nor investment advice.</p>
+</div>
+</section>
+
+<section data-view="home" class="sec">
+<div class="wrap stack" style="gap: 44px">
+<div class="stack" style="gap: 16px">
+<div class="eyebrow">Where the names come from</div>
+<h2 class="h2" style="max-width: 18em">A mathematician, a programmer and some poets</h2>
+</div>
+<div class="g3">
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">1501–1576</span>
+<h3 class="h3">Gerolamo Cardano</h3>
+<p class="muted">The network takes its name from this Italian physician and mathematician. In Ars Magna, he published solutions to cubic equations and described a suspension that keeps a compass level even on a rocking ship.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">1815–1852</span>
+<h3 class="h3">Ada Lovelace</h3>
+<p class="muted">The first programmer of Babbage’s Analytical Engine lends her name to ADA. One ADA is divided into a million lovelace, the network’s smallest unit.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">development eras</span>
+<h3 class="h3">Byron, Shelley and others</h3>
+<p class="muted">The eras take their names from Byron (Ada Lovelace’s father), Shelley, computer scientist Joseph Goguen, poet Bashō and Voltaire. Individual hard forks are named after other figures, including Alonzo Church and Vasil Dabov.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="technology" data-view="jak" class="sec page"><span id="jak" class="anchor-alias"></span>
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">Cardano · technology</div>
+<h1 class="page-title">How the network works</h1>
+</div>
+<p class="lead">Three components share the work on Cardano. Ouroboros consensus determines who can produce a block. The eUTXO ledger model defines what a transaction looks like. Smart contracts validate submitted transactions against their rules.</p>
+</header>
+
+<div class="g3">
+<article class="panel stack" style="gap: 14px">
+<span class="chip" style="align-self: flex-start">consensus</span>
+<h2 class="section-title">Ouroboros Praos: the block lottery</h2>
+<p class="muted">Every second is a slot. Each pool privately draws a number using a verifiable random function (VRF), with odds proportional to the ADA it manages. About 5% of slots produce a block (the active slot coefficient is 0.05), so blocks arrive roughly every 20 seconds. A pool proves it won by publishing the block, which keeps its identity hidden from attackers in advance.</p>
+<p class="small muted">After 2,160 blocks (the security parameter k, roughly 12 hours), a block is effectively irreversible. Peer-reviewed research describes the protocol’s security.</p>
+</article>
+<article class="panel stack" style="gap: 14px">
+<span class="chip" style="align-self: flex-start">ledger model</span>
+<h2 class="section-title">eUTXO: coins work like banknotes</h2>
+<p class="muted">A wallet holds a collection of unspent transaction outputs (UTxOs). A transaction consumes some outputs and creates new ones. An output at a script address carries a datum representing its state, and the transaction supplies an argument called a redeemer. The script sees the whole transaction and returns yes or no.</p>
+<p class="small muted">The inputs are specified in advance, so you can know the outcome and fee before submitting. A failed transaction costs nothing, and independent transactions can be processed in parallel.</p>
+</article>
+<article class="panel stack" style="gap: 14px">
+<span class="chip" style="align-self: flex-start">tokens</span>
+<h2 class="section-title">Native tokens without a contract</h2>
+<p class="muted">The ledger tracks tokens and NFTs in the same way as ADA. Each token has a name and a policy ID, a fingerprint of its minting rules. Transferring a token runs no contract and costs the same as transferring ADA.</p>
+<p class="small muted">Every output must carry a minimum amount of ADA based on its size (4,310 lovelace per byte). Outputs with tokens typically carry 1 to 1.5 ADA, which travels with the tokens.</p>
+</article>
+</div>
+
+<div class="stack" style="gap: 20px">
+<h2 class="section-title">An eUTXO transaction example</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; align-items: stretch">
+<div class="panel stack" style="gap: 12px">
+<div class="eyebrow" style="font-size: 11px">Inputs · consumed</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px"><span class="muted">UTxO #a3f…0</span><span class="mono">120.00 ADA</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span class="muted">UTxO #7c1…2</span><span class="mono">30.00 ADA</span></div>
+</div>
+<div class="panel stack" style="gap: 12px; background: var(--panel2); justify-content: center; text-align: center">
+<div class="eyebrow" style="font-size: 11px; justify-content: center">Transaction</div>
+<div class="mono" style="font-size: 22px">150.00 → 149.82</div>
+<div class="small muted">The 0.18 ADA fee is known before you sign</div>
+</div>
+<div class="panel stack" style="gap: 12px">
+<div class="eyebrow" style="font-size: 11px">Outputs · created</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px"><span class="muted">to the recipient</span><span class="mono">100.00 ADA</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span class="muted">change to you</span><span class="mono">49.82 ADA</span></div>
+</div>
+</div>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="panel stack" style="gap: 20px; padding: 32px">
+<div class="stack" style="gap: 8px">
+<div class="eyebrow s">Calculator</div>
+<h2 class="section-title">How much will your transaction cost?</h2>
+<p class="small muted">Fee = 0.155381 ADA + 44 lovelace per transaction byte.</p>
+</div>
+<label for="fee-size" style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700"><span>Transaction size</span><span class="mono"><span id="h-feeBytes">400</span> B</span></label>
+<input id="fee-size" class="range" type="range" min="200" max="16384" step="50" value="400">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px">
+<span class="muted">Fee</span>
+<span class="mono accent" style="font-size: clamp(30px, 3.4vw, 42px); font-weight: 600"><span id="h-feeAda">0.1730</span> ADA</span>
+</div>
+<p class="small muted">A typical transfer is 250 to 500 bytes, up to a maximum of 16,384. Smart contract fees also include the cost of the memory and processing steps used.</p>
+</div>
+<dl class="kv" style="border-top: 1px solid var(--line)">
+<div><dt>1 s</dt><dd>one slot, a window in which a block can be produced</dd></div>
+<div><dt>≈ 20 s</dt><dd>average time between blocks</dd></div>
+<div><dt>432,000</dt><dd>slots per five-day epoch. Rewards are distributed after each epoch</dd></div>
+<div><dt>k = 2,160</dt><dd>blocks after which a block is effectively irreversible</dd></div>
+<div><dt>88 kB</dt><dd>maximum block body size (90,112 bytes)</dd></div>
+<div><dt>45 billion</dt><dd>maximum supply of ADA</dd></div>
+<div><dt>1,000,000</dt><dd>lovelace in one ADA</dd></div>
+</dl>
+</div>
+
+<div class="stack" style="gap: 24px">
+<h2 class="section-title">What else powers the network</h2>
+<div class="g3">
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Plutus and Aiken</h3>
+<p class="small muted">Contracts run as Plutus Core. Aiken is the most common authoring language, alongside Plutus (Haskell), Plutarch, Helios and Python via OpShin.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Hydra</h3>
+<p class="small muted">A layer 2 protocol. A group opens a “head” to transact instantly under mainnet rules, then settles the result on Cardano.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Mithril</h3>
+<p class="small muted">Stake-weighted threshold signatures. A node or light wallet can download a verified blockchain snapshot in tens of minutes instead of syncing its entire history.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Partner Chains</h3>
+<p class="small muted">A toolkit for independent networks that work with Cardano pools and read Cardano’s state. Midnight also uses it.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Alternative node implementations</h3>
+<p class="small muted">Independent implementations such as Amaru in Rust and Dingo in Go complement the original Haskell node. A bug in one implementation then poses less risk to the network as a whole.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Leios and Peras</h3>
+<p class="small muted">Research for the coming years. Ouroboros Leios aims to raise throughput by producing blocks in parallel, and Peras aims to make transactions final sooner.</p>
+</div>
+</div>
+</div>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/" rel="noopener">Cardano documentation</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (IOG research)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Fees and parameters</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+</div>
+</section>
+
+<section id="economics" data-view="ekonomika" class="sec page"><span id="ekonomika" class="anchor-alias"></span>
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">Cardano · economics</div>
+<h1 class="page-title">Where rewards come from</h1>
+</div>
+<p class="lead">Cardano caps the supply of ADA at 45 billion. The unissued ADA sits in a reserve, which releases 0.3% of its remaining balance each epoch. As the reserve shrinks, rewards gradually fall. Annual staking yields are currently around 2% to 3%.</p>
+</header>
+
+<ol class="flow a" aria-label="Flow of rewards in one epoch">
+<li><strong>Reserve</strong><span class="small muted">Unissued ADA. Each epoch releases 0.3% of what remains.</span></li>
+<li><strong>+ fees</strong><span class="small muted">All transaction fees for the epoch are added.</span></li>
+<li><strong>Rewards pot</strong><span class="small muted">The total available to distribute for the epoch.</span></li>
+<li><strong>20% to the treasury</strong><span class="small muted">The community votes on treasury spending (see Governance).</span></li>
+<li><strong>80% to stake pools</strong><span class="small muted">Distributed according to the blocks produced. Each pool takes a fixed fee and margin, and delegators receive the remainder.</span></li>
+</ol>
+
+<div class="tblwrap">
+<table class="tbl">
+<thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><th>Saturation (k)</th><td class="mono">500</td><td class="muted">The network is designed for at least 500 equally sized pools. A pool stops earning more rewards once it passes saturation (roughly 70 to 80 million ADA).</td></tr>
+<tr><th>Pledge influence (a0)</th><td class="mono">0.3</td><td class="muted">A pool can earn slightly higher rewards when its operator pledges more of their own ADA. This makes it harder to benefit from creating multiple pools under different identities.</td></tr>
+<tr><th>Minimum fixed fee</th><td class="mono">170 ADA</td><td class="muted">The smallest amount a pool can retain for operating costs each epoch before sharing rewards.</td></tr>
+<tr><th>Stake key deposit</th><td class="mono">2 ADA</td><td class="muted">Paid once when first delegating and returned when you deregister the key.</td></tr>
+<tr><th>Pool deposit</th><td class="mono">500 ADA</td><td class="muted">Refundable deposit for registering a pool.</td></tr>
+<tr><th>DRep deposit</th><td class="mono">500 ADA</td><td class="muted">Refundable deposit for registering a voting representative.</td></tr>
+<tr><th>Proposal deposit</th><td class="mono">100,000 ADA</td><td class="muted">Returned after voting ends, whether or not the proposal passes. It discourages spam.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/about-cardano/explore-more/monetary-policy" rel="noopener">Monetary policy and rewards</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/parameter-guide" rel="noopener">Network parameter guide</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+</div>
+</section>
+
+<section id="staking" data-view="staking" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">Cardano · staking</div>
+<h1 class="page-title">When will you receive your first reward?</h1>
+<p class="lead">Delegating leaves your ADA in your wallet, where you can still spend it at any time. The network accounts for rewards in whole epochs, so the first reward takes 15 to 20 days.</p>
+</div>
+<div class="stack" style="gap: 8px; justify-self: start">
+<label for="deleg-date" style="font-weight: 700">Delegation date</label>
+<input id="deleg-date" type="date" class="delegation-date">
+</div>
+</header>
+
+<div class="delegation-progress" aria-hidden="true">
+<div id="seg1"></div>
+<div id="seg2"></div>
+<div id="seg3"></div>
+</div>
+
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px">
+<li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
+<div class="delegation-day"><span id="d1">29 November</span></div>
+<div class="mono small" style="color: var(--ada)">epoch <span id="e1">670</span></div>
+<div class="muted"><span id="t1">Choose a pool and confirm delegation in your wallet.</span></div>
+</li>
+<li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
+<div class="delegation-day"><span id="d2">30 November</span></div>
+<div class="mono small" style="color: var(--ada)">epoch <span id="e2">671</span></div>
+<div class="muted"><span id="t2">The network takes a snapshot of which stake is delegated to each pool.</span></div>
+</li>
+<li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
+<div class="delegation-day"><span id="d3">5 December</span></div>
+<div class="mono small" style="color: var(--ada)">epoch <span id="e3">672</span></div>
+<div class="muted"><span id="t3">Your stake starts counting toward the pool’s chance of producing blocks.</span></div>
+</li>
+<li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
+<div class="delegation-day"><span id="d4">15 December</span></div>
+<div class="mono small" style="color: var(--ada)">epoch <span id="e4">674</span></div>
+<div class="muted"><span id="t4">You receive your first reward, with later rewards after each epoch.</span></div>
+</li>
+</ol>
+
+<div class="g2">
+<div class="stack" style="gap: 18px">
+<h2 class="section-title">How to choose a stake pool</h2>
+<dl class="kv" style="border-top: 1px solid var(--line)">
+<div><dt style="font-family: var(--fb); font-size: 17px">Saturation</dt><dd>Look for pools below 100%. Oversaturated pools pay less.</dd></div>
+<div><dt style="font-family: var(--fb); font-size: 17px">Fees</dt><dd>Pools charge a fixed fee (at least 170 ADA per epoch) and a percentage margin. Consider both when comparing pools.</dd></div>
+<div><dt style="font-family: var(--fb); font-size: 17px">Pledge</dt><dd>The amount of the operator’s own ADA committed to the pool. It signals their stake in its success.</dd></div>
+<div><dt style="font-family: var(--fb); font-size: 17px">Reliability</dt><dd>Use a network explorer to compare the number of blocks a pool produced with the number it was expected to produce.</dd></div>
+<div><dt style="font-family: var(--fb); font-size: 17px">Decentralization</dt><dd>Delegating to a smaller independent pool contributes more to decentralization than delegating to an exchange or an operator running dozens of pools.</dd></div>
+</dl>
+</div>
+<div class="stack" style="gap: 16px">
+<div class="panel stack" style="gap: 10px">
+<h3 class="subhead">No lockup or slashing</h3>
+<p class="small muted">Cardano does not slash delegated ADA. If a pool fails, you only miss the rewards for that epoch. You can change pools at any time, and the new delegation takes effect in a later epoch.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<h3 class="subhead">Rewards compound automatically</h3>
+<p class="small muted">Rewards go into a rewards account in your wallet and count toward your delegated stake automatically. You can leave them there.</p>
+</div>
+<div class="panel s stack" style="gap: 10px">
+<h3 class="subhead">Choose a DRep before withdrawing rewards</h3>
+<p class="small muted">Since the Plomin hard fork in 2025, you can withdraw rewards after delegating your voting power to a DRep or selecting an automatic voting option. Rewards depend on whether the pool produced blocks during the epoch.</p>
+</div>
+</div>
+</div>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/about-cardano/learn/delegation" rel="noopener">Delegation and rewards</a> · <a href="https://docs.cardano.org/stake-pool-operators/about-stake-pools" rel="noopener">About stake pools</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+</div>
+</section>
+
+<section id="history" data-view="ery" class="sec page"><span id="ery" class="anchor-alias"></span>
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">Cardano · history</div>
+<h1 class="page-title">Five eras, nine hard forks</h1>
+</div>
+<p class="lead">Eras describe what each stage of development aims to achieve. Hard forks are upgrades to the rules. Cardano continued running through them and retained its existing transaction history.</p>
+</header>
+<ol class="tl">
+<li class="era"><div class="when">29 Sep 2017</div><div class="stack" style="gap: 4px"><h2 class="section-title">Byron <span class="chip">era</span></h2><p class="muted">Cardano launches with ADA transfers. Nodes run by the founders produce blocks, and slots last 20 seconds.</p></div></li>
+<li class="era"><div class="when">29 Jul 2020</div><div class="stack" style="gap: 4px"><h2 class="section-title">Shelley <span class="chip">era</span></h2><p class="muted">Staking begins and independent pools take over block production. Slots shorten to one second starting in epoch 208.</p></div></li>
+<li class="era"><div class="when">16 Dec 2020</div><div class="stack" style="gap: 4px"><h2 class="section-title">Allegra <span class="chip">Goguen</span></h2><p class="muted">Time locks in scripts lay the groundwork for tokens.</p></div></li>
+<li><div class="when">1 Mar 2021</div><div class="stack" style="gap: 4px"><h2 class="section-title">Mary</h2><p class="muted">Native tokens and NFTs are recorded directly in the ledger.</p></div></li>
+<li><div class="when">12 Sep 2021</div><div class="stack" style="gap: 4px"><h2 class="section-title">Alonzo</h2><p class="muted">Plutus smart contracts enable the first decentralized exchanges and lending protocols.</p></div></li>
+<li class="era"><div class="when">22 Sep 2022</div><div class="stack" style="gap: 4px"><h2 class="section-title">Vasil <span class="chip">Bashō</span></h2><p class="muted">Reference inputs, inline datums and reference scripts make contracts cheaper and faster.</p></div></li>
+<li><div class="when">14 Feb 2023</div><div class="stack" style="gap: 4px"><h2 class="section-title">Valentine</h2><p class="muted">Support for SECP256k1 cryptography, used by Bitcoin and Ethereum, makes cross-chain bridges easier to build.</p></div></li>
+<li class="era"><div class="when">1 Sep 2024</div><div class="stack" style="gap: 4px"><h2 class="section-title">Chang <span class="chip">Voltaire</span></h2><p class="muted">On-chain governance begins under CIP-1694.</p></div></li>
+<li><div class="when">29 Jan 2025</div><div class="stack" style="gap: 4px"><h2 class="section-title">Plomin</h2><p class="muted">Full governance launches with voting by DReps. The network’s constitution is approved shortly after.</p></div></li>
+</ol>
+<p class="small muted">Further protocol upgrades and Ouroboros Leios are in development. Voting will determine their timing.</p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/about-cardano/evolution/eras-and-phases" rel="noopener">Eras and phases</a> · <a href="https://docs.cardano.org/about-cardano/evolution/about-hard-forks" rel="noopener">Hard forks</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+</div>
+</section>
+
+<section id="governance" data-view="sprava" class="sec page"><span id="sprava" class="anchor-alias"></span>
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">Cardano · governance</div>
+<h1 class="page-title">Who decides the rules?</h1>
+</div>
+<p class="lead">Anyone who pays a refundable deposit can submit a proposal. Three groups vote on different types of proposals. They operate under the constitution approved by ADA holders in 2025.</p>
+</header>
+
+<div class="g3">
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">DRep</span>
+<h2 class="section-title">Delegated representatives</h2>
+<p class="small muted">Their voting power comes from the ADA delegated to them. Anyone can register as a representative. You can also use either of the automatic voting options, “Abstain” or “No confidence.”</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">SPO</span>
+<h2 class="section-title">Stake pool operators</h2>
+<p class="small muted">They produce blocks and vote mainly on hard forks and security parameters. Their votes are weighted by delegated stake.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">CC</span>
+<h2 class="section-title">Constitutional committee</h2>
+<p class="small muted">A small group of elected members checks whether proposals comply with the constitution. The community can remove the committee through a vote of no confidence.</p>
+</div>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title">Who votes on what?</h2>
+<div class="tblwrap">
+<table class="tbl">
+<thead><tr><th>Proposal type</th><th>DRep</th><th>SPO</th><th>Committee</th></tr></thead>
+<tbody>
+<tr><th>Treasury withdrawal</th><td class="y">Yes</td><td class="x">No</td><td class="y">Yes</td></tr>
+<tr><th>Parameter change</th><td class="y">Yes</td><td class="muted">Security only</td><td class="y">Yes</td></tr>
+<tr><th>Hard fork</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><th>New constitution</th><td class="y">Yes</td><td class="x">No</td><td class="y">Yes</td></tr>
+<tr><th>No confidence in the committee</th><td class="y">Yes</td><td class="y">Yes</td><td class="x">No</td></tr>
+<tr><th>Committee change</th><td class="y">Yes</td><td class="y">Yes</td><td class="x">No</td></tr>
+<tr><th>Informational</th><td class="muted">No effect</td><td class="muted">No effect</td><td class="muted">No effect</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title">How a proposal moves forward</h2>
+<ol class="flow a">
+<li><strong>Submission</strong><span class="small muted">Pay a deposit of 100,000 ADA and link to the rationale.</span></li>
+<li><strong>Voting</strong><span class="small muted">Up to 6 epochs, or about 30 days.</span></li>
+<li><strong>Ratification</strong><span class="small muted">The network checks the applicable voting thresholds at the epoch boundary.</span></li>
+<li><strong>Enactment</strong><span class="small muted">The change takes effect one epoch later, and the deposit is returned.</span></li>
+</ol>
+</div>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://cips.cardano.org/cip/CIP-1694" rel="noopener">CIP-1694: on-chain governance</a> · <a href="https://gov.tools/" rel="noopener">GovTool voting app</a> · <a href="https://www.intersectmbo.org/" rel="noopener">Intersect</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+</div>
+</section>
+
+<section id="midnight" data-view="midnight" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow n">Midnight · a network for private data</div>
+<h1 class="page-title">Prove something while keeping <span style="color: var(--night)">the details private</span></h1>
+</div>
+<div class="stack" style="gap: 16px">
+<p class="lead">Cardano transactions are public. Midnight is a separate partner chain that uses zero-knowledge proofs to verify a claim while its underlying data stays private.</p>
+<p class="lead">Developers decide what becomes public and what stays with the user. This is called selective disclosure.</p>
+</div>
+</header>
+
+<div class="stack" style="gap: 18px">
+<h2 class="section-title">What happens when you send a private transaction?</h2>
+<ol class="flow">
+<li><strong>Your device</strong><span class="small muted">Private data and the contract’s local state stay on your phone or computer.</span></li>
+<li><strong>The contract runs locally</strong><span class="small muted">Logic written in Compact runs on your device using your data.</span></li>
+<li><strong>A proof is generated</strong><span class="small muted">A local proof server creates a zk-SNARK that proves the computation followed the rules.</span></li>
+<li><strong>The network gets the proof</strong><span class="small muted">It also gets any changes to public state that the contract explicitly allows.</span></li>
+<li><strong>The network verifies it</strong><span class="small muted">Validators check the proof in milliseconds without seeing your private data.</span></li>
+</ol>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">Example: proving you’re old enough</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Stays with you</div>
+<div>Full name</div>
+<div>Date of birth</div>
+<div>ID number</div>
+</div>
+<div class="panel featured stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px; color: var(--fg)">What the network sees</div>
+<div class="proof-result">Over 18: yes</div>
+<div class="muted">and a proof that it’s true</div>
+</div>
+</div>
+<p class="small muted">The same principle can verify citizenship, KYC status, membership or income above a threshold.</p>
+</div>
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">What it looks like in code</h2>
+<pre class="code"><span class="c">// Compact, simplified example</span>
+<span class="k">export ledger</span> verified: Boolean;      <span class="c">// public state</span>
+<span class="k">witness</span> <span class="f">birthYear</span>(): Uint&lt;16&gt;;       <span class="c">// private input</span>
+
+<span class="k">export circuit</span> <span class="f">proveAdult</span>(year: Uint&lt;16&gt;): [] {
+  <span class="k">assert</span>(year - <span class="f">birthYear</span>() &gt;= 18, <span class="c">"Under 18"</span>);
+  verified = <span class="f">disclose</span>(true);          <span class="c">// reveal only the result</span>
+}</pre>
+<p class="small muted">Only values explicitly marked with disclose() become public. The compiler helps prevent accidental disclosure of private data.</p>
+</div>
+</div>
+
+<div class="stack" style="gap: 20px">
+<h2 class="section-title">Two tokens, two roles</h2>
+<div class="g2" style="gap: 20px">
+<div class="panel n stack" style="gap: 12px; padding: 32px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h3 class="subhead" style="font-family: var(--fd); font-size: 30px; font-weight: 600">NIGHT</h3><span class="chip">public · 24 billion</span></div>
+<p class="muted">Midnight’s main token exists natively on both Cardano and Midnight. Its transfers are public. It supports governance, rewards block producers and generates DUST.</p>
+</div>
+<div class="panel n stack" style="gap: 12px; padding: 32px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h3 class="subhead" style="font-family: var(--fd); font-size: 30px; font-weight: 600">DUST</h3><span class="chip">shielded · non-transferable</span></div>
+<p class="muted">DUST pays transaction fees. Holding NIGHT replenishes it up to a limit based on your NIGHT holdings. DUST cannot be transferred or sold, and it drains without NIGHT. Apps can generate their own DUST and pay fees for users who hold no tokens.</p>
+</div>
+</div>
+</div>
+
+<div class="stack" style="gap: 20px">
+<h2 class="section-title">Technology behind the network</h2>
+<div class="g4">
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">Kachina</h3><p class="small muted">A private smart contract model from IOG research. It separates the blockchain’s public state from the private state stored by the user.</p></div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">Zswap</h3><p class="small muted">Shielded transfers and token swaps. The blockchain does not reveal the sender, recipient or amount.</p></div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">zk‑SNARK</h3><p class="small muted">Short proofs that can be verified in milliseconds. Midnight uses proof systems in the Halo2 and PLONK families.</p></div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">Compact</h3><p class="small muted">A smart contract language with TypeScript-like syntax. It compiles into proof circuits and JavaScript for applications.</p></div>
+</div>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title">Cardano and Midnight side by side</h2>
+<div class="tblwrap">
+<table class="tbl">
+<thead><tr><th></th><th>Cardano</th><th>Midnight</th></tr></thead>
+<tbody>
+<tr><th>Purpose</th><td>Public transfers, tokens, DeFi, governance</td><td>Applications that handle sensitive data</td></tr>
+<tr><th>Visibility</th><td>Everything is public</td><td>The contract specifies what becomes public</td></tr>
+<tr><th>Consensus</th><td>Ouroboros Praos, more than a thousand active pools</td><td>Partner chain. Selected operators currently produce blocks, with Cardano pools expected to join.</td></tr>
+<tr><th>Contracts</th><td>Plutus Core (Aiken, Plutus …)</td><td>Compact and zk-SNARK proofs</td></tr>
+<tr><th>Token</th><td>ADA</td><td>NIGHT (public) + DUST (fees)</td></tr>
+<tr><th>Mainnet</th><td>Since 2017</td><td>Since 2026</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="g4">
+<div class="panel n stack" style="gap: 8px"><h3 class="subhead">Identity</h3><p class="small muted">Prove age, citizenship or qualifications without submitting a copy of an ID.</p></div>
+<div class="panel n stack" style="gap: 8px"><h3 class="subhead">Voting</h3><p class="small muted">Keep individual votes secret while making the results publicly verifiable.</p></div>
+<div class="panel n stack" style="gap: 8px"><h3 class="subhead">Compliant finance</h3><p class="small muted">Prove you meet KYC requirements and limits while keeping the data off the public blockchain.</p></div>
+<div class="panel n stack" style="gap: 8px"><h3 class="subhead">Sensitive data</h3><p class="small muted">Share the result while keeping health or business records private.</p></div>
+</div>
+
+<div class="panel s stack" style="gap: 10px; max-width: 54em; padding: 28px 32px">
+<div class="eyebrow s">Glacier Drop</div>
+<h2 class="section-title">Eligible for NIGHT from the Glacier Drop?</h2>
+<p class="muted">Glacier Drop NIGHT unlocks in four installments, with the last due by December 4, 2026. The portal closes after a 90-day grace period. Claim each installment manually. Type midnight.gd into your browser yourself and never enter your recovery phrase on the site.</p>
+</div>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.midnight.network/" rel="noopener">Midnight documentation</a> · <a href="https://midnight.network/" rel="noopener">Midnight Network</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+</div>
+</section>
+
+<section id="get-started" data-view="zacit" class="sec page"><span id="zacit" class="anchor-alias"></span>
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow s">Safety</div>
+<h1 class="page-title">How to get started safely</h1>
+</div>
+<p class="lead">Blockchain payments are irreversible, and there is no support desk that can return stolen funds. These five steps can help you protect your ADA.</p>
+</header>
+<ol class="flow a">
+<li><strong>Install a wallet</strong><span class="small muted">Examples include Lace, Eternl, Yoroi and Vespr. Type the wallet’s web address yourself. Search results can include scam ads. For Midnight, use a wallet that supports it, such as Lace.</span></li>
+<li><strong>Write down your recovery phrase</strong><span class="small muted">It’s usually 24 words. Keep them on paper or metal, away from photos, notes apps and cloud storage.</span></li>
+<li><strong>Consider a hardware wallet</strong><span class="small muted">For larger amounts, use a hardware wallet such as Ledger, Trezor or Keystone. It keeps your private key on the device.</span></li>
+<li><strong>Test with a small amount</strong><span class="small muted">Send a few ADA first and confirm they arrived before transferring the rest.</span></li>
+<li><strong>Delegate</strong><span class="small muted">Use the staking guide to choose a pool, then select a DRep or an automatic voting option.</span></li>
+</ol>
+<div class="g2" style="gap: 20px">
+<div class="panel s stack" style="gap: 10px">
+<h2 class="section-title" style="color: var(--signal)">Keep your recovery phrase private</h2>
+<p class="muted">Wallet support, account verification and giveaways have no reason to ask for it. Anyone promising to send back twice as much ADA is running a scam.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<h2 class="section-title">Common scams</h2>
+<ul class="muted" style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
+<li>Fake airdrops and NFTs that redirect you to a scam site</li>
+<li>Unsolicited messages from people posing as support</li>
+<li>Look-alike domains with an extra letter</li>
+<li>Requests to sign a transaction you don’t understand</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section data-view="zacit" class="sec">
+<div class="wrap g2">
+<div class="stack" style="gap: 20px">
+<div class="eyebrow">Questions and resources</div>
+<h2 class="h2">Frequently asked questions</h2>
+<p class="muted" style="max-width: 28em">Read more at the original sources:</p>
+<div style="display: flex; flex-direction: column; align-items: flex-start">
+<a class="mono" href="https://cardano.org" style="padding: 8px 0">cardano.org</a>
+<a class="mono" href="https://docs.cardano.org" style="padding: 8px 0">docs.cardano.org</a>
+<a class="mono" href="https://developers.cardano.org" style="padding: 8px 0">developers.cardano.org</a>
+<a class="mono" href="https://www.intersectmbo.org" style="padding: 8px 0">intersectmbo.org</a>
+<a class="mono" href="https://midnight.network" style="padding: 8px 0">midnight.network</a>
+<a class="mono" href="https://docs.midnight.network" style="padding: 8px 0">docs.midnight.network</a>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid var(--line)">
+<details class="qa" open><summary>What’s the difference between Cardano and ADA?</summary><p>Cardano is the network and ADA is its currency. You can use ADA for fees, staking and voting.</p></details>
+<details class="qa"><summary>How much does a transaction cost?</summary><p>A typical transfer costs about 0.17 to 0.2 ADA. The fee depends on its size and any computation required by smart contracts. Try the calculator in Technology.</p></details>
+<details class="qa"><summary>Can I lose ADA by staking?</summary><p>Delegated ADA stays in your wallet, and the network does not slash it if your pool fails. First-time registration requires a refundable deposit of 2 ADA. The market price of ADA can still change significantly.</p></details>
+<details class="qa"><summary>Can I hold less than one ADA?</summary><p>One ADA can be divided into a million lovelace. Each transaction output must still carry a minimum amount, usually around one ADA.</p></details>
+<details class="qa"><summary>Does Cardano use a lot of energy?</summary><p>No. The protocol selects block producers based on stake without a race for computing power, so the network can run on ordinary servers. It uses a fraction of the energy of mining-based networks.</p></details>
+<details class="qa"><summary>Is Midnight an anonymous currency like Monero?</summary><p>No. The NIGHT token is public, and application data can remain private. Developers choose what to disclose so their apps can meet regulatory requirements.</p></details>
+<details class="qa"><summary>Do I need ADA to use Midnight?</summary><p>No. Midnight transaction fees are paid in DUST, which NIGHT generates. Some apps will cover fees for users.</p></details>
+<details class="qa"><summary>What is a DRep, and do I need one?</summary><p>A DRep is a representative you can delegate your ADA voting power to. To withdraw staking rewards, choose a DRep or use the automatic Abstain or No confidence option.</p></details>
+</div>
+</div>
+</section>
+
+<section id="about" data-view="o-webu" class="sec page"><span id="o-webu" class="anchor-alias"></span>
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">About</div>
+<h1 class="page-title">Who runs this site</h1>
+</div>
+<p class="lead">Cardano in Focus is a non-commercial educational site. It explains how the Cardano and Midnight networks work and publishes a daily roundup of what is happening.</p>
+</header>
+<div class="g2">
+<div class="stack" style="gap: 18px">
+<h2 class="section-title">Operator</h2>
+<p>The site is run by a private individual under the name <strong>CardanoG</strong> (<a href="https://github.com/CardanoG" rel="noopener">GitHub</a>). It is not a company, carries no ads or sponsors, and nobody pays for its content.</p>
+<h2 class="section-title">How the content is made</h2>
+<p>The guide is written by the operator with the help of AI (the Claude model) and is based on the primary sources listed under each topic. Network parameters change through governance votes, so each topic says the date it is accurate as of.</p>
+<p>The daily news is written and uploaded every morning by the Grok model, based on posts on X and other public sources. It is not checked by hand. Each item links to its source, and every issue has its own dated page.</p>
+</div>
+<div class="stack" style="gap: 18px">
+<h2 class="section-title">Conflicts of interest</h2>
+<p>The operator holds ADA. They do not run a stake pool, and the site has no affiliate links. Nothing here is investment advice.</p>
+<h2 class="section-title">Why 45b.cz</h2>
+<p>The maximum supply of ADA is fixed at 45 billion coins. That is where the domain name comes from.</p>
+<h2 class="section-title">Privacy</h2>
+<p>The site uses no cookies or analytics. Fonts and every other file load from this domain, nothing from third-party servers.</p>
+<h2 class="section-title">Contact and corrections</h2>
+<p>Found a mistake or have an idea? Write to <strong>info@45b.cz</strong> (<a href="mailto:info@45b.cz">open email</a>).</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<div class="stack" style="gap: 16px">
+<div class="footer-brand">Cardano in Focus</div>
+<nav class="footer-links" aria-label="Site pages">
+<a href="#">Home</a>
+<a href="#news">News</a>
+<a href="#technology">Technology</a>
+<a href="#economics">Economics</a>
+<a href="#staking">Staking</a>
+<a href="#history">History</a>
+<a href="#governance">Governance</a>
+<a href="#midnight">Midnight</a>
+<a href="#get-started">Get started</a>
+<a href="#about">About</a>
+</nav>
+</div>
+<div class="stack footer-info">
+<p>This independent educational site has no affiliation with the organizations developing Cardano or Midnight. The content is not investment advice. Voting can change network parameters.</p>
+<p>Found a mistake? Write to the contact below and we will fix it.</p>
+<p>This site uses no cookies or analytics and loads nothing from third-party servers.</p>
+<address>Contact <a href="mailto:info@45b.cz">info@45b.cz</a></address>
+</div>
+</div>
+</footer>
+
+</div>
+<script src="/site.js?v=5" defer></script>
+</body>
+</html>
