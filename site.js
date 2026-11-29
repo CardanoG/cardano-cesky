@@ -1,0 +1,388 @@
+const czech = document.documentElement.lang === 'cs';
+const locale = czech ? 'cs-CZ' : 'en-GB';
+const copy = czech ? {
+  pages: { zpravy: 'Denní zprávy', jak: 'Technologie', ekonomika: 'Ekonomika', staking: 'Staking', ery: 'Historie', sprava: 'Správa', midnight: 'Midnight', zacit: 'Jak začít' },
+  delegation: [
+    'Vyberete pool a v peněžence potvrdíte delegaci.',
+    'Síť si uloží snímek, kdo komu deleguje.',
+    'Vaše ADA začnou poolu pomáhat v losování bloků.',
+    'Připíše se první odměna, další pak po každé epoše.'
+  ],
+  today: 'Dnešní analýza',
+  altcoinsToday: 'Dnešní analýza altů',
+  loading: 'Načítám analýzu…',
+  empty: 'Analýza je prázdná.',
+  noArchive: 'V archivu zatím nejsou starší analýzy.',
+  published: 'Vydáno',
+  updated: 'Aktualizováno',
+  unavailable: 'Dnešní analýza zatím není k dispozici.',
+} : {
+  pages: { zpravy: 'Daily news', jak: 'Technology', ekonomika: 'Economics', staking: 'Staking', ery: 'History', sprava: 'Governance', midnight: 'Midnight', zacit: 'Get started' },
+  delegation: [
+    'Choose a pool and confirm delegation in your wallet.',
+    'The network takes a snapshot of which stake is delegated to each pool.',
+    'Your stake starts counting toward the pool’s chance of producing blocks.',
+    'You receive your first reward, with later rewards after each epoch.'
+  ],
+  today: 'Today’s briefing',
+  altcoinsToday: 'Today’s altcoin briefing',
+  loading: 'Loading the briefing…',
+  empty: 'The briefing is empty.',
+  noArchive: 'No older issues are available in the archive yet.',
+  published: 'Published',
+  updated: 'Updated',
+  unavailable: 'Today’s English briefing is not available yet.',
+};
+
+// Project the wireframe onto the canvas while keeping the image sharp at each size.
+(() => {
+  const canvas = document.getElementById('network-art');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  const tau = 2 * Math.PI;
+
+  function drawNetwork(width, height) {
+    if (!width || !height) return;
+    const density = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    context.scale(density, density);
+
+    const spread = Math.min(width * .325, height * .46);
+    const centerX = width * (width > 420 ? .64 : .50);
+    const centerY = height * .46;
+    const ink = '195, 175, 255';
+    const bright = '237, 228, 255';
+    const tilt = 1.05;
+    const turn = -.49;
+    const cosTilt = Math.cos(tilt);
+    const sinTilt = Math.sin(tilt);
+    const cosTurn = Math.cos(turn);
+    const sinTurn = Math.sin(turn);
+
+    function project(u, v, radius = .84, tube = .28) {
+      const wave = 1 + .07 * Math.sin(3 * u + .40);
+      const ring = radius + tube * wave * Math.cos(v);
+      const x = ring * Math.cos(u);
+      const y = ring * Math.sin(u);
+      const z = tube * wave * Math.sin(v);
+      const rotatedY = y * cosTilt - z * sinTilt;
+      const depth = y * sinTilt + z * cosTilt;
+      const scale = spread * (1 + depth * .15);
+      return {
+        x: centerX + scale * (x * cosTurn - rotatedY * sinTurn),
+        y: centerY + scale * (x * sinTurn + rotatedY * cosTurn),
+        depth,
+      };
+    }
+
+    function line(points, color, opacity, weight) {
+      context.beginPath();
+      context.moveTo(points[0].x, points[0].y);
+      points.slice(1).forEach(point => context.lineTo(point.x, point.y));
+      context.lineWidth = weight;
+      context.strokeStyle = 'rgba(' + color + ',' + opacity + ')';
+      context.stroke();
+    }
+
+    function dot(point, radius, color, opacity) {
+      context.beginPath();
+      context.arc(point.x, point.y, radius, 0, tau);
+      context.fillStyle = 'rgba(' + color + ',' + opacity + ')';
+      context.fill();
+    }
+
+    function curve(steps, position) {
+      return Array.from({ length: steps + 1 }, (_, step) => position(tau * step / steps));
+    }
+
+    for (const radius of [1.24, 1.37, 1.48]) {
+      line(curve(110, u => project(u, 0, radius, 0)), ink, radius === 1.37 ? .31 : .17, .75);
+    }
+    for (let index = 0; index < 18; index++) {
+      const u = tau * index / 18;
+      line([project(u, 0, 1.34, 0), project(u, 0, 1.42, 0)], ink, .32, .8);
+    }
+    for (let index = 0; index < 20; index++) {
+      const v = tau * index / 20;
+      line(curve(100, u => project(u, v)), ink, .32 + .13 * Math.sin(v), index % 5 === 0 ? 1.15 : .59);
+    }
+    for (let index = 0; index < 44; index++) {
+      const u = tau * index / 44;
+      line(curve(26, v => project(u, v)), ink, index % 4 === 0 ? .48 : .25, .67);
+    }
+    line(curve(130, u => project(u, 2 * u)), bright, .72, 1.2);
+
+    for (let index = 0; index < 120; index++) {
+      const u = tau * ((index * 37) % 120) / 120;
+      const v = tau * ((index * 19) % 49) / 49;
+      const point = project(u, v);
+      const strong = index % 13 === 0;
+      if (strong) dot(point, 4.8, ink, .21);
+      dot(point, strong ? 2.15 : .85, bright, strong ? .94 : .31 + .31 * (point.depth + 1) / 2);
+    }
+    for (const u of [0, 1.3, 2.9, 4.7, 5.52]) {
+      const point = project(u, 0, 1.37, 0);
+      dot(point, 5, ink, .19);
+      dot(point, 2.05, bright, .89);
+    }
+  }
+
+  const observer = new ResizeObserver(([entry]) => {
+    drawNetwork(entry.contentRect.width, entry.contentRect.height);
+  });
+  observer.observe(canvas);
+})();
+
+(function () {
+  var START = 1596059091000, LEN = 432000000, FIRST = 208, DAY = 86400000;
+  var $ = function (id) { return document.getElementById(id); };
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var num = function (n) { return n.toLocaleString(locale); };
+  var epochOf = function (t) { return FIRST + Math.floor((t - START) / LEN); };
+  var startOf = function (n) { return START + (n - FIRST) * LEN; };
+  var dayValue = function (t) {
+    var d = new Date(t);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  };
+  var fmt = function (t) { return new Date(t).toLocaleDateString(locale, { day: 'numeric', month: 'long' }); };
+
+  function tick() {
+    var now = Date.now(), n = epochOf(now);
+    var left = Math.floor((startOf(n + 1) - now) / 1000);
+    var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    $('epoch-number').textContent = n;
+    $('epoch-left').textContent = d + ' d ' + pad(h) + ':' + pad(m) + ':' + pad(s);
+    var inEpoch = now - startOf(n), progress = inEpoch / LEN * 100;
+    $('epoch-progress').value = progress;
+    $('h-slotEpoch').textContent = num(Math.floor(inEpoch / 1000));
+    $('h-slotAbs').textContent = num(4492800 + Math.floor((now - START) / 1000));
+    $('h-pct').textContent = progress.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+
+  function fee() {
+    var size = Number($('fee-size').value) || 400;
+    $('h-feeBytes').textContent = num(size);
+    $('h-feeAda').textContent = ((155381 + 44 * size) / 1e6).toLocaleString(locale, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  }
+
+  function plan() {
+    var now = Date.now(), t = now, picked = $('deleg-date').value;
+    if (picked && picked !== dayValue(now)) {
+      var parsed = new Date(picked + 'T12:00:00').getTime();
+      if (!isNaN(parsed) && parsed > START) t = parsed;
+    }
+    var n = epochOf(t);
+    [[t, n], [startOf(n + 1), n + 1], [startOf(n + 2), n + 2], [startOf(n + 4), n + 4]].forEach(function (row, i) {
+      $('d' + (i + 1)).textContent = fmt(row[0]);
+      $('e' + (i + 1)).textContent = row[1];
+      $('t' + (i + 1)).textContent = copy.delegation[i];
+    });
+    $('seg1').style.flexGrow = ((startOf(n + 1) - t) / DAY).toFixed(2);
+    $('seg2').style.flexGrow = 5;
+    $('seg3').style.flexGrow = 10;
+  }
+
+  $('fee-size').addEventListener('input', fee);
+  fee();
+  $('deleg-date').value = dayValue(Date.now());
+  $('deleg-date').addEventListener('change', plan);
+  plan();
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* Each menu item is its own page: show only the sections of the view named in the URL hash. */
+(function () {
+  var siteTitle = document.title;
+  var parts = document.querySelectorAll('[data-view]');
+  var links = document.querySelectorAll('.site-brand, .site-nav a');
+  var languageLinks = document.querySelectorAll('.language-switch a');
+  /* Without anchor targets the browser does not jump down; the router shows the view instead. */
+  Array.prototype.forEach.call(parts, function (el) { el.removeAttribute('id'); });
+  function route(scroll) {
+    var v = location.hash.slice(1);
+    if (!Object.prototype.hasOwnProperty.call(copy.pages, v)) v = 'home';
+    var hash = v === 'home' ? '' : v;
+    Array.prototype.forEach.call(parts, function (el) { el.hidden = el.getAttribute('data-view') !== v; });
+    Array.prototype.forEach.call(links, function (a) {
+      if (a.getAttribute('href') === '#' + hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    languageLinks.forEach(function (link) {
+      link.setAttribute('href', link.pathname + (hash ? '#' + hash : ''));
+    });
+    document.title = copy.pages[v] ? copy.pages[v] + ' · ' + siteTitle : siteTitle;
+    if (scroll) { window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 0); }
+  }
+  window.addEventListener('hashchange', function () { route(true); });
+  route(true);
+})();
+(function () {
+  var DAYS = 14;
+  var $ = function (id) { return document.getElementById(id); };
+  var pragueDay = function (t) { return new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' }); };
+  var longDate = function (day) { return new Date(day + 'T12:00:00').toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' }); };
+  var KEEP = { H1: 1, H2: 1, H3: 1, H4: 1, P: 1, UL: 1, OL: 1, LI: 1, STRONG: 1, B: 1, EM: 1, I: 1, BR: 1, A: 1, BLOCKQUOTE: 1 };
+  var DROP = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, NOSCRIPT: 1, TEMPLATE: 1, SVG: 1, MATH: 1, FORM: 1, INPUT: 1, BUTTON: 1, IMG: 1, VIDEO: 1, AUDIO: 1, LINK: 1, META: 1 };
+
+  function el(tag, css, text, cls) {
+    var e = document.createElement(tag);
+    if (css) e.style.cssText = css;
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* Grok's HTML is untrusted: rebuild it from a short list of tags, no attributes except safe links. */
+  function cleanInto(src, dst) {
+    Array.prototype.forEach.call(src.childNodes, function (n) {
+      if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.nodeValue)); return; }
+      if (n.nodeType !== 1 || DROP[n.tagName]) return;
+      if (!KEEP[n.tagName]) { cleanInto(n, dst); return; }
+      var out = document.createElement(n.tagName);
+      if (n.tagName === 'A') {
+        var href = (n.getAttribute('href') || '').trim();
+        if (!/^https:\/\//i.test(href)) { cleanInto(n, dst); return; }
+        out.href = href;
+        out.target = '_blank';
+        out.rel = 'noopener noreferrer nofollow';
+      }
+      cleanInto(n, out);
+      dst.appendChild(out);
+    });
+  }
+
+  function pretty(t) {
+    t = (t || '').replace(/\s+/g, ' ').trim().replace(/^ČÁST\s*\d+\s*[—–-]\s*/i, '');
+    if (t && t === t.toUpperCase()) t = t.charAt(0) + t.slice(1).toLowerCase();
+    return t;
+  }
+
+  /* Split into title (h1), intro (before the first h2) and one part per h2. */
+  function parse(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var heading = doc.querySelector('h1[data-issue-date]');
+    var date = heading ? heading.getAttribute('data-issue-date') : '';
+    var issueDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && !isNaN(Date.parse(date)) ? date : '';
+    var frag = document.createDocumentFragment();
+    cleanInto(doc.body, frag);
+    var res = { title: '', issueDate: issueDate, intro: [], parts: [] }, cur = null;
+    Array.prototype.slice.call(frag.childNodes).forEach(function (n) {
+      if (n.nodeType === 3 && !n.nodeValue.trim()) return;
+      if (n.tagName === 'H1' && !res.title) { res.title = n.textContent.replace(/\s+/g, ' ').trim(); return; }
+      if (n.tagName === 'H2') { cur = { title: pretty(n.textContent), nodes: [] }; res.parts.push(cur); return; }
+      if (n.nodeType === 3) { var p = el('p'); p.appendChild(n); n = p; }
+      (cur ? cur.nodes : res.intro).push(n);
+    });
+    return res;
+  }
+
+  function render(target, b) {
+    target.textContent = '';
+    if (b.intro.length) {
+      var box = el('div', '', null, 'brief brief-key');
+      b.intro.forEach(function (n) { box.appendChild(n); });
+      target.appendChild(box);
+    }
+    if (b.parts.length) {
+      var grid = el('div', '', null, 'brief-grid');
+      b.parts.forEach(function (part) {
+        var dark = /midnight/i.test(part.title);
+        var art = el('article', '', null, dark ? 'brief brief-card brief-night' : 'brief brief-card');
+        art.appendChild(el('h2', '', part.title));
+        part.nodes.forEach(function (n) { art.appendChild(n); });
+        grid.appendChild(art);
+      });
+      target.appendChild(grid);
+    }
+    if (!b.intro.length && !b.parts.length) target.appendChild(el('p', '', copy.empty));
+  }
+
+  function get(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text().then(function (t) { return { text: t, modified: r.headers.get('Last-Modified') }; });
+    });
+  }
+
+  function archive(px, base, latestText) {
+    var box = $(px + '-archive'), note = $(px + '-archive-note'), days = [];
+    for (var i = 1; i <= DAYS; i++) days.push(pragueDay(Date.now() - i * 864e5));
+    Promise.all(days.map(function (day) {
+      return get(base + day + '.html').then(function (r) { return { day: day, text: r.text }; }, function () { return null; });
+    })).then(function (items) {
+      box.textContent = '';
+      items = items.filter(function (x) { return x && x.text.trim() && x.text.trim() !== latestText; });
+      items.forEach(function (x) {
+        var det = el('details', '', null, 'arch');
+        var sum = el('summary', '', longDate(x.day));
+        var body = el('div', '', null, 'stack arch-content');
+        det.appendChild(sum);
+        det.appendChild(body);
+        det.addEventListener('toggle', function () { if (det.open && !body.childNodes.length) render(body, parse(x.text)); });
+        box.appendChild(det);
+      });
+      note.textContent = items.length ? '' : copy.noArchive;
+      if (!items.length) box.style.borderTop = 'none';
+    });
+  }
+
+  function feed(px, base, fallbackTitle) {
+    $(px + '-today-title').textContent = fallbackTitle;
+    $(px + '-brief').appendChild(el('p', '', copy.loading));
+    get(base + 'latest.html?h=' + Math.floor(Date.now() / 36e5))
+      .then(function (r) {
+        var b = parse(r.text);
+        render($(px + '-brief'), b);
+        var t = r.modified ? new Date(r.modified) : null;
+        if (b.issueDate) {
+          $(px + '-updated').textContent = copy.published + ' ' + longDate(b.issueDate);
+          $(px + '-stale').hidden = b.issueDate >= pragueDay(Date.now() - 2 * 864e5);
+        } else if (t && !isNaN(t)) {
+          $(px + '-updated').textContent = copy.updated + ' ' + t.toLocaleString(locale, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+          $(px + '-stale').hidden = Date.now() - t.getTime() < 48 * 36e5;
+        } else {
+          $(px + '-updated').textContent = '';
+        }
+        $(px + '-today-title').textContent = b.title || fallbackTitle;
+        archive(px, base, r.text.trim());
+      })
+      .catch(function () {
+        $(px + '-updated').textContent = '';
+        $(px + '-brief').textContent = '';
+        $(px + '-brief').appendChild(el('p', '', copy.unavailable));
+        if (!czech) {
+          var link = el('a', '', 'Read the Czech edition');
+          link.href = '/cs/#zpravy';
+          link.hreflang = 'cs';
+          $(px + '-brief').appendChild(link);
+        }
+        archive(px, base, '');
+      });
+  }
+
+  /* Tabs: Cardano + Midnight / Alty */
+  var tabs = [$('tab-cm'), $('tab-alt')];
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      }
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-placeholder]'), function (n) { n.remove(); });
+  feed('x', czech ? '/briefing/' : '/briefing/en/', copy.today);
+  feed('a', czech ? '/briefing/alty/' : '/briefing/en/altcoins/', copy.altcoinsToday);
+})();
