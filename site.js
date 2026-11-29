@@ -48,10 +48,12 @@ const copy = czech ? {
     canvas.height = Math.round(height * density);
     context.scale(density, density);
 
-    const spread = Math.min(width * .325, height * .46);
-    const centerX = width * (width > 420 ? .64 : .50);
-    const centerY = height * .46;
+    const spread = Math.min(width * .31, height * .45);
+    const artStyle = getComputedStyle(canvas.parentElement);
+    const centerX = width * parseFloat(artStyle.getPropertyValue('--orbit-x')) / 100;
+    const centerY = height * parseFloat(artStyle.getPropertyValue('--orbit-y')) / 100;
     const ink = '195, 175, 255';
+    const blue = '155, 185, 255';
     const bright = '237, 228, 255';
     const tilt = 1.05;
     const turn = -.49;
@@ -103,18 +105,35 @@ const copy = czech ? {
       const u = tau * index / 18;
       line([project(u, 0, 1.34, 0), project(u, 0, 1.42, 0)], ink, .32, .8);
     }
-    for (let index = 0; index < 20; index++) {
-      const v = tau * index / 20;
-      line(curve(100, u => project(u, v)), ink, .32 + .13 * Math.sin(v), index % 5 === 0 ? 1.15 : .59);
+    for (let index = 0; index < 14; index++) {
+      const v = tau * index / 14;
+      line(curve(100, u => project(u, v)), ink, .22 + .10 * Math.sin(v), .7);
     }
-    for (let index = 0; index < 44; index++) {
-      const u = tau * index / 44;
-      line(curve(26, v => project(u, v)), ink, index % 4 === 0 ? .48 : .25, .67);
+    for (let index = 0; index < 36; index++) {
+      const u = tau * index / 36;
+      line(curve(26, v => project(u, v)), ink, index % 4 === 0 ? .38 : .19, .67);
     }
-    line(curve(130, u => project(u, 2 * u)), bright, .72, 1.2);
+    line(curve(130, u => project(u, 2 * u)), bright, .58, 1.1);
 
-    for (let index = 0; index < 120; index++) {
-      const u = tau * ((index * 37) % 120) / 120;
+    // The blue orbit crosses the violet wireframe around the central emblem.
+    const orbitTilt = .51;
+    function blueOrbit(angle) {
+      const x = 1.39 * spread * Math.cos(angle);
+      const y = .62 * spread * Math.sin(angle);
+      return {
+        x: centerX + x * Math.cos(orbitTilt) - y * Math.sin(orbitTilt),
+        y: centerY + x * Math.sin(orbitTilt) + y * Math.cos(orbitTilt),
+      };
+    }
+    line(curve(120, blueOrbit), blue, .62, 1.15);
+    for (const angle of [.3, 3.08, 5.7]) {
+      const point = blueOrbit(angle);
+      dot(point, 7, blue, .19);
+      dot(point, 2.8, bright, .98);
+    }
+
+    for (let index = 0; index < 85; index++) {
+      const u = tau * ((index * 37) % 85) / 85;
       const v = tau * ((index * 19) % 49) / 49;
       const point = project(u, v);
       const strong = index % 13 === 0;
