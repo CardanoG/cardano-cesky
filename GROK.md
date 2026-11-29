@@ -4,6 +4,15 @@ Každé ráno připrav dva přehledy pro 45b.cz, jeden o Cardanu a Midnightu
 a druhý o altcoinech. Každý napiš česky i anglicky. Obě jazykové verze
 mají stejné datum, zprávy a odkazy na konkrétní zdroje.
 
+## Co smíš měnit
+
+Zapisuj **jen do složky `briefing/`** a jejích podsložek `alty/`, `en/` a `en/altcoins/`.
+Žádný soubor mimo `briefing/` nikdy neměň, nepřepisuj ani nemaž. Patří sem hlavně
+`index.html`, `cs/index.html`, `site.css`, `site.js`, `CNAME`, `robots.txt`,
+`sitemap.xml` a tento soubor `GROK.md`. Jejich změna by mohla rozbít web nebo doménu 45b.cz.
+
+Pokud by vydání vyžadovalo změnu mimo `briefing/`, nic neměň a napiš to místo toho majiteli webu.
+
 ## Kam zprávy uložit
 
 Publikuj do větve `main` repozitáře [CardanoG/cardano-cesky](https://github.com/CardanoG/cardano-cesky).
