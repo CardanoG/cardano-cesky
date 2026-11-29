@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
 <link rel="canonical" href="https://45b.cz/en/">
 <link rel="alternate" hreflang="cs" href="https://45b.cz/">
 <link rel="alternate" hreflang="en" href="https://45b.cz/en/">
@@ -31,19 +31,19 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="site-brand" href="#">
+    <a class="site-brand" href="/en/">
       <span class="site-mark" aria-hidden="true"></span>
       Cardano in Focus
     </a>
     <nav id="main-nav" class="site-nav" aria-label="Main navigation">
       <a href="#news">News</a>
-      <a href="#technology">Technology</a>
-      <a href="#economics">Economics</a>
-      <a href="#staking">Staking</a>
-      <a href="#history">History</a>
-      <a href="#governance">Governance</a>
-      <a href="#midnight">Midnight</a>
-      <a class="site-start" href="#get-started">Get started <span class="obs-arrow" aria-hidden="true"></span></a>
+      <a href="/en/technology/">Technology</a>
+      <a href="/en/economics/">Economics</a>
+      <a href="/en/staking/">Staking</a>
+      <a href="/en/history/">History</a>
+      <a href="/en/governance/">Governance</a>
+      <a href="/en/midnight/">Midnight</a>
+      <a class="site-start" href="/en/get-started/">Get started <span class="obs-arrow" aria-hidden="true"></span></a>
     </nav>
     <nav class="language-switch" aria-label="Language">
       <a href="/en/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
@@ -63,11 +63,11 @@
         <p class="obs-description">From how Cardano selects block producers to how Midnight keeps transactions private. Plus a daily roundup of what’s happening.</p>
         <div class="obs-actions">
           <a class="obs-primary" href="#news">Read daily news <span class="obs-arrow" aria-hidden="true"></span></a>
-          <a href="#technology">How Cardano works <span class="obs-arrow" aria-hidden="true"></span></a>
+          <a href="/en/technology/">How Cardano works <span class="obs-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="obs-epoch">
-        <dl aria-label="Cardano network clock based on your device time">
+        <dl id="epoch-readout" aria-label="Cardano network clock based on your device time" hidden>
           <div><dt>Epoch</dt><dd id="epoch-number">–</dd></div>
           <div><dt>Time left</dt><dd id="epoch-left">–</dd></div>
         </dl>
@@ -79,13 +79,13 @@
     <section class="obs-topics" aria-labelledby="obs-topics-title">
       <h2 id="obs-topics-title" class="h2">Explore Cardano</h2>
       <div class="obs-topic-list">
-        <a href="#technology">Technology <span class="obs-arrow" aria-hidden="true"></span><span>Ouroboros and eUTXO</span></a>
-        <a href="#staking">Staking <span class="obs-arrow" aria-hidden="true"></span><span>Delegation and rewards</span></a>
-        <a href="#economics">Economics <span class="obs-arrow" aria-hidden="true"></span><span>ADA, reserves and the treasury</span></a>
-        <a href="#midnight">Midnight <span class="obs-arrow" aria-hidden="true"></span><span>Privacy and proofs</span></a>
-        <a href="#history">History <span class="obs-arrow" aria-hidden="true"></span><span>From Byron to van Rossem</span></a>
-        <a href="#governance">Governance <span class="obs-arrow" aria-hidden="true"></span><span>Who makes network decisions</span></a>
-        <a href="#get-started">Get started <span class="obs-arrow" aria-hidden="true"></span><span>Wallets and first steps</span></a>
+        <a href="/en/technology/">Technology <span class="obs-arrow" aria-hidden="true"></span><span>Ouroboros and eUTXO</span></a>
+        <a href="/en/staking/">Staking <span class="obs-arrow" aria-hidden="true"></span><span>Delegation and rewards</span></a>
+        <a href="/en/economics/">Economics <span class="obs-arrow" aria-hidden="true"></span><span>ADA, reserves and the treasury</span></a>
+        <a href="/en/midnight/">Midnight <span class="obs-arrow" aria-hidden="true"></span><span>Privacy and proofs</span></a>
+        <a href="/en/history/">History <span class="obs-arrow" aria-hidden="true"></span><span>From Byron to van Rossem</span></a>
+        <a href="/en/governance/">Governance <span class="obs-arrow" aria-hidden="true"></span><span>Who makes network decisions</span></a>
+        <a href="/en/get-started/">Get started <span class="obs-arrow" aria-hidden="true"></span><span>Wallets and first steps</span></a>
         <a href="#news">Daily news <span class="obs-arrow" aria-hidden="true"></span><span>Roundup from X and archive</span></a>
       </div>
     </section>
@@ -263,8 +263,8 @@
 <input id="fee-size" class="range" type="range" min="200" max="16384" step="1" value="400" disabled>
 <noscript><p class="small muted">The calculator requires JavaScript. The example below uses 400 bytes.</p></noscript>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; border-top: 1px solid var(--line); padding-top: 18px">
-<span class="muted">Base fee</span>
-<span class="mono accent" style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; line-height: 1.2; white-space: nowrap"><span id="h-feeAda">0.172981</span> ADA</span>
+<span id="fee-label" class="muted">Base fee</span>
+<output for="fee-size" aria-labelledby="fee-label" class="mono accent" style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; line-height: 1.2; white-space: nowrap"><span id="h-feeAda">0.172981</span> ADA</output>
 </div>
 <p class="small muted">A typical transfer is 250 to 500 bytes, up to a maximum of 16,384. Depending on the transaction, Plutus execution and reference scripts can add to the base fee.</p>
 </div>
@@ -292,7 +292,7 @@
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
 <h3 class="subhead">Mithril</h3>
-<p class="small muted">Stake-weighted threshold signatures. A node or light wallet can download a verified blockchain snapshot in tens of minutes instead of syncing its entire history.</p>
+<p class="small muted">Stake-weighted threshold signatures. A full node can start from a verified snapshot and sync only newer blocks. A light wallet can use a cryptographic proof to verify that a particular transaction was included.</p>
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
 <h3 class="subhead">Partner Chains</h3>
@@ -300,7 +300,7 @@
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
 <h3 class="subhead">Alternative node implementations</h3>
-<p class="small muted">Independent implementations such as Amaru in Rust and Dingo in Go complement the original Haskell node. A bug in one implementation then poses less risk to the network as a whole.</p>
+<p class="small muted">Independent implementations such as Amaru in Rust and Dingo in Go have produced mainnet blocks alongside the original Haskell node. Using several implementations reduces the risk that a bug in one affects a large part of the network.</p>
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
 <h3 class="subhead">Leios and Peras</h3>
@@ -308,7 +308,7 @@
 </div>
 </div>
 </div>
-<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/" rel="noopener">Cardano documentation</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (IOG research)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Fees and parameters</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Transaction fee calculation</a> · <a href="https://cips.cardano.org/cip/CIP-0055" rel="noopener">Minimum ADA in an output</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Collateral</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stability window</a> · <a href="https://hydra.family/head-protocol/" rel="noopener">Hydra Head protocol</a> · <a href="https://testnets.cardano.org/about-cardano/evolution/upgrades/dijkstra" rel="noopener">Dijkstra upgrade phases</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/" rel="noopener">Cardano documentation</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (IOG research)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Fees and parameters</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Transaction fee calculation</a> · <a href="https://cips.cardano.org/cip/CIP-0055" rel="noopener">Minimum ADA in an output</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Collateral</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stability window</a> · <a href="https://hydra.family/head-protocol/" rel="noopener">Hydra Head protocol</a> · <a href="https://testnets.cardano.org/about-cardano/evolution/upgrades/dijkstra" rel="noopener">Dijkstra upgrade phases</a> · <a href="https://mithril.network/doc/" rel="noopener">Mithril</a> · <a href="https://intersectmbo.org/intersect-weekly-update-139-nov-28-2026/" rel="noopener">Node implementations on mainnet</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
 </div>
 </section>
 
@@ -334,17 +334,17 @@
 <table class="tbl">
 <thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead>
 <tbody>
-<tr><th>Saturation (k)</th><td class="mono">500</td><td class="muted">The network is designed for at least 500 equally sized pools. A pool stops earning more rewards once it passes saturation (roughly 70 to 80 million ADA).</td></tr>
+<tr><th>Saturation (k)</th><td class="mono">500</td><td class="muted">The target number of saturated pools. It sets the point beyond which additional delegation stops increasing a pool’s rewards.</td></tr>
 <tr><th>Pledge influence (a0)</th><td class="mono">0.3</td><td class="muted">A pool can earn slightly higher rewards when its operator pledges more of their own ADA. This makes it harder to benefit from creating multiple pools under different identities.</td></tr>
 <tr><th>Minimum fixed fee</th><td class="mono">170 ADA</td><td class="muted">The minimum fixed cost a pool can declare. It is deducted from the pool’s rewards before distribution.</td></tr>
 <tr><th>Stake key deposit</th><td class="mono">2 ADA</td><td class="muted">Paid when registering a stake key and returned when you deregister it.</td></tr>
 <tr><th>Pool deposit</th><td class="mono">500 ADA</td><td class="muted">Refundable deposit for registering a pool.</td></tr>
 <tr><th>DRep deposit</th><td class="mono">500 ADA</td><td class="muted">Refundable deposit for registering a voting representative.</td></tr>
-<tr><th>Proposal deposit</th><td class="mono">100,000 ADA</td><td class="muted">It discourages spam and is refunded to a registered reward account. See governance for the <a href="#governance">refund rules</a>.</td></tr>
+<tr><th>Proposal deposit</th><td class="mono">100,000 ADA</td><td class="muted">It discourages spam and is refunded to a registered reward account. See governance for the <a href="/en/governance/">refund rules</a>.</td></tr>
 </tbody>
 </table>
 </div>
-<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/about-cardano/explore-more/monetary-policy" rel="noopener">Monetary policy and rewards</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/parameter-guide" rel="noopener">Network parameter guide</a> · <a href="https://github.com/cardano-foundation/cardano-economic-parameter-insights/blob/main/whitepaper.md" rel="noopener">Reward calculation</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/about-cardano/explore-more/monetary-policy" rel="noopener">Monetary policy and rewards</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/parameter-guide" rel="noopener">Network parameter guide</a> · <a href="https://github.com/cardano-foundation/cardano-economic-parameter-insights/blob/main/whitepaper.md" rel="noopener">Reward calculation</a> · <a href="https://cardano.org/glossary/k-parameter/" rel="noopener">Target number of saturated pools</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
 </div>
 </section>
 
@@ -362,10 +362,11 @@
 <p id="delegation-time-help" class="small muted">Leave blank to use the current time. Epochs start at 21:44:51 UTC.</p>
 <p id="delegation-error" class="small delegation-error" role="status" hidden>Enter a valid date and time on or after 29 July 2020 at 21:44:51 UTC.</p>
 <button id="delegation-now" class="delegation-reset small" type="button" disabled>Use current time</button>
-<noscript><p class="small muted">The planner requires JavaScript. The example below shows a delegation in epoch 670.</p></noscript>
+<noscript><p class="small muted">The planner requires JavaScript. A sample timeline is shown below.</p></noscript>
 </div>
 </header>
 
+<output id="delegation-announcement" for="deleg-date" class="visually-hidden"></output>
 <div id="delegation-result" class="delegation-result">
 <div class="delegation-progress" aria-hidden="true">
 <div id="seg1"></div>
@@ -401,7 +402,7 @@
 <div class="stack" style="gap: 18px">
 <h2 class="section-title">How to choose a stake pool</h2>
 <dl class="kv" style="border-top: 1px solid var(--line)">
-<div><dt style="font-family: var(--fb); font-size: 17px">Saturation</dt><dd>Look for pools below 100%. Oversaturated pools pay less.</dd></div>
+<div><dt style="font-family: var(--fb); font-size: 17px">Saturation</dt><dd>Above 100% saturation, rewards per delegated ADA decrease.</dd></div>
 <div><dt style="font-family: var(--fb); font-size: 17px">Fees</dt><dd>Pools charge a fixed fee (at least 170 ADA per epoch) and a percentage margin. Consider both when comparing pools.</dd></div>
 <div><dt style="font-family: var(--fb); font-size: 17px">Pledge</dt><dd>The amount of the operator’s own ADA committed to the pool. It signals their stake in its success.</dd></div>
 <div><dt style="font-family: var(--fb); font-size: 17px">Reliability</dt><dd>Use a network explorer to compare the number of blocks a pool produced with the number it was expected to produce.</dd></div>
@@ -593,7 +594,7 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <h2 class="section-title">Technology behind the network</h2>
 <div class="g4">
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">Kachina</h3><p class="small muted">A private smart contract model from IOG research. It separates the blockchain’s public state from the private state stored by the user.</p></div>
-<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">Zswap</h3><p class="small muted">Shielded transfers and token swaps. The blockchain does not reveal the sender, recipient or amount.</p></div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">Zswap</h3><p class="small muted">Shielded transfers and token swaps protect individual transfer details. The blockchain may reveal limited information about the net imbalance for each asset type.</p></div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">zk‑SNARK</h3><p class="small muted">Short proofs that can be verified in milliseconds. Midnight uses proof systems in the Halo2 and PLONK families.</p></div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">Compact</h3><p class="small muted">A smart contract language with TypeScript-like syntax. It compiles into proof circuits and JavaScript for applications.</p></div>
 </div>
@@ -628,7 +629,7 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <h2 class="section-title">Eligible for NIGHT from the Glacier Drop?</h2>
 <p class="muted">Glacier Drop NIGHT unlocks in four installments, with the last due by 4 December 2026. A 90-day grace period follows. You can redeem all unlocked installments together at any time through the end of that period. Type midnight.gd into your browser yourself and never enter your recovery phrase on the site.</p>
 </div>
-<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.midnight.network/" rel="noopener">Midnight documentation</a> · <a href="https://midnight.network/" rel="noopener">Midnight Network</a> · <a href="https://docs.midnight.network/concepts/keys-and-addresses" rel="noopener">Public and private addresses</a> · <a href="https://midnight.network/blog/state-of-the-network-november-2026" rel="noopener">Remote proving service</a> · <a href="https://docs.midnight.network/nodes" rel="noopener">Node operation</a> · <a href="https://midnight.network/faq" rel="noopener">NIGHT and DUST FAQ</a> · <a href="https://midnight.network/blog/guide-to-the-night-token-launch-and-redemption" rel="noopener">NIGHT redemption guide</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.midnight.network/" rel="noopener">Midnight documentation</a> · <a href="https://midnight.network/" rel="noopener">Midnight Network</a> · <a href="https://docs.midnight.network/concepts/keys-and-addresses" rel="noopener">Public and private addresses</a> · <a href="https://docs.midnight.network/concepts/zswap" rel="noopener">Zswap privacy</a> · <a href="https://midnight.network/blog/state-of-the-network-november-2026" rel="noopener">Remote proving service</a> · <a href="https://docs.midnight.network/nodes" rel="noopener">Node operation</a> · <a href="https://midnight.network/faq" rel="noopener">NIGHT and DUST FAQ</a> · <a href="https://midnight.network/blog/guide-to-the-night-token-launch-and-redemption" rel="noopener">NIGHT redemption guide</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
 </div>
 </section>
 
@@ -646,7 +647,7 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <li><strong>Write down your recovery phrase</strong><span class="small muted">The number of words depends on the wallet. Write down every word in order on paper or metal and keep the backup offline.</span></li>
 <li><strong>Consider a hardware wallet</strong><span class="small muted">For larger amounts, use a hardware wallet such as Ledger, Trezor or Keystone. It keeps your private key on the device.</span></li>
 <li><strong>Test with a small amount</strong><span class="small muted">Send a few ADA first and confirm they arrived before transferring the rest.</span></li>
-<li><strong>Delegate</strong><span class="small muted">Use the staking guide to choose a pool, then select a DRep or an automatic voting option.</span></li>
+<li><strong>Delegate</strong><span class="small muted">Choose a pool using the <a href="/en/staking/">staking guide</a>. Then select a DRep or a predefined voting option.</span></li>
 </ol>
 <div class="g2" style="gap: 20px">
 <div class="panel s stack" style="gap: 10px">
@@ -689,7 +690,7 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <details class="qa"><summary>Does Cardano use a lot of energy?</summary><p>No. The protocol selects block producers based on stake without a race for computing power, so the network can run on ordinary servers. It uses a fraction of the energy of mining-based networks.</p></details>
 <details class="qa"><summary>Is Midnight an anonymous currency like Monero?</summary><p>No. The NIGHT token is public, and application data can remain private. Developers choose what to disclose so their apps can meet regulatory requirements.</p></details>
 <details class="qa"><summary>Do I need ADA to use Midnight?</summary><p>Midnight fees are paid in DUST. To generate it, register your NIGHT and designate a DUST address. If you hold NIGHT on Cardano, you need ADA to pay for the registration transaction. Some apps pay Midnight fees for their users.</p></details>
-<details class="qa"><summary>What is a DRep, and do I need one?</summary><p>A DRep is a representative you can delegate your ADA voting power to. To withdraw staking rewards, choose a DRep or one of the <a href="#governance">predefined voting options</a>.</p></details>
+<details class="qa"><summary>What is a DRep, and do I need one?</summary><p>A DRep is a representative you can delegate your ADA voting power to. To withdraw staking rewards, choose a DRep or one of the <a href="/en/governance/">predefined voting options</a>.</p></details>
 </div>
 </div>
 </section>
@@ -731,16 +732,16 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <div class="stack" style="gap: 16px">
 <div class="footer-brand">Cardano in Focus</div>
 <nav class="footer-links" aria-label="Site pages">
-<a href="#">Home</a>
+<a href="/en/">Home</a>
 <a href="#news">News</a>
-<a href="#technology">Technology</a>
-<a href="#economics">Economics</a>
-<a href="#staking">Staking</a>
-<a href="#history">History</a>
-<a href="#governance">Governance</a>
-<a href="#midnight">Midnight</a>
-<a href="#get-started">Get started</a>
-<a href="#about">About</a>
+<a href="/en/technology/">Technology</a>
+<a href="/en/economics/">Economics</a>
+<a href="/en/staking/">Staking</a>
+<a href="/en/history/">History</a>
+<a href="/en/governance/">Governance</a>
+<a href="/en/midnight/">Midnight</a>
+<a href="/en/get-started/">Get started</a>
+<a href="/en/about/">About</a>
 </nav>
 </div>
 <div class="stack footer-info">
@@ -753,6 +754,6 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 </footer>
 
 </div>
-<script src="/site.js?v=7" defer></script>
+<script src="/site.js?v=8" defer></script>
 </body>
 </html>

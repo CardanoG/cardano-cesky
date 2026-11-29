@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://45b.cz/sitemap.xml
+
+Sitemap: https://45b.cz/guide-sitemap.xml
