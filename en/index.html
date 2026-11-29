@@ -191,9 +191,9 @@
 <p class="muted">The first programmer of Babbage’s Analytical Engine lends her name to ADA. One ADA is divided into a million lovelace, the network’s smallest unit.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
-<span class="chip" style="align-self: flex-start">development eras</span>
+<span class="chip" style="align-self: flex-start">development phases</span>
 <h3 class="h3">Byron, Shelley and others</h3>
-<p class="muted">The eras take their names from Byron (Ada Lovelace’s father), Shelley, computer scientist Joseph Goguen, poet Bashō and Voltaire. Individual hard forks are named after other figures, including Alonzo Church and Vasil Dabov.</p>
+<p class="muted">The development phases take their names from Byron (Ada Lovelace’s father), Shelley, computer scientist Joseph Goguen, poet Bashō and Voltaire. Individual hard forks are named after other figures, including Alonzo Church and Vasil Dabov.</p>
 </div>
 </div>
 </div>
@@ -214,13 +214,13 @@
 <span class="chip" style="align-self: flex-start">consensus</span>
 <h2 class="section-title">Ouroboros Praos: the block lottery</h2>
 <p class="muted">Every second is a slot. Each pool privately draws a number using a verifiable random function (VRF), with odds proportional to the ADA it manages. About 5% of slots produce a block (the active slot coefficient is 0.05), so blocks arrive roughly every 20 seconds. A pool proves it won by publishing the block, which keeps its identity hidden from attackers in advance.</p>
-<p class="small muted">After 2,160 blocks (the security parameter k, roughly 12 hours), a block is effectively irreversible. Peer-reviewed research describes the protocol’s security.</p>
+<p class="small muted">The security parameter k is 2,160 blocks, roughly 12 hours at the average block rate. The stability window for producing those 2,160 blocks can take up to 129,600 slots (36 hours) with the current settings.</p>
 </article>
 <article class="panel stack" style="gap: 14px">
 <span class="chip" style="align-self: flex-start">ledger model</span>
 <h2 class="section-title">eUTXO: coins work like banknotes</h2>
 <p class="muted">A wallet holds a collection of unspent transaction outputs (UTxOs). A transaction consumes some outputs and creates new ones. An output at a script address carries a datum representing its state, and the transaction supplies an argument called a redeemer. The script sees the whole transaction and returns yes or no.</p>
-<p class="small muted">The inputs are specified in advance, so you can know the outcome and fee before submitting. A failed transaction costs nothing, and independent transactions can be processed in parallel.</p>
+<p class="small muted">A script produces the same result for the same inputs. Your wallet can check the result and fee before submission. A transaction rejected in phase one stays off-chain and incurs no on-chain fee. If a transaction included in a block fails Plutus script validation in phase two, the network can collect its ADA collateral. Independent transactions can be processed in parallel.</p>
 </article>
 <article class="panel stack" style="gap: 14px">
 <span class="chip" style="align-self: flex-start">tokens</span>
@@ -256,22 +256,22 @@
 <div class="stack" style="gap: 8px">
 <div class="eyebrow s">Calculator</div>
 <h2 class="section-title">How much will your transaction cost?</h2>
-<p class="small muted">Fee = 0.155381 ADA + 44 lovelace per transaction byte.</p>
+<p class="small muted">The base fee is 0.155381 ADA plus 44 lovelace per transaction byte.</p>
 </div>
 <label for="fee-size" style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700"><span>Transaction size</span><span class="mono"><span id="h-feeBytes">400</span> B</span></label>
-<input id="fee-size" class="range" type="range" min="200" max="16384" step="50" value="400">
+<input id="fee-size" class="range" type="range" min="200" max="16384" step="1" value="400">
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px">
-<span class="muted">Fee</span>
+<span class="muted">Base fee</span>
 <span class="mono accent" style="font-size: clamp(30px, 3.4vw, 42px); font-weight: 600"><span id="h-feeAda">0.1730</span> ADA</span>
 </div>
-<p class="small muted">A typical transfer is 250 to 500 bytes, up to a maximum of 16,384. Smart contract fees also include the cost of the memory and processing steps used.</p>
+<p class="small muted">A typical transfer is 250 to 500 bytes, up to a maximum of 16,384. Depending on the transaction, Plutus execution and reference scripts can add to the base fee.</p>
 </div>
 <dl class="kv" style="border-top: 1px solid var(--line)">
 <div><dt>1 s</dt><dd>one slot, a window in which a block can be produced</dd></div>
 <div><dt>≈ 20 s</dt><dd>average time between blocks</dd></div>
 <div><dt>432,000</dt><dd>slots per five-day epoch. Rewards are distributed after each epoch</dd></div>
-<div><dt>k = 2,160</dt><dd>blocks after which a block is effectively irreversible</dd></div>
-<div><dt>88 kB</dt><dd>maximum block body size (90,112 bytes)</dd></div>
+<div><dt>k = 2,160</dt><dd>blocks (security parameter)</dd></div>
+<div><dt>88 KiB</dt><dd>maximum block body size (90,112 bytes)</dd></div>
 <div><dt>45 billion</dt><dd>maximum supply of ADA</dd></div>
 <div><dt>1,000,000</dt><dd>lovelace in one ADA</dd></div>
 </dl>
@@ -306,7 +306,7 @@
 </div>
 </div>
 </div>
-<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/" rel="noopener">Cardano documentation</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (IOG research)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Fees and parameters</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/" rel="noopener">Cardano documentation</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (IOG research)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Fees and parameters</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Transaction fee calculation</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Collateral</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stability window</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
 </div>
 </section>
 
@@ -317,15 +317,15 @@
 <div class="eyebrow">Cardano · economics</div>
 <h1 class="page-title">Where rewards come from</h1>
 </div>
-<p class="lead">Cardano caps the supply of ADA at 45 billion. The unissued ADA sits in a reserve, which releases 0.3% of its remaining balance each epoch. As the reserve shrinks, rewards gradually fall. Annual staking yields are currently around 2% to 3%.</p>
+<p class="lead">Cardano caps the supply of ADA at 45 billion. Unissued ADA sits in a reserve. The protocol uses 0.3% of the remaining reserve per epoch as the starting point for calculating rewards. The actual reduction also depends on block production and how much of the reward pot is paid out.</p>
 </header>
 
 <ol class="flow a" aria-label="Flow of rewards in one epoch">
-<li><strong>Reserve</strong><span class="small muted">Unissued ADA. Each epoch releases 0.3% of what remains.</span></li>
+<li><strong>Reserve</strong><span class="small muted">The release calculation uses 0.3% of the reserve and the number of blocks produced.</span></li>
 <li><strong>+ fees</strong><span class="small muted">All transaction fees for the epoch are added.</span></li>
 <li><strong>Rewards pot</strong><span class="small muted">The total available to distribute for the epoch.</span></li>
 <li><strong>20% to the treasury</strong><span class="small muted">The community votes on treasury spending (see Governance).</span></li>
-<li><strong>80% to stake pools</strong><span class="small muted">Distributed according to the blocks produced. Each pool takes a fixed fee and margin, and delegators receive the remainder.</span></li>
+<li><strong>80% for rewards</strong><span class="small muted">This portion funds pool and delegator rewards. Any undistributed rewards return to the reserve.</span></li>
 </ol>
 
 <div class="tblwrap">
@@ -342,7 +342,7 @@
 </tbody>
 </table>
 </div>
-<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/about-cardano/explore-more/monetary-policy" rel="noopener">Monetary policy and rewards</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/parameter-guide" rel="noopener">Network parameter guide</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/about-cardano/explore-more/monetary-policy" rel="noopener">Monetary policy and rewards</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/parameter-guide" rel="noopener">Network parameter guide</a> · <a href="https://github.com/cardano-foundation/cardano-economic-parameter-insights/blob/main/whitepaper.md" rel="noopener">Reward calculation</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
 </div>
 </section>
 
@@ -426,18 +426,20 @@
 <div class="eyebrow">Cardano · history</div>
 <h1 class="page-title">Cardano eras and hard forks</h1>
 </div>
-<p class="lead">Eras describe what each stage of development aims to achieve. Hard forks are upgrades to the rules. Cardano continued running through them and retained its existing transaction history.</p>
+<p class="lead">Development phases set goals, such as staking in Shelley or governance in Voltaire. Ledger eras define the rules in use on-chain. A hard fork can start a new era or change the rules within an existing one.</p>
 </header>
 <ol class="tl">
 <li class="era"><div class="when">29 Sep 2017</div><div class="stack" style="gap: 4px"><h2 class="section-title">Byron <span class="chip">era</span></h2><p class="muted">Cardano launches with ADA transfers. Nodes run by the founders produce blocks, and slots last 20 seconds.</p></div></li>
+<li><time class="when" datetime="2020-02-20">20 Feb 2020</time><div class="stack" style="gap: 4px"><h2 class="section-title">OBFT</h2><p class="muted">At epoch 176, consensus switched from Ouroboros Classic to Ouroboros BFT. This was protocol version 1 within the Byron era.</p></div></li>
 <li class="era"><div class="when">29 Jul 2020</div><div class="stack" style="gap: 4px"><h2 class="section-title">Shelley <span class="chip">era</span></h2><p class="muted">Staking begins and independent pools take over block production. Slots shorten to one second starting in epoch 208.</p></div></li>
-<li class="era"><div class="when">16 Dec 2020</div><div class="stack" style="gap: 4px"><h2 class="section-title">Allegra <span class="chip">Goguen</span></h2><p class="muted">Time locks in scripts lay the groundwork for tokens.</p></div></li>
-<li><div class="when">1 Mar 2021</div><div class="stack" style="gap: 4px"><h2 class="section-title">Mary</h2><p class="muted">Native tokens and NFTs are recorded directly in the ledger.</p></div></li>
-<li><div class="when">12 Sep 2021</div><div class="stack" style="gap: 4px"><h2 class="section-title">Alonzo</h2><p class="muted">Plutus smart contracts enable the first decentralized exchanges and lending protocols.</p></div></li>
-<li class="era"><div class="when">22 Sep 2022</div><div class="stack" style="gap: 4px"><h2 class="section-title">Vasil <span class="chip">Bashō</span></h2><p class="muted">Reference inputs, inline datums and reference scripts make contracts cheaper and faster.</p></div></li>
+<li class="era"><div class="when">16 Dec 2020</div><div class="stack" style="gap: 4px"><h2 class="section-title">Allegra <span class="chip">era</span></h2><p class="muted">Time locks in scripts lay the groundwork for tokens.</p></div></li>
+<li class="era"><div class="when">1 Mar 2021</div><div class="stack" style="gap: 4px"><h2 class="section-title">Mary <span class="chip">era</span></h2><p class="muted">Native tokens and NFTs are recorded directly in the ledger.</p></div></li>
+<li class="era"><div class="when">12 Sep 2021</div><div class="stack" style="gap: 4px"><h2 class="section-title">Alonzo <span class="chip">era</span></h2><p class="muted">Plutus smart contracts enable the first decentralized exchanges and lending protocols.</p></div></li>
+<li><time class="when" datetime="2021-10-22">22 Oct 2021</time><div class="stack" style="gap: 4px"><h2 class="section-title">Lobster</h2><p class="muted">Protocol version 6 within the Alonzo era fixed how time is converted for Plutus scripts starting in epoch 298.</p></div></li>
+<li class="era"><div class="when">22 Sep 2022</div><div class="stack" style="gap: 4px"><h2 class="section-title">Vasil <span class="chip">Babbage era</span></h2><p class="muted">Reference inputs, inline datums and reference scripts make contracts cheaper and faster.</p></div></li>
 <li><div class="when">14 Feb 2023</div><div class="stack" style="gap: 4px"><h2 class="section-title">Valentine</h2><p class="muted">Support for SECP256k1 cryptography, used by Bitcoin and Ethereum, makes cross-chain bridges easier to build.</p></div></li>
-<li class="era"><div class="when">1 Sep 2024</div><div class="stack" style="gap: 4px"><h2 class="section-title">Chang <span class="chip">Voltaire</span></h2><p class="muted">On-chain governance begins under CIP-1694.</p></div></li>
-<li><div class="when">29 Jan 2025</div><div class="stack" style="gap: 4px"><h2 class="section-title">Plomin</h2><p class="muted">Full governance launches with voting by DReps. The network’s constitution is approved shortly after.</p></div></li>
+<li class="era"><div class="when">1 Sep 2024</div><div class="stack" style="gap: 4px"><h2 class="section-title">Chang <span class="chip">Conway era</span></h2><p class="muted">On-chain governance begins under CIP-1694.</p></div></li>
+<li><div class="when">29 Jan 2025</div><div class="stack" style="gap: 4px"><h2 class="section-title">Plomin</h2><p class="muted">Full governance launches with voting by DReps. The network’s first constitution is approved shortly after.</p></div></li>
 <li>
   <time class="when" datetime="2026-07-18">18 Jul 2026</time>
   <div class="stack" style="gap: 4px">
@@ -447,7 +449,7 @@
 </li>
 </ol>
 <p class="small muted">As of 28 November 2026, the Dijkstra upgrade (protocol version 12) was being tested on the DijkstraNet and Musashi testnets.</p>
-<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/about-cardano/evolution/eras-and-phases" rel="noopener">Eras and phases</a> · <a href="https://docs.cardano.org/about-cardano/evolution/about-hard-forks" rel="noopener">Hard forks</a> · <a href="https://docs.cardano.org/about-cardano/evolution/upgrades/van-rossem" rel="noopener">van Rossem</a> · <a href="https://intersectmbo.org/intersect-weekly-update-139-nov-28-2026/" rel="noopener">Dijkstra testing update</a></p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/about-cardano/evolution/eras-and-phases" rel="noopener">Eras and phases</a> · <a href="https://cardano.org/roadmap/" rel="noopener">Protocol version history</a> · <a href="https://docs.cardano.org/about-cardano/evolution/about-hard-forks" rel="noopener">Hard forks</a> · <a href="https://docs.cardano.org/about-cardano/evolution/upgrades/van-rossem" rel="noopener">van Rossem</a> · <a href="https://intersectmbo.org/intersect-weekly-update-139-nov-28-2026/" rel="noopener">Dijkstra testing update</a></p>
 </div>
 </section>
 
@@ -458,7 +460,7 @@
 <div class="eyebrow">Cardano · governance</div>
 <h1 class="page-title">Who decides the rules?</h1>
 </div>
-<p class="lead">Anyone who pays a refundable deposit can submit a proposal. Three groups vote on different types of proposals. They operate under the constitution approved by ADA holders in 2025.</p>
+<p class="lead">Anyone who pays a refundable deposit can submit a proposal. The type of proposal determines who can vote. The updated constitution governing this process took effect on 24 January 2026.</p>
 </header>
 
 <div class="g3">
@@ -490,11 +492,12 @@
 <tr><th>Hard fork</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
 <tr><th>New constitution</th><td class="y">Yes</td><td class="x">No</td><td class="y">Yes</td></tr>
 <tr><th>No confidence in the committee</th><td class="y">Yes</td><td class="y">Yes</td><td class="x">No</td></tr>
-<tr><th>Committee change</th><td class="y">Yes</td><td class="y">Yes</td><td class="x">No</td></tr>
-<tr><th>Informational</th><td class="muted">No effect</td><td class="muted">No effect</td><td class="muted">No effect</td></tr>
+<tr><th>Committee membership or threshold change</th><td class="y">Yes</td><td class="y">Yes</td><td class="x">No</td></tr>
+<tr><th>Informational</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
 </tbody>
 </table>
 </div>
+<p class="small muted">Votes on an informational action record positions only.</p>
 </div>
 
 <div class="stack" style="gap: 16px">
@@ -506,7 +509,7 @@
 <li><strong>Enactment</strong><span class="small muted">The change takes effect one epoch later, and the deposit is returned.</span></li>
 </ol>
 </div>
-<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://cips.cardano.org/cip/CIP-1694" rel="noopener">CIP-1694: on-chain governance</a> · <a href="https://gov.tools/" rel="noopener">GovTool voting app</a> · <a href="https://www.intersectmbo.org/" rel="noopener">Intersect</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://cips.cardano.org/cip/CIP-1694" rel="noopener">CIP-1694: on-chain governance</a> · <a href="https://docs.cardano.org/about-cardano/governance-overview" rel="noopener">Voting eligibility</a> · <a href="https://cardano.org/news/2026-01-22-update-cardano-constitution/" rel="noopener">Updated constitution</a> · <a href="https://gov.tools/" rel="noopener">GovTool voting app</a> · <a href="https://www.intersectmbo.org/" rel="noopener">Intersect</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
 </div>
 </section>
 
@@ -536,7 +539,7 @@
 
 <div class="g2" style="align-items: start">
 <div class="stack" style="gap: 14px">
-<h2 class="section-title">Example: proving you’re old enough</h2>
+<h2 class="section-title">How to prove you’re at least 18</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
 <div class="panel stack" style="gap: 10px">
 <div class="eyebrow n" style="font-size: 11px">Stays with you</div>
@@ -546,23 +549,20 @@
 </div>
 <div class="panel featured stack" style="gap: 10px">
 <div class="eyebrow n" style="font-size: 11px; color: var(--fg)">What the network sees</div>
-<div class="proof-result">Over 18: yes</div>
+<div class="proof-result">Age 18 or older confirmed</div>
 <div class="muted">and a proof that it’s true</div>
 </div>
 </div>
 <p class="small muted">The same principle can verify citizenship, KYC status, membership or income above a threshold.</p>
 </div>
 <div class="stack" style="gap: 14px">
-<h2 class="section-title">What it looks like in code</h2>
-<pre class="code"><span class="c">// Compact, simplified example</span>
-<span class="k">export ledger</span> verified: Boolean;      <span class="c">// public state</span>
-<span class="k">witness</span> <span class="f">birthYear</span>(): Uint&lt;16&gt;;       <span class="c">// private input</span>
-
-<span class="k">export circuit</span> <span class="f">proveAdult</span>(year: Uint&lt;16&gt;): [] {
-  <span class="k">assert</span>(year - <span class="f">birthYear</span>() &gt;= 18, <span class="c">"Under 18"</span>);
-  verified = <span class="f">disclose</span>(true);          <span class="c">// reveal only the result</span>
-}</pre>
-<p class="small muted">Only values explicitly marked with disclose() become public. The compiler helps prevent accidental disclosure of private data.</p>
+<h2 class="section-title">Age verification pseudocode</h2>
+<pre class="code"><span class="k">assert</span> <span class="f">validIssuerSignature</span>(credential)
+<span class="k">assert</span> <span class="f">validHolderProof</span>(credential, holderProof)
+birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
+<span class="k">assert</span> verifierDate &gt;= birthday
+<span class="f">disclose</span>(true)</pre>
+<p class="small muted">The proof checks a trusted issuer’s signature and that the credential belongs to the person proving their age. It uses the full date of birth and a reference date set by the verifier. The proof succeeds from the 18th birthday onward. Only the result and proof are public.</p>
 </div>
 </div>
 
@@ -571,7 +571,7 @@
 <div class="g2" style="gap: 20px">
 <div class="panel n stack" style="gap: 12px; padding: 32px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h3 class="subhead" style="font-family: var(--fd); font-size: 30px; font-weight: 600">NIGHT</h3><span class="chip">public · 24 billion</span></div>
-<p class="muted">Midnight’s main token exists natively on both Cardano and Midnight. Its transfers are public. It supports governance, rewards block producers and generates DUST.</p>
+<p class="muted">Midnight’s main token exists natively on both Cardano and Midnight. Its transfers are public, and NIGHT held at a registered address generates DUST. Governance and block rewards are planned for the permissionless network. As of November 2026, selected operators produce blocks without rewards.</p>
 </div>
 <div class="panel n stack" style="gap: 12px; padding: 32px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h3 class="subhead" style="font-family: var(--fd); font-size: 30px; font-weight: 600">DUST</h3><span class="chip">shielded · non-transferable</span></div>
@@ -598,7 +598,7 @@
 <tbody>
 <tr><th>Purpose</th><td>Public transfers, tokens, DeFi, governance</td><td>Applications that handle sensitive data</td></tr>
 <tr><th>Visibility</th><td>Everything is public</td><td>The contract specifies what becomes public</td></tr>
-<tr><th>Consensus</th><td>Ouroboros Praos, more than a thousand active pools</td><td>Partner chain. Selected operators currently produce blocks, with Cardano pools expected to join.</td></tr>
+<tr><th>Consensus</th><td>Ouroboros Praos, more than a thousand active pools</td><td>Partner chain. Selected operators produce blocks. Registration for Cardano pools is planned for a later phase.</td></tr>
 <tr><th>Contracts</th><td>Plutus Core (Aiken, Plutus …)</td><td>Compact and zk-SNARK proofs</td></tr>
 <tr><th>Token</th><td>ADA</td><td>NIGHT (public) + DUST (fees)</td></tr>
 <tr><th>Mainnet</th><td>Since 2017</td><td>Since 2026</td></tr>
@@ -617,9 +617,9 @@
 <div class="panel s stack" style="gap: 10px; max-width: 54em; padding: 28px 32px">
 <div class="eyebrow s">Glacier Drop</div>
 <h2 class="section-title">Eligible for NIGHT from the Glacier Drop?</h2>
-<p class="muted">Glacier Drop NIGHT unlocks in four installments, with the last due by December 4, 2026. The portal closes after a 90-day grace period. Claim each installment manually. Type midnight.gd into your browser yourself and never enter your recovery phrase on the site.</p>
+<p class="muted">Glacier Drop NIGHT unlocks in four installments, with the last due by 4 December 2026. A 90-day grace period follows. You can redeem all unlocked installments together at any time through the end of that period. Type midnight.gd into your browser yourself and never enter your recovery phrase on the site.</p>
 </div>
-<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.midnight.network/" rel="noopener">Midnight documentation</a> · <a href="https://midnight.network/" rel="noopener">Midnight Network</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.midnight.network/" rel="noopener">Midnight documentation</a> · <a href="https://midnight.network/" rel="noopener">Midnight Network</a> · <a href="https://docs.midnight.network/nodes" rel="noopener">Node operation</a> · <a href="https://midnight.network/faq" rel="noopener">NIGHT and DUST FAQ</a> · <a href="https://midnight.network/blog/guide-to-the-night-token-launch-and-redemption" rel="noopener">NIGHT redemption guide</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
 </div>
 </section>
 
