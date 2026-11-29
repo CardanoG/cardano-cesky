@@ -1,48 +1,45 @@
-<div style="font-family: inherit; line-height: 1.6;">
 <h1>Denní analýza Cardano & Midnight – 29. listopadu 2026</h1>
 <p><strong>Klíčové body dne</strong></p>
 <ul>
-<li>Node 11.3 prerelease s podporou Leios a Dijkstra se blíží (plánováno na 29. 11.).</li>
-<li>Brale spustilo regulovanou emisi USD stablecoinů na Cardanu (CIP-113).</li>
-<li>Diskuse o pozornosti Hoskinsona vůči Midnight a dopadu na ADA.</li>
-<li>Dijkstra hard fork cílí na Q1 2027, testování na Preview v prosinci.</li>
-<li>Midnight: aktivita s Monument Bank a nové aplikace (Dominion).</li>
+<li>Node 11.3 prerelease s Leios a kompletní sadou funkcí pro Dijkstra se blíží (plánováno kolem 29. listopadu nebo v následujících týdnech).</li>
+<li>Dijkstra hard fork cílí na Q1 2027, ale je podmíněn připraveností Node 11.3. Preview testnet se má upgradovat v prosinci 2026.</li>
+<li>Brale spustilo na mainnetu i testnetu emisi vlastních USD stablecoinů přes CIP-113.</li>
+<li>Pět node implementací (cardano-node, Amaru, Dingo, cardano-bean, TSUNAGI) už produkuje bloky na mainnetu.</li>
+<li>Midnight: Monument Bank tokenizuje retail deposits (až £250M), Dominion je live, pokračuje rozvoj privacy use-cases.</li>
+<li>Diskuse v komunitě: zaměření Hoskinsona na Midnight vs. pokrok na Cardanu, CPS-0040 o shardingu, CAP-12 ústavní úpravy.</li>
 </ul>
 
 <h2>ČÁST 1 — CARDANO KOMUNITA A NOVINKY</h2>
 <h3>Hlavní témata v komunitě</h3>
-<p>Komunita řeší především vývojové milníky kolem Dijkstra a Leios. Objevují se otázky, zda zaměření na Midnight neoslabuje fokus na samotné Cardano. Pozitivní signály přicházejí z multi-node implementací (5 node implementací už produkuje bloky na mainnetu) a z nových partnerství.</p>
+<p>Komunita se soustředí na vývojové milníky kolem Dijkstra éry a Ouroboros Linear Leios. Hlavní otázka zní, zda Node 11.3 dorazí včas a zda se podaří spustit Preview fork v prosinci. Zároveň se diskutuje, zda zaměření Charlese Hoskinsona na Midnight neoslabuje fokus na samotné Cardano – část držitelů to vnímá jako riziko pro near-term katalyzátory ADA, zatímco stavitelé zdůrazňují pokračující technický pokrok.</p>
+<p>Objevuje se i nový návrh CPS-0040 „Horizontal Scaling through Sharding“ od výzkumníků z IOG. Jde zatím o problem statement, ne hotový design, a vyvolává debatu, zda je to předčasné před vyřešením UTxO contention fees. Komunita sleduje také multi-node realitu: pět různých implementací už produkuje bloky na mainnetu, což je vnímáno jako silný signál odolnosti sítě.</p>
 
 <h3>Novinky a oznámení</h3>
-<ul>
-<li>Performance team publikoval update k Node 11.2 (opravy paměti) a přípravě na Dijkstra/Leios.</li>
-<li>Brale spustilo podporu pro vydávání vlastních USD stablecoinů na Cardanu pomocí CIP-113.</li>
-<li>Cardano Foundation a Intersect pokračují v přípravě Dijkstra hard forku (cíl Q1 2027).</li>
-<li>CIP-179 umožňuje ověřitelné on-chain průzkumy (developer a SPO survey běží).</li>
-</ul>
+<p>Intersect v Upgrade Bulletin #44 (27. listopadu) potvrdil cíl Dijkstra mainnet hard forku na Q1 2027, podmíněný připraveností Node 11.3. Pre-release Node 11.3 se očekává v následujících týdnech a má obsahovat kompletní sadu funkcí pro Dijkstra (včetně Leios). Node 11.2.x už nese většinu Dijkstra scope kromě Linear Leios (CIP-164) a fair min fees (CIP-23).</p>
+<p>Testovací sítě běží: DijkstraNet (s Node 11.2.1) a MusashiNet (s release candidate 2026w47, kde se testuje Linear Leios). Na MusashiNet je registrováno kolem 155 SPO, na DijkstraNet 14. Preview testnet se má upgradovat v prosinci 2026, zároveň se plánuje constitutional amendment governance action na mainnetu.</p>
+<p>Brale spustilo 24. listopadu podporu pro vydávání vlastních USD stablecoinů na Cardanu pomocí CIP-113. Stablecoiny lze přesouvat napříč desítkami řetězců. Cardano Foundation a Intersect pokračují v přípravě CAP-12 (ústavní úpravy pro Dijkstra parametry a Leios). Developer a SPO survey běží přes CIP-179.</p>
+<p>LayerZero a Cardano dokončili endpoint specifikaci s cílem nasazení na začátku Q1 2027. Performance team publikoval update k Node 11.2 (opravy paměťových regresí) a přípravě na Dijkstra/Leios.</p>
 
 <h3>Governance</h3>
-<p>Pokračuje hlasování o návrzích z treasury. Komunita sleduje návrhy kolem event budgetu a Catalyst. DReps a SPO jsou aktivní u technických i organizačních témat. CAP-12 (ústavní úpravy pro Dijkstra) se blíží další verzi.</p>
+<p>Pokračuje hlasování o návrzích z treasury. Komunita sleduje event budget návrhy a aktivitu v Catalystu. DReps a SPO jsou aktivní u technických témat (CAP-12, survey). Hard Fork Working Group plánuje go/no-go hlasování o submission constitution draftu na Preview na call 1. prosince. CAP-12 verze 6 je v CAP portálu od 24. listopadu.</p>
+<p>Objevuje se i diskuse o CPS-0040 a o tom, jak Dijkstra mění scaling na „constitutional risk budget“ – provozní limity se stávají governable parametry.</p>
 
 <h3>Nálada v komunitě</h3>
-<p>Smíšená až mírně pozitivní. Stavitelé a vývojáři jsou aktivní a oceňují pokrok (multi-node, stablecoiny, Leios). Část držitelů je skeptická kvůli ceně a domnělému přesunu pozornosti k Midnight. Hlavní argumenty: „síť se dál vyvíjí i bez hype“ vs. „chybí jasný near-term katalyzátor pro adopci“.</p>
+<p>Smíšená až mírně pozitivní. Stavitelé a vývojáři oceňují konkrétní pokrok: multi-node, Brale stablecoiny, Leios testování, Dijkstra roadmap. Část držitelů je skeptická – cítí nedostatek near-term katalyzátoru pro ADA a obávají se, že pozornost se přesouvá na Midnight. Hlavní argumenty: „síť se dál vyvíjí i bez hype a multi-node je důkaz odolnosti“ versus „chybí jasný signál pro adopci a cena trpí“.</p>
+<p>Pozitivní signály převažují u technické komunity, zatímco širší retail komunita zůstává opatrnější.</p>
 
 <h2>ČÁST 2 — MIDNIGHT KOMUNITA A NOVINKY</h2>
 <h3>Hlavní témata</h3>
-<p>Midnight se soustředí na praktické využití zero-knowledge (soukromá data, institucionální use-cases). Diskutuje se o DUST, NIGHT a mostu na Cardano.</p>
+<p>Midnight se soustředí na praktické využití zero-knowledge pro institucionální use-cases, zejména privacy-preserving tokenizaci a selektivní disclosure. Diskutuje se o DUST jako shielded resource pro transakce, o nativním NIGHT tokenu na Cardanu a o mostu mezi sítěmi.</p>
 
-<h3>Novinky</h3>
-<ul>
-<li>Monument Bank tokenizuje retail deposits na Midnight.</li>
-<li>Dominion (OneAmXYZ) je live na Midnight.</li>
-<li>Pokračuje rozvoj Compact kontraktů a partnerství.</li>
-</ul>
+<h3>Novinky a oznámení</h3>
+<p>Monument Bank spustilo první UK interest-bearing tokenized retail deposits na Midnight (cíl až £250M, fixní úrok). Midnight Foundation podepsala předběžné MOU s japonskou payments firmou (jméno zatím nezveřejněno, nic není live v Japonsku). Dominion od OneAmXYZ je live na Midnight. Pokračuje rozvoj Compact kontraktů a partnerství.</p>
+<p>Ledger 9 upgrade přinesl contract-to-contract calls a lepší composability. Nightshade DEX a další aplikace běží. Midnight Foundation zdůrazňuje opatrný, regulátorům přátelský přístup k privacy.</p>
 
 <h3>Integrace s Cardanem</h3>
-<p>Most pro převod aktiv je aktivní. NIGHT existuje jako nativní token na Cardanu. Společné iniciativy kolem privacy a identity se postupně rozvíjejí.</p>
+<p>Most pro převod aktiv je aktivní. NIGHT existuje jako nativní token na Cardanu. Společné iniciativy kolem privacy, identity a selektivního disclosure se postupně rozvíjejí. Cardano pooly se zapojují do Midnight infrastruktury.</p>
 
-<h3>Nálada</h3>
-<p>Pozitivnější než u ADA – komunita vítá reálné use-cases (bankovní deposits) a technický pokrok. Klíčové body: růst aktivity, institucionální zájem a postupné zapojování Cardano poolů.</p>
+<h3>Nálada v komunitě</h3>
+<p>Pozitivnější než u ADA. Komunita vítá reálné institucionální use-cases (Monument Bank) a technický pokrok. Klíčové body: růst aktivity, institucionální zájem, opatrný přístup k compliance a postupné zapojování Cardano ekosystému. Diskuse se točí kolem toho, jak se Midnight a Cardano budou vzájemně doplňovat, spíš než soutěžit.</p>
 
-<p style="margin-top: 32px; font-size: 14px; color: #414A69;">Analýza sestavena modelem Grok na základě veřejných zdrojů a diskusí za posledních 24 hodin. Není investičním doporučením.</p>
-</div>
+<p>Analýza sestavena modelem Grok na základě veřejných zdrojů a diskusí za posledních 24 hodin. Není investičním doporučením.</p>
