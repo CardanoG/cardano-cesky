@@ -524,3 +524,12 @@ body{margin:0;background:var(--bg)}
   .obs-topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
   .obs-topic-list a { min-height: 72px; }
 }
+
+/* Static news archive and per-day pages (tools/render_news.py) */
+.arch-link { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); color: inherit; font-weight: 750; text-decoration: none; }
+.arch-link:hover, .arch-link:focus-visible { color: var(--ada); }
+.news-feed > p a { color: var(--ada); }
+.day-issue + .day-issue { margin-top: 40px; }
+.day-issue-title { margin: 0; font-family: var(--fd); font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; text-wrap: balance; }
+.section-sources { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); max-width: 60em; }
+.section-sources a { color: var(--ada); }

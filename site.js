@@ -198,24 +198,37 @@ const copy = czech ? {
   });
 })();
 
-/* Each menu item is its own page: show only the sections of the view named in the URL hash. */
+/* Each menu item is its own page: show only the sections of the view named in the URL hash.
+   The English edition uses English hashes (#news), the Czech one Czech hashes (#zpravy);
+   both are accepted everywhere so that old links keep working. */
 (function () {
+  var EN = { zpravy: 'news', jak: 'technology', ekonomika: 'economics', staking: 'staking', ery: 'history', sprava: 'governance', midnight: 'midnight', zacit: 'get-started' };
+  var VIEW = {};
+  Object.keys(EN).forEach(function (k) { VIEW[k] = k; VIEW[EN[k]] = k; });
+  function viewOf(hash) {
+    var h = hash.replace(/^#/, '');
+    return Object.prototype.hasOwnProperty.call(VIEW, h) ? VIEW[h] : 'home';
+  }
+  function hashFor(v, cs) { return v === 'home' ? '' : (cs ? v : EN[v]); }
+  window.siteView = function () { return viewOf(location.hash); };
+
   var siteTitle = document.title;
   var parts = document.querySelectorAll('[data-view]');
   var links = document.querySelectorAll('.site-brand, .site-nav a');
   var languageLinks = document.querySelectorAll('.language-switch a');
   /* Without anchor targets the browser does not jump down; the router shows the view instead. */
   Array.prototype.forEach.call(parts, function (el) { el.removeAttribute('id'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.anchor-alias'), function (el) { el.removeAttribute('id'); });
   function route(scroll) {
-    var v = location.hash.slice(1);
-    if (!Object.prototype.hasOwnProperty.call(copy.pages, v)) v = 'home';
-    var hash = v === 'home' ? '' : v;
+    var v = viewOf(location.hash);
+    var hash = hashFor(v, czech);
     Array.prototype.forEach.call(parts, function (el) { el.hidden = el.getAttribute('data-view') !== v; });
     Array.prototype.forEach.call(links, function (a) {
       if (a.getAttribute('href') === '#' + hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    languageLinks.forEach(function (link) {
-      link.setAttribute('href', link.pathname + (hash ? '#' + hash : ''));
+    Array.prototype.forEach.call(languageLinks, function (link) {
+      var target = hashFor(v, link.getAttribute('hreflang') === 'cs');
+      link.setAttribute('href', link.pathname + (target ? '#' + target : ''));
     });
     document.title = copy.pages[v] ? copy.pages[v] + ' · ' + siteTitle : siteTitle;
     if (scroll) { window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 0); }
@@ -334,6 +347,12 @@ const copy = czech ? {
   }
 
   function feed(px, base, fallbackTitle) {
+    /* tools/render_news.py already wrote the briefing and archive into the page: keep them. */
+    var rendered = $(px + '-brief').getAttribute('data-issue-date');
+    if (rendered) {
+      $(px + '-stale').hidden = rendered >= pragueDay(Date.now() - 2 * 864e5);
+      return;
+    }
     $(px + '-today-title').textContent = fallbackTitle;
     $(px + '-brief').appendChild(el('p', '', copy.loading));
     get(base + 'latest.html?h=' + Math.floor(Date.now() / 36e5))
@@ -389,10 +408,11 @@ const copy = czech ? {
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-placeholder]'), function (n) { n.remove(); });
+  select(tabs[0]);
   /* Load the briefings and their archive only once someone opens the news page. */
   var started = false;
   function startFeeds() {
-    if (started || location.hash !== '#zpravy') return;
+    if (started || window.siteView() !== 'zpravy') return;
     started = true;
     window.removeEventListener('hashchange', startFeeds);
     feed('x', czech ? '/briefing/' : '/briefing/en/', copy.today);

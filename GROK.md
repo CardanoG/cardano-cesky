@@ -13,6 +13,9 @@ Zapisuj **jen do složky `briefing/`** a jejích podsložek `alty/`, `en/` a `en
 
 Pokud by vydání vyžadovalo změnu mimo `briefing/`, nic neměň a napiš to místo toho majiteli webu.
 
+Stránky webu, stránky jednotlivých dnů (`news/`, `cs/zpravy/`) a `sitemap.xml` z tvých souborů
+vygeneruje automaticky GitHub Action, takže je neupravuj ani nevytvářej.
+
 ## Kam zprávy uložit
 
 Publikuj do větve `main` repozitáře [CardanoG/cardano-cesky](https://github.com/CardanoG/cardano-cesky).

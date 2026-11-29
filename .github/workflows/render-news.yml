@@ -1,0 +1,57 @@
+# Writes Grok's daily briefings into the pages as static HTML (tools/render_news.py),
+# so the news is visible without JavaScript and every issue has its own URL.
+# Runs after each upload to briefing/ and once a day to keep the epoch number current.
+name: Render daily news
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "briefing/**"
+      - "tools/render_news.py"
+  schedule:
+    - cron: "15 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: render-news
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Render briefings into the pages
+        run: python tools/render_news.py
+
+      - name: Commit the rendered pages
+        id: commit
+        run: |
+          git add -A index.html cs/index.html sitemap.xml news cs/zpravy
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Vygenerovat denní zprávy do stránek"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN may not start a Pages build on their own.
+      - name: Request a Pages build
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
