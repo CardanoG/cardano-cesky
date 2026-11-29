@@ -267,7 +267,6 @@ body{margin:0;background:var(--bg)}
 }
 .site-header a, .observatory a { color: inherit; text-decoration: none; }
 .site-header a:hover, .observatory a:hover { color: var(--ada); }
-.site-header a.site-brand { color: #fff; }
 .site-brand, .site-nav a, .language-switch a {
   display: inline-flex;
   align-items: center;
