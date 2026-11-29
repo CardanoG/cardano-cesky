@@ -2,7 +2,7 @@
 const czech = /^\/cs(\/|$)/.test(location.pathname);
 const locale = czech ? 'cs-CZ' : 'en-GB';
 const copy = czech ? {
-  pages: { zpravy: 'Denní zprávy', jak: 'Technologie', ekonomika: 'Ekonomika', staking: 'Staking', ery: 'Historie', sprava: 'Správa', midnight: 'Midnight', zacit: 'Jak začít' },
+  pages: { zpravy: 'Denní zprávy', jak: 'Technologie', ekonomika: 'Ekonomika', staking: 'Staking', ery: 'Historie', sprava: 'Správa', midnight: 'Midnight', zacit: 'Jak začít', 'o-webu': 'O webu' },
   delegation: [
     'Vyberete pool a v peněžence potvrdíte delegaci.',
     'Síť si uloží snímek, kdo komu deleguje.',
@@ -18,7 +18,7 @@ const copy = czech ? {
   updated: 'Aktualizováno',
   unavailable: 'Dnešní analýza zatím není k dispozici.',
 } : {
-  pages: { zpravy: 'Daily news', jak: 'Technology', ekonomika: 'Economics', staking: 'Staking', ery: 'History', sprava: 'Governance', midnight: 'Midnight', zacit: 'Get started' },
+  pages: { zpravy: 'Daily news', jak: 'Technology', ekonomika: 'Economics', staking: 'Staking', ery: 'History', sprava: 'Governance', midnight: 'Midnight', zacit: 'Get started', 'o-webu': 'About' },
   delegation: [
     'Choose a pool and confirm delegation in your wallet.',
     'The network takes a snapshot of which stake is delegated to each pool.',
@@ -202,7 +202,7 @@ const copy = czech ? {
    The English edition uses English hashes (#news), the Czech one Czech hashes (#zpravy);
    both are accepted everywhere so that old links keep working. */
 (function () {
-  var EN = { zpravy: 'news', jak: 'technology', ekonomika: 'economics', staking: 'staking', ery: 'history', sprava: 'governance', midnight: 'midnight', zacit: 'get-started' };
+  var EN = { zpravy: 'news', jak: 'technology', ekonomika: 'economics', staking: 'staking', ery: 'history', sprava: 'governance', midnight: 'midnight', zacit: 'get-started', 'o-webu': 'about' };
   var VIEW = {};
   Object.keys(EN).forEach(function (k) { VIEW[k] = k; VIEW[EN[k]] = k; });
   function viewOf(hash) {
