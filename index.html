@@ -226,7 +226,7 @@ body{margin:0;background:var(--bg)}
 }
 .tab:hover { color: var(--fg); }
 .tab[aria-selected="true"] { background: var(--ada); color: var(--accent-ink); }
-.tab:focus-visible, .site-more > summary:focus-visible {
+.tab:focus-visible {
   outline: 2px solid var(--ada);
   outline-offset: 2px;
 }
@@ -265,7 +265,6 @@ body{margin:0;background:var(--bg)}
   .kv > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 
-.site-header { position: relative; z-index: 2; }
 .site-header .wrap {
   display: flex;
   align-items: center;
@@ -308,33 +307,6 @@ body{margin:0;background:var(--bg)}
   font-weight: 750;
 }
 .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 currentColor; color: var(--ada); }
-.site-more { position: relative; }
-.site-more > summary { display: flex; align-items: center; gap: 5px; min-height: 44px; list-style: none; cursor: pointer; }
-.site-more > summary::-webkit-details-marker { display: none; }
-.site-more > summary::after {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-}
-.site-more > summary:hover, .site-more[open] > summary,
-.site-more:has(a[aria-current="page"]) > summary { color: var(--ada); }
-.site-more:has(a[aria-current="page"]) > summary { box-shadow: inset 0 -2px 0 currentColor; }
-.site-more-links {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  min-width: 136px;
-  padding: 4px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--panel);
-}
-.site-more-links a { display: flex; padding-inline: 10px; border-radius: 4px; }
-.site-more-links a[aria-current="page"] { box-shadow: none; background: var(--panel2); }
-.site-more-links a:hover { background: var(--panel2); }
 .site-start {
   gap: 8px;
   padding-inline: 12px;
@@ -518,9 +490,18 @@ body{margin:0;background:var(--bg)}
 .footer-links a:hover { color: var(--ada); text-decoration: underline; }
 .footer-note { max-width: 58ch; }
 
-@media (max-width: 670px) {
+@media (max-width: 960px) {
   .site-header .wrap { padding-top: 8px; }
-  .site-nav { order: 3; justify-content: flex-start; width: 100%; gap: 0 clamp(9px, 2.6vw, 18px); font-size: 12px; }
+  .site-nav { order: 3; justify-content: flex-start; width: 100%; gap: 0 clamp(12px, 2.6vw, 22px); }
+}
+@media (max-width: 520px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    justify-content: space-between;
+    gap: 0 8px;
+    font-size: 12px;
+  }
   .site-start { padding-inline: 9px; }
 }
 @media (max-width: 610px) {
@@ -554,16 +535,11 @@ body{margin:0;background:var(--bg)}
     <nav id="main-nav" class="site-nav" aria-label="Hlavní navigace">
       <a href="#zpravy">Zprávy</a>
       <a href="#jak">Technologie</a>
+      <a href="#ekonomika">Ekonomika</a>
       <a href="#staking">Staking</a>
+      <a href="#ery">Historie</a>
+      <a href="#sprava">Správa</a>
       <a href="#midnight">Midnight</a>
-      <details class="site-more">
-        <summary>Další</summary>
-        <div class="site-more-links">
-          <a href="#ekonomika">Ekonomika</a>
-          <a href="#ery">Historie</a>
-          <a href="#sprava">Správa</a>
-        </div>
-      </details>
     </nav>
     <a class="site-start" href="#zacit">Jak začít <span class="obs-arrow" aria-hidden="true"></span></a>
   </div>
@@ -1358,24 +1334,12 @@ body{margin:0;background:var(--bg)}
 (function () {
   var NAMES = { home: '', zpravy: 'Denní zprávy', jak: 'Technologie', ekonomika: 'Ekonomika', staking: 'Staking', ery: 'Historie', sprava: 'Správa', midnight: 'Midnight', zacit: 'Jak začít' };
   var parts = document.querySelectorAll('[data-view]');
-  var menu = document.querySelector('.site-more');
-  var menuToggle = menu.querySelector('summary');
-  document.addEventListener('click', function (event) {
-    if (menu.open && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false;
-  });
-  menu.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && menu.open) {
-      menu.open = false;
-      menuToggle.focus();
-    }
-  });
   var links = document.querySelectorAll('.site-header a');
   /* Without anchor targets the browser does not jump down; the router shows the view instead. */
   Array.prototype.forEach.call(parts, function (el) { el.removeAttribute('id'); });
   function route(scroll) {
     var v = location.hash.slice(1);
     if (!NAMES.hasOwnProperty(v)) v = 'home';
-    menu.open = false;
     Array.prototype.forEach.call(parts, function (el) { el.hidden = el.getAttribute('data-view') !== v; });
     Array.prototype.forEach.call(links, function (a) {
       if (a.getAttribute('href') === '#' + (v === 'home' ? '' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
