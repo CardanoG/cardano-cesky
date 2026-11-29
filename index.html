@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardano česky</title>
-<meta name="description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování, síť Midnight a bezpečný začátek.">
+<meta name="description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování, síť Midnight, denní shrnutí z X a bezpečný začátek.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap">
 <style>
 body{margin:0}
@@ -25,6 +25,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
 <header style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
 <div style="font-size: 20px; font-weight: 700; font-stretch: 115%">Cardano česky</div>
 <nav aria-label="Hlavní" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a href="#dnes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Dnes na X</a>
 <a href="#jak" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Jak funguje</a>
 <a href="#staking" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Staking</a>
 <a href="#ery" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Éry</a>
@@ -70,6 +71,62 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
 </div>
 </section>
 </div>
+
+<section id="dnes" style="background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Dnes na X</h2>
+<p id="x-updated" style="margin: 0; font-size: 16px; color: #414A69">Načítám…</p>
+</div>
+<p id="x-stale" hidden style="margin: 0; background: #FFF4C7; padding: 14px 18px; border-radius: 4px; font-size: 16px">Shrnutí je starší než dva dny. Denní aktualizace se asi nepovedla.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px">
+
+<article style="background: #F1F3F8; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Cardano</h3>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 200px">
+<div id="x-cardano-label" style="font-weight: 700; font-size: 17px"></div>
+<div aria-hidden="true" style="display: flex; gap: 3px; align-items: flex-end; height: 14px">
+<div id="x-cardano-m0" style="flex: 1 1 0px; height: 8px; background: #C4CADA"></div>
+<div id="x-cardano-m1" style="flex: 1 1 0px; height: 8px; background: #C4CADA"></div>
+<div id="x-cardano-m2" style="flex: 1 1 0px; height: 14px; background: #1A34C4"></div>
+<div id="x-cardano-m3" style="flex: 1 1 0px; height: 8px; background: #C4CADA"></div>
+<div id="x-cardano-m4" style="flex: 1 1 0px; height: 8px; background: #C4CADA"></div>
+</div>
+<div aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 14px; color: #414A69"><span>negativní</span><span>pozitivní</span></div>
+</div>
+</div>
+<p id="x-cardano-summary" style="margin: 0">Načítám shrnutí…</p>
+<ul id="x-cardano-events" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+
+</ul>
+</article>
+
+<article style="background: #0F1530; color: #FFFFFF; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 720; font-stretch: 112%">Midnight</h3>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 200px">
+<div id="x-midnight-label" style="font-weight: 700; font-size: 17px"></div>
+<div aria-hidden="true" style="display: flex; gap: 3px; align-items: flex-end; height: 14px">
+<div id="x-midnight-m0" style="flex: 1 1 0px; height: 8px; background: #3A4468"></div>
+<div id="x-midnight-m1" style="flex: 1 1 0px; height: 8px; background: #3A4468"></div>
+<div id="x-midnight-m2" style="flex: 1 1 0px; height: 14px; background: #FFD84A"></div>
+<div id="x-midnight-m3" style="flex: 1 1 0px; height: 8px; background: #3A4468"></div>
+<div id="x-midnight-m4" style="flex: 1 1 0px; height: 8px; background: #3A4468"></div>
+</div>
+<div aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 14px; color: #C3CDFF"><span>negativní</span><span>pozitivní</span></div>
+</div>
+</div>
+<p id="x-midnight-summary" style="margin: 0; color: #E4E9FF">Načítám shrnutí…</p>
+<ul id="x-midnight-events" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+
+</ul>
+</article>
+
+</div>
+<p style="margin: 0; font-size: 15px; color: #414A69; max-width: 52em">Shrnutí každé ráno automaticky sestavuje model Grok z veřejných příspěvků na X. Nálada na sociální síti není fakt ani investiční doporučení a shrnutí může obsahovat chyby. Odkazy vedou na zdrojové příspěvky.</p>
+</div>
+</section>
 
 <section style="background: #F1F3F8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
@@ -400,6 +457,86 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
   plan();
   tick();
   setInterval(tick, 1000);
+})();
+(function () {
+  var LABELS = { '-2': 'Výrazně negativní', '-1': 'Spíš negativní', '0': 'Neutrální nebo smíšená', '1': 'Spíš pozitivní', '2': 'Výrazně pozitivní' };
+  var THEME = {
+    cardano: { on: '#1A34C4', off: '#C4CADA', line: '#C4CADA', detail: '#0F1530', link: '#1A34C4' },
+    midnight: { on: '#FFD84A', off: '#3A4468', line: '#3A4468', detail: '#E4E9FF', link: '#FFD84A' }
+  };
+  var URL_RE = /^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d{5,25}$/;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function message(key, text) {
+    $('x-' + key + '-label').textContent = '';
+    $('x-' + key + '-summary').textContent = text;
+    $('x-' + key + '-events').textContent = '';
+  }
+
+  function eventItem(th, ev) {
+    var li = document.createElement('li');
+    li.style.cssText = 'display:flex;flex-direction:column;gap:2px;border-top:1px solid ' + th.line + ';padding-top:14px';
+    var title = document.createElement('strong');
+    title.textContent = String(ev.title || '');
+    li.appendChild(title);
+    if (ev.detail) {
+      var detail = document.createElement('span');
+      detail.style.color = th.detail;
+      detail.textContent = String(ev.detail);
+      li.appendChild(detail);
+    }
+    if (typeof ev.url === 'string' && URL_RE.test(ev.url)) {
+      var a = document.createElement('a');
+      a.href = ev.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer nofollow';
+      a.textContent = 'Zdrojový příspěvek na X';
+      a.style.cssText = 'color:' + th.link + ';font-weight:600;align-self:flex-start;padding:6px 0';
+      li.appendChild(a);
+    }
+    return li;
+  }
+
+  function render(key, d) {
+    var th = THEME[key];
+    if (!d) { message(key, 'Pro tuto síť dnes shrnutí chybí.'); return; }
+    var s = Math.max(-2, Math.min(2, Math.round(Number(d.score) || 0)));
+    $('x-' + key + '-label').textContent = 'Nálada: ' + LABELS[String(s)];
+    for (var i = 0; i < 5; i++) {
+      var m = $('x-' + key + '-m' + i), on = i === s + 2;
+      m.style.background = on ? th.on : th.off;
+      m.style.height = on ? '14px' : '8px';
+    }
+    $('x-' + key + '-summary').textContent = String(d.summary || '');
+    var ul = $('x-' + key + '-events');
+    ul.textContent = '';
+    var events = Array.isArray(d.events) ? d.events.slice(0, 5) : [];
+    if (!events.length) events = [{ title: 'Za poslední den žádná výrazná událost.' }];
+    events.forEach(function (ev) { if (ev && ev.title) ul.appendChild(eventItem(th, ev)); });
+  }
+
+  ['cardano', 'midnight'].forEach(function (k) { message(k, 'Načítám shrnutí…'); });
+
+  fetch('sentiment.json?h=' + Math.floor(Date.now() / 36e5), { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      var t = new Date(data.generated_at);
+      if (!isNaN(t)) {
+        $('x-updated').textContent = 'Aktualizováno ' + t.toLocaleString('cs-CZ', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+        $('x-stale').hidden = Date.now() - t.getTime() < 48 * 36e5;
+      }
+      if (!data.chains) {
+        $('x-updated').textContent = 'První shrnutí se objeví po prvním ranním běhu.';
+        ['cardano', 'midnight'].forEach(function (k) { message(k, 'Zatím bez shrnutí.'); });
+        return;
+      }
+      render('cardano', data.chains.cardano);
+      render('midnight', data.chains.midnight);
+    })
+    .catch(function () {
+      $('x-updated').textContent = 'Shrnutí se nepodařilo načíst.';
+      ['cardano', 'midnight'].forEach(function (k) { message(k, 'Zkuste stránku načíst později.'); });
+    });
 })();
 </script>
 </body>
