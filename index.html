@@ -1,1 +1,112 @@
-see next
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardano česky</title>
+<meta name="description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování, síť Midnight, denní shrnutí z X a bezpečný začátek.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+body{margin:0;background:#0F1530;color:#0F1530;font-family:Archivo,'Segoe UI',sans-serif;font-size:18px;line-height:1.55}
+a{color:#1A34C4}a:hover{color:#0F1530}
+.pale:focus-visible{outline-color:#1A34C4}
+header,section{box-sizing:border-box}
+</style>
+</head>
+<body>
+<div style="background:#1A34C4;color:#FFFFFF">
+<header style="max-width:1240px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px">
+<div style="font-size:20px;font-weight:700">Cardano česky</div>
+<nav aria-label="Hlavní" style="display:flex;flex-wrap:wrap;gap:0 28px;font-size:16px">
+<a href="#zpravy" style="color:#FFFFFF;text-decoration:none;padding:10px 0">Denní zprávy</a>
+<a href="#jak" style="color:#FFFFFF;text-decoration:none;padding:10px 0">Jak funguje</a>
+<a href="#staking" style="color:#FFFFFF;text-decoration:none;padding:10px 0">Staking</a>
+<a href="#ery" style="color:#FFFFFF;text-decoration:none;padding:10px 0">Éry</a>
+<a href="#sprava" style="color:#FFFFFF;text-decoration:none;padding:10px 0">Správa</a>
+<a href="#midnight" style="color:#FFFFFF;text-decoration:none;padding:10px 0">Midnight</a>
+<a href="#zacit" style="color:#FFFFFF;text-decoration:none;padding:10px 0">Jak začít</a>
+</nav>
+</header>
+<section style="max-width:1240px;margin:0 auto;padding:48px 24px 88px">
+<h1 style="margin:0;font-size:clamp(38px,5vw,70px);line-height:1.04;font-weight:750">Blockchain, který si nejdřív napsal důkaz</h1>
+<p style="margin:16px 0 0;font-size:21px;max-width:34em;color:#E4E9FF">Cardano je veřejná síť pro převody, tokeny a chytré kontrakty. Běží od roku 2017, obejde se bez těžby a o jejích pravidlech hlasují držitelé mince ADA.</p>
+</section>
+</div>
+
+<section id="zpravy" style="background:#FFFFFF">
+<div style="max-width:1240px;margin:0 auto;padding:88px 24px 96px">
+<h2 style="margin:0 0 24px;font-size:clamp(30px,3.4vw,46px);font-weight:720">Denní zprávy</h2>
+<p id="status" style="margin:0 0 24px;color:#414A69">Načítám analýzu…</p>
+
+<div id="briefing-today" style="background:#F1F3F8;padding:28px;border-radius:4px;margin-bottom:40px">
+<p>Načítám dnešní analýzu…</p>
+</div>
+
+<h3 style="margin:32px 0 16px;font-size:22px;font-weight:700">Archiv za 14 dní (rozklikni)</h3>
+<div id="briefing-archive"></div>
+
+<p style="margin-top:40px;font-size:15px;color:#414A69;max-width:52em">Plná analýza je vlastní text modelu Grok, který každé ráno sám nahrává na tuto stránku. Není investičním doporučením.</p>
+</div>
+</section>
+
+<section id="jak" style="background:#F1F3F8;padding:96px 24px">
+<div style="max-width:1240px;margin:0 auto">
+<h2 style="margin:0 0 24px;font-size:clamp(30px,3.4vw,46px)">Jak síť funguje</h2>
+<p>Protokol Ouroboros, eUTXO model, nativní tokeny. Detailní obsah stránky zůstává beze změny.</p>
+</div>
+</section>
+
+<script>
+(async function() {
+  const todayContainer = document.getElementById('briefing-today');
+  const archiveContainer = document.getElementById('briefing-archive');
+  const status = document.getElementById('status');
+
+  try {
+    const res = await fetch('briefing/latest.html?t=' + Date.now());
+    if (res.ok) {
+      todayContainer.innerHTML = await res.text();
+      status.textContent = 'Dnešní analýza načtena';
+    } else {
+      todayContainer.innerHTML = '<p>Dnešní analýza zatím není k dispozici.</p>';
+      status.textContent = 'Analýza se nenačetla';
+    }
+  } catch (e) {
+    todayContainer.innerHTML = '<p>Chyba při načítání analýzy.</p>';
+    status.textContent = 'Chyba načítání';
+  }
+
+  const today = new Date();
+  for (let i = 1; i <= 14; i++) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const iso = d.toISOString().slice(0, 10);
+    const details = document.createElement('details');
+    details.style.margin = '12px 0';
+    details.style.borderTop = '1px solid #C4CADA';
+    details.style.paddingTop = '12px';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Analýza z ' + iso;
+    summary.style.cursor = 'pointer';
+    summary.style.fontWeight = '600';
+    details.appendChild(summary);
+    const content = document.createElement('div');
+    content.style.padding = '16px 0 8px';
+    content.textContent = 'Načítám…';
+    details.appendChild(content);
+    details.addEventListener('toggle', async () => {
+      if (details.open && content.textContent === 'Načítám…') {
+        try {
+          const r = await fetch('briefing/' + iso + '.html?t=' + Date.now());
+          content.innerHTML = r.ok ? await r.text() : '<p>Soubor pro tento den zatím neexistuje.</p>';
+        } catch {
+          content.innerHTML = '<p>Chyba načítání.</p>';
+        }
+      }
+    });
+    archiveContainer.appendChild(details);
+  }
+})();
+</script>
+</body>
+</html>
