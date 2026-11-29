@@ -32,7 +32,7 @@ Publikuj do větve `main` repozitáře [CardanoG/cardano-cesky](https://github.c
 - Všechny čtyři varianty je nejlepší zveřejnit společně v jednom commitu.
   Každé vydání tak aktualizuje čtyři aktuální a čtyři datované soubory.
 - Upravuj jen příslušné soubory ve složce `briefing/`. Starší datované soubory
-  zachovej, web z nich načítá archiv za 14 dní.
+  nemaž, web z nich skládá archiv. Vydání starší než rok smaže automatizace webu sama.
 - Po nasazení zkontroluj obě záložky v [českých zprávách](https://45b.cz/#zpravy)
   a [anglických zprávách](https://45b.cz/en/#news).
 

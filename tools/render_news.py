@@ -7,7 +7,8 @@ content that is visible without JavaScript:
   (Czech, the main edition) and en/index.html (English),
 - every issue gets its own page: /zpravy/YYYY-MM-DD/ and /en/news/YYYY-MM-DD/,
 - the current epoch and the delegation timeline are pre-filled,
-- sitemap.xml lists all pages.
+- sitemap.xml lists all pages,
+- issues older than a year are deleted (Grok's files and the day pages).
 
 Grok's HTML is untrusted, so it is rebuilt from a short list of tags with
 no attributes except https links, the same rules as site.js uses.
@@ -17,12 +18,14 @@ Run from the repository root: python tools/render_news.py
 import html
 import os
 import re
+import shutil
 import sys
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://45b.cz"
+KEEP_DAYS = 365  # issues older than a year are deleted
 
 # Cardano mainnet clock (Shelley era), the same constants as site.js.
 EPOCH_START_MS, EPOCH_LEN_MS, EPOCH_FIRST = 1596059091000, 432000000, 208
@@ -413,12 +416,40 @@ def day_page(lang, day, briefs, alternate):
 """)
 
 
+def remove_expired(cutoff):
+    """Delete issues older than a year: Grok's dated files and the generated day pages."""
+    removed = 0
+    for t in LANGS.values():
+        for folder in t["feeds"].values():
+            full = os.path.join(ROOT, folder)
+            if not os.path.isdir(full):
+                continue
+            for name in os.listdir(full):
+                m = re.match(r"^(\d{4}-\d{2}-\d{2})\.html$", name)
+                if m and m.group(1) < cutoff:
+                    os.remove(os.path.join(full, name))
+                    removed += 1
+    # Day pages, including the redirect pages left at the old addresses.
+    for folder in ("zpravy", os.path.join("en", "news"), "news", os.path.join("cs", "zpravy")):
+        full = os.path.join(ROOT, folder)
+        if not os.path.isdir(full):
+            continue
+        for name in os.listdir(full):
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", name) and name < cutoff:
+                shutil.rmtree(os.path.join(full, name))
+                removed += 1
+    if removed:
+        print(f"removed {removed} issues older than {cutoff}")
+
+
 def main():
     now = prague_now()
     today = now.date()
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
     n = epoch_of(now_ms)
     pages_for_sitemap = {"en": [], "cs": []}
+    cutoff = (today - timedelta(days=KEEP_DAYS)).isoformat()
+    remove_expired(cutoff)
     data = {}
     for lang, t in LANGS.items():
         data[lang] = {}
