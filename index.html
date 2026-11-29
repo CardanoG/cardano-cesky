@@ -25,7 +25,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
 <header style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
 <div style="font-size: 20px; font-weight: 700; font-stretch: 115%">Cardano česky</div>
 <nav aria-label="Hlavní" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
-<a href="#dnes" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Dnes na X</a>
+<a href="#zpravy" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Denní zprávy</a>
 <a href="#jak" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Jak funguje</a>
 <a href="#staking" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Staking</a>
 <a href="#ery" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Éry</a>
@@ -72,13 +72,15 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
 </section>
 </div>
 
-<section id="dnes" style="background: #FFFFFF">
+<section id="zpravy" style="background: #FFFFFF">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Dnes na X</h2>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em">Denní zprávy</h2>
 <p id="x-updated" style="margin: 0; font-size: 16px; color: #414A69">Načítám…</p>
 </div>
 <p id="x-stale" hidden style="margin: 0; background: #FFF4C7; padding: 14px 18px; border-radius: 4px; font-size: 16px">Shrnutí je starší než dva dny. Denní aktualizace se asi nepovedla.</p>
+<details id="x-today" open>
+<summary class="pale" style="font-size: 26px; line-height: 1.25; font-weight: 720; font-stretch: 108%; padding: 4px 0 20px; cursor: pointer"><span id="x-today-title">Dnes</span></summary>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px">
 
 <article style="background: #F1F3F8; padding: 32px; display: flex; flex-direction: column; gap: 22px">
@@ -96,7 +98,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
 <div aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 14px; color: #414A69"><span>negativní</span><span>pozitivní</span></div>
 </div>
 </div>
-<p id="x-cardano-summary" style="margin: 0">Načítám shrnutí…</p>
+<p id="x-cardano-summary" style="margin: 0">Načítám zprávu…</p>
 <ul id="x-cardano-events" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
 
 </ul>
@@ -117,12 +119,20 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
 <div aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 14px; color: #C3CDFF"><span>negativní</span><span>pozitivní</span></div>
 </div>
 </div>
-<p id="x-midnight-summary" style="margin: 0; color: #E4E9FF">Načítám shrnutí…</p>
+<p id="x-midnight-summary" style="margin: 0; color: #E4E9FF">Načítám zprávu…</p>
 <ul id="x-midnight-events" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
 
 </ul>
 </article>
 
+</div>
+</details>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 720; font-stretch: 108%">Archiv za 14 dní</h3>
+<div id="x-archive" style="display: flex; flex-direction: column; border-top: 2px solid #0F1530">
+</div>
+<p id="x-archive-note" style="margin: 0; font-size: 16px; color: #414A69"></p>
 </div>
 <p style="margin: 0; font-size: 15px; color: #414A69; max-width: 52em">Shrnutí je vlastní analýza modelu Grok, kterou každé ráno sám nahrává na tuto stránku. Nálada na sociální síti není fakt ani investiční doporučení a analýza může obsahovat chyby. Odkazy vedou na příspěvky na X, které Grok uvedl jako zdroj.</p>
 </div>
@@ -459,49 +469,66 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
   setInterval(tick, 1000);
 })();
 (function () {
+  var REPO = 'CardanoG/cardano-cesky';
+  var DAYS = 14;
   var LABELS = { '-2': 'Výrazně negativní', '-1': 'Spíš negativní', '0': 'Neutrální nebo smíšená', '1': 'Spíš pozitivní', '2': 'Výrazně pozitivní' };
   var THEME = {
-    cardano: { on: '#1A34C4', off: '#C4CADA', line: '#C4CADA', detail: '#0F1530', link: '#1A34C4' },
-    midnight: { on: '#FFD84A', off: '#3A4468', line: '#3A4468', detail: '#E4E9FF', link: '#FFD84A' }
+    cardano: { name: 'Cardano', bg: '#F1F3F8', fg: '#0F1530', on: '#1A34C4', off: '#C4CADA', line: '#C4CADA', detail: '#0F1530', muted: '#414A69', link: '#1A34C4' },
+    midnight: { name: 'Midnight', bg: '#0F1530', fg: '#FFFFFF', on: '#FFD84A', off: '#3A4468', line: '#3A4468', detail: '#E4E9FF', muted: '#C3CDFF', link: '#FFD84A' }
   };
   var URL_RE = /^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d{5,25}$/;
   var $ = function (id) { return document.getElementById(id); };
   var cut = function (s, n) { s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+  var score = function (d) { return Math.max(-2, Math.min(2, Math.round(Number(d && d.score) || 0))); };
+  var pragueDay = function (t) { return new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' }); };
+  var longDate = function (day) { return new Date(day + 'T12:00:00').toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long' }); };
 
+  function el(tag, css, text) {
+    var e = document.createElement(tag);
+    if (css) e.style.cssText = css;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function cleanUrl(u) {
+    if (typeof u !== 'string') return '';
+    u = u.trim().replace(/^https:\/\/(www\.|mobile\.)?twitter\.com\//, 'https://x.com/').replace(/^https:\/\/(www\.|mobile\.)x\.com\//, 'https://x.com/').replace(/[?#].*$/, '');
+    return URL_RE.test(u) ? u : '';
+  }
+
+  function eventItem(th, ev) {
+    var li = el('li', 'display:flex;flex-direction:column;gap:2px;border-top:1px solid ' + th.line + ';padding-top:14px');
+    li.appendChild(el('strong', '', cut(ev.title, 120)));
+    if (ev.detail) li.appendChild(el('span', 'color:' + th.detail, cut(ev.detail, 300)));
+    var url = cleanUrl(ev.url);
+    if (url) {
+      var a = el('a', 'color:' + th.link + ';font-weight:600;align-self:flex-start;padding:6px 0', 'Zdrojový příspěvek na X');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer nofollow';
+      li.appendChild(a);
+    }
+    return li;
+  }
+
+  function fillEvents(ul, th, d) {
+    ul.textContent = '';
+    var events = Array.isArray(d.events) ? d.events.filter(function (e) { return e && e.title; }).slice(0, 5) : [];
+    if (!events.length) events = [{ title: 'Ten den žádná výrazná událost.' }];
+    events.forEach(function (ev) { ul.appendChild(eventItem(th, ev)); });
+  }
+
+  /* Today: fills the static cards in the page. */
   function message(key, text) {
     $('x-' + key + '-label').textContent = '';
     $('x-' + key + '-summary').textContent = text;
     $('x-' + key + '-events').textContent = '';
   }
 
-  function eventItem(th, ev) {
-    var li = document.createElement('li');
-    li.style.cssText = 'display:flex;flex-direction:column;gap:2px;border-top:1px solid ' + th.line + ';padding-top:14px';
-    var title = document.createElement('strong');
-    title.textContent = cut(ev.title, 120);
-    li.appendChild(title);
-    if (ev.detail) {
-      var detail = document.createElement('span');
-      detail.style.color = th.detail;
-      detail.textContent = cut(ev.detail, 300);
-      li.appendChild(detail);
-    }
-    if (typeof ev.url === 'string' && URL_RE.test(ev.url)) {
-      var a = document.createElement('a');
-      a.href = ev.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer nofollow';
-      a.textContent = 'Zdrojový příspěvek na X';
-      a.style.cssText = 'color:' + th.link + ';font-weight:600;align-self:flex-start;padding:6px 0';
-      li.appendChild(a);
-    }
-    return li;
-  }
-
-  function render(key, d) {
+  function renderToday(key, d) {
     var th = THEME[key];
-    if (!d) { message(key, 'Pro tuto síť dnes shrnutí chybí.'); return; }
-    var s = Math.max(-2, Math.min(2, Math.round(Number(d.score) || 0)));
+    if (!d) { message(key, 'Pro tuto síť zpráva chybí.'); return; }
+    var s = score(d);
     $('x-' + key + '-label').textContent = 'Nálada: ' + LABELS[String(s)];
     for (var i = 0; i < 5; i++) {
       var m = $('x-' + key + '-m' + i), on = i === s + 2;
@@ -509,38 +536,103 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
       m.style.height = on ? '14px' : '8px';
     }
     $('x-' + key + '-summary').textContent = cut(d.summary, 700);
-    var ul = $('x-' + key + '-events');
-    ul.textContent = '';
-    var events = Array.isArray(d.events) ? d.events.slice(0, 5) : [];
-    events = events.map(function (ev) {
-      if (ev && typeof ev.url === 'string') ev.url = ev.url.trim().replace(/^https:\/\/(www\.|mobile\.)?twitter\.com\//, 'https://x.com/').replace(/^https:\/\/(www\.|mobile\.)x\.com\//, 'https://x.com/').replace(/[?#].*$/, '');
-      return ev;
-    });
-    if (!events.length) events = [{ title: 'Za poslední den žádná výrazná událost.' }];
-    events.forEach(function (ev) { if (ev && ev.title) ul.appendChild(eventItem(th, ev)); });
+    fillEvents($('x-' + key + '-events'), th, d);
   }
 
-  ['cardano', 'midnight'].forEach(function (k) { message(k, 'Načítám shrnutí…'); });
+  /* Archive: builds the same card from scratch. */
+  function card(key, d) {
+    var th = THEME[key];
+    var art = el('article', 'background:' + th.bg + ';color:' + th.fg + ';padding:24px;display:flex;flex-direction:column;gap:16px');
+    var head = el('div', 'display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px');
+    head.appendChild(el('h4', 'margin:0;font-size:22px;font-weight:720;font-stretch:110%', th.name));
+    head.appendChild(el('div', 'font-weight:700;font-size:16px', d ? 'Nálada: ' + LABELS[String(score(d))] : 'Zpráva chybí'));
+    art.appendChild(head);
+    if (!d) return art;
+    art.appendChild(el('p', 'margin:0;color:' + th.detail, cut(d.summary, 700)));
+    var ul = el('ul', 'list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px');
+    fillEvents(ul, th, d);
+    art.appendChild(ul);
+    return art;
+  }
 
-  fetch('sentiment.json?h=' + Math.floor(Date.now() / 36e5), { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  function archiveEntry(day, data) {
+    var c = data.chains;
+    var det = el('details', 'border-bottom:1px solid #C4CADA');
+    var sum = el('summary', 'padding:18px 0;cursor:pointer');
+    sum.className = 'pale';
+    sum.appendChild(el('span', 'font-size:20px;font-weight:700', longDate(day)));
+    sum.appendChild(document.createTextNode(' '));
+    sum.appendChild(el('span', 'font-size:16px;color:#414A69;margin-left:10px',
+      'Cardano: ' + (c.cardano ? LABELS[String(score(c.cardano))] : '–') + ' · Midnight: ' + (c.midnight ? LABELS[String(score(c.midnight))] : '–')));
+    det.appendChild(sum);
+    var grid = el('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;padding-bottom:24px');
+    grid.appendChild(card('cardano', c.cardano));
+    grid.appendChild(card('midnight', c.midnight));
+    det.appendChild(grid);
+    return det;
+  }
+
+  function getJson(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  function loadArchive(todayDay) {
+    var box = $('x-archive'), note = $('x-archive-note');
+    var oldest = pragueDay(Date.now() - DAYS * 864e5);
+    getJson('https://api.github.com/repos/' + REPO + '/commits?path=sentiment.json&per_page=100')
+      .then(function (commits) {
+        var seen = {}, picks = [];
+        commits.forEach(function (c) {
+          var day = pragueDay(c.commit.committer.date);
+          if (seen[day] || day === todayDay || day < oldest) return;
+          seen[day] = true;
+          picks.push({ day: day, sha: c.sha });
+        });
+        return Promise.all(picks.slice(0, DAYS).map(function (p) {
+          return getJson('https://raw.githubusercontent.com/' + REPO + '/' + p.sha + '/sentiment.json')
+            .then(function (d) { return { day: p.day, data: d }; }, function () { return null; });
+        }));
+      })
+      .then(function (items) {
+        box.textContent = '';
+        items = items.filter(function (x) { return x && x.data && x.data.chains; });
+        items.forEach(function (x) { box.appendChild(archiveEntry(x.day, x.data)); });
+        note.textContent = items.length ? '' : 'Archiv se začne plnit od zítřka.';
+        if (!items.length) box.style.borderTop = 'none';
+      })
+      .catch(function () {
+        box.textContent = '';
+        box.style.borderTop = 'none';
+        note.textContent = 'Archiv se teď nepodařilo načíst. Zkuste to později.';
+      });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-placeholder]'), function (n) { n.remove(); });
+  ['cardano', 'midnight'].forEach(function (k) { message(k, 'Načítám zprávu…'); });
+  $('x-today-title').textContent = 'Dnes';
+
+  getJson('sentiment.json?h=' + Math.floor(Date.now() / 36e5))
     .then(function (data) {
-      var t = new Date(data.generated_at);
-      if (!isNaN(t)) {
+      var t = new Date(data.generated_at), day = null;
+      if (data.generated_at && !isNaN(t)) {
+        day = pragueDay(t);
         $('x-updated').textContent = 'Aktualizováno ' + t.toLocaleString('cs-CZ', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+        $('x-today-title').textContent = (day === pragueDay(Date.now()) ? 'Dnes, ' : 'Poslední zpráva, ') + longDate(day);
         $('x-stale').hidden = Date.now() - t.getTime() < 48 * 36e5;
       }
       if (!data.chains) {
-        $('x-updated').textContent = 'První shrnutí sem Grok nahraje ráno.';
-        ['cardano', 'midnight'].forEach(function (k) { message(k, 'Zatím bez shrnutí.'); });
-        return;
+        $('x-updated').textContent = 'První zprávu sem Grok nahraje ráno.';
+        ['cardano', 'midnight'].forEach(function (k) { message(k, 'Zatím bez zprávy.'); });
+      } else {
+        renderToday('cardano', data.chains.cardano);
+        renderToday('midnight', data.chains.midnight);
       }
-      render('cardano', data.chains.cardano);
-      render('midnight', data.chains.midnight);
+      loadArchive(day);
     })
     .catch(function () {
-      $('x-updated').textContent = 'Shrnutí se nepodařilo načíst.';
+      $('x-updated').textContent = 'Zprávu se nepodařilo načíst.';
       ['cardano', 'midnight'].forEach(function (k) { message(k, 'Zkuste stránku načíst později.'); });
+      loadArchive(null);
     });
 })();
 </script>
