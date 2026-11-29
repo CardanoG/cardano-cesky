@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/site.css?v=6">
 <link rel="canonical" href="https://45b.cz/en/">
 <link rel="alternate" hreflang="cs" href="https://45b.cz/">
 <link rel="alternate" hreflang="en" href="https://45b.cz/en/">
@@ -68,10 +68,11 @@
       </div>
       <div class="obs-epoch">
         <dl aria-label="Cardano network clock based on your device time">
-          <div><dt>Epoch</dt><dd id="epoch-number">670</dd></div>
+          <div><dt>Epoch</dt><dd id="epoch-number">–</dd></div>
           <div><dt>Time left</dt><dd id="epoch-left">–</dd></div>
         </dl>
-        <progress id="epoch-progress" max="100" aria-label="Current epoch progress" value="78.9"></progress>
+        <progress id="epoch-progress" max="100" aria-label="Current epoch progress" value="0" hidden></progress>
+        <noscript><p class="small muted">The live epoch clock requires JavaScript.</p></noscript>
       </div>
     </section>
 
@@ -183,7 +184,7 @@
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">1501–1576</span>
 <h3 class="h3">Gerolamo Cardano</h3>
-<p class="muted">The network takes its name from this Italian physician and mathematician. In Ars Magna, he published solutions to cubic equations and described a suspension that keeps a compass level even on a rocking ship.</p>
+<p class="muted">The network takes its name from this Italian physician and mathematician. He published solutions to cubic equations in <i>Ars Magna</i>. In <i>De subtilitate</i>, he described the gimbal that helps keep a compass level on a rolling ship.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">1815–1852</span>
@@ -259,10 +260,11 @@
 <p class="small muted">The base fee is 0.155381 ADA plus 44 lovelace per transaction byte.</p>
 </div>
 <label for="fee-size" style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700"><span>Transaction size</span><span class="mono"><span id="h-feeBytes">400</span> B</span></label>
-<input id="fee-size" class="range" type="range" min="200" max="16384" step="1" value="400">
-<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px">
+<input id="fee-size" class="range" type="range" min="200" max="16384" step="1" value="400" disabled>
+<noscript><p class="small muted">The calculator requires JavaScript. The example below uses 400 bytes.</p></noscript>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; border-top: 1px solid var(--line); padding-top: 18px">
 <span class="muted">Base fee</span>
-<span class="mono accent" style="font-size: clamp(30px, 3.4vw, 42px); font-weight: 600"><span id="h-feeAda">0.1730</span> ADA</span>
+<span class="mono accent" style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; line-height: 1.2; white-space: nowrap"><span id="h-feeAda">0.172981</span> ADA</span>
 </div>
 <p class="small muted">A typical transfer is 250 to 500 bytes, up to a maximum of 16,384. Depending on the transaction, Plutus execution and reference scripts can add to the base fee.</p>
 </div>
@@ -286,7 +288,7 @@
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
 <h3 class="subhead">Hydra</h3>
-<p class="small muted">A layer 2 protocol. A group opens a “head” to transact instantly under mainnet rules, then settles the result on Cardano.</p>
+<p class="small muted">A layer 2 protocol. A group opens a “head” to transact off-chain. Confirmation depends on network communication and signatures from all participants. When the head closes, it settles on Cardano after a contestation period.</p>
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
 <h3 class="subhead">Mithril</h3>
@@ -302,11 +304,11 @@
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
 <h3 class="subhead">Leios and Peras</h3>
-<p class="small muted">Research for the coming years. Ouroboros Leios aims to raise throughput by producing blocks in parallel, and Peras aims to make transactions final sooner.</p>
+<p class="small muted">The first phase of Dijkstra is planned to include Linear Leios. It aims to increase throughput with additional transaction blocks that regular Praos blocks reference after verification. Peras is planned for a later phase and aims to shorten settlement times.</p>
 </div>
 </div>
 </div>
-<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/" rel="noopener">Cardano documentation</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (IOG research)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Fees and parameters</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Transaction fee calculation</a> · <a href="https://cips.cardano.org/cip/CIP-0055" rel="noopener">Minimum ADA in an output</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Collateral</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stability window</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/" rel="noopener">Cardano documentation</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (IOG research)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Fees and parameters</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Transaction fee calculation</a> · <a href="https://cips.cardano.org/cip/CIP-0055" rel="noopener">Minimum ADA in an output</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Collateral</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stability window</a> · <a href="https://hydra.family/head-protocol/" rel="noopener">Hydra Head protocol</a> · <a href="https://testnets.cardano.org/about-cardano/evolution/upgrades/dijkstra" rel="noopener">Dijkstra upgrade phases</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
 </div>
 </section>
 
@@ -328,7 +330,7 @@
 <li><strong>80% for rewards</strong><span class="small muted">This portion funds pool and delegator rewards. Any undistributed rewards return to the reserve.</span></li>
 </ol>
 
-<div class="tblwrap">
+<div class="tblwrap" role="region" aria-label="Network parameters" tabindex="0">
 <table class="tbl">
 <thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead>
 <tbody>
@@ -338,7 +340,7 @@
 <tr><th>Stake key deposit</th><td class="mono">2 ADA</td><td class="muted">Paid when registering a stake key and returned when you deregister it.</td></tr>
 <tr><th>Pool deposit</th><td class="mono">500 ADA</td><td class="muted">Refundable deposit for registering a pool.</td></tr>
 <tr><th>DRep deposit</th><td class="mono">500 ADA</td><td class="muted">Refundable deposit for registering a voting representative.</td></tr>
-<tr><th>Proposal deposit</th><td class="mono">100,000 ADA</td><td class="muted">Returned when the proposal is enacted or expires. It discourages spam.</td></tr>
+<tr><th>Proposal deposit</th><td class="mono">100,000 ADA</td><td class="muted">It discourages spam and is refunded to a registered reward account. See governance for the <a href="#governance">refund rules</a>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -356,10 +358,11 @@
 </div>
 <div class="stack" style="gap: 8px; justify-self: start">
 <label for="deleg-date" style="font-weight: 700">Delegation date and time (UTC)</label>
-<input id="deleg-date" type="datetime-local" class="delegation-date" min="2020-07-29T21:44:51" max="9999-12-31T23:59:59" step="1" aria-describedby="delegation-time-help delegation-error">
+<input id="deleg-date" type="datetime-local" class="delegation-date" min="2020-07-29T21:44:51" max="9999-12-31T23:59:59" step="1" aria-describedby="delegation-time-help delegation-error" disabled>
 <p id="delegation-time-help" class="small muted">Leave blank to use the current time. Epochs start at 21:44:51 UTC.</p>
 <p id="delegation-error" class="small delegation-error" role="status" hidden>Enter a valid date and time on or after 29 July 2020 at 21:44:51 UTC.</p>
-<button id="delegation-now" class="delegation-reset small" type="button">Use current time</button>
+<button id="delegation-now" class="delegation-reset small" type="button" disabled>Use current time</button>
+<noscript><p class="small muted">The planner requires JavaScript. The example below shows a delegation in epoch 670.</p></noscript>
 </div>
 </header>
 
@@ -472,7 +475,7 @@
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">DRep</span>
 <h2 class="section-title">Delegated representatives</h2>
-<p class="small muted">Their voting power comes from the ADA delegated to them. Anyone can register as a representative. You can also use either of the automatic voting options, “Abstain” or “No confidence.”</p>
+<p class="small muted">Their voting power comes from the ADA delegated to them. Anyone can register as a representative. “Abstain” excludes your stake from active voting. “No confidence” counts your stake in favour of every motion of no confidence in the committee and against all other proposals.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">SPO</span>
@@ -487,8 +490,8 @@
 </div>
 
 <div class="stack" style="gap: 16px">
-<h2 class="section-title">Who votes on what?</h2>
-<div class="tblwrap">
+<h2 class="section-title" id="voting-table-title">Who votes on what?</h2>
+<div class="tblwrap" role="region" aria-labelledby="voting-table-title" tabindex="0">
 <table class="tbl">
 <thead><tr><th>Proposal type</th><th>DRep</th><th>SPO</th><th>Committee</th></tr></thead>
 <tbody>
@@ -511,10 +514,11 @@
 <li><strong>Submission</strong><span class="small muted">Pay a deposit of 100,000 ADA and link to the rationale.</span></li>
 <li><strong>Voting</strong><span class="small muted">For the rest of the submission epoch and up to six more epochs. Depending on when the proposal was submitted, voting can last almost 35 days.</span></li>
 <li><strong>Ratification</strong><span class="small muted">The network checks the applicable voting thresholds at the epoch boundary.</span></li>
-<li><strong>Enactment</strong><span class="small muted">The change takes effect one epoch later, and the deposit is returned.</span></li>
+<li><strong>Enactment</strong><span class="small muted">The change takes effect one epoch later.</span></li>
 </ol>
+<p class="small muted">The deposit is settled when the proposal is enacted, expires or is removed after a competing proposal is enacted. The ledger refunds it to the reward account named in the proposal if that account is still registered. Otherwise the treasury receives the deposit.</p>
 </div>
-<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://cips.cardano.org/cip/CIP-1694" rel="noopener">CIP-1694: on-chain governance</a> · <a href="https://docs.cardano.org/about-cardano/governance-overview" rel="noopener">Voting eligibility</a> · <a href="https://cardano-ledger.cardano.intersectmbo.org/cardano-ledger-conway/src/Cardano.Ledger.Conway.Rules.Gov.html" rel="noopener">Voting window in the ledger</a> · <a href="https://cardano.org/news/2026-01-22-update-cardano-constitution/" rel="noopener">Updated constitution</a> · <a href="https://gov.tools/" rel="noopener">GovTool voting app</a> · <a href="https://www.intersectmbo.org/" rel="noopener">Intersect</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://cips.cardano.org/cip/CIP-1694" rel="noopener">CIP-1694: on-chain governance</a> · <a href="https://docs.cardano.org/about-cardano/governance-overview" rel="noopener">Voting eligibility</a> · <a href="https://cardano-ledger.cardano.intersectmbo.org/cardano-ledger-conway/src/Cardano.Ledger.Conway.Rules.Gov.html" rel="noopener">Voting window in the ledger</a> · <a href="https://cardano-ledger.cardano.intersectmbo.org/cardano-ledger-conway/src/Cardano.Ledger.Conway.Rules.Epoch.html#returnProposalDeposits" rel="noopener">Proposal deposit refunds</a> · <a href="https://cardano.org/news/2026-01-22-update-cardano-constitution/" rel="noopener">Updated constitution</a> · <a href="https://gov.tools/" rel="noopener">GovTool voting app</a> · <a href="https://www.intersectmbo.org/" rel="noopener">Intersect</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
 </div>
 </section>
 
@@ -561,8 +565,8 @@
 <p class="small muted">The same principle can verify citizenship, KYC status, membership or income above a threshold.</p>
 </div>
 <div class="stack" style="gap: 14px">
-<h2 class="section-title">Age verification pseudocode</h2>
-<pre class="code"><span class="k">assert</span> <span class="f">validIssuerSignature</span>(credential)
+<h2 class="section-title" id="age-code-title">Age verification pseudocode</h2>
+<pre class="code" role="region" aria-labelledby="age-code-title" tabindex="0"><span class="k">assert</span> <span class="f">validIssuerSignature</span>(credential)
 <span class="k">assert</span> <span class="f">validHolderProof</span>(credential, holderProof)
 birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <span class="k">assert</span> verifierDate &gt;= birthday
@@ -596,8 +600,8 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 </div>
 
 <div class="stack" style="gap: 16px">
-<h2 class="section-title">Cardano and Midnight side by side</h2>
-<div class="tblwrap">
+<h2 class="section-title" id="comparison-table-title">Cardano and Midnight side by side</h2>
+<div class="tblwrap" role="region" aria-labelledby="comparison-table-title" tabindex="0">
 <table class="tbl">
 <thead><tr><th></th><th>Cardano</th><th>Midnight</th></tr></thead>
 <tbody>
@@ -685,7 +689,7 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <details class="qa"><summary>Does Cardano use a lot of energy?</summary><p>No. The protocol selects block producers based on stake without a race for computing power, so the network can run on ordinary servers. It uses a fraction of the energy of mining-based networks.</p></details>
 <details class="qa"><summary>Is Midnight an anonymous currency like Monero?</summary><p>No. The NIGHT token is public, and application data can remain private. Developers choose what to disclose so their apps can meet regulatory requirements.</p></details>
 <details class="qa"><summary>Do I need ADA to use Midnight?</summary><p>Midnight fees are paid in DUST. To generate it, register your NIGHT and designate a DUST address. If you hold NIGHT on Cardano, you need ADA to pay for the registration transaction. Some apps pay Midnight fees for their users.</p></details>
-<details class="qa"><summary>What is a DRep, and do I need one?</summary><p>A DRep is a representative you can delegate your ADA voting power to. To withdraw staking rewards, choose a DRep or use the automatic Abstain or No confidence option.</p></details>
+<details class="qa"><summary>What is a DRep, and do I need one?</summary><p>A DRep is a representative you can delegate your ADA voting power to. To withdraw staking rewards, choose a DRep or one of the <a href="#governance">predefined voting options</a>.</p></details>
 </div>
 </div>
 </section>
@@ -749,6 +753,6 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 </footer>
 
 </div>
-<script src="/site.js?v=6" defer></script>
+<script src="/site.js?v=7" defer></script>
 </body>
 </html>

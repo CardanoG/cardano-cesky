@@ -25,6 +25,7 @@ body{margin:0;background:var(--bg)}
 .dc a{color:var(--ada);text-underline-offset:3px}
 .dc a:hover{color:var(--fg)}
 .dc a:focus-visible,.dc summary:focus-visible,.dc input:focus-visible{outline:2px solid var(--ada);outline-offset:3px;border-radius:6px}
+.dc h1[tabindex="-1"]:focus-visible,.dc .tblwrap:focus-visible,.dc pre.code:focus-visible{outline:2px solid var(--ada);outline-offset:-2px}
 .wrap {
   width: min(calc(100% - clamp(36px, 9.2vw, 96px)), 1240px);
   margin-inline: auto;
@@ -259,6 +260,7 @@ body{margin:0;background:var(--bg)}
   cursor: pointer;
 }
 .delegation-reset:focus-visible { outline: 2px solid var(--ada); outline-offset: 3px; }
+.delegation-date:disabled, .delegation-reset:disabled, .range:disabled { opacity: .65; cursor: default; }
 .delegation-error { color: var(--signal); }
 .delegation-result { display: grid; gap: clamp(28px, 4.1vw, 52px); }
 .delegation-progress { display: flex; gap: 4px; height: 6px; }

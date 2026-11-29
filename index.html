@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/site.css?v=6">
 <link rel="canonical" href="https://45b.cz/">
 <link rel="alternate" hreflang="cs" href="https://45b.cz/">
 <link rel="alternate" hreflang="en" href="https://45b.cz/en/">
@@ -68,10 +68,11 @@
       </div>
       <div class="obs-epoch">
         <dl aria-label="Hodiny sítě Cardano podle času zařízení">
-          <div><dt>Epocha</dt><dd id="epoch-number">670</dd></div>
+          <div><dt>Epocha</dt><dd id="epoch-number">–</dd></div>
           <div><dt>Do konce</dt><dd id="epoch-left">–</dd></div>
         </dl>
-        <progress id="epoch-progress" max="100" aria-label="Průběh aktuální epochy" value="78.9"></progress>
+        <progress id="epoch-progress" max="100" aria-label="Průběh aktuální epochy" value="0" hidden></progress>
+        <noscript><p class="small muted">Živé hodiny epochy vyžadují JavaScript.</p></noscript>
       </div>
     </section>
 
@@ -183,7 +184,7 @@
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">1501–1576</span>
 <h3 class="h3">Gerolamo Cardano</h3>
-<p class="muted">Italský lékař a matematik, dal jméno síti. V díle Ars magna zveřejnil řešení kubických rovnic a popsal závěs, který drží kompas vodorovně i na houpající se lodi.</p>
+<p class="muted">Italský lékař a matematik, dal jméno síti. V díle <i>Ars magna</i> zveřejnil řešení kubických rovnic. Kardanův závěs, který pomáhá udržet kompas vodorovně i na houpající se lodi, popsal v díle <i>De subtilitate</i>.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">1815–1852</span>
@@ -259,10 +260,11 @@
 <p class="small muted">Základní poplatek je 0,155381 ADA plus 44 lovelace za každý bajt transakce.</p>
 </div>
 <label for="fee-size" style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700"><span>Velikost transakce</span><span class="mono"><span id="h-feeBytes">400</span> B</span></label>
-<input id="fee-size" class="range" type="range" min="200" max="16384" step="1" value="400">
-<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px">
+<input id="fee-size" class="range" type="range" min="200" max="16384" step="1" value="400" disabled>
+<noscript><p class="small muted">Pro přepočet je potřeba JavaScript. Níže je příklad pro 400 bajtů.</p></noscript>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; border-top: 1px solid var(--line); padding-top: 18px">
 <span class="muted">Základní poplatek</span>
-<span class="mono accent" style="font-size: clamp(30px, 3.4vw, 42px); font-weight: 600"><span id="h-feeAda">0,1730</span> ADA</span>
+<span class="mono accent" style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; line-height: 1.2; white-space: nowrap"><span id="h-feeAda">0,172981</span> ADA</span>
 </div>
 <p class="small muted">Běžný převod mívá 250 až 500 bajtů, maximum je 16 384. Podle typu transakce se může připočítat cena spuštění skriptů Plutus a poplatek za použité referenční skripty.</p>
 </div>
@@ -286,7 +288,7 @@
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
 <h3 class="subhead">Hydra</h3>
-<p class="small muted">Druhá vrstva. Skupina účastníků otevře „hlavu“, posílá si v ní transakce okamžitě a se stejnými pravidly jako na hlavní síti a výsledek pak zapíše zpět na Cardano.</p>
+<p class="small muted">Druhá vrstva. Skupina účastníků otevře „hlavu“ a posílá si transakce mimo hlavní síť. Rychlost potvrzení závisí na spojení a podpisech všech účastníků. Při uzavření hlavy se výsledek vypořádá na Cardanu po lhůtě pro námitky.</p>
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
 <h3 class="subhead">Mithril</h3>
@@ -302,11 +304,11 @@
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
 <h3 class="subhead">Leios a Peras</h3>
-<p class="small muted">Výzkum na další roky. Ouroboros Leios má výrazně zvýšit propustnost souběžnou tvorbou bloků, Peras má zrychlit konečné potvrzení transakcí.</p>
+<p class="small muted">První fáze upgradu Dijkstra počítá s Linear Leios. Ten má zvýšit propustnost pomocí dodatečných bloků s transakcemi, na které po ověření odkazují běžné bloky Praos. Peras má v další fázi zrychlit konečné potvrzení transakcí.</p>
 </div>
 </div>
 </div>
-<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.cardano.org/" rel="noopener">Dokumentace Cardana</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (výzkum IOG)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Poplatky a parametry</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Výpočet poplatku</a> · <a href="https://cips.cardano.org/cip/CIP-0055" rel="noopener">Minimální ADA ve výstupu</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Kolaterál</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stabilizační okno</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.cardano.org/" rel="noopener">Dokumentace Cardana</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (výzkum IOG)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Poplatky a parametry</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Výpočet poplatku</a> · <a href="https://cips.cardano.org/cip/CIP-0055" rel="noopener">Minimální ADA ve výstupu</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Kolaterál</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stabilizační okno</a> · <a href="https://hydra.family/head-protocol/" rel="noopener">Protokol Hydra Head</a> · <a href="https://testnets.cardano.org/about-cardano/evolution/upgrades/dijkstra" rel="noopener">Fáze upgradu Dijkstra</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
 </div>
 </section>
 
@@ -328,7 +330,7 @@
 <li><strong>80 % na odměny</strong><span class="small muted">Z této části se vyplácejí pooly a delegátoři. Nerozdělené odměny se vracejí do rezervy.</span></li>
 </ol>
 
-<div class="tblwrap">
+<div class="tblwrap" role="region" aria-label="Parametry sítě" tabindex="0">
 <table class="tbl">
 <thead><tr><th>Parametr</th><th>Hodnota</th><th>Co znamená</th></tr></thead>
 <tbody>
@@ -338,7 +340,7 @@
 <tr><th>Záloha za stake klíč</th><td class="mono">2 ADA</td><td class="muted">Skládá se při registraci stake klíče a vrací se při jeho odregistrování.</td></tr>
 <tr><th>Záloha za pool</th><td class="mono">500 ADA</td><td class="muted">Vratná záloha při registraci poolu.</td></tr>
 <tr><th>Záloha za DRepa</th><td class="mono">500 ADA</td><td class="muted">Vratná záloha při registraci zástupce pro hlasování.</td></tr>
-<tr><th>Záloha za návrh</th><td class="mono">100 000 ADA</td><td class="muted">Vrací se při uzákonění návrhu nebo po jeho vypršení. Odrazuje od spamu.</td></tr>
+<tr><th>Záloha za návrh</th><td class="mono">100 000 ADA</td><td class="muted">Odrazuje od spamu. Záloha se připisuje na registrovaný účet odměn. <a href="#sprava">Podmínky vrácení</a> uvádí přehled správy.</td></tr>
 </tbody>
 </table>
 </div>
@@ -356,10 +358,11 @@
 </div>
 <div class="stack" style="gap: 8px; justify-self: start">
 <label for="deleg-date" style="font-weight: 700">Datum a čas delegace (UTC)</label>
-<input id="deleg-date" type="datetime-local" class="delegation-date" min="2020-07-29T21:44:51" max="9999-12-31T23:59:59" step="1" aria-describedby="delegation-time-help delegation-error">
+<input id="deleg-date" type="datetime-local" class="delegation-date" min="2020-07-29T21:44:51" max="9999-12-31T23:59:59" step="1" aria-describedby="delegation-time-help delegation-error" disabled>
 <p id="delegation-time-help" class="small muted">Prázdné pole používá aktuální čas. Epochy začínají ve 21:44:51 UTC.</p>
 <p id="delegation-error" class="small delegation-error" role="status" hidden>Zadejte platné datum a čas od 29. července 2020 ve 21:44:51 UTC.</p>
-<button id="delegation-now" class="delegation-reset small" type="button">Použít aktuální čas</button>
+<button id="delegation-now" class="delegation-reset small" type="button" disabled>Použít aktuální čas</button>
+<noscript><p class="small muted">Plánovač vyžaduje JavaScript. Níže je ukázka pro delegaci v epoše 670.</p></noscript>
 </div>
 </header>
 
@@ -472,7 +475,7 @@
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">DRep</span>
 <h2 class="section-title">Zástupci držitelů</h2>
-<p class="small muted">Hlasují silou ADA, kterou jim lidé delegovali. Zástupcem se můžete stát i vy. Kdo nechce vybírat, může zvolit automatickou volbu „Abstain“ (zdržet se) nebo „No confidence“ (nedůvěra výboru).</p>
+<p class="small muted">Hlasují silou ADA, kterou jim lidé delegovali. Zástupcem se můžete stát i vy. „Abstain“ vyřadí vaši hlasovací sílu z aktivního hlasování. „No confidence“ ji započítá pro každý návrh na vyslovení nedůvěry výboru a proti všem ostatním návrhům.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">SPO</span>
@@ -487,8 +490,8 @@
 </div>
 
 <div class="stack" style="gap: 16px">
-<h2 class="section-title">Kdo hlasuje o čem</h2>
-<div class="tblwrap">
+<h2 class="section-title" id="voting-table-title">Kdo hlasuje o čem</h2>
+<div class="tblwrap" role="region" aria-labelledby="voting-table-title" tabindex="0">
 <table class="tbl">
 <thead><tr><th>Typ návrhu</th><th>DRep</th><th>SPO</th><th>Výbor</th></tr></thead>
 <tbody>
@@ -511,10 +514,11 @@
 <li><strong>Podání</strong><span class="small muted">Záloha 100 000 ADA a odkaz na zdůvodnění.</span></li>
 <li><strong>Hlasování</strong><span class="small muted">Po zbytek epochy podání a až šest dalších epoch. Podle času podání může hlasování trvat téměř 35 dní.</span></li>
 <li><strong>Ratifikace</strong><span class="small muted">Vyhodnotí se na hranici epochy podle prahů pro daný typ.</span></li>
-<li><strong>Uzákonění</strong><span class="small muted">Změna začne platit o epochu později, záloha se vrátí.</span></li>
+<li><strong>Uzákonění</strong><span class="small muted">Změna začne platit o epochu později.</span></li>
 </ol>
+<p class="small muted">Záloha se vypořádá při uzákonění návrhu, vypršení jeho lhůty nebo vyřazení po uzákonění konkurenčního návrhu. Ledger ji připíše na účet odměn uvedený v návrhu, pokud je účet stále registrovaný. Jinak záloha připadne pokladně.</p>
 </div>
-<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://cips.cardano.org/cip/CIP-1694" rel="noopener">CIP-1694: on-chain správa</a> · <a href="https://docs.cardano.org/about-cardano/governance-overview" rel="noopener">Přehled typů hlasování</a> · <a href="https://cardano-ledger.cardano.intersectmbo.org/cardano-ledger-conway/src/Cardano.Ledger.Conway.Rules.Gov.html" rel="noopener">Délka hlasování podle ledgeru</a> · <a href="https://cardano.org/news/2026-01-22-update-cardano-constitution/" rel="noopener">Aktualizovaná ústava</a> · <a href="https://gov.tools/" rel="noopener">GovTool, nástroj pro hlasování</a> · <a href="https://www.intersectmbo.org/" rel="noopener">Intersect</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://cips.cardano.org/cip/CIP-1694" rel="noopener">CIP-1694: on-chain správa</a> · <a href="https://docs.cardano.org/about-cardano/governance-overview" rel="noopener">Přehled typů hlasování</a> · <a href="https://cardano-ledger.cardano.intersectmbo.org/cardano-ledger-conway/src/Cardano.Ledger.Conway.Rules.Gov.html" rel="noopener">Délka hlasování podle ledgeru</a> · <a href="https://cardano-ledger.cardano.intersectmbo.org/cardano-ledger-conway/src/Cardano.Ledger.Conway.Rules.Epoch.html#returnProposalDeposits" rel="noopener">Vypořádání záloh</a> · <a href="https://cardano.org/news/2026-01-22-update-cardano-constitution/" rel="noopener">Aktualizovaná ústava</a> · <a href="https://gov.tools/" rel="noopener">GovTool, nástroj pro hlasování</a> · <a href="https://www.intersectmbo.org/" rel="noopener">Intersect</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
 </div>
 </section>
 
@@ -561,8 +565,8 @@
 <p class="small muted">Stejný princip funguje pro občanství, splnění KYC, členství nebo výši příjmu nad hranicí.</p>
 </div>
 <div class="stack" style="gap: 14px">
-<h2 class="section-title">Pseudokód ověření věku</h2>
-<pre class="code"><span class="k">assert</span> <span class="f">validIssuerSignature</span>(credential)
+<h2 class="section-title" id="age-code-title">Pseudokód ověření věku</h2>
+<pre class="code" role="region" aria-labelledby="age-code-title" tabindex="0"><span class="k">assert</span> <span class="f">validIssuerSignature</span>(credential)
 <span class="k">assert</span> <span class="f">validHolderProof</span>(credential, holderProof)
 birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <span class="k">assert</span> verifierDate &gt;= birthday
@@ -596,8 +600,8 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 </div>
 
 <div class="stack" style="gap: 16px">
-<h2 class="section-title">Cardano a Midnight vedle sebe</h2>
-<div class="tblwrap">
+<h2 class="section-title" id="comparison-table-title">Cardano a Midnight vedle sebe</h2>
+<div class="tblwrap" role="region" aria-labelledby="comparison-table-title" tabindex="0">
 <table class="tbl">
 <thead><tr><th></th><th>Cardano</th><th>Midnight</th></tr></thead>
 <tbody>
@@ -685,7 +689,7 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <details class="qa"><summary>Spotřebuje Cardano hodně energie?</summary><p>Ne. Bloky se losují podle stake, ne podle výpočetního výkonu, takže síť běží na běžných serverech. Spotřeba je zlomkem sítí s těžbou.</p></details>
 <details class="qa"><summary>Je Midnight anonymní měna jako Monero?</summary><p>Ne. Token NIGHT je veřejný a soukromí se týká dat v aplikacích. Vývojář určuje, co se zveřejní, takže jde splnit i regulatorní požadavky.</p></details>
 <details class="qa"><summary>Potřebuji pro Midnight ADA?</summary><p>Poplatky na Midnightu se platí v DUST. Pro jeho tvorbu zaregistrujete NIGHT a určíte adresu pro DUST. Pokud držíte NIGHT na Cardanu, za registrační transakci zaplatíte poplatek v ADA. Některé aplikace platí poplatky na Midnightu za uživatele.</p></details>
-<details class="qa"><summary>Co je DRep a musím ho mít?</summary><p>Zástupce, kterému svěříte hlasovací sílu svých ADA. Pro výběr odměn ze stakingu musíte zvolit DRepa nebo automatickou volbu Abstain či No confidence.</p></details>
+<details class="qa"><summary>Co je DRep a musím ho mít?</summary><p>Zástupce, kterému svěříte hlasovací sílu svých ADA. Pro výběr odměn ze stakingu musíte zvolit DRepa nebo jednu z <a href="#sprava">přednastavených možností hlasování</a>.</p></details>
 </div>
 </div>
 </section>
@@ -749,6 +753,6 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 </footer>
 
 </div>
-<script src="/site.js?v=6" defer></script>
+<script src="/site.js?v=7" defer></script>
 </body>
 </html>
