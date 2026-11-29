@@ -5,15 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardano česky</title>
 <meta name="description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování, síť Midnight, denní shrnutí z X a bezpečný začátek.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;750;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter+Tight:wght@750&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter+Tight:wght@750&amp;family=Manrope:wght@400;500;600;700;750;800&amp;display=swap">
 <style>
-/* Layout: one dark sky, two chains. Cardano sections glow blue, Midnight sections glow violet; glass panels only where an object stands apart. */
-:root{
-  --bg:#060A1A; --bg2:#0A1030; --panel:rgba(120,145,255,.07); --panel2:rgba(120,145,255,.12); --line:rgba(150,170,255,.18);
-  --fg:#ECEFFF; --muted:#A7B0D4; --ada:#6A91FF; --night:#B79CFF; --signal:#FFD84A; --warn:#FF9C8A;
-  --fd:'Unbounded','Segoe UI',system-ui,sans-serif; --fb:'Manrope','Segoe UI',system-ui,sans-serif; --fm:'JetBrains Mono',ui-monospace,Consolas,monospace;
-  color-scheme:dark;
+/* Noční observatoř */
+:root {
+  color-scheme: dark;
+  --bg: #101121;
+  --fg: #f7f6ff;
+  --muted: #b9b9d3;
+  --panel: #1c1930;
+  --panel2: #241e40;
+  --line: #333552;
+  --line-strong: #524873;
+  --radius: 6px;
+  --ada: #c9b7ff;
+  --night: #b6c6ff;
+  --signal: #f6d590;
+  --accent-ink: #1b1432;
+  --fd: 'Inter Tight', 'Segoe UI', system-ui, sans-serif;
+  --fb: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --fm: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
 }
 body{margin:0;background:var(--bg)}
 [hidden]{display:none!important}
@@ -22,37 +33,128 @@ body{margin:0;background:var(--bg)}
 .dc p{margin:0}
 .dc a{color:var(--ada);text-underline-offset:3px}
 .dc a:hover{color:var(--fg)}
-.dc a:focus-visible,.dc summary:focus-visible,.dc input:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));position:relative;z-index:1}
-.sec{padding-block:112px;position:relative;border-top:1px solid var(--line)}
-.alt{background:var(--bg2)}
+.dc a:focus-visible,.dc summary:focus-visible,.dc input:focus-visible{outline:2px solid var(--ada);outline-offset:3px;border-radius:6px}
+.wrap {
+  width: min(calc(100% - clamp(36px, 9.2vw, 96px)), 1240px);
+  margin-inline: auto;
+}
+.sec { padding-block: clamp(38px, 6vw, 72px); border-top: 1px solid var(--line); }
+.page { padding-block-start: 0; border-top: 0; }
+.page > .wrap { display: flex; flex-direction: column; gap: clamp(28px, 4.1vw, 52px); }
+.page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(16px, 5vw, 64px);
+  align-items: end;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(28px, 5.3vw, 66px);
+  border-bottom: 1px solid var(--line);
+}
+.page-intro::before, .page-intro::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.page-intro::before {
+  inset: 0 0 0 22%;
+  background: linear-gradient(#b09df71f 1px, transparent 1px),
+              linear-gradient(90deg, #b09df71f 1px, transparent 1px),
+              radial-gradient(ellipse at 76% 44%, #2c2352, transparent 69%);
+  background-size: 25px 25px, 25px 25px, auto;
+  mask-image: linear-gradient(90deg, transparent, #000 56%, #000);
+}
+.page-intro::after {
+  top: -47px;
+  right: -60px;
+  width: 395px;
+  height: 270px;
+  transform: rotate(-26deg);
+  background: repeating-radial-gradient(ellipse at center, transparent 0 16px, #b09df72b 17px 18px);
+  mask-image: radial-gradient(ellipse, #000, transparent 70%);
+}
+.page-title {
+  max-width: 19ch;
+  font-size: clamp(37px, 5.6vw, 76px);
+  line-height: 1;
+}
+.page-intro > :first-child { gap: 12px; }
+.page-intro .lead { position: relative; }
+@media (max-width: 760px) {
+  .page-intro { grid-template-columns: 1fr; align-items: start; }
+  .page-intro::before { inset-inline-start: 0; }
+  .page-intro::after { right: -155px; opacity: .7; }
+}
 .stack{display:flex;flex-direction:column}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px 64px}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
 .g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
 .g2>*,.g3>*,.g4>*{min-width:0}
-.eyebrow{font-family:var(--fm);font-size:13px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--ada);display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 14px currentColor;flex:none}
-.eyebrow.n{color:var(--night)}
-.eyebrow.s{color:var(--signal)}
-.dc h1,.dc h2,.dc h3,.dc h4{margin:0;font-family:var(--fd);letter-spacing:-.02em;text-wrap:balance}
-.h2{font-size:clamp(30px,3.6vw,50px);line-height:1.1;font-weight:600}
-.h3{font-size:21px;line-height:1.3;font-weight:500}
-.lead{font-size:19px;line-height:1.65;color:var(--muted);max-width:40em}
-.muted{color:var(--muted)}
-.small{font-size:15px;line-height:1.55}
-.mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
-.grad{background:linear-gradient(95deg,var(--ada),var(--night));-webkit-background-clip:text;background-clip:text;color:transparent}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
-.panel.n{background:rgba(183,156,255,.08);border-color:rgba(183,156,255,.28)}
-.panel.s{background:rgba(255,216,74,.08);border-color:rgba(255,216,74,.4)}
-.chip{display:inline-block;font-family:var(--fm);font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(20px);z-index:0}
+.eyebrow, .obs-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ada);
+  font: 500 11px/1.35 var(--fm);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.eyebrow::before, .obs-kicker::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.eyebrow.n { color: var(--night); }
+.eyebrow.s { color: var(--signal); }
+.dc h1, .dc h2, .dc h3, .dc h4 {
+  margin: 0;
+  font-family: var(--fd);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.h2 { font-size: clamp(27px, 3.75vw, 45px); line-height: 1.05; }
+.h3, .section-title { font-size: clamp(21px, 2.2vw, 29px); line-height: 1.16; }
+.dc h4, .dc .subhead { font-size: 19px; line-height: 1.25; letter-spacing: -.02em; }
+.lead { font-size: clamp(15px, 1.7vw, 18px); color: var(--muted); max-width: 40em; }
+.muted { color: var(--muted); }
+.small { font-size: 15px; line-height: 1.55; }
+.mono { font-family: var(--fm); font-variant-numeric: tabular-nums; }
+.accent { color: var(--ada); }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2.7vw, 30px);
+}
+.panel.n {
+  background: color-mix(in srgb, var(--night) 8%, var(--bg));
+  border-color: color-mix(in srgb, var(--night) 30%, var(--bg));
+}
+.panel.s {
+  background: color-mix(in srgb, var(--signal) 7%, var(--bg));
+  border-color: color-mix(in srgb, var(--signal) 34%, var(--bg));
+}
+.panel.featured { background: var(--panel2); border-color: var(--line-strong); }
+.chip {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--muted);
+  font: 500 11px/1.45 var(--fm);
+  letter-spacing: .04em;
+}
 .kv{margin:0;display:flex;flex-direction:column}
 .kv>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
 .kv dt{font-family:var(--fm);font-size:clamp(20px,2vw,26px);font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
 .kv dd{margin:0;color:var(--muted)}
-.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:20px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
 .tbl{width:100%;border-collapse:collapse;min-width:620px}
 .tbl th,.tbl td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl thead th{font-family:var(--fm);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--panel)}
@@ -60,10 +162,10 @@ body{margin:0;background:var(--bg)}
 .tbl tbody th{font-weight:700}
 .y{color:var(--ada);font-weight:700}
 .x{color:var(--muted)}
-.code{font-family:var(--fm);font-size:14px;line-height:1.7;background:#030614;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:0;overflow-x:auto;color:#D8DEFF;white-space:pre}
-.code .c{color:#7B86B3}.code .k{color:var(--night)}.code .f{color:var(--ada)}
+.code{font-family:var(--fm);font-size:14px;line-height:1.7;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:0;overflow-x:auto;color:var(--fg);white-space:pre}
+.code .c{color:var(--muted)}.code .k{color:var(--night)}.code .f{color:var(--ada)}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;list-style:none;margin:0;padding:0;counter-reset:f}
-.flow>li{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:8px;counter-increment:f}
+.flow>li{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;counter-increment:f}
 .flow>li::before{content:counter(f,decimal-leading-zero);font-family:var(--fm);font-size:13px;color:var(--night)}
 .flow.a>li::before{color:var(--ada)}
 .qa{border-bottom:1px solid var(--line)}
@@ -75,68 +177,106 @@ body{margin:0;background:var(--bg)}
 .tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .tl>li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px 32px;padding:18px 0 18px 28px;border-left:1px solid var(--line);position:relative}
 .tl>li::before{content:"";position:absolute;left:-6px;top:26px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--ada)}
-.tl>li.era::before{background:var(--ada);box-shadow:0 0 16px var(--ada)}
+.tl>li.era::before{background:var(--ada);border-radius:2px;transform:rotate(45deg)}
 .tl .when{font-family:var(--fm);font-size:14px;color:var(--muted);padding-top:3px}
 .range{width:100%;accent-color:var(--ada);min-height:32px}
-.brief h3{margin:22px 0 8px;font-size:19px;line-height:1.35;font-family:var(--fd);font-weight:500}
-.brief h3:first-child{margin-top:0}
-.brief h4{margin:16px 0 6px;font-size:17px}
-.brief p{margin:0 0 12px}
-.brief ul,.brief ol{margin:0 0 12px;padding-left:22px}
-.brief li{margin:4px 0}
-.brief>:last-child{margin-bottom:0}
-.brief-key{background:linear-gradient(135deg,rgba(106,145,255,.16),rgba(183,156,255,.12));border:1px solid var(--line);border-radius:20px;padding:28px}
-.brief-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
-.brief-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px;min-width:0}
-.brief-card>h3:first-child{font-size:22px;margin-bottom:14px}
-.brief-night{background:rgba(183,156,255,.08);border-color:rgba(183,156,255,.3)}
-.brief-night a{color:var(--night)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;align-self:flex-start;background:var(--panel)}
-.tab{font:inherit;font-weight:700;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer}
-.tab:hover{color:var(--fg)}
-.tab[aria-selected="true"]{background:linear-gradient(95deg,var(--ada),var(--night));color:#060A1A}
-.tab:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
-.arch{border-bottom:1px solid var(--line)}
-.arch>summary{padding:18px 0;cursor:pointer;font-size:19px;font-weight:700}
-@media (max-width:640px){.sec{padding-block:80px}.tl>li{grid-template-columns:minmax(0,1fr)}.kv>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.brief { overflow-wrap: anywhere; }
+.brief h3 { margin: 22px 0 8px; font-size: 21px; line-height: 1.2; }
+.brief h3:first-child { margin-top: 0; }
+.brief h4 { margin: 16px 0 6px; }
+.brief p { margin: 0 0 12px; }
+.brief ul, .brief ol { margin: 0 0 12px; padding-left: 22px; }
+.brief li { margin: 4px 0; }
+.brief > :last-child { margin-bottom: 0; }
+.brief-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 16px;
+}
+.brief-key, .brief-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(17px, 2.7vw, 30px);
+  min-width: 0;
+}
+.brief-key { border-left: 3px solid var(--ada); }
+.brief-card > h2:first-child { font-size: clamp(23px, 2.35vw, 30px); margin-bottom: 14px; }
+.brief-night { background: color-mix(in srgb, var(--night) 8%, var(--bg)); border-color: color-mix(in srgb, var(--night) 30%, var(--bg)); }
+.brief-night a { color: var(--night); }
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.tab {
+  min-height: 44px;
+  padding: 8px clamp(10px, 2.3vw, 22px);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font: 800 14px/1.3 var(--fb);
+  cursor: pointer;
+}
+.tab:hover { color: var(--fg); }
+.tab[aria-selected="true"] { background: var(--ada); color: var(--accent-ink); }
+.tab:focus-visible, .site-more > summary:focus-visible {
+  outline: 2px solid var(--ada);
+  outline-offset: 2px;
+}
+.news-feed { gap: 22px; }
+.news-feed > p:empty { display: none; }
+.news-today > summary {
+  padding: 5px 0 17px;
+  font: 750 clamp(21px, 3.15vw, 38px)/1.12 var(--fd);
+  letter-spacing: -.035em;
+  cursor: pointer;
+}
+.news-today > summary::marker, .arch > summary::marker { color: var(--ada); }
+.news-brief { gap: 16px; }
+.arch { border-bottom: 1px solid var(--line); }
+.arch > summary { padding: 14px 0; cursor: pointer; font-weight: 750; }
+.arch-content { padding-bottom: 20px; gap: 16px; }
+.delegation-date {
+  width: min(100%, 220px);
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--fg);
+  font: inherit;
+}
+.delegation-date:focus-visible { outline-offset: -2px; }
+.delegation-progress { display: flex; gap: 4px; height: 6px; }
+.delegation-progress > div { flex: 5 1 0; border-radius: 2px; }
+.delegation-progress > :nth-child(1) { background: var(--line-strong); }
+.delegation-progress > :nth-child(2) { background: var(--night); }
+.delegation-progress > :nth-child(3) { background: var(--ada); }
+.delegation-day, .proof-result { font: 750 22px/1.2 var(--fd); }
+@media (max-width: 640px) {
+  .tl > li { grid-template-columns: minmax(0, 1fr); }
+  .kv > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
 
-/* Noční observatoř */
-.dc {
-  --obs-bg: #101121;
-  --obs-fg: #f7f6ff;
-  --obs-muted: #b9b9d3;
-  --obs-line: #333552;
-  --obs-accent: #c9b7ff;
-  --obs-display: 'Inter Tight', 'Segoe UI', system-ui, sans-serif;
-  --obs-mono: 'IBM Plex Mono', ui-monospace, monospace;
-}
-.dc[data-route="home"] {
-  --bg: var(--obs-bg);
-  --fg: var(--obs-fg);
-  --muted: var(--obs-muted);
-  --line: var(--obs-line);
-  --ada: var(--obs-accent);
-  --panel: #1c1930;
-}
-.site-header, .observatory { background: var(--obs-bg); color: var(--obs-fg); }
-.observatory-wrap {
-  width: min(calc(100% - clamp(36px, 9.2vw, 96px)), 1240px);
-  margin-inline: auto;
-}
-.site-header .observatory-wrap {
+.site-header { position: relative; z-index: 2; }
+.site-header .wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0 18px;
   min-height: 70px;
-  border-bottom: 1px solid var(--obs-line);
+  border-bottom: 1px solid var(--line);
 }
 .site-header a, .observatory a { color: inherit; text-decoration: none; }
-.site-header a:hover, .observatory a:hover { color: var(--obs-accent); }
-.site-header a:focus-visible, .observatory a:focus-visible, .epoch-details summary:focus-visible {
-  outline-color: var(--obs-accent);
-}
+.site-header a:hover, .observatory a:hover { color: var(--ada); }
 .site-brand, .site-nav a, .site-start {
   display: inline-flex;
   align-items: center;
@@ -144,7 +284,7 @@ body{margin:0;background:var(--bg)}
 }
 .site-brand {
   gap: 10px;
-  font: 750 21px/1 var(--obs-display);
+  font: 750 21px/1 var(--fd);
   letter-spacing: -.035em;
 }
 .site-mark {
@@ -153,7 +293,7 @@ body{margin:0;background:var(--bg)}
   place-items: center;
   width: 27px;
   height: 27px;
-  color: var(--obs-accent);
+  color: var(--ada);
   transform: rotate(45deg);
 }
 .site-mark span { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
@@ -167,17 +307,43 @@ body{margin:0;background:var(--bg)}
   font-size: 13px;
   font-weight: 750;
 }
-.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 currentColor; color: var(--obs-accent); }
-.dc[data-route="home"] .site-nav .inner-link { display: none; }
+.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 currentColor; color: var(--ada); }
+.site-more { position: relative; }
+.site-more > summary { display: flex; align-items: center; gap: 5px; min-height: 44px; list-style: none; cursor: pointer; }
+.site-more > summary::-webkit-details-marker { display: none; }
+.site-more > summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.site-more > summary:hover, .site-more[open] > summary,
+.site-more:has(a[aria-current="page"]) > summary { color: var(--ada); }
+.site-more:has(a[aria-current="page"]) > summary { box-shadow: inset 0 -2px 0 currentColor; }
+.site-more-links {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 136px;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.site-more-links a { display: flex; padding-inline: 10px; border-radius: 4px; }
+.site-more-links a[aria-current="page"] { box-shadow: none; background: var(--panel2); }
+.site-more-links a:hover { background: var(--panel2); }
 .site-start {
   gap: 8px;
   padding-inline: 12px;
-  border: 1px solid var(--obs-line);
+  border: 1px solid var(--line);
   border-radius: 5px;
   font-size: 12px;
   font-weight: 800;
 }
-.site-start:hover, .site-start[aria-current="page"] { border-color: var(--obs-accent); color: var(--obs-accent); }
+.site-start:hover, .site-start[aria-current="page"] { border-color: var(--ada); color: var(--ada); }
 .obs-arrow {
   display: inline-block;
   position: relative;
@@ -215,7 +381,7 @@ body{margin:0;background:var(--bg)}
   gap: 20px;
   min-height: clamp(380px, 48.5vw, 590px);
   padding-block: 32px;
-  border-bottom: 1px solid var(--obs-line);
+  border-bottom: 1px solid var(--line);
 }
 .obs-art {
   position: absolute;
@@ -238,26 +404,17 @@ body{margin:0;background:var(--bg)}
 }
 .obs-art canvas { display: block; width: 100%; height: 100%; }
 .obs-intro { align-self: center; display: grid; justify-items: start; gap: 18px; }
-.obs-kicker, .obs-epoch dt {
-  font: 500 11px/1.35 var(--obs-mono);
+.obs-epoch dt {
+  font: 500 11px/1.35 var(--fm);
   letter-spacing: .09em;
   text-transform: uppercase;
 }
-.obs-kicker { display: flex; align-items: center; gap: 9px; color: var(--obs-accent); }
-.obs-kicker::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  flex: none;
-  background: currentColor;
-  transform: rotate(45deg);
-}
 .observatory h1 {
-  font: 750 clamp(38px, 7.05vw, 105px)/.98 var(--obs-display);
+  font: 750 clamp(38px, 7.05vw, 105px)/.98 var(--fd);
   letter-spacing: -.052em;
 }
-.observatory h1 span { color: var(--obs-accent); }
-.obs-description { max-width: 38ch; color: var(--obs-muted); font-size: clamp(14px, 1.65vw, 18px); }
+.observatory h1 span { color: var(--ada); }
+.obs-description { max-width: 38ch; color: var(--muted); font-size: clamp(14px, 1.65vw, 18px); }
 .obs-actions {
   display: flex;
   flex-wrap: wrap;
@@ -275,10 +432,10 @@ body{margin:0;background:var(--bg)}
 .obs-actions .obs-primary {
   padding: 11px 14px;
   border-radius: 5px;
-  color: #1b1432;
-  background: var(--obs-accent);
+  color: var(--accent-ink);
+  background: var(--ada);
 }
-.obs-actions .obs-primary:hover { color: #1b1432; filter: brightness(.90); }
+.obs-actions .obs-primary:hover { color: var(--accent-ink); filter: brightness(.90); }
 .obs-actions a:not(.obs-primary):hover { text-decoration: underline; text-underline-offset: 4px; }
 .obs-epoch {
   justify-self: end;
@@ -286,16 +443,16 @@ body{margin:0;background:var(--bg)}
   display: grid;
   gap: 8px;
   padding: 10px 14px;
-  border: 1px solid #524873;
+  border: 1px solid var(--line-strong);
   border-radius: 6px;
-  background: #1c1930;
+  background: var(--panel);
 }
 .obs-epoch dl { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; }
-.obs-epoch dl > div:first-child { padding-right: 13px; border-right: 1px solid #524873; }
-.obs-epoch dt { color: var(--obs-muted); }
+.obs-epoch dl > div:first-child { padding-right: 13px; border-right: 1px solid var(--line-strong); }
+.obs-epoch dt { color: var(--muted); }
 .obs-epoch dd {
   margin: 2px 0 0;
-  font: 500 clamp(14px, 2.05vw, 22px)/1.25 var(--obs-mono);
+  font: 500 clamp(14px, 2.05vw, 22px)/1.25 var(--fm);
   letter-spacing: -.055em;
   font-variant-numeric: tabular-nums;
 }
@@ -306,17 +463,13 @@ body{margin:0;background:var(--bg)}
   overflow: hidden;
   border: 0;
   border-radius: 2px;
-  background: var(--obs-line);
-  color: var(--obs-accent);
+  background: var(--line);
+  color: var(--ada);
 }
-.obs-epoch progress::-webkit-progress-bar { background: var(--obs-line); }
-.obs-epoch progress::-webkit-progress-value { background: var(--obs-accent); }
-.obs-epoch progress::-moz-progress-bar { background: var(--obs-accent); }
+.obs-epoch progress::-webkit-progress-bar { background: var(--line); }
+.obs-epoch progress::-webkit-progress-value { background: var(--ada); }
+.obs-epoch progress::-moz-progress-bar { background: var(--ada); }
 .obs-topics { padding-block: clamp(24px, 3.4vw, 42px); }
-.observatory h2, .obs-history h2 {
-  font: 750 clamp(27px, 3.75vw, 45px)/1.05 var(--obs-display);
-  letter-spacing: -.04em;
-}
 .obs-topic-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -331,37 +484,43 @@ body{margin:0;background:var(--bg)}
   gap: 3px 5px;
   min-height: 68px;
   padding: 9px 3px;
-  border-top: 1px solid var(--obs-line);
+  border-top: 1px solid var(--line);
   font-size: 14px;
   font-weight: 800;
 }
 .obs-topic-list a span:last-child {
   grid-column: 1 / -1;
-  color: var(--obs-muted);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 500;
 }
 .epoch-details {
   padding-block: 0 clamp(28px, 4vw, 48px);
-  color: var(--obs-muted);
+  color: var(--muted);
   font-size: 14px;
 }
 .epoch-details summary { display: list-item; min-height: 44px; padding-block: 11px; cursor: pointer; }
 .epoch-details dl { margin: 0 0 10px; }
 .epoch-details .kv dt { font-size: 16px; }
-.obs-history { padding-block: clamp(40px, 6vw, 72px); }
-.obs-history .panel { border-radius: 6px; }
-.obs-history h3 { font: 750 22px/1.2 var(--obs-display); }
-.site-footer { border-top: 1px solid var(--line); background: #04060f; }
-.dc[data-route="home"] .site-footer { background: var(--obs-bg); }
-
-@media (max-width: 1080px) {
-  .dc:not([data-route="home"]) .site-nav { order: 3; justify-content: flex-start; width: 100%; }
-  .dc:not([data-route="home"]) .site-header .observatory-wrap { padding-top: 8px; }
+.site-footer { border-top: 1px solid var(--line); }
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 30px;
+  padding-block: clamp(24px, 4vw, 48px);
+  color: var(--muted);
+  font-size: 13px;
 }
+.footer-brand { color: var(--fg); font: 750 19px/1.2 var(--fd); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.footer-links a { padding-block: 6px; color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--ada); text-decoration: underline; }
+.footer-note { max-width: 58ch; }
+
 @media (max-width: 670px) {
-  .site-header .observatory-wrap { padding-top: 8px; }
-  .site-nav { order: 3; justify-content: flex-start; width: 100%; font-size: 12px; }
+  .site-header .wrap { padding-top: 8px; }
+  .site-nav { order: 3; justify-content: flex-start; width: 100%; gap: 0 clamp(9px, 2.6vw, 18px); font-size: 12px; }
   .site-start { padding-inline: 9px; }
 }
 @media (max-width: 610px) {
@@ -380,10 +539,10 @@ body{margin:0;background:var(--bg)}
 </style>
 </head>
 <body>
-<div class="dc" data-route="home">
+<div class="dc">
 
 <header class="site-header">
-  <div class="observatory-wrap">
+  <div class="wrap">
     <a class="site-brand" href="#">
       <span class="site-mark" aria-hidden="true">
         <span></span><span></span><span></span>
@@ -395,18 +554,24 @@ body{margin:0;background:var(--bg)}
     <nav id="main-nav" class="site-nav" aria-label="Hlavní navigace">
       <a href="#zpravy">Zprávy</a>
       <a href="#jak">Technologie</a>
-      <a class="inner-link" href="#ekonomika">Ekonomika</a>
       <a href="#staking">Staking</a>
-      <a class="inner-link" href="#ery">Historie</a>
-      <a class="inner-link" href="#sprava">Správa</a>
       <a href="#midnight">Midnight</a>
+      <details class="site-more">
+        <summary>Další</summary>
+        <div class="site-more-links">
+          <a href="#ekonomika">Ekonomika</a>
+          <a href="#ery">Historie</a>
+          <a href="#sprava">Správa</a>
+        </div>
+      </details>
     </nav>
     <a class="site-start" href="#zacit">Jak začít <span class="obs-arrow" aria-hidden="true"></span></a>
   </div>
 </header>
 
+<main>
 <div class="observatory" data-view="home">
-  <div class="observatory-wrap">
+  <div class="wrap">
     <section class="obs-hero" aria-labelledby="home-title">
       <div class="obs-art" aria-hidden="true"><canvas id="network-art"></canvas></div>
       <div class="obs-intro">
@@ -428,7 +593,7 @@ body{margin:0;background:var(--bg)}
     </section>
 
     <section class="obs-topics" aria-labelledby="obs-topics-title">
-      <h2 id="obs-topics-title">Průvodce Cardanem</h2>
+      <h2 id="obs-topics-title" class="h2">Průvodce Cardanem</h2>
       <div class="obs-topic-list">
         <a href="#jak">Technologie <span class="obs-arrow" aria-hidden="true"></span><span>Ouroboros a eUTXO</span></a>
         <a href="#staking">Staking <span class="obs-arrow" aria-hidden="true"></span><span>Delegace a odměny</span></a>
@@ -454,45 +619,45 @@ body{margin:0;background:var(--bg)}
   </div>
 </div>
 
-<section id="zpravy" data-view="zpravy" class="sec alt">
-<div class="wrap stack" style="gap: 32px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px">
-<div class="stack" style="gap: 14px">
+<section id="zpravy" data-view="zpravy" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
 <div class="eyebrow">Každé ráno · Cardano, Midnight a alty</div>
-<h2 class="h2">Denní zprávy</h2>
+<h1 class="page-title">Denní zprávy</h1>
 </div>
-</div>
+</header>
 <div role="tablist" aria-label="Denní analýzy" class="tabs">
 <button type="button" role="tab" id="tab-cm" aria-controls="panel-cm" aria-selected="true" class="tab">Cardano + Midnight</button>
 <button type="button" role="tab" id="tab-alt" aria-controls="panel-alt" aria-selected="false" tabindex="-1" class="tab">Alty</button>
 </div>
-<div id="panel-cm" role="tabpanel" aria-labelledby="tab-cm" class="stack" style="gap: 28px">
+<div id="panel-cm" role="tabpanel" aria-labelledby="tab-cm" class="stack news-feed">
 <p id="x-updated" class="mono small muted">Načítám…</p>
 <p id="x-stale" hidden class="panel s small" style="padding: 14px 18px">Analýza je starší než dva dny. Denní aktualizace se asi nepovedla.</p>
-<details id="x-today" open>
-<summary style="font-family: var(--fd); font-size: 24px; line-height: 1.3; font-weight: 500; padding: 4px 0 22px; cursor: pointer"><span id="x-today-title">Dnešní analýza</span></summary>
-<div id="x-brief" style="display: flex; flex-direction: column; gap: 24px">
+<details class="news-today" open>
+<summary><span id="x-today-title">Dnešní analýza</span></summary>
+<div id="x-brief" class="stack news-brief">
 </div>
 </details>
 
 <div class="stack" style="gap: 8px">
-<h3 class="h3">Archiv za 14 dní</h3>
+<h2 class="section-title">Archiv za 14 dní</h2>
 <div id="x-archive" style="display: flex; flex-direction: column; border-top: 1px solid var(--line)">
 </div>
 <p id="x-archive-note" class="small muted"></p>
 </div>
 </div>
-<div id="panel-alt" role="tabpanel" aria-labelledby="tab-alt" class="stack" style="gap: 28px" hidden>
+<div id="panel-alt" role="tabpanel" aria-labelledby="tab-alt" class="stack news-feed" hidden>
 <p id="a-updated" class="mono small muted">Načítám…</p>
 <p id="a-stale" hidden class="panel s small" style="padding: 14px 18px">Analýza je starší než dva dny. Denní aktualizace se asi nepovedla.</p>
-<details id="a-today" open>
-<summary style="font-family: var(--fd); font-size: 24px; line-height: 1.3; font-weight: 500; padding: 4px 0 22px; cursor: pointer"><span id="a-today-title">Dnešní analýza altů</span></summary>
-<div id="a-brief" style="display: flex; flex-direction: column; gap: 24px">
+<details class="news-today" open>
+<summary><span id="a-today-title">Dnešní analýza altů</span></summary>
+<div id="a-brief" class="stack news-brief">
 </div>
 </details>
 
 <div class="stack" style="gap: 8px">
-<h3 class="h3">Archiv za 14 dní</h3>
+<h2 class="section-title">Archiv za 14 dní</h2>
 <div id="a-archive" style="display: flex; flex-direction: column; border-top: 1px solid var(--line)">
 </div>
 <p id="a-archive-note" class="small muted"></p>
@@ -502,7 +667,7 @@ body{margin:0;background:var(--bg)}
 </div>
 </section>
 
-<section data-view="home" class="sec obs-history">
+<section data-view="home" class="sec">
 <div class="wrap stack" style="gap: 44px">
 <div class="stack" style="gap: 16px">
 <div class="eyebrow">Původ jmen</div>
@@ -528,40 +693,39 @@ body{margin:0;background:var(--bg)}
 </div>
 </section>
 
-<section id="jak" data-view="jak" class="sec alt">
-<div class="glow" aria-hidden="true" style="width: 700px; height: 700px; right: -300px; top: -120px; background: radial-gradient(circle, rgba(106,145,255,.16), transparent 65%)"></div>
-<div class="wrap stack" style="gap: 64px">
-<div class="g2" style="align-items: end">
-<div class="stack" style="gap: 16px">
+<section id="jak" data-view="jak" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
 <div class="eyebrow">Cardano · technologie</div>
-<h2 class="h2">Jak síť funguje pod kapotou</h2>
+<h1 class="page-title">Jak síť funguje pod kapotou</h1>
 </div>
 <p class="lead">Na Cardanu dělí práci tři části. Konsenzus Ouroboros určuje, kdo smí vytvořit blok. Účetní model eUTXO určuje, jak vypadá transakce. Chytré kontrakty nic samy neprovádějí, jen u transakce ověří, jestli je povolená.</p>
-</div>
+</header>
 
 <div class="g3">
 <article class="panel stack" style="gap: 14px">
 <span class="chip" style="align-self: flex-start">konsenzus</span>
-<h3 class="h3">Ouroboros Praos: bloky se losují</h3>
+<h2 class="section-title">Ouroboros Praos: bloky se losují</h2>
 <p class="muted">Každá sekunda je jeden slot. Každý pool si v něm tajně „hodí kostkou“ pomocí funkce VRF a šanci na výhru má úměrnou ADA, kterou spravuje. Vyhrává asi 5 % slotů (koeficient f = 0,05), proto blok vzniká průměrně každých 20 sekund. Výhru pool prokáže až zveřejněním bloku, takže útočník předem neví, na koho zaútočit.</p>
 <p class="small muted">Po 2 160 blocích (parametr k, asi 12 hodin) je blok prakticky nevratný. Bezpečnost protokolu popisují recenzované vědecké práce.</p>
 </article>
 <article class="panel stack" style="gap: 14px">
 <span class="chip" style="align-self: flex-start">účetní model</span>
-<h3 class="h3">eUTXO: mince jako bankovky</h3>
+<h2 class="section-title">eUTXO: mince jako bankovky</h2>
 <p class="muted">Peněženka nemá jeden zůstatek, ale hromádku nevyužitých výstupů (UTxO). Transakce některé spotřebuje a vytvoří nové. Výstup na adrese skriptu nese datum, tedy svůj stav, a transakce k němu přidává redeemer, tedy argument. Skript vidí celou transakci a odpoví jen ano, nebo ne.</p>
 <p class="small muted">Vstupy jsou dané předem, takže výsledek i poplatek znáte před odesláním. Neúspěšná transakce vás nic nestojí a nezávislé transakce se dají zpracovat souběžně.</p>
 </article>
 <article class="panel stack" style="gap: 14px">
 <span class="chip" style="align-self: flex-start">tokeny</span>
-<h3 class="h3">Nativní tokeny bez kontraktu</h3>
+<h2 class="section-title">Nativní tokeny bez kontraktu</h2>
 <p class="muted">Tokeny a NFT vede účetní kniha stejně jako ADA. Každý token má policy ID, tedy otisk pravidel ražby, a název. Převod tokenu nespouští žádný kontrakt, a proto stojí stejně jako převod ADA.</p>
 <p class="small muted">Každý výstup musí nést minimum ADA podle své velikosti (4 310 lovelace za bajt). U výstupu s tokeny to bývá 1 až 1,5 ADA a s tokeny se zase přesune.</p>
 </article>
 </div>
 
 <div class="stack" style="gap: 20px">
-<h3 class="h3">Příklad transakce eUTXO</h3>
+<h2 class="section-title">Příklad transakce eUTXO</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; align-items: stretch">
 <div class="panel stack" style="gap: 12px">
 <div class="eyebrow" style="font-size: 11px">Vstupy · spotřebují se</div>
@@ -585,14 +749,14 @@ body{margin:0;background:var(--bg)}
 <div class="panel stack" style="gap: 20px; padding: 32px">
 <div class="stack" style="gap: 8px">
 <div class="eyebrow s">Kalkulačka</div>
-<h3 class="h3">Kolik zaplatíte za transakci</h3>
+<h2 class="section-title">Kolik zaplatíte za transakci</h2>
 <p class="small muted">Poplatek = 0,155381 ADA + 44 lovelace za každý bajt transakce.</p>
 </div>
 <label for="fee-size" style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700"><span>Velikost transakce</span><span class="mono"><span id="h-feeBytes">&ndash;</span> B</span></label>
 <input id="fee-size" class="range" type="range" min="200" max="16384" step="50" value="400">
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px">
 <span class="muted">Poplatek</span>
-<span class="mono grad" style="font-size: clamp(30px, 3.4vw, 42px); font-weight: 600"><span id="h-feeAda">&ndash;</span> ADA</span>
+<span class="mono accent" style="font-size: clamp(30px, 3.4vw, 42px); font-weight: 600"><span id="h-feeAda">&ndash;</span> ADA</span>
 </div>
 <p class="small muted">Běžný převod mívá 250 až 500 bajtů, maximum je 16 384. U chytrých kontraktů se k tomu připočítá cena výpočtu podle spotřebované paměti a kroků procesoru.</p>
 </div>
@@ -608,30 +772,30 @@ body{margin:0;background:var(--bg)}
 </div>
 
 <div class="stack" style="gap: 24px">
-<h3 class="h3">Co dalšího k síti patří</h3>
+<h2 class="section-title">Co dalšího k síti patří</h2>
 <div class="g3">
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
-<h4 style="font-size: 17px; font-weight: 500">Plutus a Aiken</h4>
+<h3 class="subhead">Plutus a Aiken</h3>
 <p class="small muted">Kontrakty běží jako Plutus Core. Nejčastěji se dnes píšou v jazyce Aiken, dále v Plutusu (Haskell), Plutarchu, Heliosu nebo v Pythonu přes OpShin.</p>
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
-<h4 style="font-size: 17px; font-weight: 500">Hydra</h4>
+<h3 class="subhead">Hydra</h3>
 <p class="small muted">Druhá vrstva. Skupina účastníků otevře „hlavu“, posílá si v ní transakce okamžitě a se stejnými pravidly jako na hlavní síti a výsledek pak zapíše zpět na Cardano.</p>
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
-<h4 style="font-size: 17px; font-weight: 500">Mithril</h4>
+<h3 class="subhead">Mithril</h3>
 <p class="small muted">Prahové podpisy vážené podle stake. Uzel nebo lehká peněženka si stáhne ověřený snímek blockchainu za desítky minut, nemusí synchronizovat celou historii.</p>
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
-<h4 style="font-size: 17px; font-weight: 500">Partner Chains</h4>
+<h3 class="subhead">Partner Chains</h3>
 <p class="small muted">Sada nástrojů pro samostatné sítě, které spolupracují s pooly Cardana a čtou jeho stav. Na ní stojí i Midnight.</p>
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
-<h4 style="font-size: 17px; font-weight: 500">Další uzly</h4>
+<h3 class="subhead">Další uzly</h3>
 <p class="small muted">Vedle původního uzlu v Haskellu vznikají nezávislé implementace, například Amaru v Rustu a Dingo v Go. Chyba v jednom programu pak neohrozí celou síť.</p>
 </div>
 <div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
-<h4 style="font-size: 17px; font-weight: 500">Leios a Peras</h4>
+<h3 class="subhead">Leios a Peras</h3>
 <p class="small muted">Výzkum na další roky. Ouroboros Leios má výrazně zvýšit propustnost souběžnou tvorbou bloků, Peras má zrychlit konečné potvrzení transakcí.</p>
 </div>
 </div>
@@ -639,15 +803,15 @@ body{margin:0;background:var(--bg)}
 </div>
 </section>
 
-<section id="ekonomika" data-view="ekonomika" class="sec">
-<div class="wrap stack" style="gap: 56px">
-<div class="g2" style="align-items: end">
-<div class="stack" style="gap: 16px">
+<section id="ekonomika" data-view="ekonomika" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
 <div class="eyebrow">Cardano · ekonomika</div>
-<h2 class="h2">Odkud se berou odměny</h2>
+<h1 class="page-title">Odkud se berou odměny</h1>
 </div>
 <p class="lead">Nových ADA nevzniká libovolně mnoho. Zbytek z 45 miliard leží v rezervě a každou epochu se z ní uvolní 0,3 % toho, co v ní ještě zbývá. Rezerva se tak zmenšuje, a s ní pomalu klesají i odměny. Roční výnos ze stakingu se dnes pohybuje kolem 2 až 3 %.</p>
-</div>
+</header>
 
 <ol class="flow a" aria-label="Tok odměn za jednu epochu">
 <li><strong>Rezerva</strong><span class="small muted">Zatím nevydané ADA. Každou epochu se uvolní 0,3 % zbytku.</span></li>
@@ -674,45 +838,44 @@ body{margin:0;background:var(--bg)}
 </div>
 </section>
 
-<section id="staking" data-view="staking" class="sec alt">
-<div class="glow" aria-hidden="true" style="width: 640px; height: 640px; left: -280px; bottom: -200px; background: radial-gradient(circle, rgba(106,145,255,.16), transparent 65%)"></div>
-<div class="wrap stack" style="gap: 48px">
-<div class="g2" style="align-items: end">
-<div class="stack" style="gap: 16px">
+<section id="staking" data-view="staking" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
 <div class="eyebrow">Cardano · staking</div>
-<h2 class="h2">Kdy přijde první odměna</h2>
+<h1 class="page-title">Kdy přijde první odměna</h1>
 <p class="lead">ADA při delegování neopouštějí vaši peněženku a můžete je kdykoli utratit. Síť ale počítá po celých epochách, proto se na první odměnu čeká 15 až 20 dní.</p>
 </div>
 <div class="stack" style="gap: 8px; justify-self: start">
 <label for="deleg-date" style="font-weight: 700">Den, kdy delegujete</label>
-<input id="deleg-date" type="date" style="font: inherit; color: var(--fg); background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; min-height: 48px">
+<input id="deleg-date" type="date" class="delegation-date">
 </div>
-</div>
+</header>
 
-<div aria-hidden="true" style="display: flex; gap: 4px; height: 10px">
-<div id="seg1" style="flex: 5 1 0px; background: rgba(236,239,255,.35); border-radius: 999px"></div>
-<div id="seg2" style="flex: 5 1 0px; background: rgba(106,145,255,.55); border-radius: 999px"></div>
-<div id="seg3" style="flex: 5 1 0px; background: linear-gradient(90deg, var(--ada), var(--night)); border-radius: 999px"></div>
+<div class="delegation-progress" aria-hidden="true">
+<div id="seg1"></div>
+<div id="seg2"></div>
+<div id="seg3"></div>
 </div>
 
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px">
 <li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
-<div style="font-family: var(--fd); font-size: 22px; line-height: 1.2; font-weight: 500"><span id="d1"></span></div>
+<div class="delegation-day"><span id="d1"></span></div>
 <div class="mono small" style="color: var(--ada)">epocha <span id="e1"></span></div>
 <div class="muted"><span id="t1"></span></div>
 </li>
 <li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
-<div style="font-family: var(--fd); font-size: 22px; line-height: 1.2; font-weight: 500"><span id="d2"></span></div>
+<div class="delegation-day"><span id="d2"></span></div>
 <div class="mono small" style="color: var(--ada)">epocha <span id="e2"></span></div>
 <div class="muted"><span id="t2"></span></div>
 </li>
 <li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
-<div style="font-family: var(--fd); font-size: 22px; line-height: 1.2; font-weight: 500"><span id="d3"></span></div>
+<div class="delegation-day"><span id="d3"></span></div>
 <div class="mono small" style="color: var(--ada)">epocha <span id="e3"></span></div>
 <div class="muted"><span id="t3"></span></div>
 </li>
 <li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
-<div style="font-family: var(--fd); font-size: 22px; line-height: 1.2; font-weight: 500"><span id="d4"></span></div>
+<div class="delegation-day"><span id="d4"></span></div>
 <div class="mono small" style="color: var(--ada)">epocha <span id="e4"></span></div>
 <div class="muted"><span id="t4"></span></div>
 </li>
@@ -720,7 +883,7 @@ body{margin:0;background:var(--bg)}
 
 <div class="g2">
 <div class="stack" style="gap: 18px">
-<h3 class="h3">Jak vybrat pool</h3>
+<h2 class="section-title">Jak vybrat pool</h2>
 <dl class="kv" style="border-top: 1px solid var(--line)">
 <div><dt style="font-family: var(--fb); font-size: 17px">Saturace</dt><dd>Držte se poolů pod 100 %. Přeplněný pool vyplácí méně.</dd></div>
 <div><dt style="font-family: var(--fb); font-size: 17px">Poplatky</dt><dd>Fixní poplatek (minimum 170 ADA za epochu) a marže v procentech. Nízká marže sama o sobě nestačí.</dd></div>
@@ -731,15 +894,15 @@ body{margin:0;background:var(--bg)}
 </div>
 <div class="stack" style="gap: 16px">
 <div class="panel stack" style="gap: 10px">
-<h4 style="font-size: 17px; font-weight: 500">Žádné uzamčení, žádné strhávání</h4>
+<h3 class="subhead">Žádné uzamčení, žádné strhávání</h3>
 <p class="small muted">Na Cardanu neexistuje slashing. Když pool selže, přijdete jen o odměnu za danou epochu, vložené ADA zůstávají vaše. Pool můžete kdykoli změnit a nová delegace platí od další epochy.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
-<h4 style="font-size: 17px; font-weight: 500">Odměny se samy úročí</h4>
+<h3 class="subhead">Odměny se samy úročí</h3>
 <p class="small muted">Odměny přistávají na účet odměn ve vaší peněžence a samy se počítají do delegace. Vybírat je nemusíte.</p>
 </div>
 <div class="panel s stack" style="gap: 10px">
-<h4 style="font-size: 17px; font-weight: 500">Před výběrem odměn zvolte DRepa</h4>
+<h3 class="subhead">Před výběrem odměn zvolte DRepa</h3>
 <p class="small muted">Od tvrdé vidlice Plomin (2025) jde odměny vybrat jen tehdy, když máte hlas delegovaný na zástupce DRep nebo na jednu z automatických voleb. Odměna navíc není zaručená: záleží na tom, jestli pool v epoše vyrobil bloky.</p>
 </div>
 </div>
@@ -747,60 +910,60 @@ body{margin:0;background:var(--bg)}
 </div>
 </section>
 
-<section id="ery" data-view="ery" class="sec">
-<div class="wrap stack" style="gap: 48px">
-<div class="g2" style="align-items: end">
-<div class="stack" style="gap: 16px">
+<section id="ery" data-view="ery" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
 <div class="eyebrow">Cardano · historie</div>
-<h2 class="h2">Pět ér, devět tvrdých vidlic</h2>
+<h1 class="page-title">Pět ér, devět tvrdých vidlic</h1>
 </div>
 <p class="lead">Éry popisují cíl vývoje, tvrdé vidlice jsou konkrétní upgrady pravidel. Síť se při nich nezastavila a stará historie zůstala platná.</p>
-</div>
+</header>
 <ol class="tl">
-<li class="era"><div class="when">29. 9. 2017</div><div class="stack" style="gap: 4px"><h3 class="h3">Byron <span class="chip">éra</span></h3><p class="muted">Spuštění sítě a převody ADA. Bloky tvoří uzly zakladatelů, sloty trvají 20 sekund.</p></div></li>
-<li class="era"><div class="when">29. 7. 2020</div><div class="stack" style="gap: 4px"><h3 class="h3">Shelley <span class="chip">éra</span></h3><p class="muted">Začíná staking a tvorbu bloků přebírají nezávislé pooly. Epocha 208, slot zkrácen na 1 sekundu.</p></div></li>
-<li class="era"><div class="when">16. 12. 2020</div><div class="stack" style="gap: 4px"><h3 class="h3">Allegra <span class="chip">Goguen</span></h3><p class="muted">Časové zámky ve skriptech, příprava na tokeny.</p></div></li>
-<li><div class="when">1. 3. 2021</div><div class="stack" style="gap: 4px"><h3 class="h3">Mary</h3><p class="muted">Nativní tokeny a NFT přímo v účetní knize.</p></div></li>
-<li><div class="when">12. 9. 2021</div><div class="stack" style="gap: 4px"><h3 class="h3">Alonzo</h3><p class="muted">Chytré kontrakty Plutus. Vznikají první decentralizované burzy a půjčovny.</p></div></li>
-<li class="era"><div class="when">22. 9. 2022</div><div class="stack" style="gap: 4px"><h3 class="h3">Vasil <span class="chip">Bašó</span></h3><p class="muted">Referenční vstupy, vložená data a skripty. Kontrakty jsou levnější a rychlejší.</p></div></li>
-<li><div class="when">14. 2. 2023</div><div class="stack" style="gap: 4px"><h3 class="h3">Valentine</h3><p class="muted">Podpora kryptografie SECP256k1, kterou používají Bitcoin a Ethereum. Usnadňuje mosty.</p></div></li>
-<li class="era"><div class="when">1. 9. 2024</div><div class="stack" style="gap: 4px"><h3 class="h3">Chang <span class="chip">Voltaire</span></h3><p class="muted">Začíná správa sítě přímo na blockchainu podle CIP‑1694.</p></div></li>
-<li><div class="when">29. 1. 2025</div><div class="stack" style="gap: 4px"><h3 class="h3">Plomin</h3><p class="muted">Plná správa: hlasují zástupci DRep, krátce nato je schválena ústava sítě.</p></div></li>
+<li class="era"><div class="when">29. 9. 2017</div><div class="stack" style="gap: 4px"><h2 class="section-title">Byron <span class="chip">éra</span></h2><p class="muted">Spuštění sítě a převody ADA. Bloky tvoří uzly zakladatelů, sloty trvají 20 sekund.</p></div></li>
+<li class="era"><div class="when">29. 7. 2020</div><div class="stack" style="gap: 4px"><h2 class="section-title">Shelley <span class="chip">éra</span></h2><p class="muted">Začíná staking a tvorbu bloků přebírají nezávislé pooly. Epocha 208, slot zkrácen na 1 sekundu.</p></div></li>
+<li class="era"><div class="when">16. 12. 2020</div><div class="stack" style="gap: 4px"><h2 class="section-title">Allegra <span class="chip">Goguen</span></h2><p class="muted">Časové zámky ve skriptech, příprava na tokeny.</p></div></li>
+<li><div class="when">1. 3. 2021</div><div class="stack" style="gap: 4px"><h2 class="section-title">Mary</h2><p class="muted">Nativní tokeny a NFT přímo v účetní knize.</p></div></li>
+<li><div class="when">12. 9. 2021</div><div class="stack" style="gap: 4px"><h2 class="section-title">Alonzo</h2><p class="muted">Chytré kontrakty Plutus. Vznikají první decentralizované burzy a půjčovny.</p></div></li>
+<li class="era"><div class="when">22. 9. 2022</div><div class="stack" style="gap: 4px"><h2 class="section-title">Vasil <span class="chip">Bašó</span></h2><p class="muted">Referenční vstupy, vložená data a skripty. Kontrakty jsou levnější a rychlejší.</p></div></li>
+<li><div class="when">14. 2. 2023</div><div class="stack" style="gap: 4px"><h2 class="section-title">Valentine</h2><p class="muted">Podpora kryptografie SECP256k1, kterou používají Bitcoin a Ethereum. Usnadňuje mosty.</p></div></li>
+<li class="era"><div class="when">1. 9. 2024</div><div class="stack" style="gap: 4px"><h2 class="section-title">Chang <span class="chip">Voltaire</span></h2><p class="muted">Začíná správa sítě přímo na blockchainu podle CIP‑1694.</p></div></li>
+<li><div class="when">29. 1. 2025</div><div class="stack" style="gap: 4px"><h2 class="section-title">Plomin</h2><p class="muted">Plná správa: hlasují zástupci DRep, krátce nato je schválena ústava sítě.</p></div></li>
 </ol>
 <p class="small muted">Další upgrady protokolu a Ouroboros Leios se připravují. Termíny určí hlasování.</p>
 </div>
 </section>
 
-<section id="sprava" data-view="sprava" class="sec alt">
-<div class="wrap stack" style="gap: 56px">
-<div class="g2" style="align-items: end">
-<div class="stack" style="gap: 16px">
+<section id="sprava" data-view="sprava" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
 <div class="eyebrow">Cardano · správa</div>
-<h2 class="h2">Kdo rozhoduje o pravidlech</h2>
+<h1 class="page-title">Kdo rozhoduje o pravidlech</h1>
 </div>
 <p class="lead">Návrh může podat kdokoli, kdo složí vratnou zálohu. Schvalují ho tři skupiny, každá u jiných typů návrhů. Hranice všem určuje ústava, kterou držitelé ADA schválili v roce 2025.</p>
-</div>
+</header>
 
 <div class="g3">
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">DRep</span>
-<h3 class="h3">Zástupci držitelů</h3>
+<h2 class="section-title">Zástupci držitelů</h2>
 <p class="small muted">Hlasují silou ADA, kterou jim lidé delegovali. Zástupcem se můžete stát i vy. Kdo nechce vybírat, může zvolit automatickou volbu „Abstain“ (zdržet se) nebo „No confidence“ (nedůvěra výboru).</p>
 </div>
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">SPO</span>
-<h3 class="h3">Provozovatelé poolů</h3>
+<h2 class="section-title">Provozovatelé poolů</h2>
 <p class="small muted">Tvoří bloky, a proto mají slovo hlavně u tvrdých vidlic a bezpečnostních parametrů. Jejich hlas váží delegovaný stake.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">CC</span>
-<h3 class="h3">Ústavní výbor</h3>
+<h2 class="section-title">Ústavní výbor</h2>
 <p class="small muted">Malá skupina zvolených členů. Neposuzuje, jestli je návrh dobrý, ale jestli je v souladu s ústavou. Komunita ho může odvolat vyslovením nedůvěry.</p>
 </div>
 </div>
 
 <div class="stack" style="gap: 16px">
-<h3 class="h3">Kdo hlasuje o čem</h3>
+<h2 class="section-title">Kdo hlasuje o čem</h2>
 <div class="tblwrap">
 <table class="tbl">
 <thead><tr><th>Typ návrhu</th><th>DRep</th><th>SPO</th><th>Výbor</th></tr></thead>
@@ -818,7 +981,7 @@ body{margin:0;background:var(--bg)}
 </div>
 
 <div class="stack" style="gap: 16px">
-<h3 class="h3">Cesta návrhu</h3>
+<h2 class="section-title">Cesta návrhu</h2>
 <ol class="flow a">
 <li><strong>Podání</strong><span class="small muted">Záloha 100 000 ADA a odkaz na zdůvodnění.</span></li>
 <li><strong>Hlasování</strong><span class="small muted">Nejdéle 6 epoch, tedy asi 30 dní.</span></li>
@@ -829,23 +992,21 @@ body{margin:0;background:var(--bg)}
 </div>
 </section>
 
-<section id="midnight" data-view="midnight" class="sec" style="background: linear-gradient(180deg, #0B0820, #060A1A)">
-<div class="glow" aria-hidden="true" style="width: 800px; height: 800px; right: -300px; top: -200px; background: radial-gradient(circle, rgba(183,156,255,.24), transparent 65%)"></div>
-<div class="glow" aria-hidden="true" style="width: 600px; height: 600px; left: -260px; top: 45%; background: radial-gradient(circle, rgba(183,156,255,.12), transparent 65%)"></div>
-<div class="wrap stack" style="gap: 72px">
-<div class="g2" style="align-items: end">
-<div class="stack" style="gap: 16px">
+<section id="midnight" data-view="midnight" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
 <div class="eyebrow n">Midnight · síť pro soukromá data</div>
-<h2 class="h2">Dokázat, aniž byste <span style="color: var(--night)">ukázali</span></h2>
+<h1 class="page-title">Dokázat, aniž byste <span style="color: var(--night)">ukázali</span></h1>
 </div>
 <div class="stack" style="gap: 16px">
 <p class="lead">Na Cardanu vidí každou transakci každý. Midnight je samostatná partnerská síť, kde můžete něco dokázat, aniž byste ukázali podklady. Používá k tomu důkazy s nulovou znalostí.</p>
 <p class="lead">Na rozdíl od klasických „privacy coinů“ neskrývá všechno. Vývojář v kontraktu určí, co bude veřejné a co zůstane jen u uživatele. Tomu se říká selektivní zveřejnění.</p>
 </div>
-</div>
+</header>
 
 <div class="stack" style="gap: 18px">
-<h3 class="h3">Co se stane, když pošlete soukromou transakci</h3>
+<h2 class="section-title">Co se stane, když pošlete soukromou transakci</h2>
 <ol class="flow">
 <li><strong>Vaše zařízení</strong><span class="small muted">Soukromá data a lokální stav kontraktu nikdy neopustí počítač ani telefon.</span></li>
 <li><strong>Kontrakt běží u vás</strong><span class="small muted">Logika napsaná v jazyce Compact se spustí lokálně nad vašimi daty.</span></li>
@@ -857,7 +1018,7 @@ body{margin:0;background:var(--bg)}
 
 <div class="g2" style="align-items: start">
 <div class="stack" style="gap: 14px">
-<h3 class="h3">Příklad: důkaz plnoletosti</h3>
+<h2 class="section-title">Příklad: důkaz plnoletosti</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
 <div class="panel stack" style="gap: 10px">
 <div class="eyebrow n" style="font-size: 11px">Zůstává u vás</div>
@@ -865,16 +1026,16 @@ body{margin:0;background:var(--bg)}
 <div>Datum narození</div>
 <div>Číslo dokladu</div>
 </div>
-<div class="panel stack" style="gap: 10px; background: linear-gradient(135deg, rgba(183,156,255,.3), rgba(106,145,255,.2)); border-color: rgba(183,156,255,.5)">
+<div class="panel featured stack" style="gap: 10px">
 <div class="eyebrow n" style="font-size: 11px; color: var(--fg)">Uvidí síť</div>
-<div style="font-family: var(--fd); font-size: 22px; line-height: 1.25; font-weight: 500">Starší 18 let: ano</div>
+<div class="proof-result">Starší 18 let: ano</div>
 <div class="muted">a důkaz, že to platí</div>
 </div>
 </div>
 <p class="small muted">Stejný princip funguje pro občanství, splnění KYC, členství nebo výši příjmu nad hranicí.</p>
 </div>
 <div class="stack" style="gap: 14px">
-<h3 class="h3">Jak to vypadá v kódu</h3>
+<h2 class="section-title">Jak to vypadá v kódu</h2>
 <pre class="code"><span class="c">// Compact, zjednodušená ukázka</span>
 <span class="k">export ledger</span> verified: Boolean;      <span class="c">// veřejný stav</span>
 <span class="k">witness</span> <span class="f">birthYear</span>(): Uint&lt;16&gt;;       <span class="c">// soukromý vstup</span>
@@ -888,31 +1049,31 @@ body{margin:0;background:var(--bg)}
 </div>
 
 <div class="stack" style="gap: 20px">
-<h3 class="h3">Dva tokeny, dvě role</h3>
+<h2 class="section-title">Dva tokeny, dvě role</h2>
 <div class="g2" style="gap: 20px">
 <div class="panel n stack" style="gap: 12px; padding: 32px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h4 style="font-family: var(--fd); font-size: 30px; font-weight: 600">NIGHT</h4><span class="chip">veřejný · 24 mld.</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h3 class="subhead" style="font-family: var(--fd); font-size: 30px; font-weight: 600">NIGHT</h3><span class="chip">veřejný · 24 mld.</span></div>
 <p class="muted">Hlavní token sítě. Existuje jako nativní token na Cardanu i na Midnightu a jeho převody jsou veřejné. Slouží ke správě sítě a k odměnám pro tvůrce bloků. Hlavně ale vyrábí DUST.</p>
 </div>
 <div class="panel n stack" style="gap: 12px; padding: 32px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h4 style="font-family: var(--fd); font-size: 30px; font-weight: 600">DUST</h4><span class="chip">stíněný · nepřenosný</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h3 class="subhead" style="font-family: var(--fd); font-size: 30px; font-weight: 600">DUST</h3><span class="chip">stíněný · nepřenosný</span></div>
 <p class="muted">Palivo na poplatky. Držení NIGHT ho dobíjí jako baterii až do stropu podle množství NIGHT. Nejde převést ani prodat a bez NIGHT se vybije. Aplikace si mohou DUST vyrábět samy a platit poplatky za své uživatele, takže uživatel nemusí vlastnit žádný token.</p>
 </div>
 </div>
 </div>
 
 <div class="stack" style="gap: 20px">
-<h3 class="h3">Technologie pod povrchem</h3>
+<h2 class="section-title">Technologie pod povrchem</h2>
 <div class="g4">
-<div class="stack" style="gap: 8px; border-top: 1px solid rgba(183,156,255,.35); padding-top: 18px"><h4 style="font-size: 17px; font-weight: 500">Kachina</h4><p class="small muted">Model soukromých chytrých kontraktů z výzkumu IOG. Odděluje veřejný stav na blockchainu od soukromého stavu u uživatele.</p></div>
-<div class="stack" style="gap: 8px; border-top: 1px solid rgba(183,156,255,.35); padding-top: 18px"><h4 style="font-size: 17px; font-weight: 500">Zswap</h4><p class="small muted">Stíněné převody a výměny tokenů. Odesílatel, příjemce ani částka nejsou z blockchainu vidět.</p></div>
-<div class="stack" style="gap: 8px; border-top: 1px solid rgba(183,156,255,.35); padding-top: 18px"><h4 style="font-size: 17px; font-weight: 500">zk‑SNARK</h4><p class="small muted">Krátké důkazy, které se ověřují v milisekundách. Midnight staví na rodině důkazových systémů Halo2 a PLONK.</p></div>
-<div class="stack" style="gap: 8px; border-top: 1px solid rgba(183,156,255,.35); padding-top: 18px"><h4 style="font-size: 17px; font-weight: 500">Compact</h4><p class="small muted">Jazyk kontraktů se syntaxí podobnou TypeScriptu. Překládá se do obvodů pro důkazy a do JavaScriptu pro aplikaci.</p></div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">Kachina</h3><p class="small muted">Model soukromých chytrých kontraktů z výzkumu IOG. Odděluje veřejný stav na blockchainu od soukromého stavu u uživatele.</p></div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">Zswap</h3><p class="small muted">Stíněné převody a výměny tokenů. Odesílatel, příjemce ani částka nejsou z blockchainu vidět.</p></div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">zk‑SNARK</h3><p class="small muted">Krátké důkazy, které se ověřují v milisekundách. Midnight staví na rodině důkazových systémů Halo2 a PLONK.</p></div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px"><h3 class="subhead">Compact</h3><p class="small muted">Jazyk kontraktů se syntaxí podobnou TypeScriptu. Překládá se do obvodů pro důkazy a do JavaScriptu pro aplikaci.</p></div>
 </div>
 </div>
 
 <div class="stack" style="gap: 16px">
-<h3 class="h3">Cardano a Midnight vedle sebe</h3>
+<h2 class="section-title">Cardano a Midnight vedle sebe</h2>
 <div class="tblwrap">
 <table class="tbl">
 <thead><tr><th></th><th>Cardano</th><th>Midnight</th></tr></thead>
@@ -929,29 +1090,29 @@ body{margin:0;background:var(--bg)}
 </div>
 
 <div class="g4">
-<div class="panel n stack" style="gap: 8px"><h4 style="font-size: 17px; font-weight: 500">Identita</h4><p class="small muted">Prokázat věk, občanství nebo kvalifikaci bez kopie dokladu.</p></div>
-<div class="panel n stack" style="gap: 8px"><h4 style="font-size: 17px; font-weight: 500">Hlasování</h4><p class="small muted">Tajná volba, jejíž výsledek si přesto může ověřit kdokoli.</p></div>
-<div class="panel n stack" style="gap: 8px"><h4 style="font-size: 17px; font-weight: 500">Finance s pravidly</h4><p class="small muted">Doložit splnění KYC a limitů, aniž by se údaje dostaly na veřejný blockchain.</p></div>
-<div class="panel n stack" style="gap: 8px"><h4 style="font-size: 17px; font-weight: 500">Citlivá data</h4><p class="small muted">Zdravotní nebo firemní údaje: sdílí se výsledek, ne podklady.</p></div>
+<div class="panel n stack" style="gap: 8px"><h3 class="subhead">Identita</h3><p class="small muted">Prokázat věk, občanství nebo kvalifikaci bez kopie dokladu.</p></div>
+<div class="panel n stack" style="gap: 8px"><h3 class="subhead">Hlasování</h3><p class="small muted">Tajná volba, jejíž výsledek si přesto může ověřit kdokoli.</p></div>
+<div class="panel n stack" style="gap: 8px"><h3 class="subhead">Finance s pravidly</h3><p class="small muted">Doložit splnění KYC a limitů, aniž by se údaje dostaly na veřejný blockchain.</p></div>
+<div class="panel n stack" style="gap: 8px"><h3 class="subhead">Citlivá data</h3><p class="small muted">Zdravotní nebo firemní údaje: sdílí se výsledek, ne podklady.</p></div>
 </div>
 
 <div class="panel s stack" style="gap: 10px; max-width: 54em; padding: 28px 32px">
 <div class="eyebrow s">Glacier Drop</div>
-<h3 class="h3">Máte nárok na NIGHT z rozdělení?</h3>
+<h2 class="section-title">Máte nárok na NIGHT z rozdělení?</h2>
 <p class="muted">NIGHT z rozdělení se uvolňují po čtvrtinách, poslední do 4. prosince 2026. Pak běží 90denní ochranná lhůta a portál se zavře. Každou čtvrtinu je potřeba vybrat ručně. Adresu portálu midnight.gd napište do prohlížeče sami a nikam nezadávejte slova obnovy.</p>
 </div>
 </div>
 </section>
 
-<section id="zacit" data-view="zacit" class="sec alt">
-<div class="wrap stack" style="gap: 48px">
-<div class="g2" style="align-items: end">
-<div class="stack" style="gap: 16px">
+<section id="zacit" data-view="zacit" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
 <div class="eyebrow s">Bezpečnost</div>
-<h2 class="h2">Jak začít bezpečně</h2>
+<h1 class="page-title">Jak začít bezpečně</h1>
 </div>
 <p class="lead">Na blockchainu není tlačítko „zrušit platbu“ ani podpora, která vrátí ukradené mince. Bezpečnost je proto hlavně na vás. Stačí dodržet pět kroků.</p>
-</div>
+</header>
 <ol class="flow a">
 <li><strong>Nainstalujte peněženku</strong><span class="small muted">Například Lace, Eternl, Yoroi nebo Vespr. Adresu webu napište ručně, ve vyhledávání bývají podvodné reklamy. Pro Midnight potřebujete peněženku s jeho podporou, třeba Lace.</span></li>
 <li><strong>Opište slova obnovy</strong><span class="small muted">Obvykle 24 slov. Na papír nebo kovovou destičku, nikdy do fotek, poznámek ani cloudu.</span></li>
@@ -961,11 +1122,11 @@ body{margin:0;background:var(--bg)}
 </ol>
 <div class="g2" style="gap: 20px">
 <div class="panel s stack" style="gap: 10px">
-<h3 class="h3" style="color: var(--signal)">Nikdo poctivý po vás slova obnovy nechce</h3>
+<h2 class="section-title" style="color: var(--signal)">Nikdo poctivý po vás slova obnovy nechce</h2>
 <p class="muted">Ani podpora peněženky, ani „ověření účtu“, ani soutěž, která slibuje poslat zpět dvojnásobek ADA. Takové nabídky jsou vždy podvod.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
-<h3 class="h3">Časté triky podvodníků</h3>
+<h2 class="section-title">Časté triky podvodníků</h2>
 <ul class="muted" style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
 <li>Falešné airdropy a NFT, které vás pošlou na podvodný web</li>
 <li>„Podpora“, která vám sama napíše do soukromé zprávy</li>
@@ -1005,23 +1166,25 @@ body{margin:0;background:var(--bg)}
 </div>
 </section>
 
+</main>
+
 <footer class="site-footer">
-<div class="wrap" style="padding-block: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 64px; font-size: 15px; color: var(--muted)">
+<div class="wrap">
 <div class="stack" style="gap: 16px">
-<div style="color: var(--fg); font-family: var(--fd); font-weight: 600; font-size: 18px">Cardano česky</div>
-<nav aria-label="Stránky webu" style="display: flex; flex-wrap: wrap; gap: 0 18px">
-<a href="#" style="color: var(--muted); padding: 6px 0">Úvod</a>
-<a href="#zpravy" style="color: var(--muted); padding: 6px 0">Zprávy</a>
-<a href="#jak" style="color: var(--muted); padding: 6px 0">Technologie</a>
-<a href="#ekonomika" style="color: var(--muted); padding: 6px 0">Ekonomika</a>
-<a href="#staking" style="color: var(--muted); padding: 6px 0">Staking</a>
-<a href="#ery" style="color: var(--muted); padding: 6px 0">Historie</a>
-<a href="#sprava" style="color: var(--muted); padding: 6px 0">Správa</a>
-<a href="#midnight" style="color: var(--muted); padding: 6px 0">Midnight</a>
-<a href="#zacit" style="color: var(--muted); padding: 6px 0">Začít</a>
+<div class="footer-brand">Cardano česky</div>
+<nav class="footer-links" aria-label="Stránky webu">
+<a href="#">Úvod</a>
+<a href="#zpravy">Zprávy</a>
+<a href="#jak">Technologie</a>
+<a href="#ekonomika">Ekonomika</a>
+<a href="#staking">Staking</a>
+<a href="#ery">Historie</a>
+<a href="#sprava">Správa</a>
+<a href="#midnight">Midnight</a>
+<a href="#zacit">Začít</a>
 </nav>
 </div>
-<p style="flex: 0 1 46em">Nezávislý vzdělávací web bez vazby na organizace, které vyvíjejí Cardano a Midnight. Obsah není investiční doporučení. Parametry sítí se mohou měnit hlasováním.</p>
+<p class="footer-note">Nezávislý vzdělávací web bez vazby na organizace, které vyvíjejí Cardano a Midnight. Obsah není investiční doporučení. Parametry sítí se mohou měnit hlasováním.</p>
 </div>
 </footer>
 
@@ -1195,14 +1358,24 @@ body{margin:0;background:var(--bg)}
 (function () {
   var NAMES = { home: '', zpravy: 'Denní zprávy', jak: 'Technologie', ekonomika: 'Ekonomika', staking: 'Staking', ery: 'Historie', sprava: 'Správa', midnight: 'Midnight', zacit: 'Jak začít' };
   var parts = document.querySelectorAll('[data-view]');
-  var site = document.querySelector('.dc');
+  var menu = document.querySelector('.site-more');
+  var menuToggle = menu.querySelector('summary');
+  document.addEventListener('click', function (event) {
+    if (menu.open && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false;
+  });
+  menu.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menuToggle.focus();
+    }
+  });
   var links = document.querySelectorAll('.site-header a');
   /* Without anchor targets the browser does not jump down; the router shows the view instead. */
   Array.prototype.forEach.call(parts, function (el) { el.removeAttribute('id'); });
   function route(scroll) {
     var v = location.hash.slice(1);
     if (!NAMES.hasOwnProperty(v)) v = 'home';
-    site.dataset.route = v;
+    menu.open = false;
     Array.prototype.forEach.call(parts, function (el) { el.hidden = el.getAttribute('data-view') !== v; });
     Array.prototype.forEach.call(links, function (a) {
       if (a.getAttribute('href') === '#' + (v === 'home' ? '' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -1282,7 +1455,7 @@ body{margin:0;background:var(--bg)}
       b.parts.forEach(function (part) {
         var dark = /midnight/i.test(part.title);
         var art = el('article', '', null, dark ? 'brief brief-card brief-night' : 'brief brief-card');
-        art.appendChild(el('h3', '', part.title));
+        art.appendChild(el('h2', '', part.title));
         part.nodes.forEach(function (n) { art.appendChild(n); });
         grid.appendChild(art);
       });
@@ -1309,7 +1482,7 @@ body{margin:0;background:var(--bg)}
       items.forEach(function (x) {
         var det = el('details', '', null, 'arch');
         var sum = el('summary', '', longDate(x.day));
-        var body = el('div', 'display:flex;flex-direction:column;gap:20px;padding-bottom:28px');
+        var body = el('div', '', null, 'stack arch-content');
         det.appendChild(sum);
         det.appendChild(body);
         det.addEventListener('toggle', function () { if (det.open && !body.childNodes.length) render(body, parse(x.text)); });
