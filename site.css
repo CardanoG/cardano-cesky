@@ -235,7 +235,8 @@ body{margin:0;background:var(--bg)}
 .arch > summary { padding: 14px 0; cursor: pointer; font-weight: 750; }
 .arch-content { padding-bottom: 20px; gap: 16px; }
 .delegation-date {
-  width: min(100%, 220px);
+  width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--line-strong);
@@ -245,6 +246,21 @@ body{margin:0;background:var(--bg)}
   font: inherit;
 }
 .delegation-date:focus-visible { outline-offset: -2px; }
+.delegation-reset {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ada);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.delegation-reset:focus-visible { outline: 2px solid var(--ada); outline-offset: 3px; }
+.delegation-error { color: var(--signal); }
+.delegation-result { display: grid; gap: clamp(28px, 4.1vw, 52px); }
 .delegation-progress { display: flex; gap: 4px; height: 6px; }
 .delegation-progress > div { flex: 5 1 0; border-radius: 2px; }
 .delegation-progress > :nth-child(1) { background: var(--line-strong); }
