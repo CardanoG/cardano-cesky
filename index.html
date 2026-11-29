@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardano česky</title>
 <meta name="description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování, síť Midnight, denní shrnutí z X a bezpečný začátek.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;750;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter+Tight:wght@750&amp;display=swap">
 <style>
 /* Layout: one dark sky, two chains. Cardano sections glow blue, Midnight sections glow violet; glass panels only where an object stands apart. */
 :root{
@@ -35,7 +36,6 @@ body{margin:0;background:var(--bg)}
 .eyebrow.n{color:var(--night)}
 .eyebrow.s{color:var(--signal)}
 .dc h1,.dc h2,.dc h3,.dc h4{margin:0;font-family:var(--fd);letter-spacing:-.02em;text-wrap:balance}
-.h1{font-size:clamp(38px,5.4vw,74px);line-height:1.04;font-weight:600}
 .h2{font-size:clamp(30px,3.6vw,50px);line-height:1.1;font-weight:600}
 .h3{font-size:21px;line-height:1.3;font-weight:500}
 .lead{font-size:19px;line-height:1.65;color:var(--muted);max-width:40em}
@@ -46,13 +46,8 @@ body{margin:0;background:var(--bg)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
 .panel.n{background:rgba(183,156,255,.08);border-color:rgba(183,156,255,.28)}
 .panel.s{background:rgba(255,216,74,.08);border-color:rgba(255,216,74,.4)}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px;min-height:48px}
-.btn.p{background:linear-gradient(95deg,var(--ada),var(--night));color:#060A1A}
-.btn.p:hover{color:#060A1A;filter:brightness(1.1)}
-.btn.o{color:var(--fg);border:1px solid var(--line);background:var(--panel)}
 .chip{display:inline-block;font-family:var(--fm);font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(20px);z-index:0}
-.gridbg{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000,transparent);mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000,transparent)}
 .kv{margin:0;display:flex;flex-direction:column}
 .kv>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
 .kv dt{font-family:var(--fm);font-size:clamp(20px,2vw,26px);font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
@@ -101,165 +96,362 @@ body{margin:0;background:var(--bg)}
 .tab:hover{color:var(--fg)}
 .tab[aria-selected="true"]{background:linear-gradient(95deg,var(--ada),var(--night));color:#060A1A}
 .tab:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
-.hub{transition:border-color .2s,transform .2s,background .2s}
-.hub:hover{border-color:var(--ada);transform:translateY(-3px);color:var(--fg)}
-.hub.n:hover{border-color:var(--night)}.hub.s:hover{border-color:var(--signal)}
-#main-nav a[aria-current="page"]{color:var(--ada)!important;box-shadow:inset 0 -2px 0 currentColor}
-#main-nav a[href="#midnight"][aria-current="page"]{color:var(--night)!important}
-@media (prefers-reduced-motion:reduce){.hub{transition:none}.hub:hover{transform:none}}
 .arch{border-bottom:1px solid var(--line)}
 .arch>summary{padding:18px 0;cursor:pointer;font-size:19px;font-weight:700}
-@keyframes swayX{from{transform:rotateX(52deg) rotateZ(-8deg)}to{transform:rotateX(72deg) rotateZ(10deg)}}
-@keyframes swayY{from{transform:rotateY(38deg)}to{transform:rotateY(66deg)}}
-@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
-.ringA{animation:swayX 13s ease-in-out infinite alternate}
-.ringB{animation:swayY 9s ease-in-out infinite alternate}
-.live::before{animation:pulse 2s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.ringA,.ringB,.live::before{animation:none}}
 @media (max-width:640px){.sec{padding-block:80px}.tl>li{grid-template-columns:minmax(0,1fr)}.kv>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* Noční observatoř */
+.dc {
+  --obs-bg: #101121;
+  --obs-fg: #f7f6ff;
+  --obs-muted: #b9b9d3;
+  --obs-line: #333552;
+  --obs-accent: #c9b7ff;
+  --obs-display: 'Inter Tight', 'Segoe UI', system-ui, sans-serif;
+  --obs-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+.dc[data-route="home"] {
+  --bg: var(--obs-bg);
+  --fg: var(--obs-fg);
+  --muted: var(--obs-muted);
+  --line: var(--obs-line);
+  --ada: var(--obs-accent);
+  --panel: #1c1930;
+}
+.site-header, .observatory { background: var(--obs-bg); color: var(--obs-fg); }
+.observatory-wrap {
+  width: min(calc(100% - clamp(36px, 9.2vw, 96px)), 1240px);
+  margin-inline: auto;
+}
+.site-header .observatory-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  min-height: 70px;
+  border-bottom: 1px solid var(--obs-line);
+}
+.site-header a, .observatory a { color: inherit; text-decoration: none; }
+.site-header a:hover, .observatory a:hover { color: var(--obs-accent); }
+.site-header a:focus-visible, .observatory a:focus-visible, .epoch-details summary:focus-visible {
+  outline-color: var(--obs-accent);
+}
+.site-brand, .site-nav a, .site-start {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.site-brand {
+  gap: 10px;
+  font: 750 21px/1 var(--obs-display);
+  letter-spacing: -.035em;
+}
+.site-mark {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  color: var(--obs-accent);
+  transform: rotate(45deg);
+}
+.site-mark span { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.site-mark span:nth-child(even) { width: 6px; height: 6px; }
+.site-mark span:nth-child(5) { width: 8px; height: 8px; }
+.site-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(12px, 2.3vw, 28px);
+  font-size: 13px;
+  font-weight: 750;
+}
+.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 currentColor; color: var(--obs-accent); }
+.dc[data-route="home"] .site-nav .inner-link { display: none; }
+.site-start {
+  gap: 8px;
+  padding-inline: 12px;
+  border: 1px solid var(--obs-line);
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.site-start:hover, .site-start[aria-current="page"] { border-color: var(--obs-accent); color: var(--obs-accent); }
+.obs-arrow {
+  display: inline-block;
+  position: relative;
+  width: 11px;
+  height: 11px;
+  flex: none;
+  vertical-align: -1px;
+}
+.obs-arrow::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 6px;
+  height: 6px;
+  border-top: 1.4px solid currentColor;
+  border-right: 1.4px solid currentColor;
+}
+.obs-arrow::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 11px;
+  height: 1.4px;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+.obs-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr .77fr;
+  align-items: end;
+  gap: 20px;
+  min-height: clamp(380px, 48.5vw, 590px);
+  padding-block: 32px;
+  border-bottom: 1px solid var(--obs-line);
+}
+.obs-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -14px 0 24%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 72% 46%, #31265d, #201c3b 38%, transparent 69%);
+  mask-image: linear-gradient(90deg, transparent, #000 23%, #000 98%, transparent);
+}
+.obs-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(#b09df727 1px, transparent 1px),
+                    linear-gradient(90deg, #b09df727 1px, transparent 1px);
+  background-size: 25px 25px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, #000, transparent 86%);
+}
+.obs-art canvas { display: block; width: 100%; height: 100%; }
+.obs-intro { align-self: center; display: grid; justify-items: start; gap: 18px; }
+.obs-kicker, .obs-epoch dt {
+  font: 500 11px/1.35 var(--obs-mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.obs-kicker { display: flex; align-items: center; gap: 9px; color: var(--obs-accent); }
+.obs-kicker::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.observatory h1 {
+  font: 750 clamp(38px, 7.05vw, 105px)/.98 var(--obs-display);
+  letter-spacing: -.052em;
+}
+.observatory h1 span { color: var(--obs-accent); }
+.obs-description { max-width: 38ch; color: var(--obs-muted); font-size: clamp(14px, 1.65vw, 18px); }
+.obs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 17px;
+}
+.obs-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.obs-actions .obs-primary {
+  padding: 11px 14px;
+  border-radius: 5px;
+  color: #1b1432;
+  background: var(--obs-accent);
+}
+.obs-actions .obs-primary:hover { color: #1b1432; filter: brightness(.90); }
+.obs-actions a:not(.obs-primary):hover { text-decoration: underline; text-underline-offset: 4px; }
+.obs-epoch {
+  justify-self: end;
+  width: min(100%, 270px);
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #524873;
+  border-radius: 6px;
+  background: #1c1930;
+}
+.obs-epoch dl { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; }
+.obs-epoch dl > div:first-child { padding-right: 13px; border-right: 1px solid #524873; }
+.obs-epoch dt { color: var(--obs-muted); }
+.obs-epoch dd {
+  margin: 2px 0 0;
+  font: 500 clamp(14px, 2.05vw, 22px)/1.25 var(--obs-mono);
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+}
+.obs-epoch progress {
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  background: var(--obs-line);
+  color: var(--obs-accent);
+}
+.obs-epoch progress::-webkit-progress-bar { background: var(--obs-line); }
+.obs-epoch progress::-webkit-progress-value { background: var(--obs-accent); }
+.obs-epoch progress::-moz-progress-bar { background: var(--obs-accent); }
+.obs-topics { padding-block: clamp(24px, 3.4vw, 42px); }
+.observatory h2, .obs-history h2 {
+  font: 750 clamp(27px, 3.75vw, 45px)/1.05 var(--obs-display);
+  letter-spacing: -.04em;
+}
+.obs-topic-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 12px;
+  margin-top: 14px;
+}
+.obs-topic-list a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  align-items: center;
+  gap: 3px 5px;
+  min-height: 68px;
+  padding: 9px 3px;
+  border-top: 1px solid var(--obs-line);
+  font-size: 14px;
+  font-weight: 800;
+}
+.obs-topic-list a span:last-child {
+  grid-column: 1 / -1;
+  color: var(--obs-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.epoch-details {
+  padding-block: 0 clamp(28px, 4vw, 48px);
+  color: var(--obs-muted);
+  font-size: 14px;
+}
+.epoch-details summary { display: list-item; min-height: 44px; padding-block: 11px; cursor: pointer; }
+.epoch-details dl { margin: 0 0 10px; }
+.epoch-details .kv dt { font-size: 16px; }
+.obs-history { padding-block: clamp(40px, 6vw, 72px); }
+.obs-history .panel { border-radius: 6px; }
+.obs-history h3 { font: 750 22px/1.2 var(--obs-display); }
+.site-footer { border-top: 1px solid var(--line); background: #04060f; }
+.dc[data-route="home"] .site-footer { background: var(--obs-bg); }
+
+@media (max-width: 1080px) {
+  .dc:not([data-route="home"]) .site-nav { order: 3; justify-content: flex-start; width: 100%; }
+  .dc:not([data-route="home"]) .site-header .observatory-wrap { padding-top: 8px; }
+}
+@media (max-width: 670px) {
+  .site-header .observatory-wrap { padding-top: 8px; }
+  .site-nav { order: 3; justify-content: flex-start; width: 100%; font-size: 12px; }
+  .site-start { padding-inline: 9px; }
+}
+@media (max-width: 610px) {
+  .obs-hero { grid-template-columns: 1fr; align-items: start; gap: 0; min-height: max(570px, 103vw); padding: 25px 0 16px; }
+  .obs-intro { align-self: start; gap: 12px; }
+  .obs-art {
+    inset: auto -13px 51px;
+    height: clamp(235px, 65vw, 380px);
+    background: radial-gradient(ellipse at 55% 46%, #31265d, #201c3b 42%, transparent 73%);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .obs-epoch { align-self: end; justify-self: start; }
+  .obs-topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+  .obs-topic-list a { min-height: 72px; }
+}
 </style>
 </head>
 <body>
-<div class="dc">
+<div class="dc" data-route="home">
 
-<div style="position: relative">
-<div class="gridbg" aria-hidden="true"></div>
-<div class="glow" aria-hidden="true" style="width: 720px; height: 720px; left: -260px; top: -280px; background: radial-gradient(circle, rgba(106,145,255,.28), transparent 65%)"></div>
-<div class="glow" aria-hidden="true" style="width: 620px; height: 620px; right: -220px; top: 160px; background: radial-gradient(circle, rgba(183,156,255,.22), transparent 65%)"></div>
-
-<header class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-block: 22px">
-<a href="#" style="display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; font-family: var(--fd); font-weight: 600; font-size: 18px">
-<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#6A91FF" stroke-width="2"></circle><circle cx="14" cy="14" r="5" fill="#B79CFF"></circle></svg>
-Cardano česky</a>
-<nav id="main-nav" aria-label="Hlavní" style="display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 15px; font-weight: 600">
-<a href="#zpravy" style="color: var(--fg); text-decoration: none; padding: 10px 0">Zprávy</a>
-<a href="#jak" style="color: var(--fg); text-decoration: none; padding: 10px 0">Technologie</a>
-<a href="#ekonomika" style="color: var(--fg); text-decoration: none; padding: 10px 0">Ekonomika</a>
-<a href="#staking" style="color: var(--fg); text-decoration: none; padding: 10px 0">Staking</a>
-<a href="#ery" style="color: var(--fg); text-decoration: none; padding: 10px 0">Historie</a>
-<a href="#sprava" style="color: var(--fg); text-decoration: none; padding: 10px 0">Správa</a>
-<a href="#midnight" style="color: var(--night); text-decoration: none; padding: 10px 0">Midnight</a>
-<a href="#zacit" style="color: var(--fg); text-decoration: none; padding: 10px 0">Začít</a>
-</nav>
+<header class="site-header">
+  <div class="observatory-wrap">
+    <a class="site-brand" href="#">
+      <span class="site-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </span>
+      Cardano česky
+    </a>
+    <nav id="main-nav" class="site-nav" aria-label="Hlavní navigace">
+      <a href="#zpravy">Zprávy</a>
+      <a href="#jak">Technologie</a>
+      <a class="inner-link" href="#ekonomika">Ekonomika</a>
+      <a href="#staking">Staking</a>
+      <a class="inner-link" href="#ery">Historie</a>
+      <a class="inner-link" href="#sprava">Správa</a>
+      <a href="#midnight">Midnight</a>
+    </nav>
+    <a class="site-start" href="#zacit">Jak začít <span class="obs-arrow" aria-hidden="true"></span></a>
+  </div>
 </header>
 
-<section data-view="home" class="wrap" style="padding-block: 40px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 56px; align-items: center">
-<div class="stack" style="gap: 28px; min-width: 0">
-<div class="eyebrow">Nezávislý český průvodce · Cardano + Midnight</div>
-<h1 class="h1">Blockchain, který si nejdřív <span class="grad">napsal důkaz</span></h1>
-<p class="lead">Cardano je veřejná síť proof‑of‑stake pro převody, tokeny a chytré kontrakty. Midnight je její partnerská síť pro data, která nemají být veřejná. Tady zjistíte, jak obě fungují, od losování bloků po důkazy s nulovou znalostí.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a class="btn p" href="#jak">Prozkoumat síť</a>
-<a class="btn o" href="#zacit">Jak začít bezpečně</a>
-</div>
-</div>
+<div class="observatory" data-view="home">
+  <div class="observatory-wrap">
+    <section class="obs-hero" aria-labelledby="home-title">
+      <div class="obs-art" aria-hidden="true"><canvas id="network-art"></canvas></div>
+      <div class="obs-intro">
+        <p class="obs-kicker">Nezávislý český průvodce</p>
+        <h1 id="home-title">Cardano<br><span>pod lupou.</span></h1>
+        <p class="obs-description">Od losování bloků v Cardanu po soukromé transakce na Midnightu. A každý den přehled toho, co se děje.</p>
+        <div class="obs-actions">
+          <a class="obs-primary" href="#zpravy">Číst denní zprávy <span class="obs-arrow" aria-hidden="true"></span></a>
+          <a href="#jak">Jak síť funguje <span class="obs-arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="obs-epoch">
+        <dl aria-label="Hodiny sítě Cardano podle času zařízení">
+          <div><dt>Epocha</dt><dd id="epoch-number">–</dd></div>
+          <div><dt>Do konce</dt><dd id="epoch-left">–</dd></div>
+        </dl>
+        <progress id="epoch-progress" max="100" aria-label="Průběh aktuální epochy" value="0"></progress>
+      </div>
+    </section>
 
-<div class="stack" style="align-items: center; gap: 18px; min-width: 0">
-<div style="position: relative; width: min(100%, 520px); aspect-ratio: 1 / 1; perspective: 1100px">
-<svg viewBox="0 0 560 560" role="img" aria-label="Průběh aktuální epochy sítě Cardano" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
-<defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A91FF"></stop><stop offset="1" stop-color="#B79CFF"></stop></linearGradient></defs>
-<g transform="rotate(-90 280 280)" fill="none">
-<circle cx="280" cy="280" r="252" stroke="#33407A" stroke-width="10" stroke-dasharray="1.5 11.59"></circle>
-<circle cx="280" cy="280" r="252" stroke="#ECEFFF" stroke-width="26" stroke-dasharray="2 314.159"></circle>
-<circle cx="280" cy="280" r="226" stroke="#18214A" stroke-width="12"></circle>
-<circle cx="280" cy="280" r="226" stroke="url(#eg)" stroke-width="12" stroke-linecap="round" id="epoch-arc" stroke-dasharray="0 1420"></circle>
-</g>
-</svg>
-<div style="position: absolute; inset: 13%; transform-style: preserve-3d">
-<div class="ringA" style="position: absolute; inset: 0; border: 2px solid rgba(106,145,255,.7); border-radius: 50%; transform-style: preserve-3d; transform: rotateX(60deg); box-shadow: 0 0 24px rgba(106,145,255,.35)">
-<div class="ringB" style="position: absolute; inset: 7%; border: 2px solid rgba(183,156,255,.75); border-radius: 50%; transform: rotateY(52deg); box-shadow: 0 0 24px rgba(183,156,255,.35)"></div>
-</div>
-</div>
-<div style="position: absolute; inset: 25%; z-index: 2; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #121B44, #060A1A 70%); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px">
-<div class="mono" style="font-size: clamp(11px, 1vw, 13px); letter-spacing: .16em; text-transform: uppercase; color: var(--muted)">epocha</div>
-<div style="font-family: var(--fd); font-size: clamp(42px, 5.4vw, 76px); line-height: 1.05; font-weight: 600; font-variant-numeric: tabular-nums"><span id="epoch-number">&ndash;</span></div>
-<div class="mono" style="font-size: clamp(14px, 1.4vw, 19px); font-weight: 600; color: var(--signal)"><span id="epoch-left">&ndash;</span></div>
-<div class="mono" style="font-size: clamp(11px, 1vw, 13px); color: var(--muted)">do konce</div>
-</div>
-</div>
-</div>
-</section>
+    <section class="obs-topics" aria-labelledby="obs-topics-title">
+      <h2 id="obs-topics-title">Průvodce Cardanem</h2>
+      <div class="obs-topic-list">
+        <a href="#jak">Technologie <span class="obs-arrow" aria-hidden="true"></span><span>Ouroboros a eUTXO</span></a>
+        <a href="#staking">Staking <span class="obs-arrow" aria-hidden="true"></span><span>Delegace a odměny</span></a>
+        <a href="#ekonomika">Ekonomika <span class="obs-arrow" aria-hidden="true"></span><span>ADA, rezerva a pokladna</span></a>
+        <a href="#midnight">Midnight <span class="obs-arrow" aria-hidden="true"></span><span>Soukromí a důkazy</span></a>
+        <a href="#ery">Historie <span class="obs-arrow" aria-hidden="true"></span><span>Od Byronu po Plomin</span></a>
+        <a href="#sprava">Správa <span class="obs-arrow" aria-hidden="true"></span><span>Kdo rozhoduje o síti</span></a>
+        <a href="#zacit">Jak začít <span class="obs-arrow" aria-hidden="true"></span><span>Peněženka a první kroky</span></a>
+        <a href="#zpravy">Denní zprávy <span class="obs-arrow" aria-hidden="true"></span><span>Přehled z X a archiv</span></a>
+      </div>
+    </section>
 
-<div data-view="home" class="wrap" style="padding-block: 0 88px">
-<div class="g4" style="gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden">
-<div style="background: var(--bg); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
-<div class="eyebrow live" style="font-size: 11px">Slot v epoše</div>
-<div class="mono" style="font-size: 26px; font-weight: 600"><span id="h-slotEpoch">&ndash;</span></div>
-<div class="small muted">z 432 000, jeden za sekundu</div>
-</div>
-<div style="background: var(--bg); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
-<div class="eyebrow live" style="font-size: 11px">Absolutní slot</div>
-<div class="mono" style="font-size: 26px; font-weight: 600"><span id="h-slotAbs">&ndash;</span></div>
-<div class="small muted">počítáno od spuštění sítě</div>
-</div>
-<div style="background: var(--bg); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
-<div class="eyebrow live" style="font-size: 11px">Průběh epochy</div>
-<div class="mono" style="font-size: 26px; font-weight: 600"><span id="h-pct">&ndash;</span> %</div>
-<div class="small muted">epocha trvá přesně 5 dní</div>
-</div>
-<div style="background: var(--bg); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
-<div class="eyebrow" style="font-size: 11px">Nový blok</div>
-<div class="mono" style="font-size: 26px; font-weight: 600">≈ 20 s</div>
-<div class="small muted">vyhrává zhruba 5 % slotů</div>
-</div>
-</div>
-<p class="small muted" style="margin-top: 14px">Živé hodnoty se počítají z času vašeho zařízení podle pevných parametrů sítě.</p>
-</div>
-<section data-view="home" class="wrap" style="padding-block: 0 112px">
-<div class="stack" style="gap: 28px">
-<h2 class="h2" style="font-size: clamp(26px, 2.6vw, 36px)">Kam dál</h2>
-<div class="g4">
-<a href="#zpravy" class="panel hub stack" style="gap: 10px; text-decoration: none; color: var(--fg)">
-<div class="eyebrow" style="font-size: 11px">Každé ráno</div>
-<h3 class="h3">Denní zprávy</h3>
-<p class="small muted">Grokova analýza dění kolem Cardana, Midnightu a altcoinů s archivem za 14 dní.</p>
-<span class="mono small" style="margin-top: auto; color: var(--ada)">Otevřít →</span>
-</a>
-<a href="#jak" class="panel hub stack" style="gap: 10px; text-decoration: none; color: var(--fg)">
-<div class="eyebrow" style="font-size: 11px">Cardano</div>
-<h3 class="h3">Technologie</h3>
-<p class="small muted">Ouroboros, eUTXO, nativní tokeny, kalkulačka poplatku, Hydra a Mithril.</p>
-<span class="mono small" style="margin-top: auto; color: var(--ada)">Otevřít →</span>
-</a>
-<a href="#ekonomika" class="panel hub stack" style="gap: 10px; text-decoration: none; color: var(--fg)">
-<div class="eyebrow" style="font-size: 11px">Cardano</div>
-<h3 class="h3">Ekonomika</h3>
-<p class="small muted">Odkud se berou odměny, rezerva, pokladna a parametry sítě.</p>
-<span class="mono small" style="margin-top: auto; color: var(--ada)">Otevřít →</span>
-</a>
-<a href="#staking" class="panel hub stack" style="gap: 10px; text-decoration: none; color: var(--fg)">
-<div class="eyebrow" style="font-size: 11px">Cardano</div>
-<h3 class="h3">Staking</h3>
-<p class="small muted">Kdy přijde první odměna, jak vybrat pool a proč zvolit DRepa.</p>
-<span class="mono small" style="margin-top: auto; color: var(--ada)">Otevřít →</span>
-</a>
-<a href="#ery" class="panel hub stack" style="gap: 10px; text-decoration: none; color: var(--fg)">
-<div class="eyebrow" style="font-size: 11px">Cardano</div>
-<h3 class="h3">Historie</h3>
-<p class="small muted">Pět ér a devět tvrdých vidlic od Byronu po Plomin.</p>
-<span class="mono small" style="margin-top: auto; color: var(--ada)">Otevřít →</span>
-</a>
-<a href="#sprava" class="panel hub stack" style="gap: 10px; text-decoration: none; color: var(--fg)">
-<div class="eyebrow" style="font-size: 11px">Cardano</div>
-<h3 class="h3">Správa</h3>
-<p class="small muted">Kdo rozhoduje o pravidlech a pokladně a jak projde návrh.</p>
-<span class="mono small" style="margin-top: auto; color: var(--ada)">Otevřít →</span>
-</a>
-<a href="#midnight" class="panel n hub stack" style="gap: 10px; text-decoration: none; color: var(--fg)">
-<div class="eyebrow n" style="font-size: 11px">Midnight</div>
-<h3 class="h3">Midnight</h3>
-<p class="small muted">Důkazy s nulovou znalostí, Compact, NIGHT a DUST.</p>
-<span class="mono small" style="margin-top: auto; color: var(--ada)">Otevřít →</span>
-</a>
-<a href="#zacit" class="panel s hub stack" style="gap: 10px; text-decoration: none; color: var(--fg)">
-<div class="eyebrow s" style="font-size: 11px">Bezpečnost</div>
-<h3 class="h3">Jak začít</h3>
-<p class="small muted">Peněženka, slova obnovy, první delegace a časté otázky.</p>
-<span class="mono small" style="margin-top: auto; color: var(--ada)">Otevřít →</span>
-</a>
-</div>
-</div>
-</section>
+    <details class="epoch-details">
+      <summary>Podrobnosti o epoše</summary>
+      <dl class="kv">
+        <div><dt>Slot v epoše</dt><dd><span id="h-slotEpoch">–</span> z 432 000, jeden za sekundu</dd></div>
+        <div><dt>Absolutní slot</dt><dd><span id="h-slotAbs">–</span>, počítáno od spuštění sítě</dd></div>
+        <div><dt>Průběh epochy</dt><dd><span id="h-pct">–</span> %. Epocha trvá 5 dní.</dd></div>
+        <div><dt>Nový blok</dt><dd>Přibližně každých 20 sekund. Vyhrává zhruba 5 % slotů.</dd></div>
+      </dl>
+      <p>Živé hodnoty se počítají z času vašeho zařízení podle parametrů sítě.</p>
+    </details>
+  </div>
 </div>
 
 <section id="zpravy" data-view="zpravy" class="sec alt">
@@ -310,7 +502,7 @@ Cardano česky</a>
 </div>
 </section>
 
-<section data-view="home" class="sec">
+<section data-view="home" class="sec obs-history">
 <div class="wrap stack" style="gap: 44px">
 <div class="stack" style="gap: 16px">
 <div class="eyebrow">Původ jmen</div>
@@ -320,7 +512,7 @@ Cardano česky</a>
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">1501–1576</span>
 <h3 class="h3">Gerolamo Cardano</h3>
-<p class="muted">Italský lékař a matematik, dal jméno síti. V díle Ars magna zveřejnil řešení kubických rovnic a popsal závěs, který drží kompas vodorovně i na houpající se lodi. Jeho prstence se točí nahoře.</p>
+<p class="muted">Italský lékař a matematik, dal jméno síti. V díle Ars magna zveřejnil řešení kubických rovnic a popsal závěs, který drží kompas vodorovně i na houpající se lodi.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">1815–1852</span>
@@ -813,7 +1005,7 @@ Cardano česky</a>
 </div>
 </section>
 
-<footer style="border-top: 1px solid var(--line); background: #04060F">
+<footer class="site-footer">
 <div class="wrap" style="padding-block: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 64px; font-size: 15px; color: var(--muted)">
 <div class="stack" style="gap: 16px">
 <div style="color: var(--fg); font-family: var(--fd); font-weight: 600; font-size: 18px">Cardano česky</div>
@@ -835,9 +1027,108 @@ Cardano česky</a>
 
 </div>
 <script>
+// Project the wireframe onto the canvas while keeping the image sharp at each size.
+(() => {
+  const canvas = document.getElementById('network-art');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  const tau = 2 * Math.PI;
+
+  function drawNetwork(width, height) {
+    if (!width || !height) return;
+    const density = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    context.scale(density, density);
+
+    const spread = Math.min(width * .325, height * .46);
+    const centerX = width * (width > 420 ? .64 : .50);
+    const centerY = height * .46;
+    const ink = '195, 175, 255';
+    const bright = '237, 228, 255';
+    const tilt = 1.05;
+    const turn = -.49;
+    const cosTilt = Math.cos(tilt);
+    const sinTilt = Math.sin(tilt);
+    const cosTurn = Math.cos(turn);
+    const sinTurn = Math.sin(turn);
+
+    function project(u, v, radius = .84, tube = .28) {
+      const wave = 1 + .07 * Math.sin(3 * u + .40);
+      const ring = radius + tube * wave * Math.cos(v);
+      const x = ring * Math.cos(u);
+      const y = ring * Math.sin(u);
+      const z = tube * wave * Math.sin(v);
+      const rotatedY = y * cosTilt - z * sinTilt;
+      const depth = y * sinTilt + z * cosTilt;
+      const scale = spread * (1 + depth * .15);
+      return {
+        x: centerX + scale * (x * cosTurn - rotatedY * sinTurn),
+        y: centerY + scale * (x * sinTurn + rotatedY * cosTurn),
+        depth,
+      };
+    }
+
+    function line(points, color, opacity, weight) {
+      context.beginPath();
+      context.moveTo(points[0].x, points[0].y);
+      points.slice(1).forEach(point => context.lineTo(point.x, point.y));
+      context.lineWidth = weight;
+      context.strokeStyle = 'rgba(' + color + ',' + opacity + ')';
+      context.stroke();
+    }
+
+    function dot(point, radius, color, opacity) {
+      context.beginPath();
+      context.arc(point.x, point.y, radius, 0, tau);
+      context.fillStyle = 'rgba(' + color + ',' + opacity + ')';
+      context.fill();
+    }
+
+    function curve(steps, position) {
+      return Array.from({ length: steps + 1 }, (_, step) => position(tau * step / steps));
+    }
+
+    for (const radius of [1.24, 1.37, 1.48]) {
+      line(curve(110, u => project(u, 0, radius, 0)), ink, radius === 1.37 ? .31 : .17, .75);
+    }
+    for (let index = 0; index < 18; index++) {
+      const u = tau * index / 18;
+      line([project(u, 0, 1.34, 0), project(u, 0, 1.42, 0)], ink, .32, .8);
+    }
+    for (let index = 0; index < 20; index++) {
+      const v = tau * index / 20;
+      line(curve(100, u => project(u, v)), ink, .32 + .13 * Math.sin(v), index % 5 === 0 ? 1.15 : .59);
+    }
+    for (let index = 0; index < 44; index++) {
+      const u = tau * index / 44;
+      line(curve(26, v => project(u, v)), ink, index % 4 === 0 ? .48 : .25, .67);
+    }
+    line(curve(130, u => project(u, 2 * u)), bright, .72, 1.2);
+
+    for (let index = 0; index < 120; index++) {
+      const u = tau * ((index * 37) % 120) / 120;
+      const v = tau * ((index * 19) % 49) / 49;
+      const point = project(u, v);
+      const strong = index % 13 === 0;
+      if (strong) dot(point, 4.8, ink, .21);
+      dot(point, strong ? 2.15 : .85, bright, strong ? .94 : .31 + .31 * (point.depth + 1) / 2);
+    }
+    for (const u of [0, 1.3, 2.9, 4.7, 5.52]) {
+      const point = project(u, 0, 1.37, 0);
+      dot(point, 5, ink, .19);
+      dot(point, 2.05, bright, .89);
+    }
+  }
+
+  const observer = new ResizeObserver(([entry]) => {
+    drawNetwork(entry.contentRect.width, entry.contentRect.height);
+  });
+  observer.observe(canvas);
+})();
+
 (function () {
   var START = 1596059091000, LEN = 432000000, FIRST = 208, DAY = 86400000;
-  var C = 2 * Math.PI * 226;
   var $ = function (id) { return document.getElementById(id); };
   var pad = function (n) { return String(n).padStart(2, '0'); };
   var num = function (n) { return n.toLocaleString('cs-CZ'); };
@@ -861,11 +1152,11 @@ Cardano česky</a>
     var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
     $('epoch-number').textContent = n;
     $('epoch-left').textContent = d + ' d ' + pad(h) + ':' + pad(m) + ':' + pad(s);
-    $('epoch-arc').setAttribute('stroke-dasharray', ((now - startOf(n)) / LEN * C).toFixed(1) + ' ' + C.toFixed(1));
-    var inEpoch = now - startOf(n);
+    var inEpoch = now - startOf(n), progress = inEpoch / LEN * 100;
+    $('epoch-progress').value = progress;
     $('h-slotEpoch').textContent = num(Math.floor(inEpoch / 1000));
     $('h-slotAbs').textContent = num(4492800 + Math.floor((now - START) / 1000));
-    $('h-pct').textContent = (inEpoch / LEN * 100).toLocaleString('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    $('h-pct').textContent = progress.toLocaleString('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   }
 
   function fee() {
@@ -904,15 +1195,17 @@ Cardano česky</a>
 (function () {
   var NAMES = { home: '', zpravy: 'Denní zprávy', jak: 'Technologie', ekonomika: 'Ekonomika', staking: 'Staking', ery: 'Historie', sprava: 'Správa', midnight: 'Midnight', zacit: 'Jak začít' };
   var parts = document.querySelectorAll('[data-view]');
-  var links = document.querySelectorAll('#main-nav a');
+  var site = document.querySelector('.dc');
+  var links = document.querySelectorAll('.site-header a');
   /* Without anchor targets the browser does not jump down; the router shows the view instead. */
   Array.prototype.forEach.call(parts, function (el) { el.removeAttribute('id'); });
   function route(scroll) {
     var v = location.hash.slice(1);
     if (!NAMES.hasOwnProperty(v)) v = 'home';
+    site.dataset.route = v;
     Array.prototype.forEach.call(parts, function (el) { el.hidden = el.getAttribute('data-view') !== v; });
     Array.prototype.forEach.call(links, function (a) {
-      if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (a.getAttribute('href') === '#' + (v === 'home' ? '' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     document.title = NAMES[v] ? NAMES[v] + ' · Cardano česky' : 'Cardano česky';
     if (scroll) { window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 0); }
