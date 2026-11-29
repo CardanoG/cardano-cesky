@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cardano česky</title>
+<title>Cardano pod lupou</title>
 <meta name="description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování, síť Midnight, denní shrnutí z X a bezpečný začátek.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter+Tight:wght@750&amp;family=Manrope:wght@400;500;600;700;750;800&amp;display=swap">
 <style>
@@ -488,13 +488,16 @@ body{margin:0;background:var(--bg)}
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .footer-links a { padding-block: 6px; color: var(--muted); text-decoration: none; }
 .footer-links a:hover { color: var(--ada); text-decoration: underline; }
-.footer-note { max-width: 58ch; }
+.footer-info { max-width: 58ch; gap: 8px; }
+.footer-info address { font-style: normal; }
 
 @media (max-width: 960px) {
   .site-header .wrap { padding-top: 8px; }
   .site-nav { order: 3; justify-content: flex-start; width: 100%; gap: 0 clamp(12px, 2.6vw, 22px); }
 }
 @media (max-width: 520px) {
+  .site-header .wrap { column-gap: 8px; }
+  .site-brand { font-size: clamp(18px, 5.4vw, 21px); }
   .site-nav {
     display: grid;
     grid-template-columns: repeat(4, max-content);
@@ -530,7 +533,7 @@ body{margin:0;background:var(--bg)}
         <span></span><span></span><span></span>
         <span></span><span></span><span></span>
       </span>
-      Cardano česky
+      Cardano pod lupou
     </a>
     <nav id="main-nav" class="site-nav" aria-label="Hlavní navigace">
       <a href="#zpravy">Zprávy</a>
@@ -552,7 +555,7 @@ body{margin:0;background:var(--bg)}
       <div class="obs-art" aria-hidden="true"><canvas id="network-art"></canvas></div>
       <div class="obs-intro">
         <p class="obs-kicker">Nezávislý český průvodce</p>
-        <h1 id="home-title">Cardano<br><span>pod lupou.</span></h1>
+        <h1 id="home-title">Cardano<br> <span>pod lupou</span></h1>
         <p class="obs-description">Od losování bloků v Cardanu po soukromé transakce na Midnightu. A každý den přehled toho, co se děje.</p>
         <div class="obs-actions">
           <a class="obs-primary" href="#zpravy">Číst denní zprávy <span class="obs-arrow" aria-hidden="true"></span></a>
@@ -1147,7 +1150,7 @@ body{margin:0;background:var(--bg)}
 <footer class="site-footer">
 <div class="wrap">
 <div class="stack" style="gap: 16px">
-<div class="footer-brand">Cardano česky</div>
+<div class="footer-brand">Cardano pod lupou</div>
 <nav class="footer-links" aria-label="Stránky webu">
 <a href="#">Úvod</a>
 <a href="#zpravy">Zprávy</a>
@@ -1160,7 +1163,10 @@ body{margin:0;background:var(--bg)}
 <a href="#zacit">Začít</a>
 </nav>
 </div>
-<p class="footer-note">Nezávislý vzdělávací web bez vazby na organizace, které vyvíjejí Cardano a Midnight. Obsah není investiční doporučení. Parametry sítí se mohou měnit hlasováním.</p>
+<div class="stack footer-info">
+<p>Nezávislý vzdělávací web bez vazby na organizace, které vyvíjejí Cardano a Midnight. Obsah není investiční doporučení. Parametry sítí se mohou měnit hlasováním.</p>
+<address>Kontakt <a href="mailto:Blinked9594@proton.me">Blinked9594@proton.me</a></address>
+</div>
 </div>
 </footer>
 
@@ -1333,6 +1339,7 @@ body{margin:0;background:var(--bg)}
 /* Each menu item is its own page: show only the sections of the view named in the URL hash. */
 (function () {
   var NAMES = { home: '', zpravy: 'Denní zprávy', jak: 'Technologie', ekonomika: 'Ekonomika', staking: 'Staking', ery: 'Historie', sprava: 'Správa', midnight: 'Midnight', zacit: 'Jak začít' };
+  var siteTitle = document.title;
   var parts = document.querySelectorAll('[data-view]');
   var links = document.querySelectorAll('.site-header a');
   /* Without anchor targets the browser does not jump down; the router shows the view instead. */
@@ -1344,7 +1351,7 @@ body{margin:0;background:var(--bg)}
     Array.prototype.forEach.call(links, function (a) {
       if (a.getAttribute('href') === '#' + (v === 'home' ? '' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    document.title = NAMES[v] ? NAMES[v] + ' · Cardano česky' : 'Cardano česky';
+    document.title = NAMES[v] ? NAMES[v] + ' · ' + siteTitle : siteTitle;
     if (scroll) { window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 0); }
   }
   window.addEventListener('hashchange', function () { route(true); });
