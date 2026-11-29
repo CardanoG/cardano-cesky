@@ -3,12 +3,6 @@ const czech = !/^\/en(\/|$)/.test(location.pathname);
 const locale = czech ? 'cs-CZ' : 'en-GB';
 const copy = czech ? {
   pages: { zpravy: 'Denní zprávy', jak: 'Technologie', ekonomika: 'Ekonomika', staking: 'Staking', ery: 'Historie', sprava: 'Správa', midnight: 'Midnight', zacit: 'Jak začít', 'o-webu': 'O webu' },
-  delegation: [
-    'Vyberete pool a v peněžence potvrdíte delegaci.',
-    'Síť si uloží snímek, kdo komu deleguje.',
-    'Vaše ADA začnou poolu pomáhat v losování bloků.',
-    'Připíše se první odměna, další pak po každé epoše.'
-  ],
   today: 'Dnešní analýza',
   altcoinsToday: 'Dnešní analýza altů',
   loading: 'Načítám analýzu…',
@@ -19,12 +13,6 @@ const copy = czech ? {
   unavailable: 'Dnešní analýza zatím není k dispozici.',
 } : {
   pages: { zpravy: 'Daily news', jak: 'Technology', ekonomika: 'Economics', staking: 'Staking', ery: 'History', sprava: 'Governance', midnight: 'Midnight', zacit: 'Get started', 'o-webu': 'About' },
-  delegation: [
-    'Choose a pool and confirm delegation in your wallet.',
-    'The network takes a snapshot of which stake is delegated to each pool.',
-    'Your stake starts counting toward the pool’s chance of producing blocks.',
-    'You receive your first reward, with later rewards after each epoch.'
-  ],
   today: 'Today’s briefing',
   altcoinsToday: 'Today’s altcoin briefing',
   loading: 'Loading the briefing…',
@@ -142,11 +130,13 @@ const copy = czech ? {
   var num = function (n) { return n.toLocaleString(locale); };
   var epochOf = function (t) { return FIRST + Math.floor((t - START) / LEN); };
   var startOf = function (n) { return START + (n - FIRST) * LEN; };
-  var dayValue = function (t) {
-    var d = new Date(t);
-    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-  };
-  var fmt = function (t) { return new Date(t).toLocaleDateString(locale, { day: 'numeric', month: 'long' }); };
+  var delegationInput = $('deleg-date');
+  var delegationResult = $('delegation-result');
+  var delegationError = $('delegation-error');
+  var delegationDateFormat = new Intl.DateTimeFormat(locale, {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+  });
+  var lastPlanEpoch, lastPlanDay;
 
   function tick() {
     var now = Date.now(), n = epochOf(now);
@@ -159,6 +149,9 @@ const copy = czech ? {
     $('h-slotEpoch').textContent = num(Math.floor(inEpoch / 1000));
     $('h-slotAbs').textContent = num(4492800 + Math.floor((now - START) / 1000));
     $('h-pct').textContent = progress.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    if (delegationResult && !delegationInput.value && (lastPlanEpoch !== n || lastPlanDay !== Math.floor(now / DAY))) {
+      plan(now);
+    }
   }
 
   function fee() {
@@ -167,17 +160,22 @@ const copy = czech ? {
     $('h-feeAda').textContent = ((155381 + 44 * size) / 1e6).toLocaleString(locale, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
   }
 
-  function plan() {
-    var now = Date.now(), t = now, picked = $('deleg-date').value;
-    if (picked && picked !== dayValue(now)) {
-      var parsed = new Date(picked + 'T12:00:00').getTime();
-      if (!isNaN(parsed) && parsed > START) t = parsed;
-    }
+  function plan(now) {
+    var picked = delegationInput.value;
+    var t = picked ? Date.parse(picked + 'Z') : now;
+    var valid = delegationInput.validity.valid && Number.isFinite(t) && t >= START;
+    delegationInput.setAttribute('aria-invalid', String(!valid));
+    delegationResult.hidden = !valid;
+    delegationError.hidden = valid;
+    lastPlanEpoch = epochOf(now);
+    lastPlanDay = Math.floor(now / DAY);
+    if (!valid) return;
+
     var n = epochOf(t);
-    [[t, n], [startOf(n + 1), n + 1], [startOf(n + 2), n + 2], [startOf(n + 4), n + 4]].forEach(function (row, i) {
-      $('d' + (i + 1)).textContent = fmt(row[0]);
-      $('e' + (i + 1)).textContent = row[1];
-      $('t' + (i + 1)).textContent = copy.delegation[i];
+    [0, 1, 2, 4].forEach(function (offset, i) {
+      var milestoneEpoch = n + offset;
+      $('d' + (i + 1)).textContent = delegationDateFormat.format(offset ? startOf(milestoneEpoch) : t);
+      $('e' + (i + 1)).textContent = milestoneEpoch;
     });
     $('seg1').style.flexGrow = ((startOf(n + 1) - t) / DAY).toFixed(2);
     $('seg2').style.flexGrow = 5;
@@ -186,9 +184,13 @@ const copy = czech ? {
 
   $('fee-size').addEventListener('input', fee);
   fee();
-  $('deleg-date').value = dayValue(Date.now());
-  $('deleg-date').addEventListener('change', plan);
-  plan();
+  if (delegationResult) {
+    delegationInput.addEventListener('input', function () { plan(Date.now()); });
+    $('delegation-now').addEventListener('click', function () {
+      delegationInput.value = '';
+      plan(Date.now());
+    });
+  }
   tick();
   /* The clock only needs to run while the page is visible. */
   var timer = setInterval(tick, 1000);

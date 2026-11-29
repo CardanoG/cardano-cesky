@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=4">
+<link rel="stylesheet" href="/site.css?v=5">
 <link rel="canonical" href="https://45b.cz/">
 <link rel="alternate" hreflang="cs" href="https://45b.cz/">
 <link rel="alternate" hreflang="en" href="https://45b.cz/en/">
@@ -219,14 +219,14 @@
 <article class="panel stack" style="gap: 14px">
 <span class="chip" style="align-self: flex-start">účetní model</span>
 <h2 class="section-title">eUTXO: mince jako bankovky</h2>
-<p class="muted">Peněženka nemá jeden zůstatek, ale hromádku nevyužitých výstupů (UTxO). Transakce některé spotřebuje a vytvoří nové. Výstup na adrese skriptu nese datum, tedy svůj stav, a transakce k němu přidává redeemer, tedy argument. Skript vidí celou transakci a odpoví jen ano, nebo ne.</p>
+<p class="muted">Peněženka nemá jeden zůstatek, ale hromádku nevyužitých výstupů (UTxO). Transakce některé spotřebuje a vytvoří nové. Výstup na adrese skriptu Plutus může nést datum, tedy data o svém stavu. Transakce předá skriptu argument zvaný redeemer a protokol mu poskytne kontext transakce. Skript rozhodne, zda jsou jeho podmínky splněné.</p>
 <p class="small muted">Pro stejné vstupy vyjde skript vždy stejně. Peněženka může výsledek a poplatek ověřit před odesláním. Transakce odmítnutá v první fázi se do blockchainu nedostane a žádný poplatek se nestrhne. Když v transakci zahrnuté do bloku selže skript Plutus ve druhé fázi ověření, síť může strhnout kolaterál v ADA. Nezávislé transakce se dají zpracovat souběžně.</p>
 </article>
 <article class="panel stack" style="gap: 14px">
 <span class="chip" style="align-self: flex-start">tokeny</span>
 <h2 class="section-title">Nativní tokeny bez kontraktu</h2>
-<p class="muted">Tokeny a NFT vede účetní kniha stejně jako ADA. Každý token má policy ID, tedy otisk pravidel ražby, a název. Převod tokenu nespouští žádný kontrakt, a proto stojí stejně jako převod ADA.</p>
-<p class="small muted">Každý výstup musí nést minimum ADA podle své velikosti (4 310 lovelace za bajt). U výstupu s tokeny to bývá 1 až 1,5 ADA a s tokeny se zase přesune.</p>
+<p class="muted">Tokeny a NFT vede účetní kniha stejně jako ADA. Každý token má policy ID, tedy otisk pravidel ražby, a název. Běžný převod nativního tokenu nevyžaduje chytrý kontrakt. Základní poplatek se stejně jako u převodu ADA počítá z počtu bajtů. Údaje o tokenech mohou transakci zvětšit a zvednout její cenu.</p>
+<p class="small muted">Minimální částka v ADA se počítá ze součtu velikosti zakódovaného výstupu a pevné režie 160 bajtů. Částka je 4 310 lovelace za každý bajt tohoto součtu. Příjemce dostane tuto ADA spolu s tokeny.</p>
 </article>
 </div>
 
@@ -306,7 +306,7 @@
 </div>
 </div>
 </div>
-<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.cardano.org/" rel="noopener">Dokumentace Cardana</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (výzkum IOG)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Poplatky a parametry</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Výpočet poplatku</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Kolaterál</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stabilizační okno</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.cardano.org/" rel="noopener">Dokumentace Cardana</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (výzkum IOG)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Poplatky a parametry</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Výpočet poplatku</a> · <a href="https://cips.cardano.org/cip/CIP-0055" rel="noopener">Minimální ADA ve výstupu</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Kolaterál</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stabilizační okno</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
 </div>
 </section>
 
@@ -334,11 +334,11 @@
 <tbody>
 <tr><th>Saturace (k)</th><td class="mono">500</td><td class="muted">Síť je navržená pro aspoň 500 stejně velkých poolů. Nad bodem saturace (zhruba 70 až 80 milionů ADA) už odměna poolu neroste.</td></tr>
 <tr><th>Vliv pledge (a0)</th><td class="mono">0,3</td><td class="muted">Pool, do kterého vloží provozovatel víc vlastních ADA, dostane o něco vyšší odměnu. Ztěžuje to útok mnoha falešnými pooly.</td></tr>
-<tr><th>Min. fixní poplatek</th><td class="mono">170 ADA</td><td class="muted">Nejnižší částka, kterou si pool smí za epochu strhnout na provoz, než se odměna dělí.</td></tr>
-<tr><th>Záloha za stake klíč</th><td class="mono">2 ADA</td><td class="muted">Platí se jednou při první delegaci a vrací se po zrušení registrace.</td></tr>
+<tr><th>Min. fixní poplatek</th><td class="mono">170 ADA</td><td class="muted">Dolní hranice fixního nákladu, který může pool uvést. Odečítá se z odměn poolu před jejich rozdělením.</td></tr>
+<tr><th>Záloha za stake klíč</th><td class="mono">2 ADA</td><td class="muted">Skládá se při registraci stake klíče a vrací se při jeho odregistrování.</td></tr>
 <tr><th>Záloha za pool</th><td class="mono">500 ADA</td><td class="muted">Vratná záloha při registraci poolu.</td></tr>
 <tr><th>Záloha za DRepa</th><td class="mono">500 ADA</td><td class="muted">Vratná záloha při registraci zástupce pro hlasování.</td></tr>
-<tr><th>Záloha za návrh</th><td class="mono">100 000 ADA</td><td class="muted">Vrací se po skončení hlasování, ať návrh projde, nebo ne. Odrazuje od spamu.</td></tr>
+<tr><th>Záloha za návrh</th><td class="mono">100 000 ADA</td><td class="muted">Vrací se při uzákonění návrhu nebo po jeho vypršení. Odrazuje od spamu.</td></tr>
 </tbody>
 </table>
 </div>
@@ -352,14 +352,18 @@
 <div class="stack">
 <div class="eyebrow">Cardano · staking</div>
 <h1 class="page-title">Kdy přijde první odměna</h1>
-<p class="lead">ADA při delegování neopouštějí vaši peněženku a můžete je kdykoli utratit. Síť ale počítá po celých epochách, proto se na první odměnu čeká 15 až 20 dní.</p>
+<p class="lead">ADA při delegování neopouštějí vaši peněženku a můžete je kdykoli utratit. První možná výplata připadá na 15 až 20 dní po delegaci. Odměna závisí na tom, zda ji pool v příslušné epoše získal.</p>
 </div>
 <div class="stack" style="gap: 8px; justify-self: start">
-<label for="deleg-date" style="font-weight: 700">Den, kdy delegujete</label>
-<input id="deleg-date" type="date" class="delegation-date">
+<label for="deleg-date" style="font-weight: 700">Datum a čas delegace (UTC)</label>
+<input id="deleg-date" type="datetime-local" class="delegation-date" min="2020-07-29T21:44:51" max="9999-12-31T23:59:59" step="1" aria-describedby="delegation-time-help delegation-error">
+<p id="delegation-time-help" class="small muted">Prázdné pole používá aktuální čas. Epochy začínají ve 21:44:51 UTC.</p>
+<p id="delegation-error" class="small delegation-error" role="status" hidden>Zadejte platné datum a čas od 29. července 2020 ve 21:44:51 UTC.</p>
+<button id="delegation-now" class="delegation-reset small" type="button">Použít aktuální čas</button>
 </div>
 </header>
 
+<div id="delegation-result" class="delegation-result">
 <div class="delegation-progress" aria-hidden="true">
 <div id="seg1"></div>
 <div id="seg2"></div>
@@ -368,26 +372,27 @@
 
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px">
 <li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
-<div class="delegation-day"><span id="d1">29. listopadu</span></div>
+<div class="delegation-day"><span id="d1">29. listopadu 2026</span></div>
 <div class="mono small" style="color: var(--ada)">epocha <span id="e1">670</span></div>
-<div class="muted"><span id="t1">Vyberete pool a v peněžence potvrdíte delegaci.</span></div>
+<div class="muted">Vyberete pool a v peněžence potvrdíte delegaci.</div>
 </li>
 <li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
-<div class="delegation-day"><span id="d2">30. listopadu</span></div>
+<div class="delegation-day"><span id="d2">30. listopadu 2026</span></div>
 <div class="mono small" style="color: var(--ada)">epocha <span id="e2">671</span></div>
-<div class="muted"><span id="t2">Síť si uloží snímek, kdo komu deleguje.</span></div>
+<div class="muted">Síť si uloží snímek, kdo komu deleguje.</div>
 </li>
 <li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
-<div class="delegation-day"><span id="d3">5. prosince</span></div>
+<div class="delegation-day"><span id="d3">5. prosince 2026</span></div>
 <div class="mono small" style="color: var(--ada)">epocha <span id="e3">672</span></div>
-<div class="muted"><span id="t3">Vaše ADA začnou poolu pomáhat v losování bloků.</span></div>
+<div class="muted">Vaše ADA začnou poolu pomáhat v losování bloků.</div>
 </li>
 <li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
-<div class="delegation-day"><span id="d4">15. prosince</span></div>
+<div class="delegation-day"><span id="d4">15. prosince 2026</span></div>
 <div class="mono small" style="color: var(--ada)">epocha <span id="e4">674</span></div>
-<div class="muted"><span id="t4">Připíše se první odměna, další pak po každé epoše.</span></div>
+<div class="muted">První možná výplata, pokud pool v epoše, kdy se vaše delegace započítala, získal odměnu.</div>
 </li>
 </ol>
+</div>
 
 <div class="g2">
 <div class="stack" style="gap: 18px">
@@ -403,7 +408,7 @@
 <div class="stack" style="gap: 16px">
 <div class="panel stack" style="gap: 10px">
 <h3 class="subhead">Žádné uzamčení, žádné strhávání</h3>
-<p class="small muted">Na Cardanu neexistuje slashing. Když pool selže, přijdete jen o odměnu za danou epochu, vložené ADA zůstávají vaše. Pool můžete kdykoli změnit a nová delegace platí od další epochy.</p>
+<p class="small muted">Na Cardanu neexistuje slashing. Když pool selže, přijdete jen o odměnu za danou epochu, vložené ADA zůstávají vaše. Pool můžete kdykoli změnit. Změna se pro tvorbu bloků projeví za dvě epochy od té, ve které jste ji provedli.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
 <h3 class="subhead">Odměny se samy úročí</h3>
@@ -415,7 +420,7 @@
 </div>
 </div>
 </div>
-<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.cardano.org/about-cardano/learn/delegation" rel="noopener">Delegace a odměny</a> · <a href="https://docs.cardano.org/stake-pool-operators/about-stake-pools" rel="noopener">O stake poolech</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.cardano.org/about-cardano/learn/delegation" rel="noopener">Delegace a odměny</a> · <a href="https://cardano.org/stake-pool-delegation/" rel="noopener">Načasování odměn</a> · <a href="https://docs.cardano.org/stake-pool-operators/about-stake-pools" rel="noopener">O stake poolech</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
 </div>
 </section>
 
@@ -429,9 +434,9 @@
 <p class="lead">Fáze vývoje určují cíle, například staking ve fázi Shelley nebo správu sítě ve fázi Voltaire. Éry účetní knihy určují, která pravidla platí na blockchainu. Tvrdá vidlice může zahájit novou éru nebo změnit pravidla v té stávající.</p>
 </header>
 <ol class="tl">
-<li class="era"><div class="when">29. 9. 2017</div><div class="stack" style="gap: 4px"><h2 class="section-title">Byron <span class="chip">éra</span></h2><p class="muted">Spuštění sítě a převody ADA. Bloky tvoří uzly zakladatelů, sloty trvají 20 sekund.</p></div></li>
+<li class="era"><time class="when" datetime="2017-09-23">23. 9. 2017</time><div class="stack" style="gap: 4px"><h2 class="section-title">Byron <span class="chip">éra</span></h2><p class="muted">Vznikl první blok. Veřejné spuštění následovalo 29. září. Bloky tvořily uzly zakladatelů ve 20sekundových slotech.</p></div></li>
 <li><time class="when" datetime="2020-02-20">20. 2. 2020</time><div class="stack" style="gap: 4px"><h2 class="section-title">OBFT</h2><p class="muted">V epoše 176 přešel konsenzus z Ouroboros Classic na Ouroboros BFT. Šlo o verzi protokolu 1 v éře Byron.</p></div></li>
-<li class="era"><div class="when">29. 7. 2020</div><div class="stack" style="gap: 4px"><h2 class="section-title">Shelley <span class="chip">éra</span></h2><p class="muted">Začíná staking a tvorbu bloků přebírají nezávislé pooly. Epocha 208, slot zkrácen na 1 sekundu.</p></div></li>
+<li class="era"><div class="when">29. 7. 2020</div><div class="stack" style="gap: 4px"><h2 class="section-title">Shelley <span class="chip">éra</span></h2><p class="muted">V epoše 208 začal staking a sloty se zkrátily na jednu sekundu. Nezávislé pooly postupně přebíraly tvorbu bloků a plně ji převzaly 31. března 2021.</p></div></li>
 <li class="era"><div class="when">16. 12. 2020</div><div class="stack" style="gap: 4px"><h2 class="section-title">Allegra <span class="chip">éra</span></h2><p class="muted">Časové zámky ve skriptech, příprava na tokeny.</p></div></li>
 <li class="era"><div class="when">1. 3. 2021</div><div class="stack" style="gap: 4px"><h2 class="section-title">Mary <span class="chip">éra</span></h2><p class="muted">Nativní tokeny a NFT přímo v účetní knize.</p></div></li>
 <li class="era"><div class="when">12. 9. 2021</div><div class="stack" style="gap: 4px"><h2 class="section-title">Alonzo <span class="chip">éra</span></h2><p class="muted">Chytré kontrakty Plutus. Vznikají první decentralizované burzy a půjčovny.</p></div></li>
@@ -449,7 +454,7 @@
 </li>
 </ol>
 <p class="small muted">K 28. listopadu 2026 se Dijkstra (verze protokolu 12) testoval na testnetech DijkstraNet a Musashi.</p>
-<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.cardano.org/about-cardano/evolution/eras-and-phases" rel="noopener">Éry a fáze vývoje</a> · <a href="https://cardano.org/roadmap/" rel="noopener">Historie verzí protokolu</a> · <a href="https://docs.cardano.org/about-cardano/evolution/about-hard-forks" rel="noopener">Tvrdé vidlice</a> · <a href="https://docs.cardano.org/about-cardano/evolution/upgrades/van-rossem" rel="noopener">van Rossem</a> · <a href="https://intersectmbo.org/intersect-weekly-update-139-nov-28-2026/" rel="noopener">Stav testování Dijkstry</a></p>
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.cardano.org/about-cardano/evolution/eras-and-phases" rel="noopener">Éry a fáze vývoje</a> · <a href="https://cardano.org/roadmap/" rel="noopener">Historie verzí protokolu</a> · <a href="https://forum.cardano.org/t/cardano-mainnet-anniversary-how-you-can-get-involved/16069" rel="noopener">Veřejné spuštění Cardana</a> · <a href="https://cardano.org/glossary/d-parameter/" rel="noopener">Převzetí tvorby bloků pooly</a> · <a href="https://docs.cardano.org/about-cardano/evolution/about-hard-forks" rel="noopener">Tvrdé vidlice</a> · <a href="https://docs.cardano.org/about-cardano/evolution/upgrades/van-rossem" rel="noopener">van Rossem</a> · <a href="https://intersectmbo.org/intersect-weekly-update-139-nov-28-2026/" rel="noopener">Stav testování Dijkstry</a></p>
 </div>
 </section>
 
@@ -504,12 +509,12 @@
 <h2 class="section-title">Cesta návrhu</h2>
 <ol class="flow a">
 <li><strong>Podání</strong><span class="small muted">Záloha 100 000 ADA a odkaz na zdůvodnění.</span></li>
-<li><strong>Hlasování</strong><span class="small muted">Nejdéle 6 epoch, tedy asi 30 dní.</span></li>
+<li><strong>Hlasování</strong><span class="small muted">Po zbytek epochy podání a až šest dalších epoch. Podle času podání může hlasování trvat téměř 35 dní.</span></li>
 <li><strong>Ratifikace</strong><span class="small muted">Vyhodnotí se na hranici epochy podle prahů pro daný typ.</span></li>
 <li><strong>Uzákonění</strong><span class="small muted">Změna začne platit o epochu později, záloha se vrátí.</span></li>
 </ol>
 </div>
-<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://cips.cardano.org/cip/CIP-1694" rel="noopener">CIP-1694: on-chain správa</a> · <a href="https://docs.cardano.org/about-cardano/governance-overview" rel="noopener">Přehled typů hlasování</a> · <a href="https://cardano.org/news/2026-01-22-update-cardano-constitution/" rel="noopener">Aktualizovaná ústava</a> · <a href="https://gov.tools/" rel="noopener">GovTool, nástroj pro hlasování</a> · <a href="https://www.intersectmbo.org/" rel="noopener">Intersect</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://cips.cardano.org/cip/CIP-1694" rel="noopener">CIP-1694: on-chain správa</a> · <a href="https://docs.cardano.org/about-cardano/governance-overview" rel="noopener">Přehled typů hlasování</a> · <a href="https://cardano-ledger.cardano.intersectmbo.org/cardano-ledger-conway/src/Cardano.Ledger.Conway.Rules.Gov.html" rel="noopener">Délka hlasování podle ledgeru</a> · <a href="https://cardano.org/news/2026-01-22-update-cardano-constitution/" rel="noopener">Aktualizovaná ústava</a> · <a href="https://gov.tools/" rel="noopener">GovTool, nástroj pro hlasování</a> · <a href="https://www.intersectmbo.org/" rel="noopener">Intersect</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
 </div>
 </section>
 
@@ -522,18 +527,18 @@
 </div>
 <div class="stack" style="gap: 16px">
 <p class="lead">Na Cardanu vidí každou transakci každý. Midnight je samostatná partnerská síť, kde můžete něco dokázat, aniž byste ukázali podklady. Používá k tomu důkazy s nulovou znalostí.</p>
-<p class="lead">Na rozdíl od klasických „privacy coinů“ neskrývá všechno. Vývojář v kontraktu určí, co bude veřejné a co zůstane jen u uživatele. Tomu se říká selektivní zveřejnění.</p>
+<p class="lead">Na rozdíl od klasických „privacy coinů“ neskrývá všechno. Vývojář v kontraktu určí, které údaje se zveřejní na blockchainu. Tomu se říká selektivní zveřejnění.</p>
 </div>
 </header>
 
 <div class="stack" style="gap: 18px">
 <h2 class="section-title">Co se stane, když pošlete soukromou transakci</h2>
 <ol class="flow">
-<li><strong>Vaše zařízení</strong><span class="small muted">Soukromá data a lokální stav kontraktu nikdy neopustí počítač ani telefon.</span></li>
+<li><strong>Vaše zařízení</strong><span class="small muted">Aplikace pracuje se soukromými daty a místním stavem kontraktu na vašem zařízení.</span></li>
 <li><strong>Kontrakt běží u vás</strong><span class="small muted">Logika napsaná v jazyce Compact se spustí lokálně nad vašimi daty.</span></li>
-<li><strong>Vznikne důkaz</strong><span class="small muted">Lokální proof server vytvoří zk‑SNARK: matematický důkaz, že výpočet proběhl podle pravidel.</span></li>
-<li><strong>Do sítě jde jen důkaz</strong><span class="small muted">Plus změny veřejného stavu, které kontrakt výslovně povolil.</span></li>
-<li><strong>Síť ověří</strong><span class="small muted">Validátoři zkontrolují důkaz během milisekund. Vaše data přitom nikdy neuvidí.</span></li>
+<li><strong>Vznikne důkaz</strong><span class="small muted">Důkaz zk‑SNARK může vzniknout na vašem zařízení nebo ve vzdálené službě. Aplikace pak potřebné vstupy předá do chráněného výpočetního prostředí služby.</span></li>
+<li><strong>Důkaz a veřejné údaje</strong><span class="small muted">Síť dostane důkaz a veřejnou část transakce, například změny veřejného stavu kontraktu.</span></li>
+<li><strong>Síť ověří</strong><span class="small muted">Validátoři pomocí důkazu ověří výsledek. Soukromé vstupy jim k ověření posílat nemusíte.</span></li>
 </ol>
 </div>
 
@@ -575,7 +580,7 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 </div>
 <div class="panel n stack" style="gap: 12px; padding: 32px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h3 class="subhead" style="font-family: var(--fd); font-size: 30px; font-weight: 600">DUST</h3><span class="chip">stíněný · nepřenosný</span></div>
-<p class="muted">Palivo na poplatky. Držení NIGHT ho dobíjí jako baterii až do stropu podle množství NIGHT. Nejde převést ani prodat a bez NIGHT se vybije. Aplikace si mohou DUST vyrábět samy a platit poplatky za své uživatele, takže uživatel nemusí vlastnit žádný token.</p>
+<p class="muted">DUST platí poplatky. Po registraci NIGHT se postupně vytváří až do limitu podle množství registrovaných NIGHT. Nejde převést ani prodat a bez NIGHT se vybije. Aplikace si mohou DUST vyrábět samy a platit poplatky za své uživatele, takže uživatel nemusí vlastnit žádný token.</p>
 </div>
 </div>
 </div>
@@ -597,7 +602,7 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <thead><tr><th></th><th>Cardano</th><th>Midnight</th></tr></thead>
 <tbody>
 <tr><th>Účel</th><td>Veřejné převody, tokeny, DeFi, správa</td><td>Aplikace pracující s citlivými daty</td></tr>
-<tr><th>Viditelnost</th><td>Všechno veřejné</td><td>Veřejné jen to, co kontrakt zveřejní</td></tr>
+<tr><th>Viditelnost</th><td>Transakce a stav účetní knihy jsou veřejné.</td><td>Převody NIGHT jsou veřejné. U kontraktů lze vybrat, které údaje se zveřejní.</td></tr>
 <tr><th>Konsenzus</th><td>Ouroboros Praos, přes tisíc aktivních poolů</td><td>Partnerská síť. Vybraní provozovatelé tvoří bloky. Registrace pro pooly Cardana se má otevřít později.</td></tr>
 <tr><th>Kontrakty</th><td>Plutus Core (Aiken, Plutus …)</td><td>Compact a důkazy zk‑SNARK</td></tr>
 <tr><th>Token</th><td>ADA</td><td>NIGHT (veřejný) + DUST (poplatky)</td></tr>
@@ -619,7 +624,7 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <h2 class="section-title">Máte nárok na NIGHT z rozdělení?</h2>
 <p class="muted">NIGHT se uvolňují po čtvrtinách, poslední do 4. prosince 2026. Poté běží 90denní ochranná lhůta. Všechny dosud uvolněné části můžete vybrat najednou až do konce této lhůty. Adresu portálu midnight.gd napište do prohlížeče sami a nikam nezadávejte slova obnovy.</p>
 </div>
-<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.midnight.network/" rel="noopener">Dokumentace Midnight</a> · <a href="https://midnight.network/" rel="noopener">Midnight Network</a> · <a href="https://docs.midnight.network/nodes" rel="noopener">Provoz uzlů</a> · <a href="https://midnight.network/faq" rel="noopener">Otázky k NIGHT a DUST</a> · <a href="https://midnight.network/blog/guide-to-the-night-token-launch-and-redemption" rel="noopener">Výběr NIGHT</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.midnight.network/" rel="noopener">Dokumentace Midnight</a> · <a href="https://midnight.network/" rel="noopener">Midnight Network</a> · <a href="https://docs.midnight.network/concepts/keys-and-addresses" rel="noopener">Veřejné a soukromé adresy</a> · <a href="https://midnight.network/blog/state-of-the-network-november-2026" rel="noopener">Služba pro tvorbu důkazů</a> · <a href="https://docs.midnight.network/nodes" rel="noopener">Provoz uzlů</a> · <a href="https://midnight.network/faq" rel="noopener">Otázky k NIGHT a DUST</a> · <a href="https://midnight.network/blog/guide-to-the-night-token-launch-and-redemption" rel="noopener">Výběr NIGHT</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
 </div>
 </section>
 
@@ -633,8 +638,8 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <p class="lead">Na blockchainu není tlačítko „zrušit platbu“ ani podpora, která vrátí ukradené mince. Bezpečnost je proto hlavně na vás. Stačí dodržet pět kroků.</p>
 </header>
 <ol class="flow a">
-<li><strong>Nainstalujte peněženku</strong><span class="small muted">Například Lace, Eternl, Yoroi nebo Vespr. Adresu webu napište ručně, ve vyhledávání bývají podvodné reklamy. Pro Midnight potřebujete peněženku s jeho podporou, třeba Lace.</span></li>
-<li><strong>Opište slova obnovy</strong><span class="small muted">Obvykle 24 slov. Na papír nebo kovovou destičku, nikdy do fotek, poznámek ani cloudu.</span></li>
+<li><strong>Nainstalujte peněženku</strong><span class="small muted">Například Lace, Eternl nebo Vespr. Adresu webu napište ručně, ve vyhledávání bývají podvodné reklamy. Pro Midnight můžete použít rozšíření Lace. Yoroi a SecondFi končí. Pokud je používáte, řiďte se <a href="https://kb.secondfi.io/en/article/secondfiyoroi-wallet-migration-faq-1nws9lo/" rel="noopener">oficiálním návodem k migraci</a>.</span></li>
+<li><strong>Opište slova obnovy</strong><span class="small muted">Počet slov závisí na peněžence. Opište všechna slova ve správném pořadí na papír nebo kovovou destičku a uložte je offline.</span></li>
 <li><strong>Zvažte hardware</strong><span class="small muted">U větší částky použijte hardwarovou peněženku (Ledger, Trezor, Keystone). Klíč pak nikdy neopustí zařízení.</span></li>
 <li><strong>Vyzkoušejte malou částku</strong><span class="small muted">Pošlete nejdřív pár ADA a ověřte, že dorazily. Teprve potom převádějte zbytek.</span></li>
 <li><strong>Delegujte</strong><span class="small muted">Vyberte pool podle kritérií výše a zvolte DRepa nebo automatickou volbu hlasování.</span></li>
@@ -676,10 +681,10 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 <details class="qa" open><summary>Jaký je rozdíl mezi Cardano a ADA?</summary><p>Cardano je síť, ADA je její mince. Platí se s ní poplatky, deleguje se a hlasuje.</p></details>
 <details class="qa"><summary>Kolik stojí transakce?</summary><p>Běžný převod obvykle 0,17 až 0,2 ADA. Poplatek se počítá z velikosti transakce, u kontraktů i z náročnosti výpočtu. Vyzkoušejte kalkulačku v části Technologie.</p></details>
 <details class="qa"><summary>Můžu stakingem o ADA přijít?</summary><p>Delegované ADA neopouštějí peněženku a síť je za chyby poolu nestrhává. Při první registraci se skládá vratná záloha 2 ADA. Cena ADA se ale může výrazně změnit.</p></details>
-<details class="qa"><summary>Musím mít celou ADA?</summary><p>ADA se dělí na miliontiny. Každý výstup transakce ale musí nést minimum, obvykle kolem jedné ADA.</p></details>
+<details class="qa"><summary>Musím mít celou ADA?</summary><p>ADA se dělí na miliontiny. Nejmenší částka, kterou musí nést každý výstup, závisí na velikosti tohoto výstupu.</p></details>
 <details class="qa"><summary>Spotřebuje Cardano hodně energie?</summary><p>Ne. Bloky se losují podle stake, ne podle výpočetního výkonu, takže síť běží na běžných serverech. Spotřeba je zlomkem sítí s těžbou.</p></details>
 <details class="qa"><summary>Je Midnight anonymní měna jako Monero?</summary><p>Ne. Token NIGHT je veřejný a soukromí se týká dat v aplikacích. Vývojář určuje, co se zveřejní, takže jde splnit i regulatorní požadavky.</p></details>
-<details class="qa"><summary>Potřebuji pro Midnight ADA?</summary><p>Ne. Poplatky se na Midnightu platí v DUST, který vzniká držením NIGHT. Některé aplikace budou poplatky platit za uživatele.</p></details>
+<details class="qa"><summary>Potřebuji pro Midnight ADA?</summary><p>Poplatky na Midnightu se platí v DUST. Pro jeho tvorbu zaregistrujete NIGHT a určíte adresu pro DUST. Pokud držíte NIGHT na Cardanu, za registrační transakci zaplatíte poplatek v ADA. Některé aplikace platí poplatky na Midnightu za uživatele.</p></details>
 <details class="qa"><summary>Co je DRep a musím ho mít?</summary><p>Zástupce, kterému svěříte hlasovací sílu svých ADA. Pro výběr odměn ze stakingu musíte zvolit DRepa nebo automatickou volbu Abstain či No confidence.</p></details>
 </div>
 </div>
@@ -744,6 +749,6 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 </footer>
 
 </div>
-<script src="/site.js?v=5" defer></script>
+<script src="/site.js?v=6" defer></script>
 </body>
 </html>
