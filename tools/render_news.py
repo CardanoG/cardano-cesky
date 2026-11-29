@@ -3,7 +3,7 @@
 Grok uploads HTML fragments to briefing/. This script turns them into
 content that is visible without JavaScript:
 
-- today's briefings and the 14-day archive go straight into index.html
+- today's briefings and the full archive go straight into index.html
   (Czech, the main edition) and en/index.html (English),
 - every issue gets its own page: /zpravy/YYYY-MM-DD/ and /en/news/YYYY-MM-DD/,
 - the current epoch and the delegation timeline are pre-filled,
@@ -23,7 +23,6 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://45b.cz"
-ARCHIVE_DAYS = 14
 
 # Cardano mainnet clock (Shelley era), the same constants as site.js.
 EPOCH_START_MS, EPOCH_LEN_MS, EPOCH_FIRST = 1596059091000, 432000000, 208
@@ -48,6 +47,8 @@ LANGS = {
         "weekdays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         "months": ["January", "February", "March", "April", "May", "June", "July", "August",
                    "September", "October", "November", "December"],
+        "month_names": ["January", "February", "March", "April", "May", "June", "July", "August",
+                        "September", "October", "November", "December"],
         "site": "Cardano in Focus",
         "back": "All daily news",
         "day_title": "Daily news",
@@ -74,6 +75,8 @@ LANGS = {
         "weekdays": ["pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"],
         "months": ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna",
                    "září", "října", "listopadu", "prosince"],
+        "month_names": ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen",
+                        "září", "říjen", "listopad", "prosinec"],
         "site": "Cardano pod lupou",
         "back": "Všechny denní zprávy",
         "day_title": "Denní zprávy",
@@ -347,7 +350,7 @@ def head_for(lang, title, description, url, alternate):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/cardano-favicon.png">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=3">
+<link rel="stylesheet" href="/site.css?v=4">
 <link rel="canonical" href="{SITE}{url}">
 {alt}</head>
 """
@@ -462,11 +465,19 @@ def main():
                 page = replace_region(page, px + "-brief", f"<p>{html.escape(t['unavailable'])}</p>")
                 page = replace_text(page, px + "-updated", "")
                 day = None
+            # Every older issue, newest first, grouped by month; the latest month starts open.
+            months = {}
+            for d in sorted(feed["dated"], reverse=True):
+                if d == day or d > today.isoformat() or feed["dated"][d].strip() == (raw or "").strip():
+                    continue
+                months.setdefault(d[:7], []).append(
+                    f'<a class="arch-link" href="{t["day_url"].format(d=d)}">{long_date(lang, date.fromisoformat(d))}</a>')
             links = []
-            for i in range(1, ARCHIVE_DAYS + 1):
-                d = (today - timedelta(days=i)).isoformat()
-                if d in feed["dated"] and d != day and feed["dated"][d].strip() != (raw or "").strip():
-                    links.append(f'<a class="arch-link" href="{t["day_url"].format(d=d)}">{long_date(lang, date.fromisoformat(d))}</a>')
+            for i, (month, items) in enumerate(months.items()):
+                year, mon = month.split("-")
+                label = f'{t["month_names"][int(mon) - 1]} {year}'
+                links.append(f'<details class="arch-month"{" open" if i == 0 else ""}><summary>{label} '
+                             f'<span class="muted">({len(items)})</span></summary>\n' + "\n".join(items) + "\n</details>")
             page = replace_region(page, px + "-archive", "\n".join(links))
             page = replace_text(page, px + "-archive-note", "" if links else html.escape(t["no_archive"]))
         # Live values: the epoch changes every five days, so a daily render keeps it right without JavaScript.
