@@ -189,7 +189,12 @@ const copy = czech ? {
   $('deleg-date').addEventListener('change', plan);
   plan();
   tick();
-  setInterval(tick, 1000);
+  /* The clock only needs to run while the page is visible. */
+  var timer = setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', function () {
+    clearInterval(timer);
+    if (!document.hidden) { tick(); timer = setInterval(tick, 1000); }
+  });
 })();
 
 /* Each menu item is its own page: show only the sections of the view named in the URL hash. */
@@ -383,6 +388,15 @@ const copy = czech ? {
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-placeholder]'), function (n) { n.remove(); });
-  feed('x', czech ? '/briefing/' : '/briefing/en/', copy.today);
-  feed('a', czech ? '/briefing/alty/' : '/briefing/en/altcoins/', copy.altcoinsToday);
+  /* Load the briefings and their archive only once someone opens the news page. */
+  var started = false;
+  function startFeeds() {
+    if (started || location.hash !== '#zpravy') return;
+    started = true;
+    window.removeEventListener('hashchange', startFeeds);
+    feed('x', czech ? '/briefing/' : '/briefing/en/', copy.today);
+    feed('a', czech ? '/briefing/alty/' : '/briefing/en/altcoins/', copy.altcoinsToday);
+  }
+  window.addEventListener('hashchange', startFeeds);
+  startFeeds();
 })();
