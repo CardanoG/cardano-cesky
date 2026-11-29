@@ -124,7 +124,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
 </article>
 
 </div>
-<p style="margin: 0; font-size: 15px; color: #414A69; max-width: 52em">Shrnutí každé ráno automaticky sestavuje model Grok z veřejných příspěvků na X. Nálada na sociální síti není fakt ani investiční doporučení a shrnutí může obsahovat chyby. Odkazy vedou na zdrojové příspěvky.</p>
+<p style="margin: 0; font-size: 15px; color: #414A69; max-width: 52em">Shrnutí je vlastní analýza modelu Grok, kterou každé ráno sám nahrává na tuto stránku. Nálada na sociální síti není fakt ani investiční doporučení a analýza může obsahovat chyby. Odkazy vedou na příspěvky na X, které Grok uvedl jako zdroj.</p>
 </div>
 </section>
 
@@ -466,6 +466,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
   };
   var URL_RE = /^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d{5,25}$/;
   var $ = function (id) { return document.getElementById(id); };
+  var cut = function (s, n) { s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 
   function message(key, text) {
     $('x-' + key + '-label').textContent = '';
@@ -477,12 +478,12 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
     var li = document.createElement('li');
     li.style.cssText = 'display:flex;flex-direction:column;gap:2px;border-top:1px solid ' + th.line + ';padding-top:14px';
     var title = document.createElement('strong');
-    title.textContent = String(ev.title || '');
+    title.textContent = cut(ev.title, 120);
     li.appendChild(title);
     if (ev.detail) {
       var detail = document.createElement('span');
       detail.style.color = th.detail;
-      detail.textContent = String(ev.detail);
+      detail.textContent = cut(ev.detail, 300);
       li.appendChild(detail);
     }
     if (typeof ev.url === 'string' && URL_RE.test(ev.url)) {
@@ -507,10 +508,14 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
       m.style.background = on ? th.on : th.off;
       m.style.height = on ? '14px' : '8px';
     }
-    $('x-' + key + '-summary').textContent = String(d.summary || '');
+    $('x-' + key + '-summary').textContent = cut(d.summary, 700);
     var ul = $('x-' + key + '-events');
     ul.textContent = '';
     var events = Array.isArray(d.events) ? d.events.slice(0, 5) : [];
+    events = events.map(function (ev) {
+      if (ev && typeof ev.url === 'string') ev.url = ev.url.trim().replace(/^https:\/\/(www\.|mobile\.)?twitter\.com\//, 'https://x.com/').replace(/^https:\/\/(www\.|mobile\.)x\.com\//, 'https://x.com/').replace(/[?#].*$/, '');
+      return ev;
+    });
     if (!events.length) events = [{ title: 'Za poslední den žádná výrazná událost.' }];
     events.forEach(function (ev) { if (ev && ev.title) ul.appendChild(eventItem(th, ev)); });
   }
@@ -526,7 +531,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFD
         $('x-stale').hidden = Date.now() - t.getTime() < 48 * 36e5;
       }
       if (!data.chains) {
-        $('x-updated').textContent = 'První shrnutí se objeví po prvním ranním běhu.';
+        $('x-updated').textContent = 'První shrnutí sem Grok nahraje ráno.';
         ['cardano', 'midnight'].forEach(function (k) { message(k, 'Zatím bez shrnutí.'); });
         return;
       }
