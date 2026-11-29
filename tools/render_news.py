@@ -6,8 +6,7 @@ content that is visible without JavaScript:
 - today's briefings and the full archive go straight into index.html
   (Czech, the main edition) and en/index.html (English),
 - every issue gets its own page: /zpravy/YYYY-MM-DD/ and /en/news/YYYY-MM-DD/,
-- the current epoch and the delegation timeline are pre-filled,
-- sitemap.xml lists all pages,
+- sitemap.xml lists the homepages and daily issues,
 - issues older than a year are deleted (Grok's files and the day pages).
 
 Grok's HTML is untrusted, so it is rebuilt from a short list of tags with
@@ -26,9 +25,6 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://45b.cz"
 KEEP_DAYS = 365  # issues older than a year are deleted
-
-# Cardano mainnet clock (Shelley era), the same constants as site.js.
-EPOCH_START_MS, EPOCH_LEN_MS, EPOCH_FIRST = 1596059091000, 432000000, 208
 
 KEEP = {"h1", "h2", "h3", "h4", "p", "ul", "ol", "li", "strong", "b", "em", "i", "br", "a", "blockquote"}
 DROP = {"script", "style", "iframe", "object", "embed", "noscript", "template", "svg", "math", "form",
@@ -57,12 +53,6 @@ LANGS = {
         "day_title": "Daily news",
         "disclaimer": "Grok writes and publishes both daily briefings using discussions on X and other public sources. "
                       "Social media sentiment may be inaccurate, and the briefings are neither verified facts nor investment advice.",
-        "delegation": [
-            "Choose a pool and confirm delegation in your wallet.",
-            "The network takes a snapshot of which stake is delegated to each pool.",
-            "Your stake starts counting toward the pool’s chance of producing blocks.",
-            "You receive your first reward, with later rewards after each epoch.",
-        ],
     },
     "cs": {
         "page": "index.html",
@@ -85,12 +75,6 @@ LANGS = {
         "day_title": "Denní zprávy",
         "disclaimer": "Obě analýzy každé ráno sám píše a nahrává model Grok podle dění na X a ve veřejných zdrojích. "
                       "Nálada na sociální síti není fakt ani investiční doporučení a analýza může obsahovat chyby.",
-        "delegation": [
-            "Vyberete pool a v peněžence potvrdíte delegaci.",
-            "Síť si uloží snímek, kdo komu deleguje.",
-            "Vaše ADA začnou poolu pomáhat v losování bloků.",
-            "Připíše se první odměna, další pak po každé epoše.",
-        ],
     },
 }
 OTHER = {"en": "cs", "cs": "en"}
@@ -111,26 +95,11 @@ def prague_now():
     return utc + timedelta(hours=2 if summer else 1)
 
 
-def epoch_of(ms):
-    return EPOCH_FIRST + (ms - EPOCH_START_MS) // EPOCH_LEN_MS
-
-
-def epoch_start(n):
-    return EPOCH_START_MS + (n - EPOCH_FIRST) * EPOCH_LEN_MS
-
-
 def long_date(lang, d):
     t = LANGS[lang]
     if lang == "cs":
         return f"{t['weekdays'][d.weekday()]} {d.day}. {t['months'][d.month - 1]}"
     return f"{t['weekdays'][d.weekday()]} {d.day} {t['months'][d.month - 1]}"
-
-
-def short_date(lang, ms):
-    d = datetime.fromtimestamp(ms / 1000, timezone.utc) + (prague_now() - datetime.now(timezone.utc))
-    if lang == "cs":
-        return f"{d.day}. {LANGS['cs']['months'][d.month - 1]}"
-    return f"{d.day} {LANGS['en']['months'][d.month - 1]}"
 
 
 # ---------------------------------------------------------------- sanitizer
@@ -445,8 +414,6 @@ def remove_expired(cutoff):
 def main():
     now = prague_now()
     today = now.date()
-    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
-    n = epoch_of(now_ms)
     pages_for_sitemap = {"en": [], "cs": []}
     cutoff = (today - timedelta(days=KEEP_DAYS)).isoformat()
     remove_expired(cutoff)
@@ -511,13 +478,6 @@ def main():
                              f'<span class="muted">({len(items)})</span></summary>\n' + "\n".join(items) + "\n</details>")
             page = replace_region(page, px + "-archive", "\n".join(links))
             page = replace_text(page, px + "-archive-note", "" if links else html.escape(t["no_archive"]))
-        # Live values: the epoch changes every five days, so a daily render keeps it right without JavaScript.
-        page = replace_text(page, "epoch-number", str(n))
-        page = set_attr(page, "epoch-progress", "value", f"{(now_ms - epoch_start(n)) / EPOCH_LEN_MS * 100:.1f}")
-        for i, (ms, e) in enumerate([(now_ms, n), (epoch_start(n + 1), n + 1), (epoch_start(n + 2), n + 2), (epoch_start(n + 4), n + 4)]):
-            page = replace_text(page, f"d{i + 1}", short_date(lang, ms))
-            page = replace_text(page, f"e{i + 1}", str(e))
-            page = replace_text(page, f"t{i + 1}", html.escape(t["delegation"][i], quote=False))
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(page)
 
@@ -540,7 +500,7 @@ def main():
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                 + "\n".join(rows) + "\n</urlset>\n")
-    print(f"epoch {n}; day pages en={len(pages_for_sitemap['en'])} cs={len(pages_for_sitemap['cs'])}")
+    print(f"day pages en={len(pages_for_sitemap['en'])} cs={len(pages_for_sitemap['cs'])}")
 
 
 if __name__ == "__main__":

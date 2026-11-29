@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://45b.cz/jak/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/jak/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/technology/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/ekonomika/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/ekonomika/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/economics/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/staking/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/staking/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/staking/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/ery/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/ery/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/history/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/sprava/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/sprava/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/governance/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/midnight/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/midnight/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/midnight/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/zacit/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/zacit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/get-started/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/o-webu/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/o-webu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/about/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/technology/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/jak/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/technology/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/economics/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/ekonomika/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/economics/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/staking/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/staking/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/staking/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/history/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/ery/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/history/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/governance/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/sprava/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/governance/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/midnight/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/midnight/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/midnight/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/get-started/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/zacit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/get-started/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/o-webu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/about/"/>
+  </url>
+</urlset>

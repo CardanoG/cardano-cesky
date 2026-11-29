@@ -1,6 +1,6 @@
 # Writes Grok's daily briefings into the pages as static HTML (tools/render_news.py),
 # so the news is visible without JavaScript and every issue has its own URL.
-# Runs after each upload to briefing/ and once a day to keep the epoch number current.
+# Runs after each upload to briefing/ and once a day to refresh the archive.
 name: Render daily news
 
 on:
