@@ -133,6 +133,7 @@ const copy = czech ? {
   var delegationInput = $('deleg-date');
   var delegationResult = $('delegation-result');
   var delegationError = $('delegation-error');
+  var delegationStorageKey = '45b.delegationUtc';
   var delegationDateFormat = new Intl.DateTimeFormat(locale, {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
   });
@@ -140,7 +141,7 @@ const copy = czech ? {
 
   function tick() {
     var now = Date.now(), n = epochOf(now);
-    var left = Math.floor((startOf(n + 1) - now) / 1000);
+    var left = Math.ceil((startOf(n + 1) - now) / 1000);
     var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
     $('epoch-number').textContent = n;
     $('epoch-left').textContent = d + ' d ' + pad(h) + ':' + pad(m) + ':' + pad(s);
@@ -148,7 +149,11 @@ const copy = czech ? {
     $('epoch-progress').value = progress;
     $('h-slotEpoch').textContent = num(Math.floor(inEpoch / 1000));
     $('h-slotAbs').textContent = num(4492800 + Math.floor((now - START) / 1000));
-    $('h-pct').textContent = progress.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    var percent = (Math.floor(progress * 10) / 10).toLocaleString(locale, {
+      minimumFractionDigits: 1, maximumFractionDigits: 1
+    });
+    $('h-pct').textContent = percent;
+    $('epoch-progress').setAttribute('aria-valuetext', percent + ' %');
     if (delegationResult && !delegationInput.value && (lastPlanEpoch !== n || lastPlanDay !== Math.floor(now / DAY))) {
       plan(now);
     }
@@ -157,7 +162,9 @@ const copy = czech ? {
   function fee() {
     var size = Number($('fee-size').value) || 400;
     $('h-feeBytes').textContent = num(size);
-    $('h-feeAda').textContent = ((155381 + 44 * size) / 1e6).toLocaleString(locale, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+    $('h-feeAda').textContent = ((155381 + 44 * size) / 1e6).toLocaleString(locale, {
+      minimumFractionDigits: 6, maximumFractionDigits: 6
+    });
   }
 
   function plan(now) {
@@ -182,16 +189,47 @@ const copy = czech ? {
     $('seg3').style.flexGrow = 10;
   }
 
+  function restoreDelegation() {
+    try {
+      delegationInput.value = sessionStorage.getItem(delegationStorageKey) || '';
+    } catch (error) {
+      // The planner still works when storage is blocked.
+    }
+    plan(Date.now());
+  }
+
+  function updateDelegation() {
+    try {
+      if (delegationInput.value) {
+        sessionStorage.setItem(delegationStorageKey, delegationInput.value);
+      } else {
+        sessionStorage.removeItem(delegationStorageKey);
+      }
+    } catch (error) {
+      // Keep using the value in the input when storage is blocked.
+    }
+    plan(Date.now());
+  }
+
   $('fee-size').addEventListener('input', fee);
+  $('fee-size').disabled = false;
   fee();
   if (delegationResult) {
-    delegationInput.addEventListener('input', function () { plan(Date.now()); });
-    $('delegation-now').addEventListener('click', function () {
+    var useCurrentTime = $('delegation-now');
+    delegationInput.disabled = false;
+    useCurrentTime.disabled = false;
+    delegationInput.addEventListener('input', updateDelegation);
+    useCurrentTime.addEventListener('click', function () {
       delegationInput.value = '';
-      plan(Date.now());
+      updateDelegation();
+    });
+    restoreDelegation();
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) restoreDelegation();
     });
   }
   tick();
+  $('epoch-progress').hidden = false;
   /* The clock only needs to run while the page is visible. */
   var timer = setInterval(tick, 1000);
   document.addEventListener('visibilitychange', function () {
@@ -221,7 +259,7 @@ const copy = czech ? {
   /* Without anchor targets the browser does not jump down; the router shows the view instead. */
   Array.prototype.forEach.call(parts, function (el) { el.removeAttribute('id'); });
   Array.prototype.forEach.call(document.querySelectorAll('.anchor-alias'), function (el) { el.removeAttribute('id'); });
-  function route(scroll) {
+  function route(focusContent) {
     var v = viewOf(location.hash);
     var hash = hashFor(v, czech);
     Array.prototype.forEach.call(parts, function (el) { el.hidden = el.getAttribute('data-view') !== v; });
@@ -233,10 +271,18 @@ const copy = czech ? {
       link.setAttribute('href', link.pathname + (target ? '#' + target : ''));
     });
     document.title = copy.pages[v] ? copy.pages[v] + ' · ' + siteTitle : siteTitle;
-    if (scroll) { window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 0); }
+    if (focusContent && v !== 'zpravy') {
+      var heading = document.querySelector('main > [data-view="' + v + '"] h1');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+    }
+    window.scrollTo(0, 0);
+    setTimeout(function () { window.scrollTo(0, 0); }, 0);
   }
   window.addEventListener('hashchange', function () { route(true); });
-  route(true);
+  route(false);
 })();
 (function () {
   var DAYS = 14;
