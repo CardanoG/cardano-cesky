@@ -39,5 +39,7 @@ Opravu majitel předá Claudovi.
   se ručně neupravují, chyba v nich se hlásí u zdroje.
 - Web běží na GitHub Pages. Hlavičky jako HSTS nebo CSP v HTTP odpovědi
   nastavit nejde, CSP je v `<meta>` značce. To nehlas jako chybu.
+- Hodiny epochy ukazují záměrně jen minuty a nemají tlačítko pro pozastavení.
+  Nic se nemění každou sekundu, takže WCAG 2.2.2 pauzu nevyžaduje.
 - Před hlášením si stáhni poslední stav (`git pull`) a přečti nejnovější commity.
   Chyba už může být opravená.
