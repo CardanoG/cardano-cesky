@@ -273,6 +273,9 @@ def latest(folder, dated, today):
     if not day:
         same = [d for d, r in dated.items() if r.strip() == raw.strip()]
         day = max(same) if same else today.isoformat()
+    if day > today.isoformat():
+        # A date in the future is a typo: never publish a day page ahead of time.
+        day = today.isoformat()
     if newest and newest > day:
         # latest.html was not updated but a newer dated issue exists: show that one.
         return newest, dated[newest]
@@ -447,7 +450,7 @@ def main():
 
     # One page per issue day, with every tab that has an issue that day.
     for lang, t in LANGS.items():
-        days = sorted(set(d for px in data[lang] for d in data[lang][px]["dated"]))
+        days = sorted(set(d for px in data[lang] for d in data[lang][px]["dated"] if d <= today.isoformat()))
         other_days = set(d for px in data[OTHER[lang]] for d in data[OTHER[lang]][px]["dated"])
         for day in days:
             briefs = {px: parse(data[lang][px]["dated"][day]) for px in ("x", "a") if day in data[lang][px]["dated"]}
