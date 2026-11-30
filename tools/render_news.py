@@ -188,7 +188,7 @@ def text_of(node):
 
 def pretty(title):
     title = re.sub(r"\s+", " ", title or "").strip()
-    title = re.sub(r"^ČÁST\s*\d+\s*[—–-]\s*", "", title, flags=re.I)
+    title = re.sub(r"^(?:ČÁST|PART)\s*\d+\s*[—–-]\s*", "", title, flags=re.I)
     if " " in title and title == title.upper():  # keep one-word acronyms like EU, USA
         title = title[0] + title[1:].lower()
     return title

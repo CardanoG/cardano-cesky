@@ -418,7 +418,7 @@ const copy = czech ? {
   }
 
   function pretty(t) {
-    t = (t || '').replace(/\s+/g, ' ').trim().replace(/^ČÁST\s*\d+\s*[—–-]\s*/i, '');
+    t = (t || '').replace(/\s+/g, ' ').trim().replace(/^(?:ČÁST|PART)\s*\d+\s*[—–-]\s*/i, '');
     if (t && t.indexOf(' ') > 0 && t === t.toUpperCase()) t = t.charAt(0) + t.slice(1).toLowerCase();
     return t;
   }
