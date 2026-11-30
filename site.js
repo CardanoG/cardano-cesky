@@ -140,6 +140,7 @@ const copy = czech ? {
   var delegationError = $('delegation-error');
   var delegationAnnouncement = $('delegation-announcement');
   var epochProgress = $('epoch-progress');
+  var clockPaused = false;
   var delegationStorageKey = '45b.delegationUtc';
   var delegationDateFormat = new Intl.DateTimeFormat(locale, {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
@@ -164,7 +165,7 @@ const copy = czech ? {
 
   function tick() {
     var now = Date.now(), n = epochOf(now);
-    if (epochProgress) updateClock(now, n);
+    if (epochProgress && !clockPaused) updateClock(now, n);
     if (delegationResult && !delegationInput.value && (lastPlanEpoch !== n || lastPlanDay !== Math.floor(now / DAY))) {
       plan(now);
     }
@@ -251,18 +252,30 @@ const copy = czech ? {
     });
   }
   if (!epochProgress && !delegationResult) return;
-  tick();
+  var timer;
+  function restartTimer() {
+    clearInterval(timer);
+    if (document.hidden || (clockPaused && !delegationResult)) return;
+    tick();
+    timer = setInterval(tick, 1000);
+  }
   if (epochProgress) {
     epochProgress.hidden = false;
     var readout = $('epoch-readout');
     if (readout) readout.hidden = false;
+    var clockToggle = $('epoch-toggle');
+    if (clockToggle) {
+      var pauseLabel = clockToggle.textContent;
+      clockToggle.hidden = false;
+      clockToggle.addEventListener('click', function () {
+        clockPaused = !clockPaused;
+        clockToggle.textContent = clockPaused ? clockToggle.dataset.resumeLabel : pauseLabel;
+        restartTimer();
+      });
+    }
   }
-  /* The clock only needs to run while the page is visible. */
-  var timer = setInterval(tick, 1000);
-  document.addEventListener('visibilitychange', function () {
-    clearInterval(timer);
-    if (!document.hidden) { tick(); timer = setInterval(tick, 1000); }
-  });
+  restartTimer();
+  document.addEventListener('visibilitychange', restartTimer);
 })();
 
 /* Guide pages navigate normally so the browser can restore position on Back.
@@ -310,8 +323,8 @@ const copy = czech ? {
   Array.prototype.forEach.call(parts, function (el) { el.removeAttribute('id'); });
   Array.prototype.forEach.call(document.querySelectorAll('.anchor-alias'), function (el) { el.removeAttribute('id'); });
   function route(restoreTop) {
-    /* The skip link jumps to <main id="obsah">: keep the current view. */
-    if (location.hash === '#obsah') return;
+    /* An in-page skip keeps the active view. A fresh #obsah link opens the homepage. */
+    if (restoreTop && location.hash === '#obsah') return;
     var v = viewOf(location.hash);
     if (v !== 'home' && v !== 'zpravy') {
       location.replace((czech ? '/' : '/en/') + hashFor(v, czech) + '/' + location.search);
