@@ -15,7 +15,7 @@ for attempt in 1 2 3 4; do
   python tools/render_guide.py
   python tools/render_guide.py --check
 
-  git add -A -- index.html en/index.html sitemap.xml zpravy en/news news cs/zpravy briefing guide-sitemap.xml
+  git add -A -- index.html cs/index.html en/index.html 404.html sitemap.xml zpravy en/news news cs/zpravy briefing guide-sitemap.xml
   git add -A -- jak ekonomika staking ery sprava midnight zacit o-webu
   git add -A -- en/technology en/economics en/staking en/history en/governance en/midnight en/get-started en/about
 

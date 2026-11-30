@@ -1,5 +1,11 @@
-/* The language comes from the address: /en/ is the English edition, everything else Czech. */
-const czech = !/^\/en(\/|$)/.test(location.pathname);
+// Use the Czech 404 for Czech routes. English is the static fallback.
+const czechErrorPage = document.getElementById('not-found-cs');
+if (czechErrorPage && /^\/(cs|jak|ekonomika|staking|ery|sprava|midnight|zacit|o-webu|zpravy)(\/|$)/.test(location.pathname)) {
+  document.getElementById('not-found').replaceChildren(czechErrorPage.content.cloneNode(true));
+  document.documentElement.lang = 'cs';
+  document.title = czechErrorPage.dataset.title;
+}
+const czech = document.documentElement.lang === 'cs';
 const locale = czech ? 'cs-CZ' : 'en-GB';
 const copy = czech ? {
   pages: { zpravy: 'Denní zprávy', jak: 'Technologie', ekonomika: 'Ekonomika', staking: 'Staking', ery: 'Historie', sprava: 'Správa', midnight: 'Midnight', zacit: 'Jak začít', 'o-webu': 'O webu' },
@@ -296,11 +302,6 @@ const copy = czech ? {
         history.replaceState({ ...history.state, guideScrollLeft: positions }, '');
       });
     }
-    if (navigation && navigation.type === 'navigate') {
-      var heading = guide.querySelector('h1');
-      heading.setAttribute('tabindex', '-1');
-      heading.focus({ preventScroll: true });
-    }
     return;
   }
 
@@ -318,6 +319,7 @@ const copy = czech ? {
   var parts = document.querySelectorAll('[data-view]');
   var brand = document.querySelector('.site-brand');
   var newsLink = document.querySelector('.site-nav a[href="' + (czech ? '#zpravy' : '#news') + '"]');
+  if (!newsLink) return;
   var languageLinks = document.querySelectorAll('.language-switch a');
   /* Without anchor targets the browser does not jump down; the router shows the view instead. */
   Array.prototype.forEach.call(parts, function (el) { el.removeAttribute('id'); });
@@ -325,6 +327,12 @@ const copy = czech ? {
   function route(restoreTop) {
     /* An in-page skip keeps the active view. A fresh #obsah link opens the homepage. */
     if (restoreTop && location.hash === '#obsah') return;
+    var fragment = location.hash.slice(1);
+    if ((location.pathname === '/' || location.pathname === '/index.html') && Object.prototype.hasOwnProperty.call(EN, fragment)) {
+      // Links to the former Czech home still open the same section.
+      location.replace(fragment === 'zpravy' ? '/cs/' + location.search + '#zpravy' : '/' + fragment + '/' + location.search);
+      return;
+    }
     var v = viewOf(location.hash);
     if (v !== 'home' && v !== 'zpravy') {
       location.replace((czech ? '/' : '/en/') + hashFor(v, czech) + '/' + location.search);
