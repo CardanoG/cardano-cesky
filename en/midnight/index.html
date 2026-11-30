@@ -37,10 +37,6 @@
       <span class="site-mark" aria-hidden="true"></span>
       Cardano in Focus
     </a>
-    <nav class="language-switch" aria-label="Language">
-      <a href="/midnight/" hreflang="cs" lang="cs" aria-label="Čeština">CZ</a>
-      <a href="/en/midnight/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
-    </nav>
     <nav id="main-nav" class="site-nav" aria-label="Main navigation">
       <a href="/en/#news">News</a>
       <a href="/en/technology/">Technology</a>
@@ -51,6 +47,10 @@
       <a href="/en/midnight/" aria-current="page">Midnight</a>
       <a href="/en/about/">About</a>
       <a class="site-start" href="/en/get-started/">Get started <span class="obs-arrow" aria-hidden="true"></span></a>
+    </nav>
+    <nav class="language-switch" aria-label="Language">
+      <a href="/midnight/" hreflang="cs" lang="cs" aria-label="Čeština">CZ</a>
+      <a href="/en/midnight/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
     </nav>
   </div>
 </header>
@@ -74,7 +74,7 @@
 <ol class="flow">
 <li><strong>Your device</strong><span class="small muted">The application works with private data and the contract’s local state on your device.</span></li>
 <li><strong>The contract runs locally</strong><span class="small muted">Logic written in Compact runs on your device using your data.</span></li>
-<li><strong>A proof is generated</strong><span class="small muted">Your device or a remote proving service can generate the zk-SNARK. When using a remote service, the app sends the required inputs to a trusted execution environment.</span></li>
+<li><strong>A proof is generated</strong><span class="small muted">Your device can generate the zk-SNARK, or a remote proving service can do it for you. That service sees the required inputs, so it matters who runs it. The Midnight Foundation says its own service processes them in a trusted execution environment (TEE) on Google Cloud.</span></li>
 <li><strong>Proof and public data</strong><span class="small muted">The network receives the proof and the public parts of the transaction, such as changes to the contract’s public state.</span></li>
 <li><strong>The network verifies it</strong><span class="small muted">Validators check the result using the proof without receiving the private inputs.</span></li>
 </ol>
@@ -194,6 +194,6 @@ birthday = <span class="f">eighteenthBirthday</span>(credential.birthDate)
 </footer>
 
 </div>
-<script src="/site.js?v=15" defer></script>
+<script src="/site.js?v=16" defer></script>
 </body>
 </html>

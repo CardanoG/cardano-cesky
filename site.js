@@ -197,6 +197,8 @@ const copy = czech ? {
     var t = picked ? Date.parse(picked + 'Z') : now;
     var valid = delegationInput.validity.valid && Number.isFinite(t) && t >= START;
     delegationInput.setAttribute('aria-invalid', String(!valid));
+    /* Only an error that is shown belongs to the field's description. */
+    delegationInput.setAttribute('aria-describedby', valid ? 'delegation-time-help' : 'delegation-time-help delegation-error');
     delegationResult.hidden = !valid;
     delegationError.hidden = valid;
     lastPlanEpoch = epochOf(now);
@@ -265,13 +267,21 @@ const copy = czech ? {
     });
   }
   if (!epochProgress && !delegationResult) return;
+  /* One update per minute, timed to the moment the countdown changes (epochs start at :51 s).
+     Nothing on the page then updates every second, so it needs no pause control (WCAG 2.2.2). */
   var timer;
+  function nextMinute() { return 60000 - (Date.now() - START) % 60000 + 50; }
   function restartTimer() {
-    clearInterval(timer);
+    clearTimeout(timer);
     if (document.hidden) return;
     tick();
-    timer = setInterval(tick, 1000);
+    timer = setTimeout(function loop() {
+      tick();
+      timer = setTimeout(loop, nextMinute());
+    }, nextMinute());
   }
+  var epochDetails = $('epoch-details');
+  if (epochDetails) epochDetails.addEventListener('toggle', function () { if (epochDetails.open) tick(); });
   if (epochProgress) {
     epochProgress.hidden = false;
     var readout = $('epoch-readout');
@@ -324,6 +334,14 @@ const copy = czech ? {
   function route(restoreTop) {
     /* An in-page skip keeps the active view. A fresh #obsah link opens the homepage. */
     if (restoreTop && location.hash === '#obsah') return;
+    var fragment = location.hash.slice(1);
+    if (czech && !Object.prototype.hasOwnProperty.call(EN, fragment) && Object.prototype.hasOwnProperty.call(VIEW, fragment)) {
+      /* English addresses such as /#technology date from the day English was served at /:
+         keep them in English, as the links for visitors without JavaScript do. */
+      var englishView = VIEW[fragment];
+      location.replace('/en/' + (englishView === 'zpravy' ? location.search + '#news' : EN[englishView] + '/' + location.search));
+      return;
+    }
     var v = viewOf(location.hash);
     if (v !== 'home' && v !== 'zpravy') {
       location.replace((czech ? '/' : '/en/') + hashFor(v, czech) + '/' + location.search);

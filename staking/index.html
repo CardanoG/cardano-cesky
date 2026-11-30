@@ -37,10 +37,6 @@
       <span class="site-mark" aria-hidden="true"></span>
       Cardano pod lupou
     </a>
-    <nav class="language-switch" aria-label="Jazyk">
-      <a href="/staking/" hreflang="cs" lang="cs" aria-label="Čeština" aria-current="true">CZ</a>
-      <a href="/en/staking/" hreflang="en" lang="en" aria-label="English">EN</a>
-    </nav>
     <nav id="main-nav" class="site-nav" aria-label="Hlavní navigace">
       <a href="/#zpravy">Zprávy</a>
       <a href="/jak/">Technologie</a>
@@ -51,6 +47,10 @@
       <a href="/midnight/">Midnight</a>
       <a href="/o-webu/">O webu</a>
       <a class="site-start" href="/zacit/">Jak začít <span class="obs-arrow" aria-hidden="true"></span></a>
+    </nav>
+    <nav class="language-switch" aria-label="Jazyk">
+      <a href="/staking/" hreflang="cs" lang="cs" aria-label="Čeština" aria-current="true">CZ</a>
+      <a href="/en/staking/" hreflang="en" lang="en" aria-label="English">EN</a>
     </nav>
   </div>
 </header>
@@ -66,7 +66,7 @@
 </div>
 <div class="stack" style="gap: 8px; justify-self: start">
 <label for="deleg-date" style="font-weight: 700">Čas zařazení delegace do bloku (UTC)</label>
-<input id="deleg-date" type="datetime-local" class="delegation-date" min="2020-07-29T21:44:51" max="9999-12-31T23:59:59" step="1" aria-describedby="delegation-time-help delegation-error" disabled>
+<input id="deleg-date" type="datetime-local" class="delegation-date" min="2020-07-29T21:44:51" max="9999-12-31T23:59:59" step="1" aria-describedby="delegation-time-help" disabled>
 <p id="delegation-time-help" class="small muted">Zadejte čas bloku s vaší delegací. Prázdné pole použije aktuální čas jako odhad. Epochy začínají ve 21:44:51 UTC.</p>
 <p id="delegation-error" class="small delegation-error" role="status" hidden>Zadejte platné datum a čas od 29. července 2020 ve 21:44:51 UTC.</p>
 <button id="delegation-now" class="delegation-reset small" type="button" disabled>Použít aktuální čas</button>
@@ -164,6 +164,6 @@
 </footer>
 
 </div>
-<script src="/site.js?v=15" defer></script>
+<script src="/site.js?v=16" defer></script>
 </body>
 </html>
