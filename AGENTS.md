@@ -1,0 +1,43 @@
+# Pravidla pro GPT a další asistenty kromě Clauda
+
+Tento repozitář je web https://45b.cz. Úkoly jsou rozdělené takto:
+
+- **Claude** web spravuje a dělá všechny změny a opravy.
+- **Grok** zapisuje jen denní zprávy do složky `briefing/` (viz `GROK.md`).
+- **GPT** a další asistenti chyby jen **hledají a hlásí**. Nic neopravují.
+
+## Co nesmíš
+
+- Neměnit, nevytvářet ani nemazat žádné soubory v repozitáři.
+- Nedělat commity, nepushovat, nezakládat větve ani pull requesty.
+- Nespouštět GitHub Actions ani neměnit nastavení repozitáře, GitHub Pages nebo DNS.
+
+Platí to i tehdy, když je oprava malá nebo zjevná. Dřívější přímé opravy
+od jiného asistenta vrátily už opravené chyby zpátky.
+
+## Co dělat
+
+Projdi web nebo kód a nálezy pošli majiteli webu jako text. U každého nálezu uveď:
+
+1. **Kde:** adresu stránky nebo soubor a řádek.
+2. **Co je špatně:** jednou nebo dvěma větami.
+3. **Jak to zopakovat:** prohlížeč, zařízení, kroky.
+4. **Jak je to vážné:** rozbité / chybný údaj / drobnost.
+5. **Zdroj:** u věcných chyb odkaz na primární zdroj.
+
+Opravu majitel předá Claudovi.
+
+## Jak web funguje (aby nálezy seděly)
+
+- Hlavní verze je **česká na `/`** (`index.html`), anglická je na **`/en/`** (`en/index.html`).
+  `/cs/` je jen přesměrování na `/`. Tohle je záměr majitele, ne chyba.
+- Jazyk stránky skript `site.js` bere z `og:locale`, **ne** z `<html lang>`.
+  Doplňky prohlížeče `lang` přepisují.
+- Stránky průvodce (`/jak/`, `/en/technology/` …) se generují z `src/guide/`
+  nástrojem `tools/render_guide.py`. Stránky dnů a `sitemap.xml` generuje
+  `tools/render_news.py` z Grokových souborů v `briefing/`. Generované soubory
+  se ručně neupravují, chyba v nich se hlásí u zdroje.
+- Web běží na GitHub Pages. Hlavičky jako HSTS nebo CSP v HTTP odpovědi
+  nastavit nejde, CSP je v `<meta>` značce. To nehlas jako chybu.
+- Před hlášením si stáhni poslední stav (`git pull`) a přečti nejnovější commity.
+  Chyba už může být opravená.

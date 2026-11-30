@@ -2,3 +2,4 @@ exclude:
   - src
   - tools
   - GROK.md
+  - AGENTS.md
