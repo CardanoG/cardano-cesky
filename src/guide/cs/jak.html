@@ -1,0 +1,111 @@
+<section id="jak" data-view="jak" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">Cardano · technologie</div>
+<h1 class="page-title">Jak síť funguje pod kapotou</h1>
+</div>
+<p class="lead">Na Cardanu dělí práci tři části. Konsenzus Ouroboros určuje, kdo smí vytvořit blok. Účetní model eUTXO určuje, jak vypadá transakce. Chytré kontrakty nic samy neprovádějí, jen u transakce ověří, jestli je povolená.</p>
+</header>
+
+<div class="g3">
+<article class="panel stack" style="gap: 14px">
+<span class="chip" style="align-self: flex-start">konsenzus</span>
+<h2 class="section-title">Ouroboros Praos: bloky se losují</h2>
+<p class="muted">Každá sekunda je jeden slot. Každý pool si v něm tajně „hodí kostkou“ pomocí funkce VRF a šanci na výhru má úměrnou ADA, kterou spravuje. Vyhrává asi 5 % slotů (koeficient f = 0,05), proto blok vzniká průměrně každých 20 sekund. Výhru pool prokáže až zveřejněním bloku, takže útočník předem neví, na koho zaútočit.</p>
+<p class="small muted">Bezpečnostní parametr k je 2 160 bloků, což při průměrném tempu odpovídá asi 12 hodinám. Stabilizační okno, během kterého se má těchto 2 160 bloků vytvořit, může při současném nastavení trvat až 129 600 slotů (36 hodin).</p>
+</article>
+<article class="panel stack" style="gap: 14px">
+<span class="chip" style="align-self: flex-start">účetní model</span>
+<h2 class="section-title">eUTXO: mince jako bankovky</h2>
+<p class="muted">Peněženka nemá jeden zůstatek, ale hromádku nevyužitých výstupů (UTxO). Transakce některé spotřebuje a vytvoří nové. Výstup na adrese skriptu Plutus může nést datum, tedy data o svém stavu. Transakce předá skriptu argument zvaný redeemer a protokol mu poskytne kontext transakce. Skript rozhodne, zda jsou jeho podmínky splněné.</p>
+<p class="small muted">Pro stejné vstupy vyjde skript vždy stejně. Peněženka může výsledek a poplatek ověřit před odesláním. Transakce odmítnutá v první fázi se do blockchainu nedostane a žádný poplatek se nestrhne. Když v transakci zahrnuté do bloku selže skript Plutus ve druhé fázi ověření, síť může strhnout kolaterál v ADA. Nezávislé transakce se dají zpracovat souběžně.</p>
+</article>
+<article class="panel stack" style="gap: 14px">
+<span class="chip" style="align-self: flex-start">tokeny</span>
+<h2 class="section-title">Nativní tokeny bez kontraktu</h2>
+<p class="muted">Tokeny a NFT vede účetní kniha stejně jako ADA. Každý token má policy ID, tedy otisk pravidel ražby, a název. Běžný převod nativního tokenu nevyžaduje chytrý kontrakt. Základní poplatek se stejně jako u převodu ADA počítá z počtu bajtů. Údaje o tokenech mohou transakci zvětšit a zvednout její cenu.</p>
+<p class="small muted">Minimální částka v ADA se počítá ze součtu velikosti zakódovaného výstupu a pevné režie 160 bajtů. Částka je 4 310 lovelace za každý bajt tohoto součtu. Příjemce dostane tuto ADA spolu s tokeny.</p>
+</article>
+</div>
+
+<div class="stack" style="gap: 20px">
+<h2 class="section-title">Příklad transakce eUTXO</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; align-items: stretch">
+<div class="panel stack" style="gap: 12px">
+<div class="eyebrow" style="font-size: 11px">Vstupy · spotřebují se</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px"><span class="muted">UTxO #a3f…0</span><span class="mono">120,00 ADA</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span class="muted">UTxO #7c1…2</span><span class="mono">30,00 ADA</span></div>
+</div>
+<div class="panel stack" style="gap: 12px; background: var(--panel2); justify-content: center; text-align: center">
+<div class="eyebrow" style="font-size: 11px; justify-content: center">Transakce</div>
+<div class="mono" style="font-size: 22px">150,00 → 149,82</div>
+<div class="small muted">poplatek 0,18 ADA je známý ještě před podpisem</div>
+</div>
+<div class="panel stack" style="gap: 12px">
+<div class="eyebrow" style="font-size: 11px">Výstupy · vzniknou</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px"><span class="muted">příjemci</span><span class="mono">100,00 ADA</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span class="muted">zpět vám</span><span class="mono">49,82 ADA</span></div>
+</div>
+</div>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="panel stack" style="gap: 20px; padding: 32px">
+<div class="stack" style="gap: 8px">
+<div class="eyebrow s">Kalkulačka</div>
+<h2 class="section-title">Kolik zaplatíte za transakci</h2>
+<p class="small muted">Základní poplatek je 0,155381 ADA plus 44 lovelace za každý bajt transakce.</p>
+</div>
+<label for="fee-size" style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700"><span>Velikost transakce</span><span class="mono"><span id="h-feeBytes">400</span> B</span></label>
+<input id="fee-size" class="range" type="range" min="200" max="16384" step="1" value="400" disabled>
+<noscript><p class="small muted">Pro přepočet je potřeba JavaScript. Níže je příklad pro 400 bajtů.</p></noscript>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; border-top: 1px solid var(--line); padding-top: 18px">
+<span id="fee-label" class="muted">Základní poplatek</span>
+<output for="fee-size" aria-labelledby="fee-label" class="mono accent" style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; line-height: 1.2; white-space: nowrap"><span id="h-feeAda">0,172981</span> ADA</output>
+</div>
+<p class="small muted">Běžný převod mívá 250 až 500 bajtů, maximum je 16 384. Podle typu transakce se může připočítat cena spuštění skriptů Plutus a poplatek za použité referenční skripty.</p>
+</div>
+<dl class="kv" style="border-top: 1px solid var(--line)">
+<div><dt>1 s</dt><dd>jeden slot, okno, ve kterém může vzniknout blok</dd></div>
+<div><dt>≈ 20 s</dt><dd>průměrný rozestup mezi bloky</dd></div>
+<div><dt>432 000</dt><dd>slotů v jedné epoše, tedy 5 dní; po epoše se rozdělují odměny</dd></div>
+<div><dt>k = 2 160</dt><dd>bloků (bezpečnostní parametr)</dd></div>
+<div><dt>88 KiB</dt><dd>nejvyšší velikost těla bloku (90 112 bajtů)</dd></div>
+<div><dt>45 mld.</dt><dd>nejvyšší možný počet ADA, víc nikdy nevznikne</dd></div>
+<div><dt>1 000 000</dt><dd>lovelace v jedné ADA</dd></div>
+</dl>
+</div>
+
+<div class="stack" style="gap: 24px">
+<h2 class="section-title">Co dalšího k síti patří</h2>
+<div class="g3">
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Plutus a Aiken</h3>
+<p class="small muted">Kontrakty běží jako Plutus Core. Oblíbeným jazykem pro jejich psaní je Aiken, používají se i Plutus (Haskell), Plutarch, Helios nebo Python přes OpShin.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Hydra</h3>
+<p class="small muted">Druhá vrstva. Skupina účastníků otevře „hlavu“ a posílá si transakce mimo hlavní síť. Rychlost potvrzení závisí na spojení a podpisech všech účastníků. Při uzavření hlavy se výsledek vypořádá na Cardanu po lhůtě pro námitky.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Mithril</h3>
+<p class="small muted">Prahové podpisy vážené podle stake. Plný uzel může začít z ověřeného snímku blockchainu a dosynchronizovat jen novější bloky. Lehká peněženka může ověřit zařazení konkrétní transakce pomocí kryptografického důkazu.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Partner Chains</h3>
+<p class="small muted">Sada nástrojů pro samostatné sítě, které spolupracují s pooly Cardana a čtou jeho stav. Na ní stojí i Midnight.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Další uzly</h3>
+<p class="small muted">Vedle původního uzlu v Haskellu už na hlavní síti vytvořily bloky i nezávislé implementace, například Amaru v Rustu a Dingo v Go. Používání více implementací snižuje riziko, že chyba v jedné z nich zasáhne velkou část sítě.</p>
+</div>
+<div class="stack" style="gap: 8px; border-top: 1px solid var(--line); padding-top: 18px">
+<h3 class="subhead">Leios a Peras</h3>
+<p class="small muted">První fáze upgradu Dijkstra počítá s Linear Leios. Ten má zvýšit propustnost pomocí dodatečných bloků s transakcemi, na které po ověření odkazují běžné bloky Praos. Peras má v další fázi zrychlit konečné potvrzení transakcí.</p>
+</div>
+</div>
+</div>
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.cardano.org/" rel="noopener">Dokumentace Cardana</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (výzkum IOG)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Poplatky a parametry</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Výpočet poplatku</a> · <a href="https://cips.cardano.org/cip/CIP-0055" rel="noopener">Minimální ADA ve výstupu</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Kolaterál</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stabilizační okno</a> · <a href="https://hydra.family/head-protocol/" rel="noopener">Protokol Hydra Head</a> · <a href="https://testnets.cardano.org/about-cardano/evolution/upgrades/dijkstra" rel="noopener">Fáze upgradu Dijkstra</a> · <a href="https://mithril.network/doc/" rel="noopener">Mithril</a> · <a href="https://intersectmbo.org/intersect-weekly-update-139-nov-28-2026/" rel="noopener">Implementace uzlů v hlavní síti</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
+</div>
+</section>

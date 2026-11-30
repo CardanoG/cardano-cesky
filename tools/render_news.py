@@ -48,6 +48,8 @@ LANGS = {
                    "September", "October", "November", "December"],
         "month_names": ["January", "February", "March", "April", "May", "June", "July", "August",
                         "September", "October", "November", "December"],
+        "skip": "Skip to content",
+        "language_label": "Language",
         "site": "Cardano in Focus",
         "back": "All daily news",
         "day_title": "Daily news",
@@ -70,6 +72,8 @@ LANGS = {
                    "září", "října", "listopadu", "prosince"],
         "month_names": ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen",
                         "září", "říjen", "listopad", "prosinec"],
+        "skip": "Přeskočit na obsah",
+        "language_label": "Jazyk",
         "site": "Cardano pod lupou",
         "back": "Všechny denní zprávy",
         "day_title": "Denní zprávy",
@@ -258,13 +262,18 @@ def issues(folder):
 def latest(folder, dated, today):
     """Today's issue: latest.html, dated by its h1 attribute, a matching dated file, or today."""
     raw = read(folder + "latest.html")
+    newest = max((d for d in dated if d <= today.isoformat()), default=None)
     if not raw or not raw.strip():
-        return None, None
+        # Grok sometimes skips latest.html: fall back to the newest dated issue.
+        return (newest, dated[newest]) if newest else (None, None)
     b = parse(raw)
     day = b["issue_date"]
     if not day:
         same = [d for d, r in dated.items() if r.strip() == raw.strip()]
         day = max(same) if same else today.isoformat()
+    if newest and newest > day:
+        # latest.html was not updated but a newer dated issue exists: show that one.
+        return newest, dated[newest]
     return day, raw
 
 
@@ -322,7 +331,7 @@ def head_for(lang, title, description, url, alternate):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/cardano-favicon.png">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=4">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="canonical" href="{SITE}{url}">
 {alt}</head>
 """
@@ -358,14 +367,15 @@ def day_page(lang, day, briefs, alternate):
             nav.append(f'<a href="{href}" hreflang="{code}" lang="{code}"{current}>{label}</a>')
     return (head_for(lang, f"{heading} · {t['site']}", description, t["day_url"].format(d=day), alternate)
             + f"""<body>
+<a class="skip-link" href="#obsah">{t['skip']}</a>
 <div class="dc">
 <header class="site-header">
   <div class="wrap">
     <a class="site-brand" href="{home}">{html.escape(t['site'])}</a>
-    <nav class="language-switch" aria-label="Language">{''.join(nav)}</nav>
+    <nav class="language-switch" aria-label="{t['language_label']}">{''.join(nav)}</nav>
   </div>
 </header>
-<main>
+<main id="obsah">
 <section class="sec page">
 <div class="wrap stack" style="gap: 32px">
 <header class="page-intro">

@@ -1,6 +1,7 @@
 # Writes Grok's daily briefings into the pages as static HTML (tools/render_news.py),
-# so the news is visible without JavaScript and every issue has its own URL.
-# Runs after each upload to briefing/ and once a day to refresh the archive.
+# so the news is visible without JavaScript and every issue has its own URL,
+# and regenerates the standalone guide pages from src/guide/ (tools/render_guide.py).
+# Runs after each upload to briefing/, after guide or header edits, and once a day.
 name: Render daily news
 
 on:
@@ -9,6 +10,10 @@ on:
     paths:
       - "briefing/**"
       - "tools/render_news.py"
+      - "tools/render_guide.py"
+      - "src/guide/**"
+      - "index.html"
+      - "en/index.html"
   schedule:
     - cron: "15 3 * * *"
   workflow_dispatch:
@@ -34,17 +39,21 @@ jobs:
       - name: Render briefings into the pages
         run: python tools/render_news.py
 
+      # Guide pages share the header and footer of the homepages, so render them after the news.
+      - name: Render the guide pages
+        run: python tools/render_guide.py
+
       - name: Commit the rendered pages
         id: commit
         run: |
-          git add -A index.html en/index.html sitemap.xml zpravy en/news news cs/zpravy briefing
+          git add -A index.html en/index.html sitemap.xml zpravy en/news news cs/zpravy briefing \n            guide-sitemap.xml jak ekonomika staking ery sprava midnight zacit o-webu \n            en/technology en/economics en/staking en/history en/governance en/midnight en/get-started en/about
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Vygenerovat denní zprávy do stránek"
+          git commit -m "Vygenerovat denní zprávy a stránky průvodce"
           git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"

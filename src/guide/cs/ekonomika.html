@@ -1,0 +1,35 @@
+<section id="ekonomika" data-view="ekonomika" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">Cardano · ekonomika</div>
+<h1 class="page-title">Odkud se berou odměny</h1>
+</div>
+<p class="lead">Nabídka ADA má strop 45 miliard. Zatím nevydané ADA leží v rezervě. Protokol při výpočtu odměn vychází z 0,3 % zbývající rezervy za epochu. Skutečný úbytek rezervy závisí i na tom, kolik bloků síť vyrobí a kolik odměn rozdělí.</p>
+</header>
+
+<ol class="flow a" aria-label="Tok odměn za jednu epochu">
+<li><strong>Rezerva</strong><span class="small muted">Částka pro výpočet odměn vychází z 0,3 % rezervy a počtu vyrobených bloků.</span></li>
+<li><strong>+ poplatky</strong><span class="small muted">Všechny poplatky z transakcí za epochu se přičtou.</span></li>
+<li><strong>Fond odměn</strong><span class="small muted">Celkem k rozdělení za danou epochu.</span></li>
+<li><strong>20 % do pokladny</strong><span class="small muted">O výdajích z ní hlasuje komunita (viz Správa).</span></li>
+<li><strong>80 % na odměny</strong><span class="small muted">Z této části se vyplácejí pooly a delegátoři. Nerozdělené odměny se vracejí do rezervy.</span></li>
+</ol>
+
+<div class="tblwrap" role="region" aria-label="Parametry sítě" tabindex="0">
+<table class="tbl">
+<thead><tr><th>Parametr</th><th>Hodnota</th><th>Co znamená</th></tr></thead>
+<tbody>
+<tr><th>Saturace (k)</th><td class="mono">500</td><td class="muted">Cílový počet saturovaných poolů. Parametr určuje hranici, nad kterou další delegace už nezvyšuje odměnu poolu.</td></tr>
+<tr><th>Vliv pledge (a0)</th><td class="mono">0,3</td><td class="muted">Pool, do kterého vloží provozovatel víc vlastních ADA, dostane o něco vyšší odměnu. Ztěžuje to útok mnoha falešnými pooly.</td></tr>
+<tr><th>Min. fixní poplatek</th><td class="mono">170 ADA</td><td class="muted">Dolní hranice fixního nákladu, který může pool uvést. Odečítá se z odměn poolu před jejich rozdělením.</td></tr>
+<tr><th>Záloha za stake klíč</th><td class="mono">2 ADA</td><td class="muted">Skládá se při registraci stake klíče a vrací se při jeho odregistrování.</td></tr>
+<tr><th>Záloha za pool</th><td class="mono">500 ADA</td><td class="muted">Vratná záloha při registraci poolu.</td></tr>
+<tr><th>Záloha za DRepa</th><td class="mono">500 ADA</td><td class="muted">Vratná záloha při registraci zástupce pro hlasování.</td></tr>
+<tr><th>Záloha za návrh</th><td class="mono">100 000 ADA</td><td class="muted">Odrazuje od spamu. Záloha se připisuje na registrovaný účet odměn. <a href="/sprava/">Podmínky vrácení</a> uvádí přehled správy.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://docs.cardano.org/about-cardano/explore-more/monetary-policy" rel="noopener">Monetární politika a odměny</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/parameter-guide" rel="noopener">Průvodce parametry sítě</a> · <a href="https://github.com/cardano-foundation/cardano-economic-parameter-insights/blob/main/whitepaper.md" rel="noopener">Výpočet odměn</a> · <a href="https://cardano.org/glossary/k-parameter/" rel="noopener">Cílový počet saturovaných poolů</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
+</div>
+</section>

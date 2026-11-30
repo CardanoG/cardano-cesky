@@ -557,3 +557,8 @@ body{margin:0;background:var(--bg)}
 .arch-month > summary::marker { color: var(--ada); }
 .arch-month > .arch-link { padding-left: 22px; font-weight: 600; }
 .arch-month > .arch-link:last-child { border-bottom: 0; }
+
+/* Skip link: hidden until it receives keyboard focus. */
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--ada); color: var(--bg); font-weight: 750; text-decoration: none; }
+.skip-link:focus, .skip-link:focus-visible { top: calc(12px + env(safe-area-inset-top, 0px)); outline: 2px solid var(--fg); outline-offset: 2px; }
+main:focus { outline: none; }

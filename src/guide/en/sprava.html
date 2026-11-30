@@ -1,0 +1,60 @@
+<section id="governance" data-view="sprava" class="sec page"><span id="sprava" class="anchor-alias"></span>
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">Cardano · governance</div>
+<h1 class="page-title">Who decides the rules?</h1>
+</div>
+<p class="lead">Anyone who pays a refundable deposit can submit a proposal. The type of proposal determines who can vote. The updated constitution governing this process took effect on 24 January 2026.</p>
+</header>
+
+<div class="g3">
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">DRep</span>
+<h2 class="section-title">Delegated representatives</h2>
+<p class="small muted">Their voting power comes from the ADA delegated to them. Anyone can register as a representative. “Abstain” excludes your stake from active voting. “No confidence” counts your stake in favour of every motion of no confidence in the committee and against all other proposals.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">SPO</span>
+<h2 class="section-title">Stake pool operators</h2>
+<p class="small muted">They produce blocks and vote mainly on hard forks and security parameters. Their votes are weighted by delegated stake.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">CC</span>
+<h2 class="section-title">Constitutional committee</h2>
+<p class="small muted">A small group of elected members checks whether proposals comply with the constitution. The community can remove the committee through a vote of no confidence.</p>
+</div>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title" id="voting-table-title">Who votes on what?</h2>
+<div class="tblwrap" role="region" aria-labelledby="voting-table-title" tabindex="0">
+<table class="tbl">
+<thead><tr><th>Proposal type</th><th>DRep</th><th>SPO</th><th>Committee</th></tr></thead>
+<tbody>
+<tr><th>Treasury withdrawal</th><td class="y">Yes</td><td class="x">No</td><td class="y">Yes</td></tr>
+<tr><th>Parameter change</th><td class="y">Yes</td><td class="muted">Security only</td><td class="y">Yes</td></tr>
+<tr><th>Hard fork</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><th>New constitution</th><td class="y">Yes</td><td class="x">No</td><td class="y">Yes</td></tr>
+<tr><th>No confidence in the committee</th><td class="y">Yes</td><td class="y">Yes</td><td class="x">No</td></tr>
+<tr><th>Committee membership or threshold change</th><td class="y">Yes</td><td class="y">Yes</td><td class="x">No</td></tr>
+<tr><th>Informational</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted">Votes on an informational action record positions only.</p>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title">How a proposal moves forward</h2>
+<ol class="flow a">
+<li><strong>Submission</strong><span class="small muted">Pay a deposit of 100,000 ADA and link to the rationale.</span></li>
+<li><strong>Voting</strong><span class="small muted">For the rest of the submission epoch and up to six more epochs. Depending on when the proposal was submitted, voting can last almost 35 days.</span></li>
+<li><strong>Ratification</strong><span class="small muted">The network checks the applicable voting thresholds at the epoch boundary.</span></li>
+<li><strong>Enactment</strong><span class="small muted">The change takes effect one epoch later.</span></li>
+</ol>
+<p class="small muted">The deposit is settled when the proposal is enacted, expires or is removed after a competing proposal is enacted. The ledger refunds it to the reward account named in the proposal if that account is still registered. Otherwise the treasury receives the deposit.</p>
+</div>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://cips.cardano.org/cip/CIP-1694" rel="noopener">CIP-1694: on-chain governance</a> · <a href="https://docs.cardano.org/about-cardano/governance-overview" rel="noopener">Voting eligibility</a> · <a href="https://cardano-ledger.cardano.intersectmbo.org/cardano-ledger-conway/src/Cardano.Ledger.Conway.Rules.Gov.html" rel="noopener">Voting window in the ledger</a> · <a href="https://cardano-ledger.cardano.intersectmbo.org/cardano-ledger-conway/src/Cardano.Ledger.Conway.Rules.Epoch.html#returnProposalDeposits" rel="noopener">Proposal deposit refunds</a> · <a href="https://cardano.org/news/2026-01-22-update-cardano-constitution/" rel="noopener">Updated constitution</a> · <a href="https://gov.tools/" rel="noopener">GovTool voting app</a> · <a href="https://www.intersectmbo.org/" rel="noopener">Intersect</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+</div>
+</section>

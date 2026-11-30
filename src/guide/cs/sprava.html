@@ -1,0 +1,60 @@
+<section id="sprava" data-view="sprava" class="sec page">
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">Cardano · správa</div>
+<h1 class="page-title">Kdo rozhoduje o pravidlech</h1>
+</div>
+<p class="lead">Návrh může podat kdokoli, kdo složí vratnou zálohu. Kdo o něm hlasuje, určuje typ návrhu. Pravidla správy vymezuje aktualizovaná ústava účinná od 24. ledna 2026.</p>
+</header>
+
+<div class="g3">
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">DRep</span>
+<h2 class="section-title">Zástupci držitelů</h2>
+<p class="small muted">Hlasují silou ADA, kterou jim lidé delegovali. Zástupcem se můžete stát i vy. „Abstain“ vyřadí vaši hlasovací sílu z aktivního hlasování. „No confidence“ ji započítá pro každý návrh na vyslovení nedůvěry výboru a proti všem ostatním návrhům.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">SPO</span>
+<h2 class="section-title">Provozovatelé poolů</h2>
+<p class="small muted">Tvoří bloky, a proto mají slovo hlavně u tvrdých vidlic a bezpečnostních parametrů. Jejich hlas váží delegovaný stake.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<span class="chip" style="align-self: flex-start">CC</span>
+<h2 class="section-title">Ústavní výbor</h2>
+<p class="small muted">Malá skupina zvolených členů. Neposuzuje, jestli je návrh dobrý, ale jestli je v souladu s ústavou. Komunita ho může odvolat vyslovením nedůvěry.</p>
+</div>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title" id="voting-table-title">Kdo hlasuje o čem</h2>
+<div class="tblwrap" role="region" aria-labelledby="voting-table-title" tabindex="0">
+<table class="tbl">
+<thead><tr><th>Typ návrhu</th><th>DRep</th><th>SPO</th><th>Výbor</th></tr></thead>
+<tbody>
+<tr><th>Výdaj z pokladny</th><td class="y">ano</td><td class="x">ne</td><td class="y">ano</td></tr>
+<tr><th>Změna parametrů</th><td class="y">ano</td><td class="muted">jen bezpečnostní</td><td class="y">ano</td></tr>
+<tr><th>Tvrdá vidlice</th><td class="y">ano</td><td class="y">ano</td><td class="y">ano</td></tr>
+<tr><th>Nová ústava</th><td class="y">ano</td><td class="x">ne</td><td class="y">ano</td></tr>
+<tr><th>Nedůvěra výboru</th><td class="y">ano</td><td class="y">ano</td><td class="x">ne</td></tr>
+<tr><th>Změna složení nebo prahu výboru</th><td class="y">ano</td><td class="y">ano</td><td class="x">ne</td></tr>
+<tr><th>Informativní</th><td class="y">ano</td><td class="y">ano</td><td class="y">ano</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted">U informativního návrhu slouží hlasy pouze k zaznamenání stanovisek.</p>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title">Cesta návrhu</h2>
+<ol class="flow a">
+<li><strong>Podání</strong><span class="small muted">Záloha 100 000 ADA a odkaz na zdůvodnění.</span></li>
+<li><strong>Hlasování</strong><span class="small muted">Po zbytek epochy podání a až šest dalších epoch. Podle času podání může hlasování trvat téměř 35 dní.</span></li>
+<li><strong>Ratifikace</strong><span class="small muted">Vyhodnotí se na hranici epochy podle prahů pro daný typ.</span></li>
+<li><strong>Uzákonění</strong><span class="small muted">Změna začne platit o epochu později.</span></li>
+</ol>
+<p class="small muted">Záloha se vypořádá při uzákonění návrhu, vypršení jeho lhůty nebo vyřazení po uzákonění konkurenčního návrhu. Ledger ji připíše na účet odměn uvedený v návrhu, pokud je účet stále registrovaný. Jinak záloha připadne pokladně.</p>
+</div>
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://cips.cardano.org/cip/CIP-1694" rel="noopener">CIP-1694: on-chain správa</a> · <a href="https://docs.cardano.org/about-cardano/governance-overview" rel="noopener">Přehled typů hlasování</a> · <a href="https://cardano-ledger.cardano.intersectmbo.org/cardano-ledger-conway/src/Cardano.Ledger.Conway.Rules.Gov.html" rel="noopener">Délka hlasování podle ledgeru</a> · <a href="https://cardano-ledger.cardano.intersectmbo.org/cardano-ledger-conway/src/Cardano.Ledger.Conway.Rules.Epoch.html#returnProposalDeposits" rel="noopener">Vypořádání záloh</a> · <a href="https://cardano.org/news/2026-01-22-update-cardano-constitution/" rel="noopener">Aktualizovaná ústava</a> · <a href="https://gov.tools/" rel="noopener">GovTool, nástroj pro hlasování</a> · <a href="https://www.intersectmbo.org/" rel="noopener">Intersect</a>. Stav k listopadu 2026, parametry se mohou změnit hlasováním.</p>
+</div>
+</section>

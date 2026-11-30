@@ -310,6 +310,8 @@ const copy = czech ? {
   Array.prototype.forEach.call(parts, function (el) { el.removeAttribute('id'); });
   Array.prototype.forEach.call(document.querySelectorAll('.anchor-alias'), function (el) { el.removeAttribute('id'); });
   function route(restoreTop) {
+    /* The skip link jumps to <main id="obsah">: keep the current view. */
+    if (location.hash === '#obsah') return;
     var v = viewOf(location.hash);
     if (v !== 'home' && v !== 'zpravy') {
       location.replace((czech ? '/' : '/en/') + hashFor(v, czech) + '/' + location.search);
@@ -499,6 +501,9 @@ const copy = czech ? {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault();
         select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        select(tabs[e.key === 'Home' ? 0 : tabs.length - 1], true);
       }
     });
   });

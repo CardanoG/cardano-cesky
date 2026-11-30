@@ -1,0 +1,35 @@
+<section id="economics" data-view="ekonomika" class="sec page"><span id="ekonomika" class="anchor-alias"></span>
+<div class="wrap">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">Cardano · economics</div>
+<h1 class="page-title">Where rewards come from</h1>
+</div>
+<p class="lead">Cardano caps the supply of ADA at 45 billion. Unissued ADA sits in a reserve. The protocol uses 0.3% of the remaining reserve per epoch as the starting point for calculating rewards. The actual reduction also depends on block production and how much of the reward pot is paid out.</p>
+</header>
+
+<ol class="flow a" aria-label="Flow of rewards in one epoch">
+<li><strong>Reserve</strong><span class="small muted">The release calculation uses 0.3% of the reserve and the number of blocks produced.</span></li>
+<li><strong>+ fees</strong><span class="small muted">All transaction fees for the epoch are added.</span></li>
+<li><strong>Rewards pot</strong><span class="small muted">The total available to distribute for the epoch.</span></li>
+<li><strong>20% to the treasury</strong><span class="small muted">The community votes on treasury spending (see Governance).</span></li>
+<li><strong>80% for rewards</strong><span class="small muted">This portion funds pool and delegator rewards. Any undistributed rewards return to the reserve.</span></li>
+</ol>
+
+<div class="tblwrap" role="region" aria-label="Network parameters" tabindex="0">
+<table class="tbl">
+<thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><th>Saturation (k)</th><td class="mono">500</td><td class="muted">The target number of saturated pools. It sets the point beyond which additional delegation stops increasing a pool’s rewards.</td></tr>
+<tr><th>Pledge influence (a0)</th><td class="mono">0.3</td><td class="muted">A pool can earn slightly higher rewards when its operator pledges more of their own ADA. This makes it harder to benefit from creating multiple pools under different identities.</td></tr>
+<tr><th>Minimum fixed fee</th><td class="mono">170 ADA</td><td class="muted">The minimum fixed cost a pool can declare. It is deducted from the pool’s rewards before distribution.</td></tr>
+<tr><th>Stake key deposit</th><td class="mono">2 ADA</td><td class="muted">Paid when registering a stake key and returned when you deregister it.</td></tr>
+<tr><th>Pool deposit</th><td class="mono">500 ADA</td><td class="muted">Refundable deposit for registering a pool.</td></tr>
+<tr><th>DRep deposit</th><td class="mono">500 ADA</td><td class="muted">Refundable deposit for registering a voting representative.</td></tr>
+<tr><th>Proposal deposit</th><td class="mono">100,000 ADA</td><td class="muted">It discourages spam and is refunded to a registered reward account. See governance for the <a href="/en/governance/">refund rules</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/about-cardano/explore-more/monetary-policy" rel="noopener">Monetary policy and rewards</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/parameter-guide" rel="noopener">Network parameter guide</a> · <a href="https://github.com/cardano-foundation/cardano-economic-parameter-insights/blob/main/whitepaper.md" rel="noopener">Reward calculation</a> · <a href="https://cardano.org/glossary/k-parameter/" rel="noopener">Target number of saturated pools</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+</div>
+</section>
