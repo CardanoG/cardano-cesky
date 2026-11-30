@@ -304,7 +304,6 @@ body{margin:0;background:var(--bg)}
   mask: url('/assets/cardano-starburst-blue.png') center / contain no-repeat;
 }
 .site-nav {
-  order: 2;
   margin-left: auto;
   display: flex;
   justify-content: center;
@@ -318,8 +317,6 @@ body{margin:0;background:var(--bg)}
   display: flex;
   gap: 3px;
   flex: none;
-  /* Far right of the header: after the menu on wide screens, on the logo row when the menu wraps. */
-  order: 3;
   font: 750 12px/1 var(--fb);
 }
 .language-switch a {
@@ -517,10 +514,21 @@ body{margin:0;background:var(--bg)}
 .footer-info { max-width: 58ch; gap: 8px; }
 .footer-info address { font-style: normal; }
 
-@media (max-width: 1120px) {
-  .site-header .wrap { padding-top: 8px; }
-  .language-switch { margin-left: auto; }
-  .site-nav { order: 4; margin-left: 0; justify-content: flex-start; width: 100%; gap: 0 clamp(12px, 2.6vw, 22px); }
+/* Header order in the code and on screen is the same at every width: logo, menu, CZ/EN.
+   Below 1240 px (where logo, menu and switch no longer share one line) the logo takes the
+   first row and the menu the second, with CZ/EN at its right end. */
+@media (max-width: 1240px) {
+  .site-header .wrap:has(.site-nav) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand brand" "nav lang";
+    align-items: end;
+    column-gap: 18px;
+    padding-top: 8px;
+  }
+  .site-header .wrap:has(.site-nav) .site-brand { grid-area: brand; justify-self: start; }
+  .site-header .wrap:has(.site-nav) .language-switch { grid-area: lang; }
+  .site-nav { grid-area: nav; margin-left: 0; justify-content: flex-start; gap: 0 clamp(12px, 2.6vw, 22px); }
 }
 @media (max-width: 520px) {
   .site-header .wrap { column-gap: 8px; }
@@ -534,6 +542,9 @@ body{margin:0;background:var(--bg)}
   }
   .site-nav .site-start { padding-inline: 0; border: 0; border-radius: 0; font: inherit; }
   .site-start .obs-arrow { display: none; }
+  /* Nine menu items in four columns leave the last row nearly empty: CZ/EN sits at its right end. */
+  .site-header .wrap:has(.site-nav) { grid-template-areas: "brand brand" "nav nav"; }
+  .site-header .wrap:has(.site-nav) .language-switch { grid-area: nav; justify-self: end; align-self: end; }
 }
 @media (max-width: 610px) {
   .obs-hero { grid-template-columns: 1fr; align-items: start; gap: 0; min-height: max(570px, 103vw); padding: 25px 0 16px; }

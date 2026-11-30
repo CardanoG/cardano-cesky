@@ -313,6 +313,15 @@ def set_attr(page, element_id, attr, value):
     return page[:m.start(1)] + new + page[m.end(1):]
 
 
+def stylesheet_href():
+    """The stylesheet URL with the same ?v= cache key as the homepage, so day pages get the current CSS."""
+    with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
+        m = re.search(r'href="(/site\.css\?v=\d+)"', f.read())
+    if not m:
+        raise SystemExit("index.html has no /site.css?v= link")
+    return m.group(1)
+
+
 def head_for(lang, title, description, url, alternate):
     t = LANGS[lang]
     # hreflang lists every language version including this page; x-default points to the Czech one.
@@ -342,7 +351,7 @@ def head_for(lang, title, description, url, alternate):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/cardano-favicon.png">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=9">
+<link rel="stylesheet" href="{stylesheet_href()}">
 <link rel="canonical" href="{SITE}{url}">
 {alt}</head>
 """
