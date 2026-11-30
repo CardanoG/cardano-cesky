@@ -1,11 +1,16 @@
+/* The edition comes from og:locale, or from the address on the 404 page.
+   Never read <html lang>: browser extensions and translators rewrite it
+   (a Czech page then hid nothing and showed the news under the home view). */
+const czechPath = /^\/(cs|jak|ekonomika|staking|ery|sprava|midnight|zacit|o-webu|zpravy)(\/|$)/.test(location.pathname);
+const editionLocale = document.querySelector('meta[property="og:locale"]');
+const czech = editionLocale ? editionLocale.content.indexOf('cs') === 0 : czechPath;
 // Use the Czech 404 for Czech routes. English is the static fallback.
 const czechErrorPage = document.getElementById('not-found-cs');
-if (czechErrorPage && /^\/(cs|jak|ekonomika|staking|ery|sprava|midnight|zacit|o-webu|zpravy)(\/|$)/.test(location.pathname)) {
+if (czechErrorPage && czech) {
   document.getElementById('not-found').replaceChildren(czechErrorPage.content.cloneNode(true));
   document.documentElement.lang = 'cs';
   document.title = czechErrorPage.dataset.title;
 }
-const czech = document.documentElement.lang === 'cs';
 const locale = czech ? 'cs-CZ' : 'en-GB';
 const copy = czech ? {
   pages: { zpravy: 'Denní zprávy', jak: 'Technologie', ekonomika: 'Ekonomika', staking: 'Staking', ery: 'Historie', sprava: 'Správa', midnight: 'Midnight', zacit: 'Jak začít', 'o-webu': 'O webu' },
