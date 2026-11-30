@@ -41,5 +41,7 @@ Opravu majitel předá Claudovi.
   nastavit nejde, CSP je v `<meta>` značce. To nehlas jako chybu.
 - Hodiny epochy ukazují záměrně jen minuty a nemají tlačítko pro pozastavení.
   Nic se nemění každou sekundu, takže WCAG 2.2.2 pauzu nevyžaduje.
+- Přesměrování ze staré adresy `/cs/` zachová kotvu (`#jak`) jen s JavaScriptem.
+  Záložní `meta refresh` bez JavaScriptu kotvu přenést neumí. Je to známé omezení.
 - Před hlášením si stáhni poslední stav (`git pull`) a přečti nejnovější commity.
   Chyba už může být opravená.
