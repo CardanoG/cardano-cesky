@@ -7,9 +7,9 @@
 <p class="lead">ADA při delegování neopouštějí vaši peněženku a můžete je kdykoli utratit. První možná výplata připadá na 15 až 20 dní po delegaci. Odměna závisí na tom, zda ji pool v příslušné epoše získal.</p>
 </div>
 <div class="stack" style="gap: 8px; justify-self: start">
-<label for="deleg-date" style="font-weight: 700">Datum a čas delegace (UTC)</label>
+<label for="deleg-date" style="font-weight: 700">Čas zařazení delegace do bloku (UTC)</label>
 <input id="deleg-date" type="datetime-local" class="delegation-date" min="2020-07-29T21:44:51" max="9999-12-31T23:59:59" step="1" aria-describedby="delegation-time-help delegation-error" disabled>
-<p id="delegation-time-help" class="small muted">Prázdné pole používá aktuální čas. Epochy začínají ve 21:44:51 UTC.</p>
+<p id="delegation-time-help" class="small muted">Zadejte čas bloku s vaší delegací. Prázdné pole použije aktuální čas jako odhad. Epochy začínají ve 21:44:51 UTC.</p>
 <p id="delegation-error" class="small delegation-error" role="status" hidden>Zadejte platné datum a čas od 29. července 2020 ve 21:44:51 UTC.</p>
 <button id="delegation-now" class="delegation-reset small" type="button" disabled>Použít aktuální čas</button>
 <noscript><p class="small muted">Plánovač vyžaduje JavaScript. Níže je ukázkový rozpis.</p></noscript>
@@ -28,7 +28,7 @@
 <li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
 <div class="delegation-day"><span id="d1">29. listopadu 2026</span></div>
 <div class="mono small" style="color: var(--ada)">epocha <span id="e1">670</span></div>
-<div class="muted">Vyberete pool a v peněžence potvrdíte delegaci.</div>
+<div class="muted">Transakce s vaší delegací se zapíše do bloku.</div>
 </li>
 <li class="panel" style="display: flex; flex-direction: column; gap: 6px; padding: 22px">
 <div class="delegation-day"><span id="d2">30. listopadu 2026</span></div>

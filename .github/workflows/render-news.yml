@@ -1,26 +1,12 @@
-# Writes Grok's daily briefings into the pages as static HTML (tools/render_news.py),
-# so the news is visible without JavaScript and every issue has its own URL,
-# and regenerates the standalone guide pages from src/guide/ (tools/render_guide.py).
-# Runs after each upload to briefing/, after guide or header edits, and once a day.
-name: Render daily news
+# Render both languages from the same source revision before deploying to Pages.
+name: Publish 45b.cz
 
 on:
   push:
     branches: [main]
-    paths:
-      - "briefing/**"
-      - "tools/render_news.py"
-      - "tools/render_guide.py"
-      - "src/guide/**"
-      - "index.html"
-      - "en/index.html"
   schedule:
     - cron: "15 3 * * *"
   workflow_dispatch:
-
-permissions:
-  contents: write
-  pages: write
 
 concurrency:
   group: render-news
@@ -28,7 +14,11 @@ concurrency:
 
 jobs:
   render:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
     steps:
       - uses: actions/checkout@v4
 
@@ -36,33 +26,40 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Render briefings into the pages
-        run: python tools/render_news.py
+      - name: Render the latest guide and briefings
+        run: bash tools/render_latest.sh
 
-      # Guide pages share the header and footer of the homepages, so render them after the news.
-      - name: Render the guide pages
-        run: python tools/render_guide.py
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
-      - name: Commit the rendered pages
-        id: commit
+      - name: Build Pages from the rendered revision
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Verify the website artifact
         run: |
-          git add -A index.html en/index.html sitemap.xml zpravy en/news news cs/zpravy briefing guide-sitemap.xml
-          git add -A jak ekonomika staking ery sprava midnight zacit o-webu
-          git add -A en/technology en/economics en/staking en/history en/governance en/midnight en/get-started en/about
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Vygenerovat denní zprávy a stránky průvodce"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          test -f _site/index.html
+          test -f _site/en/index.html
+          test -f _site/guide-sitemap.xml
+          test ! -e _site/src
+          test ! -e _site/tools
 
-      # Pushes made with GITHUB_TOKEN may not start a Pages build on their own.
-      - name: Request a Pages build
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
