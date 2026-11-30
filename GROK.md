@@ -1,7 +1,7 @@
 # Zadání pro Groka k vydávání denních zpráv
 
 Každé ráno připrav tři přehledy pro 45b.cz: o Cardanu a Midnightu, o altcoinech
-a o celém kryptotrhu. Každý napiš česky i anglicky. Obě jazykové verze
+a o technickém pokroku dalších kryptoprojektů. Každý napiš česky i anglicky. Obě jazykové verze
 mají stejné datum, zprávy a odkazy na konkrétní zdroje.
 
 ## Co smíš měnit
@@ -46,18 +46,20 @@ Publikuj do větve `main` repozitáře [CardanoG/cardano-cesky](https://github.c
 
 - **Cardano + Midnight:** komunita, vývoj, governance a novinky obou sítí.
 - **Alty:** tokeny a projekty z ekosystému Cardana a Midnightu (například Strike, Indigo, Liqwid, Hosky).
-- **Krypto:** celý kryptotrh mimo ekosystém Cardana. Patří sem:
-  - ceny a změna za 24 hodin u BTC, ETH, SOL, XRP a ADA, celková kapitalizace trhu
-    a dominance BTC; u čísel uveď zdroj (např. CoinGecko) a čas odečtu v SEČ,
-  - toky do ETF a velké pohyby institucí,
-  - regulace a politika (USA, EU a MiCA, Česko),
-  - makro, které trh hýbe (sazby, inflace, dolar),
-  - velké hacky, výpadky a události dne.
+- **Krypto:** technický pokrok a inovace u těchto projektů:
+  BTC, ETH, SOL, HYPE, ZCASH, DOGE, MONERO, LINK, NEAR, CC, AVAX, SUI, GBAR, ICP, DOT, KAS, LIT, ABR, ALGO.
+  - Patří sem jen technika: vydání a upgrady sítě, hard forky, návrhy na změnu protokolu
+    (BIP, EIP, SIMD a podobně), testnety, nové verze klientů, výzkum, škálování,
+    soukromí, bezpečnost a kryptografie, vývojářské nástroje.
+  - **Nepatří sem** ceny, obchodování, ETF, cenové predikce, partnerství ani spolupráce.
+  - Každý fakt doplň odkazem na primární zdroj: GitHub (vydání, pull request), oficiální blog,
+    dokumentaci nebo oficiální účet projektu na X.
 
-  Dej jedno `<h2>` na každé téma, například `<h2>Trh a ceny</h2>`, `<h2>ETF a instituce</h2>`,
-  `<h2>Regulace</h2>`, `<h2>Makro</h2>`. Tabulky nepoužívej, čísla piš do odrážek `<ul>`.
-  Nadpis českého vydání: `Denní krypto přehled – 30. listopadu 2026`,
-  anglického: `Daily crypto briefing – November 30, 2026`.
+  Dej jedno `<h2>` na každý projekt, například `<h2>Bitcoin (BTC)</h2>` nebo `<h2>Ethereum (ETH)</h2>`,
+  a pod ním `<h3>` podle témat jako u Cardana. Kartu napiš jen u projektu, který má za posledních
+  24 hodin technickou novinku. Projekty bez novinek vyjmenuj jednou větou v přehledu klíčových bodů.
+  Nadpis českého vydání: `Denní technický přehled krypta – 30. listopadu 2026`,
+  anglického: `Daily crypto tech briefing – November 30, 2026`.
 
 ## Formát souboru
 
