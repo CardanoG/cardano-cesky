@@ -1,15 +1,14 @@
 /* The edition comes from og:locale, or from the address on the 404 page.
    Never read <html lang>: browser extensions and translators rewrite it
    (a Czech page then hid nothing and showed the news under the home view). */
-const czechPath = /^\/(cs|jak|ekonomika|staking|ery|sprava|midnight|zacit|o-webu|zpravy)(\/|$)/.test(location.pathname);
 const editionLocale = document.querySelector('meta[property="og:locale"]');
-const czech = editionLocale ? editionLocale.content.indexOf('cs') === 0 : czechPath;
-// Use the Czech 404 for Czech routes. English is the static fallback.
-const czechErrorPage = document.getElementById('not-found-cs');
-if (czechErrorPage && czech) {
-  document.getElementById('not-found').replaceChildren(czechErrorPage.content.cloneNode(true));
-  document.documentElement.lang = 'cs';
-  document.title = czechErrorPage.dataset.title;
+const czech = editionLocale ? editionLocale.content.indexOf('cs') === 0 : !/^\/en(\/|$)/.test(location.pathname);
+// The 404 page is Czech; addresses under /en/ get the English version.
+const englishErrorPage = document.getElementById('not-found-en');
+if (englishErrorPage && !czech) {
+  document.getElementById('not-found').replaceChildren(englishErrorPage.content.cloneNode(true));
+  document.documentElement.lang = 'en';
+  document.title = englishErrorPage.dataset.title;
 }
 const locale = czech ? 'cs-CZ' : 'en-GB';
 const copy = czech ? {
@@ -332,12 +331,6 @@ const copy = czech ? {
   function route(restoreTop) {
     /* An in-page skip keeps the active view. A fresh #obsah link opens the homepage. */
     if (restoreTop && location.hash === '#obsah') return;
-    var fragment = location.hash.slice(1);
-    if ((location.pathname === '/' || location.pathname === '/index.html') && Object.prototype.hasOwnProperty.call(EN, fragment)) {
-      // Links to the former Czech home still open the same section.
-      location.replace(fragment === 'zpravy' ? '/cs/' + location.search + '#zpravy' : '/' + fragment + '/' + location.search);
-      return;
-    }
     var v = viewOf(location.hash);
     if (v !== 'home' && v !== 'zpravy') {
       location.replace((czech ? '/' : '/en/') + hashFor(v, czech) + '/' + location.search);

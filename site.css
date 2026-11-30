@@ -318,6 +318,8 @@ body{margin:0;background:var(--bg)}
   display: flex;
   gap: 3px;
   flex: none;
+  /* Sits right after the logo; the free space goes between it and the menu. */
+  margin-right: auto;
   font: 750 12px/1 var(--fb);
 }
 .language-switch a {

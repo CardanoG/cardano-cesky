@@ -3,8 +3,8 @@
 Grok uploads HTML fragments to briefing/. This script turns them into
 content that is visible without JavaScript:
 
-- today's briefings and the full archive go straight into index.html (English)
-  and cs/index.html (Czech). Run render_guide.py afterwards to update the English alias,
+- today's briefings and the full archive go straight into index.html
+  (Czech, the main edition) and en/index.html (English),
 - every issue gets its own page: /zpravy/YYYY-MM-DD/ and /en/news/YYYY-MM-DD/,
 - sitemap.xml lists the homepages and daily issues,
 - issues older than a year are deleted (Grok's files and the day pages).
@@ -33,8 +33,8 @@ VOID = {"br", "img", "input", "link", "meta", "hr", "wbr", "source", "area", "ba
 
 LANGS = {
     "en": {
-        "page": "index.html",
-        "home": "/",
+        "page": "en/index.html",
+        "home": "/en/",
         "day_url": "/en/news/{d}/",
         "news_hash": "#news",
         "feeds": {"x": "briefing/en/", "a": "briefing/en/altcoins/"},
@@ -58,8 +58,8 @@ LANGS = {
                       "Social media sentiment may be inaccurate, and the briefings are neither verified facts nor investment advice.",
     },
     "cs": {
-        "page": "cs/index.html",
-        "home": "/cs/",
+        "page": "index.html",
+        "home": "/",
         "day_url": "/zpravy/{d}/",
         "news_hash": "#zpravy",
         "feeds": {"x": "briefing/", "a": "briefing/alty/"},
@@ -369,7 +369,7 @@ def day_page(lang, day, briefs, alternate):
 </div>
 </section>""")
     nav = []
-    for code, label, href in (("en", "EN", switch_en), ("cs", "CZ", switch_cs)):
+    for code, label, href in (("cs", "CZ", switch_cs), ("en", "EN", switch_en)):
         if href:
             current = ' aria-current="true"' if lang == code else ""
             nav.append(f'<a href="{href}" hreflang="{code}" lang="{code}"{current}>{label}</a>')
@@ -509,7 +509,7 @@ def main():
 
     home_alt = [(lang, LANGS[lang]["home"]) for lang in ("cs", "en")]
     rows.append(url_entry("/", home_alt, today.isoformat()))
-    rows.append(url_entry("/cs/", home_alt, today.isoformat()))
+    rows.append(url_entry("/en/", home_alt, today.isoformat()))
     for lang in ("cs", "en"):
         for url, day, alternate in sorted(pages_for_sitemap[lang], reverse=True):
             alts = [(lang, url)] + ([(OTHER[lang], alternate)] if alternate else [])
