@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=11">
+<link rel="stylesheet" href="/site.css?v=12">
 <link rel="canonical" href="https://45b.cz/en/staking/">
 <link rel="alternate" hreflang="cs" href="https://45b.cz/staking/">
 <link rel="alternate" hreflang="en" href="https://45b.cz/en/staking/">
@@ -37,6 +37,10 @@
       <span class="site-mark" aria-hidden="true"></span>
       Cardano in Focus
     </a>
+    <nav class="language-switch" aria-label="Language">
+      <a href="/en/staking/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+      <a href="/staking/" hreflang="cs" lang="cs" aria-label="Čeština">CZ</a>
+    </nav>
     <nav id="main-nav" class="site-nav" aria-label="Main navigation">
       <a href="/#news">News</a>
       <a href="/en/technology/">Technology</a>
@@ -47,10 +51,6 @@
       <a href="/en/midnight/">Midnight</a>
       <a href="/en/about/">About</a>
       <a class="site-start" href="/en/get-started/">Get started <span class="obs-arrow" aria-hidden="true"></span></a>
-    </nav>
-    <nav class="language-switch" aria-label="Language">
-      <a href="/en/staking/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
-      <a href="/staking/" hreflang="cs" lang="cs" aria-label="Čeština">CZ</a>
     </nav>
   </div>
 </header>
@@ -120,7 +120,7 @@
 <div class="stack" style="gap: 16px">
 <div class="panel stack" style="gap: 10px">
 <h3 class="subhead">No lockup or slashing</h3>
-<p class="small muted">Cardano does not slash delegated ADA. If a pool fails, you only miss the rewards for that epoch. You can change pools at any time. The new delegation counts for block production two epochs after the one in which you switched.</p>
+<p class="small muted">Cardano does not slash delegated ADA. If your pool stops producing blocks for an extended period, you may miss rewards for more than one epoch. You can switch pools at any time. If you switch in epoch N, the new delegation counts for block production from epoch N+2.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
 <h3 class="subhead">Rewards compound automatically</h3>

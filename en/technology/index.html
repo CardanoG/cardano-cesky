@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=11">
+<link rel="stylesheet" href="/site.css?v=12">
 <link rel="canonical" href="https://45b.cz/en/technology/">
 <link rel="alternate" hreflang="cs" href="https://45b.cz/jak/">
 <link rel="alternate" hreflang="en" href="https://45b.cz/en/technology/">
@@ -37,6 +37,10 @@
       <span class="site-mark" aria-hidden="true"></span>
       Cardano in Focus
     </a>
+    <nav class="language-switch" aria-label="Language">
+      <a href="/en/technology/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+      <a href="/jak/" hreflang="cs" lang="cs" aria-label="Čeština">CZ</a>
+    </nav>
     <nav id="main-nav" class="site-nav" aria-label="Main navigation">
       <a href="/#news">News</a>
       <a href="/en/technology/" aria-current="page">Technology</a>
@@ -47,10 +51,6 @@
       <a href="/en/midnight/">Midnight</a>
       <a href="/en/about/">About</a>
       <a class="site-start" href="/en/get-started/">Get started <span class="obs-arrow" aria-hidden="true"></span></a>
-    </nav>
-    <nav class="language-switch" aria-label="Language">
-      <a href="/en/technology/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
-      <a href="/jak/" hreflang="cs" lang="cs" aria-label="Čeština">CZ</a>
     </nav>
   </div>
 </header>
@@ -70,7 +70,7 @@
 <article class="panel stack" style="gap: 14px">
 <span class="chip" style="align-self: flex-start">consensus</span>
 <h2 class="section-title">Ouroboros Praos: the block lottery</h2>
-<p class="muted">Every second is a slot. Each pool privately draws a number using a verifiable random function (VRF), with odds proportional to the ADA it manages. About 5% of slots produce a block (the active slot coefficient is 0.05), so blocks arrive roughly every 20 seconds. A pool proves it won by publishing the block, which keeps its identity hidden from attackers in advance.</p>
+<p class="muted">Every second is a slot. Each pool privately draws a number using a verifiable random function (VRF), and its chance of winning increases with its share of active stake. The exact probability also depends on the active slot coefficient. About 5% of slots produce a block (the active slot coefficient is 0.05), so blocks arrive roughly every 20 seconds. A pool proves it won by publishing the block, which keeps its identity hidden from attackers in advance.</p>
 <p class="small muted">The security parameter k is 2,160 blocks, roughly 12 hours at the average block rate. The stability window for producing those 2,160 blocks can take up to 129,600 slots (36 hours) with the current settings.</p>
 </article>
 <article class="panel stack" style="gap: 14px">
@@ -164,7 +164,7 @@
 </div>
 </div>
 </div>
-<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/" rel="noopener">Cardano documentation</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (IOG research)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Fees and parameters</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Transaction fee calculation</a> · <a href="https://cips.cardano.org/cip/CIP-0055" rel="noopener">Minimum ADA in an output</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Collateral</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stability window</a> · <a href="https://hydra.family/head-protocol/" rel="noopener">Hydra Head protocol</a> · <a href="https://testnets.cardano.org/about-cardano/evolution/upgrades/dijkstra" rel="noopener">Dijkstra upgrade phases</a> · <a href="https://mithril.network/doc/" rel="noopener">Mithril</a> · <a href="https://intersectmbo.org/intersect-weekly-update-139-nov-28-2026/" rel="noopener">Node implementations on mainnet</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://docs.cardano.org/" rel="noopener">Cardano documentation</a> · <a href="https://iohk.io/en/research/library/" rel="noopener">Ouroboros (IOG research)</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/fee-structure" rel="noopener">Fees and parameters</a> · <a href="https://cardano-scaling.github.io/cardano-blueprint/ledger/transaction-fee.html" rel="noopener">Transaction fee calculation</a> · <a href="https://cips.cardano.org/cip/CIP-0055" rel="noopener">Minimum ADA in an output</a> · <a href="https://docs.cardano.org/about-cardano/learn/collateral-mechanism" rel="noopener">Collateral</a> · <a href="https://ouroboros-consensus.cardano.intersectmbo.org/docs/references/glossary/" rel="noopener">Slot leader selection</a> · <a href="https://docs.cardano.org/about-cardano/explore-more/time" rel="noopener">Stability window</a> · <a href="https://hydra.family/head-protocol/" rel="noopener">Hydra Head protocol</a> · <a href="https://testnets.cardano.org/about-cardano/evolution/upgrades/dijkstra" rel="noopener">Dijkstra upgrade phases</a> · <a href="https://mithril.network/doc/" rel="noopener">Mithril</a> · <a href="https://intersectmbo.org/intersect-weekly-update-139-nov-28-2026/" rel="noopener">Node implementations on mainnet</a>. Accurate as of November 2026; parameters can change through governance votes.</p>
 </div>
 </section>
 </main>
