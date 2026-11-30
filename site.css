@@ -306,6 +306,8 @@ body{margin:0;background:var(--bg)}
   mask: url('/assets/cardano-starburst-blue.png') center / contain no-repeat;
 }
 .site-nav {
+  order: 2;
+  margin-left: auto;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -318,8 +320,8 @@ body{margin:0;background:var(--bg)}
   display: flex;
   gap: 3px;
   flex: none;
-  /* Sits right after the logo; the free space goes between it and the menu. */
-  margin-right: auto;
+  /* Far right of the header: after the menu on wide screens, on the logo row when the menu wraps. */
+  order: 3;
   font: 750 12px/1 var(--fb);
 }
 .language-switch a {
@@ -523,7 +525,8 @@ body{margin:0;background:var(--bg)}
 
 @media (max-width: 1120px) {
   .site-header .wrap { padding-top: 8px; }
-  .site-nav { justify-content: flex-start; width: 100%; gap: 0 clamp(12px, 2.6vw, 22px); }
+  .language-switch { margin-left: auto; }
+  .site-nav { order: 4; margin-left: 0; justify-content: flex-start; width: 100%; gap: 0 clamp(12px, 2.6vw, 22px); }
 }
 @media (max-width: 520px) {
   .site-header .wrap { column-gap: 8px; }
