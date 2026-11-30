@@ -17,6 +17,7 @@ const copy = czech ? {
   epoch: 'epocha',
   today: 'Dnešní analýza',
   altcoinsToday: 'Dnešní analýza altů',
+  cryptoToday: 'Dnešní krypto přehled',
   loading: 'Načítám analýzu…',
   empty: 'Analýza je prázdná.',
   noArchive: 'V archivu zatím nejsou starší analýzy.',
@@ -29,6 +30,7 @@ const copy = czech ? {
   epoch: 'epoch',
   today: 'Today’s briefing',
   altcoinsToday: 'Today’s altcoin briefing',
+  cryptoToday: 'Today’s crypto briefing',
   loading: 'Loading the briefing…',
   empty: 'The briefing is empty.',
   noArchive: 'No older issues are available in the archive yet.',
@@ -528,8 +530,8 @@ const copy = czech ? {
       });
   }
 
-  /* Tabs: Cardano + Midnight / Alty */
-  var tabs = [$('tab-cm'), $('tab-alt')];
+  /* Tabs: Cardano + Midnight / Alty / Krypto */
+  var tabs = [$('tab-cm'), $('tab-alt'), $('tab-kr')];
   function select(tab, focus) {
     tabs.forEach(function (t) {
       var on = t === tab;
@@ -562,6 +564,7 @@ const copy = czech ? {
     window.removeEventListener('hashchange', startFeeds);
     feed('x', czech ? '/briefing/' : '/briefing/en/', copy.today);
     feed('a', czech ? '/briefing/alty/' : '/briefing/en/altcoins/', copy.altcoinsToday);
+    feed('k', czech ? '/briefing/krypto/' : '/briefing/en/crypto/', copy.cryptoToday);
   }
   window.addEventListener('hashchange', startFeeds);
   startFeeds();

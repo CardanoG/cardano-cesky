@@ -37,9 +37,9 @@ LANGS = {
         "home": "/en/",
         "day_url": "/en/news/{d}/",
         "news_hash": "#news",
-        "feeds": {"x": "briefing/en/", "a": "briefing/en/altcoins/"},
-        "tab": {"x": "Cardano + Midnight", "a": "Altcoins"},
-        "fallback": {"x": "Today’s briefing", "a": "Today’s altcoin briefing"},
+        "feeds": {"x": "briefing/en/", "a": "briefing/en/altcoins/", "k": "briefing/en/crypto/"},
+        "tab": {"x": "Cardano + Midnight", "a": "Altcoins", "k": "Crypto"},
+        "fallback": {"x": "Today’s briefing", "a": "Today’s altcoin briefing", "k": "Today’s crypto briefing"},
         "published": "Published",
         "permalink": "permanent link",
         "no_archive": "No older issues are available in the archive yet.",
@@ -54,7 +54,7 @@ LANGS = {
         "site": "Cardano in Focus",
         "back": "All daily news",
         "day_title": "Daily news",
-        "disclaimer": "Grok writes and publishes both daily briefings using discussions on X and other public sources. "
+        "disclaimer": "Grok writes and publishes all three daily briefings using discussions on X and other public sources. "
                       "Social media sentiment may be inaccurate, and the briefings are neither verified facts nor investment advice.",
     },
     "cs": {
@@ -62,9 +62,9 @@ LANGS = {
         "home": "/",
         "day_url": "/zpravy/{d}/",
         "news_hash": "#zpravy",
-        "feeds": {"x": "briefing/", "a": "briefing/alty/"},
-        "tab": {"x": "Cardano + Midnight", "a": "Alty"},
-        "fallback": {"x": "Dnešní analýza", "a": "Dnešní analýza altů"},
+        "feeds": {"x": "briefing/", "a": "briefing/alty/", "k": "briefing/krypto/"},
+        "tab": {"x": "Cardano + Midnight", "a": "Alty", "k": "Krypto"},
+        "fallback": {"x": "Dnešní analýza", "a": "Dnešní analýza altů", "k": "Dnešní krypto přehled"},
         "published": "Vydáno",
         "permalink": "trvalý odkaz",
         "no_archive": "V archivu zatím nejsou starší analýzy.",
@@ -79,11 +79,12 @@ LANGS = {
         "site": "Cardano pod lupou",
         "back": "Všechny denní zprávy",
         "day_title": "Denní zprávy",
-        "disclaimer": "Obě analýzy každé ráno sám píše a nahrává model Grok podle dění na X a ve veřejných zdrojích. "
+        "disclaimer": "Všechny tři analýzy každé ráno sám píše a nahrává model Grok podle dění na X a ve veřejných zdrojích. "
                       "Nálada na sociální síti není fakt ani investiční doporučení a analýza může obsahovat chyby.",
     },
 }
 OTHER = {"en": "cs", "cs": "en"}
+FEEDS = ("x", "a", "k")  # tab order: Cardano + Midnight, altcoins, crypto
 
 
 # ---------------------------------------------------------------- time
@@ -369,7 +370,7 @@ def day_page(lang, day, briefs, alternate):
     switch_en = alternate if lang == "cs" else LANGS["en"]["day_url"].format(d=day)
     switch_cs = alternate if lang == "en" else LANGS["cs"]["day_url"].format(d=day)
     sections = []
-    for px in ("x", "a"):
+    for px in FEEDS:
         b = briefs.get(px)
         if not b:
             continue
@@ -462,7 +463,7 @@ def main():
         days = sorted(set(d for px in data[lang] for d in data[lang][px]["dated"] if d <= today.isoformat()))
         other_days = set(d for px in data[OTHER[lang]] for d in data[OTHER[lang]][px]["dated"])
         for day in days:
-            briefs = {px: parse(data[lang][px]["dated"][day]) for px in ("x", "a") if day in data[lang][px]["dated"]}
+            briefs = {px: parse(data[lang][px]["dated"][day]) for px in FEEDS if day in data[lang][px]["dated"]}
             alternate = LANGS[OTHER[lang]]["day_url"].format(d=day) if day in other_days else None
             url = t["day_url"].format(d=day)
             path = os.path.join(ROOT, url.strip("/").replace("/", os.sep), "index.html")
@@ -476,7 +477,7 @@ def main():
         path = os.path.join(ROOT, t["page"])
         with open(path, encoding="utf-8") as f:
             page = f.read()
-        for px in ("x", "a"):
+        for px in FEEDS:
             feed = data[lang][px]
             day, raw = feed["latest_day"], feed["latest_raw"]
             if raw:
