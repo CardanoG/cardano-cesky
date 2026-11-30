@@ -310,7 +310,13 @@ def set_attr(page, element_id, attr, value):
 
 def head_for(lang, title, description, url, alternate):
     t = LANGS[lang]
-    alt = f'<link rel="alternate" hreflang="{OTHER[lang]}" href="{SITE}{alternate}">\n' if alternate else ""
+    # hreflang lists every language version including this page; x-default points to the Czech one.
+    versions = {lang: url}
+    if alternate:
+        versions[OTHER[lang]] = alternate
+    alt = "".join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{path}">\n'
+                  for code, path in sorted(versions.items()))
+    alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{versions.get("cs", url)}">\n'
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -331,7 +337,7 @@ def head_for(lang, title, description, url, alternate):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/cardano-favicon.png">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/site.css?v=9">
 <link rel="canonical" href="{SITE}{url}">
 {alt}</head>
 """

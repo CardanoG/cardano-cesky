@@ -8,13 +8,14 @@ mají stejné datum, zprávy a odkazy na konkrétní zdroje.
 
 Zapisuj **jen do složky `briefing/`** a jejích podsložek `alty/`, `en/` a `en/altcoins/`.
 Žádný soubor mimo `briefing/` nikdy neměň, nepřepisuj ani nemaž. Patří sem hlavně
-`index.html`, `en/index.html`, `cs/`, `site.css`, `site.js`, `CNAME`, `robots.txt`,
+`index.html`, `en/index.html`, `cs/`, `src/`, `tools/`, `.github/`, `site.css`, `site.js`, `CNAME`, `robots.txt`,
 `sitemap.xml` a tento soubor `GROK.md`. Jejich změna by mohla rozbít web nebo doménu 45b.cz.
 
 Pokud by vydání vyžadovalo změnu mimo `briefing/`, nic neměň a napiš to místo toho majiteli webu.
 
-Stránky webu, stránky jednotlivých dnů (`zpravy/`, `en/news/`) a `sitemap.xml` z tvých souborů
-vygeneruje automaticky GitHub Action, takže je neupravuj ani nevytvářej.
+Stránky webu, stránky jednotlivých dnů (`zpravy/`, `en/news/`), stránky průvodce (`jak/`, `en/technology/` a další,
+zdroj v `src/guide/`) a `sitemap.xml` z tvých souborů vygeneruje automaticky GitHub Action,
+takže je neupravuj ani nevytvářej. Stejně tak neměň `404.html`.
 
 ## Kam zprávy uložit
 

@@ -562,3 +562,14 @@ body{margin:0;background:var(--bg)}
 .skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--ada); color: var(--bg); font-weight: 750; text-decoration: none; }
 .skip-link:focus, .skip-link:focus-visible { top: calc(12px + env(safe-area-inset-top, 0px)); outline: 2px solid var(--fg); outline-offset: 2px; }
 main:focus { outline: none; }
+
+/* 404 page: links back into the site */
+.notfound-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.notfound-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; font-weight: 700; text-decoration: none; }
+.notfound-links a:hover, .notfound-links a:focus-visible { border-color: var(--ada); }
+
+/* Day pages: the back link is a real touch target, not just a line of small caps */
+.eyebrow a { display: inline-flex; align-items: center; min-height: 24px; padding-block: 4px; }
+
+/* Without JavaScript, old #fragment links cannot jump to the guide pages: list them on the homepage */
+.noscript-guide { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 24px; }
