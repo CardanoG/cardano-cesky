@@ -1,74 +1,108 @@
 <!doctype html>
-<html lang="cs">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#060A1A">
-<meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/cardano-favicon.png">
-<title>Stránka nenalezena · Page not found · Cardano pod lupou</title>
+<meta name="robots" content="noindex">
+<title>Page not found · Cardano in Focus</title>
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=9">
+<link rel="stylesheet" href="/site.css?v=11">
 </head>
 <body>
-<a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+<div id="not-found">
+
+<a class="skip-link" href="#obsah">Skip to content</a>
 <div class="dc">
+
 <header class="site-header">
   <div class="wrap">
     <a class="site-brand" href="/">
       <span class="site-mark" aria-hidden="true"></span>
-      Cardano pod lupou
+      Cardano in Focus
     </a>
-    <nav class="language-switch" aria-label="Jazyk / Language">
-      <a href="/en/" hreflang="en" lang="en">EN</a>
-      <a href="/" hreflang="cs" lang="cs">CZ</a>
+    <nav id="main-nav" class="site-nav" aria-label="Main navigation">
+      <a href="/#news">News</a>
+      <a href="/en/technology/">Technology</a>
+      <a href="/en/economics/">Economics</a>
+      <a href="/en/staking/">Staking</a>
+      <a href="/en/history/">History</a>
+      <a href="/en/governance/">Governance</a>
+      <a href="/en/midnight/">Midnight</a>
+      <a href="/en/about/">About</a>
+      <a class="site-start" href="/en/get-started/">Get started <span class="obs-arrow" aria-hidden="true"></span></a>
+    </nav>
+    <nav class="language-switch" aria-label="Language">
+      <a href="/" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a href="/cs/" hreflang="cs" lang="cs" aria-label="Čeština">CZ</a>
     </nav>
   </div>
 </header>
+
 <main id="obsah">
 <section class="sec page">
 <div class="wrap stack" style="gap: 40px">
 <header class="page-intro">
 <div class="stack">
-<div class="eyebrow">Chyba 404</div>
-<h1 class="page-title">Tahle stránka neexistuje</h1>
+<div class="eyebrow">404 · Page not found</div>
+<h1 class="page-title">This page doesn’t exist.</h1>
 </div>
-<p class="lead">Odkaz je možná překlep, nebo se stránka přesunula. Zkuste začít odtud:</p>
+<p class="lead">The link may contain a typo or the page may have moved.</p>
 </header>
-<nav class="notfound-links" aria-label="Stránky webu">
-<a href="/">Úvod</a>
-<a href="/#zpravy">Denní zprávy</a>
-<a href="/jak/">Technologie</a>
-<a href="/ekonomika/">Ekonomika</a>
-<a href="/staking/">Staking</a>
-<a href="/ery/">Historie</a>
-<a href="/sprava/">Správa</a>
-<a href="/midnight/">Midnight</a>
-<a href="/zacit/">Jak začít</a>
-<a href="/o-webu/">O webu</a>
-</nav>
-
-<div class="stack" lang="en" style="gap: 20px; border-top: 1px solid var(--line); padding-top: 32px">
-<h2 class="section-title">Page not found</h2>
-<p class="muted">The link may contain a typo, or the page has moved. Try one of these instead:</p>
-<nav class="notfound-links" aria-label="Site pages">
-<a href="/en/">Home</a>
-<a href="/en/#news">Daily news</a>
-<a href="/en/technology/">Technology</a>
-<a href="/en/economics/">Economics</a>
-<a href="/en/staking/">Staking</a>
-<a href="/en/history/">History</a>
-<a href="/en/governance/">Governance</a>
-<a href="/en/midnight/">Midnight</a>
-<a href="/en/get-started/">Get started</a>
-<a href="/en/about/">About</a>
-</nav>
-</div>
+<div class="notfound-links"><a href="/">Back to home</a></div>
 </div>
 </section>
 </main>
 </div>
+</div>
+<template id="not-found-cs" data-title="Stránka nenalezena · Cardano pod lupou">
+
+<a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+<div class="dc">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-brand" href="/cs/">
+      <span class="site-mark" aria-hidden="true"></span>
+      Cardano pod lupou
+    </a>
+    <nav id="main-nav" class="site-nav" aria-label="Hlavní navigace">
+      <a href="/cs/#zpravy">Zprávy</a>
+      <a href="/jak/">Technologie</a>
+      <a href="/ekonomika/">Ekonomika</a>
+      <a href="/staking/">Staking</a>
+      <a href="/ery/">Historie</a>
+      <a href="/sprava/">Správa</a>
+      <a href="/midnight/">Midnight</a>
+      <a href="/o-webu/">O webu</a>
+      <a class="site-start" href="/zacit/">Jak začít <span class="obs-arrow" aria-hidden="true"></span></a>
+    </nav>
+    <nav class="language-switch" aria-label="Jazyk">
+      <a href="/" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a href="/cs/" hreflang="cs" lang="cs" aria-label="Čeština">CZ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="obsah">
+<section class="sec page">
+<div class="wrap stack" style="gap: 40px">
+<header class="page-intro">
+<div class="stack">
+<div class="eyebrow">404 · Stránka nenalezena</div>
+<h1 class="page-title">Tahle stránka neexistuje.</h1>
+</div>
+<p class="lead">Odkaz může obsahovat překlep nebo se stránka přesunula.</p>
+</header>
+<div class="notfound-links"><a href="/cs/">Na úvod</a></div>
+</div>
+</section>
+</main>
+</div>
+</template>
+<script src="/site.js?v=11" defer></script>
 </body>
 </html>

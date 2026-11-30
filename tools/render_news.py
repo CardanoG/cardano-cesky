@@ -3,8 +3,8 @@
 Grok uploads HTML fragments to briefing/. This script turns them into
 content that is visible without JavaScript:
 
-- today's briefings and the full archive go straight into index.html
-  (Czech, the main edition) and en/index.html (English),
+- today's briefings and the full archive go straight into index.html (English)
+  and cs/index.html (Czech), with en/index.html kept as an English alias,
 - every issue gets its own page: /zpravy/YYYY-MM-DD/ and /en/news/YYYY-MM-DD/,
 - sitemap.xml lists the homepages and daily issues,
 - issues older than a year are deleted (Grok's files and the day pages).
@@ -33,7 +33,8 @@ VOID = {"br", "img", "input", "link", "meta", "hr", "wbr", "source", "area", "ba
 
 LANGS = {
     "en": {
-        "page": "en/index.html",
+        "page": "index.html",
+        "home": "/",
         "day_url": "/en/news/{d}/",
         "news_hash": "#news",
         "feeds": {"x": "briefing/en/", "a": "briefing/en/altcoins/"},
@@ -57,7 +58,8 @@ LANGS = {
                       "Social media sentiment may be inaccurate, and the briefings are neither verified facts nor investment advice.",
     },
     "cs": {
-        "page": "index.html",
+        "page": "cs/index.html",
+        "home": "/cs/",
         "day_url": "/zpravy/{d}/",
         "news_hash": "#zpravy",
         "feeds": {"x": "briefing/", "a": "briefing/alty/"},
@@ -351,7 +353,7 @@ def day_page(lang, day, briefs, alternate):
     heading = f"{t['day_title']} · {dated}"
     first = next((b for b in briefs.values() if b["title"]), None)
     description = first["title"] if first else heading
-    home = "/en/" if lang == "en" else "/"
+    home = t["home"]
     switch_en = alternate if lang == "cs" else LANGS["en"]["day_url"].format(d=day)
     switch_cs = alternate if lang == "en" else LANGS["cs"]["day_url"].format(d=day)
     sections = []
@@ -496,6 +498,9 @@ def main():
             page = replace_text(page, px + "-archive-note", "" if links else html.escape(t["no_archive"]))
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(page)
+        if lang == "en":
+            with open(os.path.join(ROOT, "en", "index.html"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(page)
 
     # Sitemap with language alternates.
     rows = []
@@ -505,9 +510,9 @@ def main():
         mod = f"\n    <lastmod>{lastmod}</lastmod>" if lastmod else ""
         return f"  <url>\n    <loc>{SITE}{loc}</loc>{mod}{alt}\n  </url>"
 
-    home_alt = [("cs", "/"), ("en", "/en/")]
+    home_alt = [(lang, LANGS[lang]["home"]) for lang in ("cs", "en")]
     rows.append(url_entry("/", home_alt, today.isoformat()))
-    rows.append(url_entry("/en/", home_alt, today.isoformat()))
+    rows.append(url_entry("/cs/", home_alt, today.isoformat()))
     for lang in ("cs", "en"):
         for url, day, alternate in sorted(pages_for_sitemap[lang], reverse=True):
             alts = [(lang, url)] + ([(OTHER[lang], alternate)] if alternate else [])

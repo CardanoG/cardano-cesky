@@ -16,9 +16,11 @@ jobs:
   render:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    outputs:
+      pages_source: ${{ steps.pages.outputs.source }}
     permissions:
       contents: write
-      pages: read
+      pages: write
     steps:
       - uses: actions/checkout@v4
 
@@ -29,29 +31,62 @@ jobs:
       - name: Render the latest guide and briefings
         run: bash tools/render_latest.sh
 
+      - name: Select the configured Pages publishing source
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')
+          case "$source" in
+            legacy|workflow) echo "source=$source" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unsupported Pages publishing source: $source" >&2; exit 1 ;;
+          esac
+
+      # Branch mode already publishes ordinary pushes. Bot commits need a build request.
+      - name: Request a branch build when the rendered revision needs one
+        if: steps.pages.outputs.source == 'legacy'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=$(git rev-parse HEAD)
+          if [[ "$GITHUB_EVENT_NAME" == push && "$revision" == "$GITHUB_SHA" ]]; then
+            exit 0
+          fi
+          building=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status != "errored") | .commit')
+          if [[ "$revision" != "$building" ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          fi
+
       - name: Configure Pages
+        if: steps.pages.outputs.source == 'workflow'
         uses: actions/configure-pages@v5
 
       - name: Build Pages from the rendered revision
+        if: steps.pages.outputs.source == 'workflow'
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
 
       - name: Verify the website artifact
+        if: steps.pages.outputs.source == 'workflow'
         run: |
           test -f _site/index.html
+          test -f _site/cs/index.html
           test -f _site/en/index.html
+          test -f _site/404.html
           test -f _site/guide-sitemap.xml
           test ! -e _site/src
           test ! -e _site/tools
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.source == 'workflow'
         with:
           path: _site
 
   deploy:
     needs: render
+    if: needs.render.outputs.pages_source == 'workflow'
     runs-on: ubuntu-latest
     permissions:
       pages: write

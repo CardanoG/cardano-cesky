@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,142 +7,143 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#060A1A">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/cardano-favicon.png">
-<title>Cardano pod lupou</title>
-<meta name="description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování, síť Midnight, denní shrnutí z X a bezpečný začátek.">
+<title>Cardano in Focus</title>
+<meta name="description" content="An independent guide to Cardano: how it works, staking, development eras, governance, the Midnight network, daily roundups from X, and getting started safely.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cardano pod lupou">
-<meta property="og:description" content="Nezávislý český průvodce sítí Cardano: jak funguje, staking, éry vývoje, hlasování, síť Midnight, denní shrnutí z X a bezpečný začátek.">
+<meta property="og:title" content="Cardano in Focus">
+<meta property="og:description" content="An independent guide to Cardano: how it works, staking, development eras, governance, the Midnight network, daily roundups from X, and getting started safely.">
 <meta property="og:url" content="https://45b.cz/">
-<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://45b.cz/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/site.css?v=11">
 <link rel="canonical" href="https://45b.cz/">
-<link rel="alternate" hreflang="cs" href="https://45b.cz/">
-<link rel="alternate" hreflang="en" href="https://45b.cz/en/">
+<link rel="alternate" hreflang="cs" href="https://45b.cz/cs/">
+<link rel="alternate" hreflang="en" href="https://45b.cz/">
 <link rel="alternate" hreflang="x-default" href="https://45b.cz/">
 <noscript><style>.tabs { display: none; } .news-feed + .news-feed { margin-top: 56px; }</style></noscript>
 </head>
 <body>
-<a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+<a class="skip-link" href="#obsah">Skip to content</a>
 <div class="dc">
 
 <header class="site-header">
   <div class="wrap">
     <a class="site-brand" href="/">
       <span class="site-mark" aria-hidden="true"></span>
-      Cardano pod lupou
+      Cardano in Focus
     </a>
-    <nav id="main-nav" class="site-nav" aria-label="Hlavní navigace">
-      <a href="#zpravy">Zprávy</a>
-      <a href="/jak/">Technologie</a>
-      <a href="/ekonomika/">Ekonomika</a>
-      <a href="/staking/">Staking</a>
-      <a href="/ery/">Historie</a>
-      <a href="/sprava/">Správa</a>
-      <a href="/midnight/">Midnight</a>
-      <a class="site-start" href="/zacit/">Jak začít <span class="obs-arrow" aria-hidden="true"></span></a>
+    <nav id="main-nav" class="site-nav" aria-label="Main navigation">
+      <a href="#news">News</a>
+      <a href="/en/technology/">Technology</a>
+      <a href="/en/economics/">Economics</a>
+      <a href="/en/staking/">Staking</a>
+      <a href="/en/history/">History</a>
+      <a href="/en/governance/">Governance</a>
+      <a href="/en/midnight/">Midnight</a>
+      <a href="/en/about/">About</a>
+      <a class="site-start" href="/en/get-started/">Get started <span class="obs-arrow" aria-hidden="true"></span></a>
     </nav>
-    <nav class="language-switch" aria-label="Jazyk">
-      <a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
-      <a href="/" hreflang="cs" lang="cs" aria-label="Čeština" aria-current="true">CZ</a>
+    <nav class="language-switch" aria-label="Language">
+      <a href="/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+      <a href="/cs/" hreflang="cs" lang="cs" aria-label="Čeština">CZ</a>
     </nav>
   </div>
 </header>
 
 <main id="obsah">
-<noscript><div class="wrap"><p class="small muted">Průvodce je na samostatných stránkách:</p><nav class="noscript-guide" aria-label="Průvodce je na samostatných stránkách"><a href="/jak/">Technologie</a><a href="/ekonomika/">Ekonomika</a><a href="/staking/">Staking</a><a href="/ery/">Historie</a><a href="/sprava/">Správa</a><a href="/midnight/">Midnight</a><a href="/zacit/">Jak začít</a><a href="/o-webu/">O webu</a></nav></div></noscript>
+<noscript><div class="wrap"><p class="small muted">The guide lives on separate pages:</p><nav class="noscript-guide" aria-label="The guide lives on separate pages"><a href="/en/technology/">Technology</a><a href="/en/economics/">Economics</a><a href="/en/staking/">Staking</a><a href="/en/history/">History</a><a href="/en/governance/">Governance</a><a href="/en/midnight/">Midnight</a><a href="/en/get-started/">Get started</a><a href="/en/about/">About</a></nav></div></noscript>
 <div class="observatory" data-view="home">
   <div class="wrap">
     <section class="obs-hero" aria-labelledby="home-title">
       <div class="obs-art" aria-hidden="true"><canvas id="network-art"></canvas></div>
       <div class="obs-intro">
-        <p class="obs-kicker">Nezávislý český průvodce</p>
-        <h1 id="home-title">Cardano<br> <span>pod lupou</span></h1>
-        <p class="obs-description">Od losování bloků v Cardanu po soukromé transakce na Midnightu. A každý den přehled toho, co se děje.</p>
+        <p class="obs-kicker">An independent guide to Cardano</p>
+        <h1 id="home-title">Cardano<br> <span>in Focus</span></h1>
+        <p class="obs-description">From how Cardano selects block producers to how Midnight keeps transactions private. Plus a daily roundup of what’s happening.</p>
         <div class="obs-actions">
-          <a class="obs-primary" href="#zpravy">Číst denní zprávy <span class="obs-arrow" aria-hidden="true"></span></a>
-          <a href="/jak/">Jak síť funguje <span class="obs-arrow" aria-hidden="true"></span></a>
+          <a class="obs-primary" href="#news">Read daily news <span class="obs-arrow" aria-hidden="true"></span></a>
+          <a href="/en/technology/">How Cardano works <span class="obs-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="obs-epoch">
-        <dl id="epoch-readout" aria-label="Hodiny sítě Cardano podle času zařízení" hidden>
-          <div><dt>Epocha</dt><dd id="epoch-number">–</dd></div>
-          <div><dt>Do konce</dt><dd id="epoch-left">–</dd></div>
+        <dl id="epoch-readout" aria-label="Cardano network clock based on your device time" hidden>
+          <div><dt>Epoch</dt><dd id="epoch-number">–</dd></div>
+          <div><dt>Time left</dt><dd id="epoch-left">–</dd></div>
         </dl>
-        <progress id="epoch-progress" max="100" aria-label="Průběh aktuální epochy" value="0" hidden></progress>
-        <button id="epoch-toggle" class="epoch-toggle" type="button" aria-controls="epoch-readout epoch-progress epoch-details" data-resume-label="Obnovit hodiny" hidden>Pozastavit hodiny</button>
-        <noscript><p class="small muted">Živé hodiny epochy vyžadují JavaScript.</p></noscript>
+        <progress id="epoch-progress" max="100" aria-label="Current epoch progress" value="0" hidden></progress>
+        <button id="epoch-toggle" class="epoch-toggle" type="button" aria-controls="epoch-readout epoch-progress epoch-details" data-resume-label="Resume clock" hidden>Pause clock</button>
+        <noscript><p class="small muted">The live epoch clock requires JavaScript.</p></noscript>
       </div>
     </section>
 
     <section class="obs-topics" aria-labelledby="obs-topics-title">
-      <h2 id="obs-topics-title" class="h2">Průvodce Cardanem</h2>
+      <h2 id="obs-topics-title" class="h2">Explore Cardano</h2>
       <div class="obs-topic-list">
-        <a href="/jak/">Technologie <span class="obs-arrow" aria-hidden="true"></span><span>Ouroboros a eUTXO</span></a>
-        <a href="/staking/">Staking <span class="obs-arrow" aria-hidden="true"></span><span>Delegace a odměny</span></a>
-        <a href="/ekonomika/">Ekonomika <span class="obs-arrow" aria-hidden="true"></span><span>ADA, rezerva a pokladna</span></a>
-        <a href="/midnight/">Midnight <span class="obs-arrow" aria-hidden="true"></span><span>Soukromí a důkazy</span></a>
-        <a href="/ery/">Historie <span class="obs-arrow" aria-hidden="true"></span><span>Od Byronu po van Rossem</span></a>
-        <a href="/sprava/">Správa <span class="obs-arrow" aria-hidden="true"></span><span>Kdo rozhoduje o síti</span></a>
-        <a href="/zacit/">Jak začít <span class="obs-arrow" aria-hidden="true"></span><span>Peněženka a první kroky</span></a>
-        <a href="#zpravy">Denní zprávy <span class="obs-arrow" aria-hidden="true"></span><span>Přehled z X a archiv</span></a>
+        <a href="/en/technology/">Technology <span class="obs-arrow" aria-hidden="true"></span><span>Ouroboros and eUTXO</span></a>
+        <a href="/en/staking/">Staking <span class="obs-arrow" aria-hidden="true"></span><span>Delegation and rewards</span></a>
+        <a href="/en/economics/">Economics <span class="obs-arrow" aria-hidden="true"></span><span>ADA, reserves and the treasury</span></a>
+        <a href="/en/midnight/">Midnight <span class="obs-arrow" aria-hidden="true"></span><span>Privacy and proofs</span></a>
+        <a href="/en/history/">History <span class="obs-arrow" aria-hidden="true"></span><span>From Byron to van Rossem</span></a>
+        <a href="/en/governance/">Governance <span class="obs-arrow" aria-hidden="true"></span><span>Who makes network decisions</span></a>
+        <a href="/en/get-started/">Get started <span class="obs-arrow" aria-hidden="true"></span><span>Wallets and first steps</span></a>
+        <a href="#news">Daily news <span class="obs-arrow" aria-hidden="true"></span><span>Roundup from X and archive</span></a>
       </div>
     </section>
 
     <details id="epoch-details" class="epoch-details">
-      <summary>Podrobnosti o epoše</summary>
+      <summary>Epoch details</summary>
       <dl class="kv">
-        <div><dt>Slot v epoše</dt><dd><span id="h-slotEpoch">–</span> z 432 000, jeden za sekundu</dd></div>
-        <div><dt>Absolutní slot</dt><dd><span id="h-slotAbs">–</span>, počítáno od spuštění sítě</dd></div>
-        <div><dt>Průběh epochy</dt><dd><span id="h-pct">–</span> %. Epocha trvá 5 dní.</dd></div>
-        <div><dt>Nový blok</dt><dd>Přibližně každých 20 sekund. Vyhrává zhruba 5 % slotů.</dd></div>
+        <div><dt>Slot within the epoch</dt><dd><span id="h-slotEpoch">–</span> of 432,000, one per second</dd></div>
+        <div><dt>Absolute slot</dt><dd><span id="h-slotAbs">–</span>, counted from the network launch</dd></div>
+        <div><dt>Epoch progress</dt><dd><span id="h-pct">–</span> %. An epoch lasts 5 days.</dd></div>
+        <div><dt>New block</dt><dd>About every 20 seconds. Roughly 5% of slots produce a block.</dd></div>
       </dl>
-      <p>Živé hodnoty se počítají z času vašeho zařízení podle parametrů sítě.</p>
+      <p>Live values are calculated from your device time and the network parameters.</p>
     </details>
   </div>
 </div>
 
-<section id="zpravy" data-view="zpravy" class="sec page">
+<section id="news" data-view="zpravy" class="sec page"><span id="zpravy" class="anchor-alias"></span>
 <div class="wrap">
 <header class="page-intro">
 <div class="stack">
-<div class="eyebrow">Každé ráno · Cardano, Midnight a alty</div>
-<h1 class="page-title">Denní zprávy</h1>
+<div class="eyebrow">Every morning · Cardano, Midnight and altcoins</div>
+<h1 class="page-title">Daily news</h1>
 </div>
 </header>
-<div role="tablist" aria-label="Denní analýzy" class="tabs">
+<div role="tablist" aria-label="Daily briefings" class="tabs">
 <button type="button" role="tab" id="tab-cm" aria-controls="panel-cm" aria-selected="true" class="tab">Cardano + Midnight</button>
-<button type="button" role="tab" id="tab-alt" aria-controls="panel-alt" aria-selected="false" tabindex="-1" class="tab">Alty</button>
+<button type="button" role="tab" id="tab-alt" aria-controls="panel-alt" aria-selected="false" tabindex="-1" class="tab">Altcoins</button>
 </div>
 <div id="panel-cm" role="tabpanel" aria-labelledby="tab-cm" class="stack news-feed">
-<p id="x-updated" class="mono small muted">Vydáno pondělí 30. listopadu · <a href="/zpravy/2026-11-30/">trvalý odkaz</a></p>
-<p id="x-stale" hidden class="panel s small" style="padding: 14px 18px">Analýza je starší než dva dny. Denní aktualizace se asi nepovedla.</p>
+<p id="x-updated" class="mono small muted">Published Monday 30 November · <a href="/en/news/2026-11-30/">permanent link</a></p>
+<p id="x-stale" hidden class="panel s small" style="padding: 14px 18px">This English briefing is more than two days old. <a href="/cs/#zpravy" hreflang="cs">Read the Czech edition</a> for more recent updates.</p>
 <details class="news-today" open>
-<summary><span id="x-today-title">Denní analýza Cardano &amp; Midnight – 30. listopadu 2026</span></summary>
+<summary><span id="x-today-title">Cardano &amp; Midnight daily briefing – November 30, 2026</span></summary>
 <div id="x-brief" class="stack news-brief" data-issue-date="2026-11-30"><!--render:x-brief-->
-<div class="brief brief-key"><p><strong>Klíčové body dne</strong></p><ul>
-<li>Podle příspěvků na X Charles Hoskinson označil Midnight za své „magnum opus“; komunita diskutuje o posunu pozornosti od ADA. <a href="https://x.com/IOHK_Charles/status/2111286011984818372" target="_blank" rel="noopener noreferrer nofollow">Hoskinson o Midnight</a></li>
-<li>Dijkstra hard fork cílí na Q1 2027, podmíněno Node 11.3; Preview upgrade a CAP-12 v prosinci. <a href="https://x.com/IntersectMBO/status/2126247608100299160" target="_blank" rel="noopener noreferrer nofollow">Upgrade Bulletin 44</a></li>
-<li>Silná opozice proti ~25M ADA žádosti Cardano Foundation na eventy 2027 (Yes jen ~4 %). <a href="https://x.com/Cardano_CF/status/2126691831530336420" target="_blank" rel="noopener noreferrer nofollow">Reakce Foundation</a></li>
-<li>Developer survey (CIP-179) končí dnes; nové CIP-0210 a CPS-0040. <a href="https://x.com/Cardano/status/2126759303923073086" target="_blank" rel="noopener noreferrer nofollow">CIP update</a></li>
-<li>Midnight: Monument Bank až £250M tokenizovaných depositů; Ledger 9 live; Japan MOU. <a href="https://midnight.network/blog/state-of-the-network-november-2026" target="_blank" rel="noopener noreferrer nofollow">State of the Network</a></li>
-<li>Finální NIGHT thaw okno končí 4. prosince. <a href="https://x.com/corroonian/status/2127110390261924323" target="_blank" rel="noopener noreferrer nofollow">Final Thaw</a></li>
-<li>Euler scoping meeting 1. prosince po Dijkstra. <a href="https://x.com/IntersectMBO" target="_blank" rel="noopener noreferrer nofollow">@IntersectMBO</a></li>
+<div class="brief brief-key"><p><strong>Key points</strong></p><ul>
+<li>According to posts on X, Charles Hoskinson called Midnight his “magnum opus”; the community is debating the shift in attention from ADA. <a href="https://x.com/IOHK_Charles/status/2111286011984818372" target="_blank" rel="noopener noreferrer nofollow">Hoskinson on Midnight</a></li>
+<li>Dijkstra hard fork targets Q1 2027, conditional on Node 11.3; Preview upgrade and CAP-12 in December. <a href="https://x.com/IntersectMBO/status/2126247608100299160" target="_blank" rel="noopener noreferrer nofollow">Upgrade Bulletin 44</a></li>
+<li>Strong opposition to the Cardano Foundation’s ~25M ADA request for 2027 events (Yes only ~4%). <a href="https://x.com/Cardano_CF/status/2126691831530336420" target="_blank" rel="noopener noreferrer nofollow">Foundation response</a></li>
+<li>Developer survey (CIP-179) ends today; new CIP-0210 and CPS-0040. <a href="https://x.com/Cardano/status/2126759303923073086" target="_blank" rel="noopener noreferrer nofollow">CIP update</a></li>
+<li>Midnight: Monument Bank up to £250M tokenized deposits; Ledger 9 live; Japan MOU. <a href="https://midnight.network/blog/state-of-the-network-november-2026" target="_blank" rel="noopener noreferrer nofollow">State of the Network</a></li>
+<li>Final NIGHT thaw window closes December 4. <a href="https://x.com/corroonian/status/2127110390261924323" target="_blank" rel="noopener noreferrer nofollow">Final Thaw</a></li>
+<li>Euler scoping meeting on December 1 after Dijkstra. <a href="https://x.com/IntersectMBO" target="_blank" rel="noopener noreferrer nofollow">@IntersectMBO</a></li>
 </ul></div>
-<div class="brief-grid"><article class="brief brief-card"><h2>Cardano komunita a novinky</h2><h3>Hlavní témata v komunitě</h3><p>Nejviditelnější téma posledních dnů je posun Charlese Hoskinsona k Midnightu. Podle příspěvků na X označil koncept na Midnightu za „magnum opus“ své kariéry a zopakoval, že po Leios bude Cardano roadmap „kompletní“. Část držitelů to čte jako odchod od near-term priorit ADA, zvláště když se NIGHT od října výrazně posunul nahoru, zatímco ADA klesla. <a href="https://x.com/IOHK_Charles/status/2111286011984818372" target="_blank" rel="noopener noreferrer nofollow">Hoskinson o magnum opus</a></p><p>Protiargument z komunity i od samotného Hoskinsona zůstává: Midnight je partner chain Cardana – NIGHT byl distribuován na Cardano, SPOs se mají zapojit do block production v Q1 2027 a ADA má získat z fee a utility. Zastánci říkají, že nejde o zero-sum, ale o rozšíření addressable marketu o privacy a institucionální use-cases, které transparentní chainy těžko pokryjí. Kritici odpovídají, že bez jasného near-term katalyzátoru pro samotné Cardano se pozornost a kapitál přesouvají. <a href="https://x.com/beastives_/status/2127110399518773427" target="_blank" rel="noopener noreferrer nofollow">Diskuse o NIGHT jako katalyzátoru</a></p><p>Druhý velký témat je governance a treasury. Cardano Foundation žádá téměř 25 milionů ADA na 12 konferencí a hackathony v roce 2027. On-chain data ukazují silnou opozici – Yes se pohybuje kolem 4 %, No je násobně vyšší a i kdyby všichni neodhlasovaní šli pro Yes, práh 67 % by se podle některých talleys nedosáhl. Argumenty proti: chybějící ověřitelný ROI z minulých eventů, riziko kurzu ADA vs. dolarových nákladů a preference přímé podpory builderů. Foundation odpovídá, že sama pokrývá staff time a cestovní náklady a že eventy přinášejí dlouhodobé business development. <a href="https://x.com/Cardano_CF/status/2126691831530336420" target="_blank" rel="noopener noreferrer nofollow">Foundation k events budgetu</a></p><p>Technická strana se soustředí na Dijkstra a Leios. Komunita sleduje, zda Node 11.3 dorazí v očekávaném okně a zda se podaří Preview fork v prosinci. Objevuje se i CPS-0040 o shardingu jako problem statement a diskuse o tom, jak Dijkstra mění scaling na governable parametry. <a href="https://x.com/Cardano/status/2126759303923073086" target="_blank" rel="noopener noreferrer nofollow">CIP/CPS highlights</a></p><h3>Novinky a oznámení</h3><p>Intersect v Upgrade Bulletin #44 (27. listopadu) posunul cíl Dijkstra mainnet hard forku na Q1 2027, výslovně podmíněný dostupností hard-fork-ready software. Node 11.3 pre-release se očekává v následujících týdnech a má obsahovat ledger i consensus změny potřebné pro upgrade. Preview testnet se má forkovat v prosinci, zároveň se připravuje constitutional amendment governance action. <a href="https://x.com/IntersectMBO/status/2126247608100299160" target="_blank" rel="noopener noreferrer nofollow">Bulletin 44</a></p><p>DijkstraNet běží na protokolu verze 12, MusashiNet testuje Linear Leios. Pět node implementací (cardano-node, Amaru, Dingo, cardano-bean, TSUNAGI) už produkuje bloky na mainnetu – Dingo překonal 100 bloků. To je významný krok k odolnosti a diverzitě klientů. <a href="https://x.com/Cardano" target="_blank" rel="noopener noreferrer nofollow">@Cardano</a></p><p>Po Dijkstra se začíná scoping Euler. První veřejný call Euler Scoping Working Group je naplánován na 1. prosince. CAP-12 verze 6 přidává guardrails pro Dijkstra-era parametry a je v CAP portálu. <a href="https://x.com/IntersectMBO/status/2126676191188832537" target="_blank" rel="noopener noreferrer nofollow">Weekly Update #139</a></p><p>Brale spustilo emisi vlastních USD stablecoinů přes CIP-113. LayerZero a Cardano dokončili endpoint specifikaci s cílem nasazení na začátku Q1 2027. Developer survey „State of the Cardano Developer Ecosystem 2026“ končí dnes (30. listopadu). <a href="https://x.com/Cardano/status/2126759307572101498" target="_blank" rel="noopener noreferrer nofollow">Community Digest</a></p><h3>Governance</h3><p>Aktivní treasury withdrawal actions zahrnují Global Events 2027 (~25M ADA, deadline 20. prosince), Mesh SDK Maintenance 2026 (600k ADA), Mithril continuous development (~2,3M ADA) a Republic integraci (~3,1M ADA). Yes u events je extrémně nízký; Mesh má vyšší podporu, ale stále pod 67 %. Survey končí dnes. <a href="https://x.com/IntersectMBO" target="_blank" rel="noopener noreferrer nofollow">@IntersectMBO</a></p><p>CIP-0207 (Dynamic Rewards, split z CIP-0163) byl dokončen a diskutuje se o přesměrování nevyužité staking reward capacity. CIP-0210 zavádí DRep Groups, CPS-0040 je nový problem statement o horizontal scalingu přes sharding. EMURGO a Yoroi odkládají deregistraci DRep klíčů. <a href="https://x.com/Cardano/status/2126759303923073086" target="_blank" rel="noopener noreferrer nofollow">CIP update</a></p><p>Hard Fork Working Group má 1. prosince go/no-go na submission draft constitution na Preview. Intersect vrátil dříve nevyužité Catalyst alokace do treasury. <a href="https://x.com/IntersectMBO/status/2126676191188832537" target="_blank" rel="noopener noreferrer nofollow">Intersect Weekly</a></p><h3>Nálada v komunitě</h3><p>Smíšená až opatrná. Technická a builderská část je pozitivní: multi-node, Leios testing, Brale, LayerZero a jasná Dijkstra roadmap jsou brány jako důkaz, že síť se dál vyvíjí i bez hype. Retailová část je frustrovanější – chybí near-term katalyzátor pro ADA, cena je pod klíčovými průměry a pozornost Hoskinsona je na Midnightu. <a href="https://x.com/IsauroBargas/status/2126681936391282757" target="_blank" rel="noopener noreferrer nofollow">Argument o Midnight jako katalyzátoru</a></p><p>Pozitivní signály: rostoucí počet node implementací, institucionální interest přes Midnight a Cardano, aktivní CIP proces. Negativní: silná opozice proti velkým treasury žádostem, výtky k „extrakci“ a pocit, že se každý rok opakuje stejný cyklus bez větší adopce. Obě strany mají reálné argumenty – technický pokrok je měřitelný, adoption a cena zatím ne.</p></article><article class="brief brief-card brief-night"><h2>Midnight komunita a novinky</h2><h3>Hlavní témata</h3><p>Midnight se profiluje jako programmable privacy layer s selective disclosure – aplikace mohou prokázat vlastnosti bez odhalení podkladových dat, což otevírá dveře bankám, healthcare a regulovaným financím. Diskuse se točí kolem toho, zda je Midnight „Cardano project“ (Hoskinson trvá, že ano kvůli supply, SPOs a nativnímu tokenu) nebo samostatný chain s vlastním ledgerem a konsensem (AURA/GRANDPA). <a href="https://x.com/GarzillaG1028/status/2126800252238024712" target="_blank" rel="noopener noreferrer nofollow">Midnight jako value-accrual funnel</a></p><p>Komunita sleduje institucionální onboarding a roadmapu k decentralizaci (block rewards Q4 2026, NIGHT staking a Cardano SPOs jako block producers v Q1 2027). Finální thaw okno NIGHT končí 4. prosince. <a href="https://x.com/corroonian/status/2127110390261924323" target="_blank" rel="noopener noreferrer nofollow">Final Thaw</a></p><h3>Novinky a oznámení</h3><p>Monument Bank spustilo první UK interest-bearing tokenized retail deposits na Midnight – až £250 milionů v opening fázi, 1:1 v librách, FSCS protected, s confidential balances. Je to první UK banka, která tokenizuje retail deposits na public blockchainu. <a href="https://midnight.network/blog/state-of-the-network-november-2026" target="_blank" rel="noopener noreferrer nofollow">Midnight State of the Network</a></p><p>Ledger 9 je live na mainnetu: contract-to-contract calls, contract events, podpora ECDSA/Keccak/BIP-44. Dominion poker od Webisoft je live se shielded contracts. Midnight Foundation, WEA Japan a Netstars podepsaly MOU na prozkoumání private stablecoin payments pro merchants v Japonsku. <a href="https://x.com/prifi_updates/status/2124834572613435577" target="_blank" rel="noopener noreferrer nofollow">Privacy digest</a></p><p>Hoskinson v rozhovorech opakuje ambici, že Midnight může být větší než Ethereum a že úspěch Midnightu je úspěch pro Cardano ekosystém. Roadmapa zahrnuje BABE migration, block production rewards a později community block production. <a href="https://x.com/Altcoinbuzzio/status/2127229125761118575" target="_blank" rel="noopener noreferrer nofollow">Hoskinson o $10B</a></p><h3>Integrace s Cardanem</h3><p>NIGHT je nativní Cardano asset z Glacier Drop a Scavenger Mine. Mosty a asset transfery fungují, Lace má cNIGHT podporu. Plánované zapojení Cardano SPOs do Midnight block production v Q1 2027 je klíčový integrační bod – stejní operátoři budou zabezpečovat oba chainy a získávat NIGHT rewards. Aplikace na Cardanu mohou volat Midnight pro privacy features. <a href="https://x.com/nickgrayson1986/status/2126776098633486642" target="_blank" rel="noopener noreferrer nofollow">Cardano wallet jako vstup do Midnight</a></p><h3>Nálada</h3><p>Výrazně pozitivnější než u ADA. Institucionální use-case (Monument Bank), Ledger 9, Japan MOU a rostoucí aktivita jsou brány jako reálný pokrok. Diskuse se točí kolem toho, jak se oba ekosystémy budou doplňovat – Midnight přináší privacy a regulated finance, Cardano infrastrukturu, SPOs a liquidity. Kritické hlasy upozorňují na federated phase a na to, že cena NIGHT může stahovat pozornost od ADA. Celkově převažuje pohled, že nejde o konkurenci, ale o komplementární vrstvu. <a href="https://x.com/pearlimllc/status/2126987012884365759" target="_blank" rel="noopener noreferrer nofollow">Midnight jako missing piece</a></p><p>Analýza sestavena modelem Grok na základě veřejných zdrojů a diskusí za posledních 24 hodin. Není investičním doporučením.</p></article></div>
+<div class="brief-grid"><article class="brief brief-card"><h2>Part 1 — cardano community and news</h2><h3>Main topics in the community</h3><p>The most visible topic in recent days is Charles Hoskinson’s shift toward Midnight. According to posts on X, he called a concept on Midnight the “magnum opus” of his career and reiterated that after Leios the Cardano roadmap would be “complete.” Some holders read this as a move away from near-term ADA priorities, especially as NIGHT has moved higher since October while ADA has declined. <a href="https://x.com/IOHK_Charles/status/2111286011984818372" target="_blank" rel="noopener noreferrer nofollow">Hoskinson on magnum opus</a></p><p>The counter-argument from the community and from Hoskinson himself remains: Midnight is a Cardano partner chain – NIGHT was distributed on Cardano, SPOs are expected to join block production in Q1 2027, and ADA should benefit from fees and utility. Supporters say this is not zero-sum but an expansion of the addressable market into privacy and institutional use cases that transparent chains struggle to serve. Critics reply that without a clear near-term catalyst for Cardano itself, attention and capital are migrating. <a href="https://x.com/beastives_/status/2127110399518773427" target="_blank" rel="noopener noreferrer nofollow">Discussion of NIGHT as catalyst</a></p><p>The second major topic is governance and the treasury. The Cardano Foundation is requesting nearly 25 million ADA for 12 conferences and hackathons in 2027. On-chain data show strong opposition – Yes is around 4%, No is several times higher, and even if every undecided vote went to Yes, some tallies suggest the 67% threshold would not be reached. Arguments against include the lack of verifiable ROI from past events, the risk of ADA price versus dollar-denominated costs, and a preference for direct builder support. The Foundation replies that it is covering staff time and travel costs itself and that events deliver long-term business development. <a href="https://x.com/Cardano_CF/status/2126691831530336420" target="_blank" rel="noopener noreferrer nofollow">Foundation on the events budget</a></p><p>On the technical side the focus is on Dijkstra and Leios. The community is watching whether Node 11.3 arrives in the expected window and whether the Preview fork can happen in December. CPS-0040 on sharding has appeared as a problem statement, along with discussion of how Dijkstra turns scaling into governable parameters. <a href="https://x.com/Cardano/status/2126759303923073086" target="_blank" rel="noopener noreferrer nofollow">CIP/CPS highlights</a></p><h3>News and announcements</h3><p>In Upgrade Bulletin #44 (November 27) Intersect moved the Dijkstra mainnet hard-fork target to Q1 2027, explicitly conditional on the availability of hard-fork-ready software. The Node 11.3 pre-release is expected in the coming weeks and is meant to contain the ledger and consensus changes required for the upgrade. The Preview testnet is scheduled to fork in December, alongside a planned constitutional-amendment governance action. <a href="https://x.com/IntersectMBO/status/2126247608100299160" target="_blank" rel="noopener noreferrer nofollow">Bulletin 44</a></p><p>DijkstraNet is running protocol version 12 and MusashiNet is testing Linear Leios. Five node implementations (cardano-node, Amaru, Dingo, cardano-bean, TSUNAGI) are already producing blocks on mainnet – Dingo has passed 100 blocks. This is a significant step toward resilience and client diversity. <a href="https://x.com/Cardano" target="_blank" rel="noopener noreferrer nofollow">@Cardano</a></p><p>After Dijkstra, Euler scoping has begun. The first public call of the Euler Scoping Working Group is scheduled for December 1. CAP-12 version 6 adds guardrails for Dijkstra-era parameters and is available in the CAP portal. <a href="https://x.com/IntersectMBO/status/2126676191188832537" target="_blank" rel="noopener noreferrer nofollow">Weekly Update #139</a></p><p>Brale launched custom USD stablecoin issuance via CIP-113. LayerZero and Cardano finalized the endpoint specification with a target deployment in early Q1 2027. The developer survey “State of the Cardano Developer Ecosystem 2026” ends today (November 30). <a href="https://x.com/Cardano/status/2126759307572101498" target="_blank" rel="noopener noreferrer nofollow">Community Digest</a></p><h3>Governance</h3><p>Active treasury-withdrawal actions include Global Events 2027 (~25M ADA, deadline December 20), Mesh SDK Maintenance 2026 (600k ADA), Mithril continuous development (~2.3M ADA) and Republic integration (~3.1M ADA). Yes on the events proposal is extremely low; Mesh has higher support but remains below 67%. The survey ends today. <a href="https://x.com/IntersectMBO" target="_blank" rel="noopener noreferrer nofollow">@IntersectMBO</a></p><p>CIP-0207 (Dynamic Rewards, split from CIP-0163) has been completed and discussion continues about redirecting unused staking-reward capacity. CIP-0210 introduces DRep Groups and CPS-0040 is a new problem statement on horizontal scaling through sharding. EMURGO and Yoroi are postponing DRep key deregistration. <a href="https://x.com/Cardano/status/2126759303923073086" target="_blank" rel="noopener noreferrer nofollow">CIP update</a></p><p>The Hard Fork Working Group has a December 1 go/no-go on submitting the draft constitution to Preview. Intersect earlier returned unused Catalyst allocations to the treasury. <a href="https://x.com/IntersectMBO/status/2126676191188832537" target="_blank" rel="noopener noreferrer nofollow">Intersect Weekly</a></p><h3>Community sentiment</h3><p>Mixed to cautious. The technical and builder side is positive: multi-node, Leios testing, Brale, LayerZero and a clear Dijkstra roadmap are taken as evidence that the network continues to develop without hype. The retail side is more frustrated – a near-term catalyst for ADA is missing, the price is below key averages, and Hoskinson’s attention is on Midnight. <a href="https://x.com/IsauroBargas/status/2126681936391282757" target="_blank" rel="noopener noreferrer nofollow">Argument for Midnight as catalyst</a></p><p>Positive signals: growing number of node implementations, institutional interest via Midnight and Cardano, and an active CIP process. Negative signals: strong opposition to large treasury requests, criticism of “extraction,” and a feeling that the same cycle repeats each year without greater adoption. Both sides have real arguments – technical progress is measurable, adoption and price so far are not.</p></article><article class="brief brief-card brief-night"><h2>Part 2 — midnight community and news</h2><h3>Main topics</h3><p>Midnight positions itself as a programmable-privacy layer with selective disclosure – applications can prove properties without revealing underlying data, opening the door for banks, healthcare and regulated finance. Discussion centers on whether Midnight is a “Cardano project” (Hoskinson insists it is because of supply, SPOs and the native token) or an independent chain with its own ledger and consensus (AURA/GRANDPA). <a href="https://x.com/GarzillaG1028/status/2126800252238024712" target="_blank" rel="noopener noreferrer nofollow">Midnight as value-accrual funnel</a></p><p>The community is watching institutional onboarding and the roadmap toward decentralization (block rewards in Q4 2026, NIGHT staking and Cardano SPOs as block producers in Q1 2027). The final NIGHT thaw window closes on December 4. <a href="https://x.com/corroonian/status/2127110390261924323" target="_blank" rel="noopener noreferrer nofollow">Final Thaw</a></p><h3>News and announcements</h3><p>Monument Bank launched the first UK interest-bearing tokenized retail deposits on Midnight – up to £250 million in the opening phase, 1:1 in sterling, FSCS-protected, with confidential balances. It is the first UK bank to tokenize retail deposits on a public blockchain. <a href="https://midnight.network/blog/state-of-the-network-november-2026" target="_blank" rel="noopener noreferrer nofollow">Midnight State of the Network</a></p><p>Ledger 9 is live on mainnet: contract-to-contract calls, contract events, and support for ECDSA/Keccak/BIP-44. Webisoft’s Dominion poker is live with shielded contracts. The Midnight Foundation, WEA Japan and Netstars signed an MOU to explore private stablecoin payments for merchants in Japan. <a href="https://x.com/prifi_updates/status/2124834572613435577" target="_blank" rel="noopener noreferrer nofollow">Privacy digest</a></p><p>In interviews Hoskinson has repeated the ambition that Midnight could become larger than Ethereum and that Midnight’s success is success for the Cardano ecosystem. The roadmap includes a BABE migration, block-production rewards and later community block production. <a href="https://x.com/Altcoinbuzzio/status/2127229125761118575" target="_blank" rel="noopener noreferrer nofollow">Hoskinson on $10B</a></p><h3>Integration with Cardano</h3><p>NIGHT is a native Cardano asset from the Glacier Drop and Scavenger Mine. Bridges and asset transfers work, and Lace has cNIGHT support. The planned involvement of Cardano SPOs in Midnight block production in Q1 2027 is a key integration point – the same operators will secure both chains and earn NIGHT rewards. Applications on Cardano can call Midnight for privacy features. <a href="https://x.com/nickgrayson1986/status/2126776098633486642" target="_blank" rel="noopener noreferrer nofollow">Cardano wallet as the entry to Midnight</a></p><h3>Sentiment</h3><p>Noticeably more positive than around ADA. Institutional use cases (Monument Bank), Ledger 9, the Japan MOU and rising activity are taken as real progress. Discussion centers on how the two ecosystems will complement each other – Midnight brings privacy and regulated finance, Cardano brings infrastructure, SPOs and liquidity. Critical voices note the federated phase and the risk that NIGHT’s price action draws attention away from ADA. Overall the prevailing view is that this is not competition but a complementary layer. <a href="https://x.com/pearlimllc/status/2126987012884365759" target="_blank" rel="noopener noreferrer nofollow">Midnight as the missing piece</a></p><p>Grok compiled this briefing from public sources and discussions over the past 24 hours. It is not investment advice.</p></article></div>
 <!--/render:x-brief-->
 </div>
 </details>
 
 <div class="stack" style="gap: 8px">
-<h2 class="section-title">Archiv</h2>
+<h2 class="section-title">Archive</h2>
 <div id="x-archive" style="display: flex; flex-direction: column; border-top: 1px solid var(--line)"><!--render:x-archive-->
-<details class="arch-month" open><summary>listopad 2026 <span class="muted">(1)</span></summary>
-<a class="arch-link" href="/zpravy/2026-11-29/">neděle 29. listopadu</a>
+<details class="arch-month" open><summary>November 2026 <span class="muted">(1)</span></summary>
+<a class="arch-link" href="/en/news/2026-11-29/">Sunday 29 November</a>
 </details>
 <!--/render:x-archive-->
 </div>
@@ -150,59 +151,59 @@
 </div>
 </div>
 <div id="panel-alt" role="tabpanel" aria-labelledby="tab-alt" class="stack news-feed">
-<p id="a-updated" class="mono small muted">Vydáno pondělí 30. listopadu · <a href="/zpravy/2026-11-30/">trvalý odkaz</a></p>
-<p id="a-stale" hidden class="panel s small" style="padding: 14px 18px">Analýza je starší než dva dny. Denní aktualizace se asi nepovedla.</p>
+<p id="a-updated" class="mono small muted">Published Monday 30 November · <a href="/en/news/2026-11-30/">permanent link</a></p>
+<p id="a-stale" hidden class="panel s small" style="padding: 14px 18px">This English briefing is more than two days old. <a href="/cs/#zpravy" hreflang="cs">Read the Czech edition</a> for more recent updates.</p>
 <details class="news-today" open>
-<summary><span id="a-today-title">Denní analýza altcoinů – 30. listopadu 2026</span></summary>
+<summary><span id="a-today-title">Daily altcoin briefing – November 30, 2026</span></summary>
 <div id="a-brief" class="stack news-brief" data-issue-date="2026-11-30"><!--render:a-brief-->
-<div class="brief brief-key"><p><strong>Klíčové body dne</strong></p><ul>
-<li>Strike podle vlastního příspěvku na X hlásí nové měsíční ATH nad $300M trading volume. <a href="https://x.com/strikeperps/status/2127153646635016519" target="_blank" rel="noopener noreferrer nofollow">Strike volume ATH</a></li>
-<li>Surf řeší individuální hlasování o delistingu nepoužívaných poolů (včetně FLDT). <a href="https://x.com/SIPO_Tokyo/status/2125687510894338157" target="_blank" rel="noopener noreferrer nofollow">Surf pool votes</a></li>
-<li>Hosky zůstává jedním z nejdrženějších tokenů; komunita připomíná free NIGHT z Glacier Drop. <a href="https://x.com/hoskytoken/status/2127148572885827628" target="_blank" rel="noopener noreferrer nofollow">Hosky o NIGHT</a></li>
-<li>Indigo (INDY) má stabilní DAO aktivitu a treasury. <a href="https://x.com/Indigo_protocol" target="_blank" rel="noopener noreferrer nofollow">@Indigo_protocol</a></li>
-<li>FLDT a LQ mají nízké objemy; sleduje se utilita poolů. <a href="https://x.com/surfcardano" target="_blank" rel="noopener noreferrer nofollow">@surfcardano</a></li>
+<div class="brief brief-key"><p><strong>Key points</strong></p><ul>
+<li>Strike says in its own X post that it hit a new monthly ATH above $300M in trading volume. <a href="https://x.com/strikeperps/status/2127153646635016519" target="_blank" rel="noopener noreferrer nofollow">Strike volume ATH</a></li>
+<li>Surf is running individual votes on delisting unused pools (including FLDT). <a href="https://x.com/SIPO_Tokyo/status/2125687510894338157" target="_blank" rel="noopener noreferrer nofollow">Surf pool votes</a></li>
+<li>Hosky remains one of the most widely held tokens; the community is reminding holders of free NIGHT from the Glacier Drop. <a href="https://x.com/hoskytoken/status/2127148572885827628" target="_blank" rel="noopener noreferrer nofollow">Hosky on NIGHT</a></li>
+<li>Indigo (INDY) has steady DAO activity and treasury. <a href="https://x.com/Indigo_protocol" target="_blank" rel="noopener noreferrer nofollow">@Indigo_protocol</a></li>
+<li>FLDT and LQ have low volumes; pool utility is being watched. <a href="https://x.com/surfcardano" target="_blank" rel="noopener noreferrer nofollow">@surfcardano</a></li>
 </ul></div>
-<div class="brief-grid"><article class="brief brief-card"><h2>Strike Finance (STRIKE)</h2><p>Strike, on-chain perps platforma na Cardanu (a dalších chainch), podle vlastního příspěvku na X oznámila nové měsíční all-time high trading volume nad $300 milionů (nezávisle neověřeno; DefiLlama uvádí k 15. 11. za 30 dní $267,8M). Jde o silný signál, že derivátová aktivita na Cardanu roste i v období širšího poklesu. <a href="https://x.com/strikeperps/status/2127153646635016519" target="_blank" rel="noopener noreferrer nofollow">Strike V2 volume ATH</a></p><p>Platforma dále buduje likviditu. Partnerství s Lorenzo přineslo BTC liquidity (počátečně $2M enzoBTC) a plány na hlubší trhy. Probíhá i expanze STRIKE tokenu – silnější USD páry na Cardanu a diskuse o mostech na další sítě. Komunita oceňuje fee generaci a rostoucí objemy, zároveň upozorňuje na rizikovost perps a potřebu správy margin. <a href="https://x.com/strikeperps/status/2123842777532252420" target="_blank" rel="noopener noreferrer nofollow">Lorenzo partnership</a></p><p>Dlouhodobě Strike ukazuje, že Cardano DeFi může generovat reálný volume i bez velkých spekulativních vln. Otázkou zůstává, jak se volume promítne do TVL a do širší adopce nativních aktiv.</p></article><article class="brief brief-card"><h2>Indigo (INDY)</h2><p>Indigo Protocol zůstává hlavním syntetickým protokolem na Cardanu (iAssets jako iUSD, iETH apod.). DAO drží významnou část supply (dříve reportováno kolem 8M INDY / ~32 %) a pokračuje v governance. Aktivita je stabilní, ale denní objemy zůstávají relativně nízké ve srovnání s většími DeFi protokoly. <a href="https://x.com/Indigo_protocol" target="_blank" rel="noopener noreferrer nofollow">@Indigo_protocol</a></p><p>Komunita oceňuje decentralizovaný model a možnost syntetik bez nutnosti centralizovaných oracles v každém kroku. Kritici upozorňují na nízkou likviditu a na to, že adoption syntetik na Cardanu je stále omezená. Indigo je příkladem projektu, který se soustředí na long-term infrastrukturu spíš než na short-term hype.</p></article><article class="brief brief-card"><h2>Hosky</h2><p>Hosky zůstává jedním z nejdrženějších tokenů na Cardanu (desítky tisíc holders). Jako meme token s důrazem na komunitu a on-chain aktivitu (historické Doggie Bowl kampaně) si udržuje pozornost i v nízkých objemech. Cena se pohybuje v malých výkyvech a zůstává hluboko pod ATH. <a href="https://x.com/hoskytoken/status/2127148572885827628" target="_blank" rel="noopener noreferrer nofollow">Hosky o free NIGHT</a></p><p>Aktuálně se v diskusích objevuje připomínka, že držitelé ADA dostali NIGHT z Glacier Drop zdarma – někteří prodali, jiní drží. Hosky komunita tím ilustruje, že ekosystém může přinést hodnotu i mimo samotný ADA token. Token je výrazně spekulativní a nemá větší utility claims; jeho síla je v distribuci a komunitě.</p></article><article class="brief brief-card"><h2>FluidTokens (FLDT)</h2><p>FluidTokens má kolem 11,5k holders, ale trading volume je nízký. Protokol se objevuje v diskusích kolem Surf governance – FLDT byl mezi kandidáty na delisting z nepoužívaných poolů kvůli minimální nebo nulové utilizaci. Hromadný návrh neprošel, nyní se hlasuje po jednotlivých assetech. <a href="https://x.com/SIPO_Tokyo/status/2125687510894338157" target="_blank" rel="noopener noreferrer nofollow">Surf delisting votes</a></p><p>Nízká aktivita odráží širší trend u menších Cardano tokenů: bez jasné utility nebo incentive se liquidity a volume neudržují. Komunita sleduje, zda individuální hlasování povede k čistšímu setu poolů, nebo zda se některé assety udrží díky specifickým use-cases.</p></article><article class="brief brief-card"><h2>Surf (SURF)</h2><p>Surf jako lending protokol pokračuje v governance kolem delistingu neaktivních poolů (DJED, WBTC, MIN, FLDT, SPLASH a další). Původní hromadný návrh neprošel, protože držitelé, kteří chtěli zachovat aspoň jeden pool, museli hlasovat proti celku. Individuální hlasování to řeší. Zároveň SURF stakers dále dostávají ADA odměny z protocol fees (kumulativně přes 500k ADA). <a href="https://x.com/SIPO_Tokyo/status/2125687510894338157" target="_blank" rel="noopener noreferrer nofollow">Surf pool governance</a></p><p>Tento případ ukazuje praktickou stránku on-chain governance u menších protokolů: čistění nepoužívaných poolů snižuje komplexitu, ale vyžaduje pečlivý proces, aby se neodstranily assety, které mají niku. SURF zůstává jedním z aktivnějších lending protokolů na Cardanu.</p></article><article class="brief brief-card"><h2>Lq</h2><p>U LQ (Liqwid) je v posledních dnech minimální zpravodajství a nízká viditelnost v diskusích. Podobně jako u FLDT se aktivita soustředí na core utility a governance větších protokolů. Bez nových oznámení nebo výrazného volume zůstává LQ v pozadí širšího Cardano DeFi příběhu, který momentálně táhnou Strike, Surf governance a Midnight-related témata.</p><p>Analýza sestavena modelem Grok na základě veřejných zdrojů za posledních 24 hodin. Není investičním doporučením.</p></article></div>
+<div class="brief-grid"><article class="brief brief-card"><h2>Strike Finance (STRIKE)</h2><p>Strike, the on-chain perps platform on Cardano (and other chains), said in its own X post that it reached a new monthly all-time high in trading volume above $300 million (not independently verified; DefiLlama shows $267.8M over 30 days as of Nov 15). This is a strong signal that derivatives activity on Cardano is growing even during a broader downturn. <a href="https://x.com/strikeperps/status/2127153646635016519" target="_blank" rel="noopener noreferrer nofollow">Strike V2 volume ATH</a></p><p>The platform continues to build liquidity. The Lorenzo partnership brought BTC liquidity (initially $2M in enzoBTC) and plans for deeper markets. STRIKE token expansion is also underway – stronger USD pairs on Cardano and discussion of bridges to other networks. The community welcomes fee generation and rising volumes while noting the risks of perps and the need for careful margin management. <a href="https://x.com/strikeperps/status/2123842777532252420" target="_blank" rel="noopener noreferrer nofollow">Lorenzo partnership</a></p><p>Over the longer term Strike shows that Cardano DeFi can generate real volume without large speculative waves. The open question is how that volume translates into TVL and broader adoption of native assets.</p></article><article class="brief brief-card"><h2>Indigo (INDY)</h2><p>Indigo Protocol remains the main synthetic-assets protocol on Cardano (iAssets such as iUSD, iETH and others). The DAO holds a significant portion of supply (previously reported around 8M INDY / ~32%) and continues governance activity. Activity is steady, but daily volumes remain relatively low compared with larger DeFi protocols. <a href="https://x.com/Indigo_protocol" target="_blank" rel="noopener noreferrer nofollow">@Indigo_protocol</a></p><p>The community values the decentralized model and the ability to create synthetics without relying on centralized oracles at every step. Critics point to low liquidity and the still-limited adoption of synthetics on Cardano. Indigo is an example of a project focused on long-term infrastructure rather than short-term hype.</p></article><article class="brief brief-card"><h2>Hosky</h2><p>Hosky remains one of the most widely held tokens on Cardano (tens of thousands of holders). As a meme token centered on community and on-chain activity (historical Doggie Bowl campaigns) it keeps attention even with low volumes. The price moves in small ranges and remains well below its ATH. <a href="https://x.com/hoskytoken/status/2127148572885827628" target="_blank" rel="noopener noreferrer nofollow">Hosky on free NIGHT</a></p><p>Current discussions include reminders that ADA holders received NIGHT from the Glacier Drop for free – some sold, others held. The Hosky community uses this to illustrate that the ecosystem can deliver value beyond the ADA token itself. The token is highly speculative and makes no major utility claims; its strength lies in distribution and community.</p></article><article class="brief brief-card"><h2>FluidTokens (FLDT)</h2><p>FluidTokens has around 11,500 holders, but trading volume is low. The protocol appears in Surf governance discussions – FLDT was among the candidates for delisting from unused pools due to minimal or zero utilization. The bundled proposal failed, so voting is now per asset. <a href="https://x.com/SIPO_Tokyo/status/2125687510894338157" target="_blank" rel="noopener noreferrer nofollow">Surf delisting votes</a></p><p>Low activity reflects a broader pattern among smaller Cardano tokens: without clear utility or incentives, liquidity and volume do not persist. The community is watching whether individual votes lead to a cleaner set of pools or whether some assets survive through niche use cases.</p></article><article class="brief brief-card"><h2>Surf (SURF)</h2><p>As a lending protocol, Surf continues governance around delisting inactive pools (DJED, WBTC, MIN, FLDT, SPLASH and others). The original bundled proposal failed because holders who wanted to keep at least one pool had to vote against the entire package. Individual voting addresses that. At the same time SURF stakers continue to receive ADA rewards from protocol fees (cumulatively over 500k ADA). <a href="https://x.com/SIPO_Tokyo/status/2125687510894338157" target="_blank" rel="noopener noreferrer nofollow">Surf pool governance</a></p><p>This case shows the practical side of on-chain governance at smaller protocols: cleaning unused pools reduces complexity but requires a careful process so that assets with a niche are not removed. Surf remains one of the more active lending protocols on Cardano.</p></article><article class="brief brief-card"><h2>Lq</h2><p>LQ (Liqwid) has seen minimal news and low visibility in discussions over recent days. As with FLDT, activity is concentrated on the core utility and governance of larger protocols. Without new announcements or notable volume, LQ stays in the background of the broader Cardano DeFi story currently led by Strike, Surf governance and Midnight-related topics.</p><p>Grok compiled this briefing from public sources over the past 24 hours. It is not investment advice.</p></article></div>
 <!--/render:a-brief-->
 </div>
 </details>
 
 <div class="stack" style="gap: 8px">
-<h2 class="section-title">Archiv</h2>
+<h2 class="section-title">Archive</h2>
 <div id="a-archive" style="display: flex; flex-direction: column; border-top: 1px solid var(--line)"><!--render:a-archive-->
-<details class="arch-month" open><summary>listopad 2026 <span class="muted">(1)</span></summary>
-<a class="arch-link" href="/zpravy/2026-11-29/">neděle 29. listopadu</a>
+<details class="arch-month" open><summary>November 2026 <span class="muted">(1)</span></summary>
+<a class="arch-link" href="/en/news/2026-11-29/">Sunday 29 November</a>
 </details>
 <!--/render:a-archive-->
 </div>
 <p id="a-archive-note" class="small muted"></p>
 </div>
 </div>
-<p class="small muted" style="max-width: 52em">Obě analýzy každé ráno sám píše a nahrává model Grok podle dění na X a ve veřejných zdrojích. Nálada na sociální síti není fakt ani investiční doporučení a analýza může obsahovat chyby.</p>
+<p class="small muted" style="max-width: 52em">Grok writes and publishes both daily briefings using discussions on X and other public sources. Social media sentiment may be inaccurate, and the briefings are neither verified facts nor investment advice.</p>
 </div>
 </section>
 
 <section data-view="home" class="sec">
 <div class="wrap stack" style="gap: 44px">
 <div class="stack" style="gap: 16px">
-<div class="eyebrow">Původ jmen</div>
-<h2 class="h2" style="max-width: 18em">Matematik, programátorka a básníci</h2>
+<div class="eyebrow">Where the names come from</div>
+<h2 class="h2" style="max-width: 18em">A mathematician, a programmer and some poets</h2>
 </div>
 <div class="g3">
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">1501–1576</span>
 <h3 class="h3">Gerolamo Cardano</h3>
-<p class="muted">Italský lékař a matematik, dal jméno síti. V díle <i>Ars magna</i> zveřejnil řešení kubických rovnic. Kardanův závěs, který pomáhá udržet kompas vodorovně i na houpající se lodi, popsal v díle <i>De subtilitate</i>.</p>
+<p class="muted">The network takes its name from this Italian physician and mathematician. He published solutions to cubic equations in <i>Ars Magna</i>. In <i>De subtilitate</i>, he described the gimbal that helps keep a compass level on a rolling ship.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
 <span class="chip" style="align-self: flex-start">1815–1852</span>
 <h3 class="h3">Ada Lovelace</h3>
-<p class="muted">Autorka prvního programu pro Babbageův analytický stroj, dala jméno minci. ADA se dělí na milion lovelace, nejmenší jednotku sítě.</p>
+<p class="muted">The first programmer of Babbage’s Analytical Engine lends her name to ADA. One ADA is divided into a million lovelace, the network’s smallest unit.</p>
 </div>
 <div class="panel stack" style="gap: 10px">
-<span class="chip" style="align-self: flex-start">fáze vývoje</span>
-<h3 class="h3">Byron, Shelley a další</h3>
-<p class="muted">Vývojové fáze nesou jména Byrona (otce Ady Lovelace), Shelleyho, informatika Josepha Goguena, básníka Bašóa a Voltaira. Jednotlivé tvrdé vidlice se jmenují po dalších osobnostech, třeba po Alonzu Churchovi nebo Vasilu Dabovovi.</p>
+<span class="chip" style="align-self: flex-start">development phases</span>
+<h3 class="h3">Byron, Shelley and others</h3>
+<p class="muted">The development phases take their names from Byron (Ada Lovelace’s father), Shelley, computer scientist Joseph Goguen, poet Bashō and Voltaire. Individual hard forks are named after other figures, including Alonzo Church and Vasil Dabov.</p>
 </div>
 </div>
 </div>
@@ -212,30 +213,30 @@
 <footer class="site-footer">
 <div class="wrap">
 <div class="stack" style="gap: 16px">
-<div class="footer-brand">Cardano pod lupou</div>
-<nav class="footer-links" aria-label="Stránky webu">
-<a href="/">Úvod</a>
-<a href="#zpravy">Zprávy</a>
-<a href="/jak/">Technologie</a>
-<a href="/ekonomika/">Ekonomika</a>
-<a href="/staking/">Staking</a>
-<a href="/ery/">Historie</a>
-<a href="/sprava/">Správa</a>
-<a href="/midnight/">Midnight</a>
-<a href="/zacit/">Začít</a>
-<a href="/o-webu/">O webu</a>
+<div class="footer-brand">Cardano in Focus</div>
+<nav class="footer-links" aria-label="Site pages">
+<a href="/">Home</a>
+<a href="#news">News</a>
+<a href="/en/technology/">Technology</a>
+<a href="/en/economics/">Economics</a>
+<a href="/en/staking/">Staking</a>
+<a href="/en/history/">History</a>
+<a href="/en/governance/">Governance</a>
+<a href="/en/midnight/">Midnight</a>
+<a href="/en/get-started/">Get started</a>
+<a href="/en/about/">About</a>
 </nav>
 </div>
 <div class="stack footer-info">
-<p>Nezávislý vzdělávací web bez vazby na organizace, které vyvíjejí Cardano a Midnight. Obsah není investiční doporučení. Parametry sítí se mohou měnit hlasováním.</p>
-<p>Našli jste chybu? Napište na kontakt níže a opravíme ji.</p>
-<p>Web nepoužívá cookies ani analytiku a nenačítá nic z cizích serverů.</p>
-<address>Kontakt <a href="mailto:info@45b.cz">info@45b.cz</a></address>
+<p>This independent educational site has no affiliation with the organizations developing Cardano or Midnight. The content is not investment advice. Voting can change network parameters.</p>
+<p>Found a mistake? Write to the contact below and we will fix it.</p>
+<p>This site uses no cookies or analytics and loads nothing from third-party servers.</p>
+<address>Contact <a href="mailto:info@45b.cz">info@45b.cz</a></address>
 </div>
 </div>
 </footer>
 
 </div>
-<script src="/site.js?v=10" defer></script>
+<script src="/site.js?v=11" defer></script>
 </body>
 </html>
