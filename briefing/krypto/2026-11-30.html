@@ -1,0 +1,80 @@
+<h1 data-issue-date="2026-11-30">Denní technická analýza krypta – 30. listopadu 2026</h1>
+<p><strong>Klíčové body dne</strong></p>
+<ul>
+<li>Ethereum: vývojáři na hovoru ACDT #105 potvrdili, že EIP-8037 už se měnit nebude a upgrade Glamsterdam se na testnetu Hoodi spustí 15. prosince. Lodestar v2.0.0 už má tento fork na Hoodi naplánovaný. <a href="https://x.com/EIPsInsight/status/2127451660696101372">Shrnutí ACDT #105</a></li>
+<li>Bitcoin: Localhost Research navrhl NAEST, postkvantové podpisové schéma postavené na AES a hashovacích funkcích, které zachovává watch-only peněženky a stealth adresy. <a href="https://x.com/lclhostresearch/status/2127463736864813300">Localhost Research o NAEST</a></li>
+<li>Solana: Anza žádá validátory, aby na Agave v4.5.0-rc.1 převedli 20 % stake. Nový návrh SIMD-0741 chce úplně zrušit transakce V0. <a href="https://x.com/anza_xyz/status/2127443247828238363">Anza: Agave v4.5.0-rc.1</a></li>
+<li>Zcash: v noci končí poradní hlasování ZCAP o rozsahu upgradu NU7.1. Jedna z otázek se týká zkrácení cílové doby bloku z 25 na 20 sekund. <a href="https://x.com/ZcashFoundation/status/2127428040560955821">Zcash Foundation k hlasování</a></li>
+<li>Kaspa: Silverscript v1.0.2 opravuje ověřovací klíč pro Groth16 důkazy RISC Zero. Běžné platby v KAS chyba neovlivňuje. <a href="https://x.com/kaspaunchained/status/2127014928272007384">Kaspa dev roundup</a></li>
+<li>Hyperliquid: příští upgrade sítě má podle spoluzakladatele Jeffa Yana změnit výpočet spotových oraclů. Oficiální účet to zatím nepotvrdil. <a href="https://x.com/WuBlockchain/status/2127447142348501192">Wu Blockchain o oraclech</a></li>
+</ul>
+
+<h2>Bitcoin (BTC)</h2>
+<p><strong>NAEST.</strong> Výzkumná skupina Localhost Research zveřejnila 30. listopadu návrh NAEST (Nested AES). Jde o vnořenou variantu postkvantového podpisového schématu FAEST, která podle autorů do Bitcoinu nepřidává žádné nové strukturované matematické předpoklady. Opírá se o AES a hashovací funkce. Je bezstavová a na rozdíl od čistě hashových podpisů podporuje watch-only peněženky a stealth adresy. <a href="https://x.com/lclhostresearch/status/2127463736864813300">Localhost Research o NAEST</a></p>
+<p>Podle blogu má základní varianta FAEST 128f veřejný klíč 32 bajtů a podpis 5 170 bajtů. Bezstavová cesta SHRINCS má podpis 5 777 bajtů. Ověření podpisu je v jejich měřeních 1,2× až 3,27× pomalejší. Rozšíření o watch-only funkce tato čísla mění. Autoři chtějí ještě připravit BIP, testovací vektory a referenční implementaci. Zatím jde o návrh k diskusi na Delving Bitcoin, ne o schválenou změnu. <a href="https://lclhost.org/blog/naest/">Blog Localhost Research</a></p>
+
+<h2>Ethereum (ETH)</h2>
+<p><strong>Glamsterdam.</strong> Na hovoru All Core Devs Testing #105 30. listopadu vývojáři potvrdili, že EIP-8037 půjde dál bez dalších změn specifikace a fork na testnetu Hoodi proběhne 15. prosince. Daisugi devnet-0 se ukončí. Pro devnet-3 upgradu Hegotá vybrali návrh „proof frame“. <a href="https://x.com/EIPsInsight/status/2127451660696101372">Shrnutí ACDT #105</a> <a href="https://eipsinsight.com/calls/acdt/105">Záznam a poznámky</a></p>
+<p>Přesný čas určil už hovor ACDC #192 26. listopadu: epocha 143616, 15. prosince ve 20:12 SEČ. Datum pro mainnet tyto hovory nestanovily. <a href="https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdc/2026-11-26_192/tldr.json">Shrnutí ACDC #192</a></p>
+<p><strong>Lodestar v2.0.0.</strong> Konsensuální klient Lodestar 30. listopadu vydal verzi 2.0.0. Ta naplánuje fork Gloas, tedy konsensuální část Glamsterdamu, a gas limit 200 milionů na Hoodi. Nativní state transition je teď výchozí a historie se ve výchozím nastavení prořezává. <a href="https://github.com/ChainSafe/lodestar/releases/tag/v2.0.0">Lodestar v2.0.0 na GitHubu</a></p>
+
+<h2>Solana (SOL)</h2>
+<p><strong>Agave v4.5.0-rc.1.</strong> Anza 30. listopadu vyzvala validátory mainnetu, aby podle běžného postupu převedli 20 % stake na kandidátní verzi Agave v4.5.0-rc.1. Ta vyšla 27. listopadu. Obsahuje mimo jiné trojí přeposílání hlasů ve Votoru a opravu ověřování BLS podpisů, kvůli které validátor nebude zablokován za komprimovaný podpis. <a href="https://x.com/anza_xyz/status/2127443247828238363">Anza: Agave v4.5.0-rc.1</a> <a href="https://github.com/anza-xyz/agave/releases/tag/v4.5.0-rc.1">Release na GitHubu</a></p>
+<p><strong>SIMD-0741.</strong> Hanako Mumei z Anzy navrhuje zrušit transakce V0 i s tabulkami adres (ALT). Podle návrhu je musí validátor načítat z disku už při kontrole transakce, a to brání konceptu Bankless Leaders. Náhradou mají být transakce V1 s velikostí až 4 096 bajtů. Návrh je ve stavu Review. <a href="https://x.com/SolanaCompass/status/2127440267880104381">Solana Compass o SIMD-0741</a> <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/741">SIMD-0741 na GitHubu</a></p>
+<p><strong>Formální verifikace.</strong> Účet Solana Developers upozornil na rušný týden ve formální verifikaci. Toly zveřejnil nový open-source toolchain postavený na Leanu a vyšlo zhruba 400 tisíc řádků kódu v Leanu z auditů 15 protokolů. <a href="https://x.com/solana_devs/status/2127435205459972567">Solana Developers o formální verifikaci</a></p>
+
+<h2>Hyperliquid (HYPE)</h2>
+<p><strong>Změna oraclů.</strong> Podle Wu Blockchain spoluzakladatel Jeff Yan na Discordu uvedl, že příští upgrade sítě přidá burzu Bitfinex jako zdroj spotového oraclu s vahou 1. U spotových oraclů s méně než třemi zdroji navíc přibude vážený medián cen z externích perpetual kontraktů jako další vstup. Spotové oracly se obnovují zhruba každé tři sekundy a vstupují do výpočtu fundingu a mark price. Datum upgradu nezaznělo a oficiální účet @HyperliquidX to zatím nezveřejnil. <a href="https://x.com/WuBlockchain/status/2127447142348501192">Wu Blockchain o oraclech</a></p>
+
+<h2>Zcash (ZEC)</h2>
+<p><strong>Hlasování o NU7.1.</strong> Poradní hlasování ZCAP o rozsahu síťového upgradu NU7.1 končí 1. prosince ve 3:59 SEČ. Čtyři otázky se týkají financování Zcash Community Grants. Technická je pátá: zda za předpokladu bezpečného provedení zkrátit cílovou dobu bloku z 25 na 20 sekund. Výsledky se porovnají s dalšími skupinami, které hlasují souběžně. <a href="https://x.com/ZcashFoundation/status/2127428040560955821">Zcash Foundation k hlasování</a> <a href="https://zfnd.org/zcap-poll-now-open-nu7-1/">Otázky hlasování</a></p>
+<p><strong>Postkvantová kryptografie.</strong> Do Shielded Labs nastoupil Joseph Johnston, který dřív pracoval na postkvantovém systému důkazů Binius64. S týmem Epoch bude vyvíjet formálně ověřenou kryptografii, která má Zcash chránit i proti kvantovým počítačům. Sám zmiňuje roli rekurze důkazů, jakou využívá projekt Tachyon. <a href="https://x.com/ShieldedLabs/status/2127461248010981736">Shielded Labs o Josephu Johnstonovi</a></p>
+
+<h2>Dogecoin (DOGE)</h2>
+<p>Žádné nové vydání ani velký technický milník. Poslední vydání Dogecoin Core je stále 1.14.9 z prosince 2024. V repozitáři se 30. listopadu sloučily jen dvě drobné opravy: RPC příkaz importaddress teď správně přijímá pojmenovaný argument height a testovací nástroj už nespadne kvůli jednomu chybnému bajtu ve výstupu. Oficiální účet @dogecoin o technických změnách nepsal. <a href="https://x.com/dogecoin">@dogecoin</a> <a href="https://github.com/dogecoin/dogecoin/pull/4101">Oprava importaddress na GitHubu</a></p>
+
+<h2>Monero (XMR)</h2>
+<p>Do hlavní větve Monera se 30. listopadu sloučily dvě změny. Jedna zlepšuje evidenci pingback spojení v P2P vrstvě, druhá přidává varování, když démon vystavuje ZMQ RPC a PUB nedůvěryhodným klientům. <a href="https://github.com/monero-project/monero/pull/11766">Varování k ZMQ na GitHubu</a></p>
+<p><strong>FCMP++.</strong> Pull request s integrací ověřování FCMP++ do konsenzu je stále otevřený. Monero Research Lab 26. listopadu shrnul další priority: upstream PR pro Carrot, dynamické škálování FCMP++ a úpravy peněženek pro FCMP++ a Carrot. Datum aktivace v těchto zdrojích nezaznělo. <a href="https://x.com/MoneroResearchL/status/2125811520655532487">Monero Research Lab o prioritách</a> <a href="https://github.com/monero-project/monero/pull/11440">PR FCMP++ na GitHubu</a></p>
+
+<h2>Chainlink (LINK)</h2>
+<p><strong>Node v2.75.0.</strong> Chainlink 30. listopadu vydal verzi uzlu 2.75.0. Ta hlavně rozšiřuje telemetrii: přidává metriku poslední pozorované hodnoty pro každý LLO stream, volitelné odesílání telemetrie přes Beholder (ve výchozím stavu vypnuté) a nastavení velikosti dávky pro export metrik přes OTLP. <a href="https://x.com/chainlink">@chainlink</a> <a href="https://github.com/smartcontractkit/chainlink/releases/tag/v2.75.0">Chainlink v2.75.0 na GitHubu</a></p>
+
+<h2>NEAR Protocol (NEAR)</h2>
+<p>Za posledních 48 hodin žádná technická novinka. Oficiální účet psal o hackathonu a akcích. Poslední technický krok je předběžná verze nearcore 2.15.0-rc.1 z 24. listopadu. <a href="https://x.com/NEARProtocol">@NEARProtocol</a> <a href="https://github.com/near/nearcore/releases/tag/2.15.0-rc.1">nearcore 2.15.0-rc.1 na GitHubu</a></p>
+
+<h2>Canton Network (CC)</h2>
+<p><strong>MCP server v4.0.0.</strong> Canton Foundation vydala verzi 4.0.0 svého MCP serveru pro AI asistenty. Umí vyhledávat CIP a schválené návrhy z Development Fund, prohledávat Dev Hub kvůli nástrojům a SDK a lépe upozorňuje na zastaralé postupy. Je aktualizovaný pro Canton 3.7 a Splice 0.10. <a href="https://x.com/CantonFdn/status/2127421036912078939">Canton Foundation o MCP v4.0.0</a></p>
+<p>Účet Canton Network 29. listopadu připomněl, že Dev Hub teď vedle asistenta nabízí i katalog oficiálních a partnerských vývojářských nástrojů s filtrováním a porovnáním. <a href="https://x.com/CantonNetwork/status/2127106316397351067">Canton Network o katalogu nástrojů</a></p>
+
+<h2>Avalanche (AVAX)</h2>
+<p>Za posledních 48 hodin žádná technická novinka. Oficiální účet @avax psal jen o byznysu. Poslední vydání uzlu AvalancheGo je v1.15.3 z 5. listopadu. <a href="https://x.com/avax">@avax</a> <a href="https://github.com/ava-labs/avalanchego/releases/tag/v1.15.3">AvalancheGo v1.15.3 na GitHubu</a></p>
+
+<h2>Sui (SUI)</h2>
+<p><strong>Hashi.</strong> Sui 30. listopadu napsala, že Hashi, řešení pro nativní bitcoin na Sui, běží na mainnetu. Technické podrobnosti příspěvek nepřinesl a 1. prosince se o něm bude mluvit ve Space. <a href="https://x.com/SuiNetwork/status/2127423581802127810">Sui o Hashi</a></p>
+<p><strong>Rooms.</strong> Sui také popsala koncept Rooms, na kterém pracuje. AI agent má službě sdílet jen údaje nutné pro daný úkol, třeba jméno, čas a dietní omezení, a ne vše, co o uživateli ví. <a href="https://x.com/SuiNetwork/status/2127417996092342325">Sui o Rooms</a> Poslední vydání softwaru jsou mainnet-v1.84.2 z 20. listopadu a testnet-v1.85.1 z 24. listopadu. <a href="https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1">Sui testnet-v1.85.1 na GitHubu</a></p>
+
+<h2>Hedera (HBAR)</h2>
+<p>Za posledních 48 hodin žádná technická novinka. Oficiální účet psal o platebních aplikacích, ukázkách projektů a politice. Poslední vydání uzlu Hiero Consensus Node je v0.79.4 z 24. listopadu. <a href="https://x.com/hedera">@hedera</a> <a href="https://github.com/hiero-ledger/hiero-consensus-node/releases/tag/v0.79.4">Hiero Consensus Node v0.79.4 na GitHubu</a></p>
+
+<h2>Internet Computer (ICP)</h2>
+<p><strong>Nasazení z ChatGPT.</strong> DFINITY ukázala, jak vývojář přímo z ChatGPT v telefonu navrhl aplikaci Kanban a nasadil ji na Cloud Engine. Plugin Internet Computer přitom sám dohledával, co sestavení potřebuje. <a href="https://x.com/dfinity/status/2127357781019640015">DFINITY o nasazení z ChatGPT</a> Poslední vydání replik IC na GitHubu je z 27. listopadu. <a href="https://github.com/dfinity/ic/releases/tag/release-2026-11-27_03-20-base">IC release 2026-11-27</a></p>
+
+<h2>Polkadot (DOT)</h2>
+<p><strong>Účty v aplikaci Polkadot.</strong> Parity popsala, jak aplikace Polkadot odděluje identity. Každý produkt dostane vlastní účty odvozené jednosměrně z jednoho kořenového klíče v telefonu, takže je nejde propojit mezi sebou ani s kořenovým klíčem. Klíče nikdy neopouštějí hostitelskou aplikaci. Produkty o účty a podpisy žádají přes Trinity a požadavky z počítače nebo webu se schvalují v telefonu. <a href="https://x.com/paritytech/status/2127338630477660398">Parity o účtech</a></p>
+<p>Poslední vydání polkadot-sdk je polkadot-stable2611 (uzel v1.26.0) z 26. listopadu. Obsahuje mimo jiné podporu upgradu Glamsterdam v mostu Snowbridge. <a href="https://github.com/paritytech/polkadot-sdk/releases/tag/polkadot-stable2611">polkadot-stable2611 na GitHubu</a></p>
+
+<h2>Kaspa (KAS)</h2>
+<p><strong>Silverscript a RISC Zero.</strong> Podle nedělního dev roundupu RISC Zero 11. listopadu zveřejnil chybu ve svém systému důkazů. Kaspa kontrakt s dotčeným nastavením mohl přijmout důkaz nepravdivého výsledku. Silverscript v1.0.2 proto opravuje ověřovací klíč pro Groth16 důkazy RISC Zero a dočasně vypíná vestavěné ověřování STARK důkazů RISC Zero. Na mainnetu nejsou známé produkční aplikace, které by tyto důkazy používaly, a běžné platby v KAS chyba neovlivňuje. <a href="https://x.com/kaspaunchained/status/2127014928272007384">Kaspa dev roundup</a> <a href="https://github.com/kaspanet/silverscript/releases/tag/v1.0.2">Silverscript v1.0.2 na GitHubu</a></p>
+<p>Roundup dále zmiňuje přepracovanou dokumentaci k programovatelnosti a vydání HardKAS 1.0, nástroje pro lokální testování covenantů. Účet Kaspa 30. listopadu vysvětlil, že Silverscript umožňuje psát pravidla kontraktu bez ručního psaní skriptu a sám je převede na vynucovací skript. <a href="https://x.com/kaspaunchained/status/2127374074938794024">Kaspa o Silverscriptu</a></p>
+
+<h2>Lighter (LIT)</h2>
+<p>Za posledních 48 hodin žádná technická novinka. Poslední technická změna je z 25. listopadu: omezení API klíčů na konkrétní trhy, whitelist IP adres a nastavitelná expirace. <a href="https://x.com/Lighter_xyz/status/2125669371880296452">Lighter o omezení API klíčů</a></p>
+
+<h2>Arbitrum (ARB)</h2>
+<p>Za posledních 48 hodin žádná technická novinka. Oficiální účty psaly o akcích, aplikacích a bezpečnostním programu. Poslední technický krok je z 25. listopadu: účet Arbitrum Developers oznámil Nitro v3.13.0 jako zatím jen binární vydání bez zdrojového kódu (stripped); zdrojový kód má přijít s plným releasem. Docker obraz je offchainlabs/nitro-node:v3.13.0-b72783f-stripped. Podle oznámení přidává podporu nového chování metody eth_sendRawTransactionSync a úprav metody eth_sendRawTransaction. Navazující příspěvek uvádí, že provozovatelé vlastního RPC uzlu, kteří chtějí nové chování eth_sendRawTransactionSync, mají přejít na v3.13.0 a nastavit příznak --execution.rpc.tx-sync-forward=true. Změny mají nejdřív přijít na testnety, například Arbitrum Sepolia, a na mainnety o 14 kalendářních dnů později. Účet napsal, že se ozve, až se zapnou na testnetech. Na GitHubu tato verze ještě není. <a href="https://x.com/ArbitrumDevs/status/2125651742649884937">Arbitrum Developers o Nitro v3.13.0</a> <a href="https://x.com/ArbitrumDevs/status/2125651744491274601">Navazující příspěvek k RPC uzlům</a> <a href="https://docs.arbitrum.io/notices/transaction-submission-changes-notice">Oznámení o změnách odesílání transakcí</a></p>
+
+<h2>Algorand (ALGO)</h2>
+<p>Za posledních 48 hodin žádná technická novinka. Oficiální účet zval na AMA a konference. Poslední vydání uzlu go-algorand je v5.1.1 z 19. listopadu. <a href="https://x.com/Algorand">@Algorand</a> <a href="https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable">go-algorand v5.1.1 na GitHubu</a></p>
+
+<p>Analýza sestavena modelem Grok na základě veřejných zdrojů za posledních 24 až 48 hodin. Není investičním doporučením.</p>
