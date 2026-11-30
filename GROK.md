@@ -30,8 +30,11 @@ Publikuj do větve `main` repozitáře [CardanoG/cardano-cesky](https://github.c
 
 - Pro každý řádek ulož totožný obsah do `latest.html` i souboru `YYYY-MM-DD.html`.
   Do názvu souboru i nadpisu použij datum vydání podle časového pásma `Europe/Prague`.
-- Všechny čtyři varianty je nejlepší zveřejnit společně v jednom commitu.
-  Každé vydání tak aktualizuje čtyři aktuální a čtyři datované soubory.
+- **Všech 8 souborů nahraj v jednom commitu**: čtyři `latest.html` a čtyři `YYYY-MM-DD.html`.
+  Nenahrávej je po jednom, web by se mezitím několikrát přestavěl s neúplnými daty.
+- **Hotovo musí být do 5:59.** V 6:00 vydání kontroluje a případně opravuje Claude.
+- **Před koncem zkontroluj commit:** musí obsahovat přesně těchto 8 souborů a v každém
+  `<h1 data-issue-date="YYYY-MM-DD">` s dnešním datem. Když některý chybí, hned ho doplň.
 - Upravuj jen příslušné soubory ve složce `briefing/`. Starší datované soubory
   nemaž, web z nich skládá archiv. Vydání starší než rok smaže automatizace webu sama.
 - Po nasazení zkontroluj obě záložky v [českých zprávách](https://45b.cz/#zpravy)
