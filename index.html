@@ -127,7 +127,7 @@
 <div class="wrap">
 <header class="page-intro">
 <div class="stack">
-<div class="eyebrow">Každé ráno · Cardano, Midnight, alty a krypto</div>
+<div class="eyebrow">Každé ráno · Cardano, Midnight, alty, krypto a regulace</div>
 <h1 class="page-title">Denní zprávy</h1>
 </div>
 </header>
@@ -135,6 +135,7 @@
 <button type="button" role="tab" id="tab-cm" aria-controls="panel-cm" aria-selected="true" class="tab">Cardano + Midnight</button>
 <button type="button" role="tab" id="tab-alt" aria-controls="panel-alt" aria-selected="false" tabindex="-1" class="tab">Alty</button>
 <button type="button" role="tab" id="tab-kr" aria-controls="panel-kr" aria-selected="false" tabindex="-1" class="tab">Krypto</button>
+<button type="button" role="tab" id="tab-reg" aria-controls="panel-reg" aria-selected="false" tabindex="-1" class="tab">Regulace</button>
 </div>
 <div id="panel-cm" role="tabpanel" aria-labelledby="tab-cm" class="stack news-feed">
 <p id="x-updated" class="mono small muted">Vydáno pondělí 30. listopadu · <a href="/zpravy/2026-11-30/">trvalý odkaz</a></p>
@@ -222,7 +223,27 @@
 <p id="k-archive-note" class="small muted">V archivu zatím nejsou starší analýzy.</p>
 </div>
 </div>
-<p class="small muted" style="max-width: 52em">Všechny tři analýzy každé ráno sám píše a nahrává model Grok podle dění na X a ve veřejných zdrojích. Nálada na sociální síti není fakt ani investiční doporučení a analýza může obsahovat chyby.</p>
+<div id="panel-reg" role="tabpanel" aria-labelledby="tab-reg" class="stack news-feed">
+<p id="r-updated" class="mono small muted"></p>
+<p id="r-stale" hidden class="panel s small" style="padding: 14px 18px">Analýza je starší než dva dny. Denní aktualizace se asi nepovedla.</p>
+<details class="news-today" open>
+<summary><span id="r-today-title">Denní přehled regulace krypta – 30. listopadu 2026</span></summary>
+<div id="r-brief" class="stack news-brief"><!--render:r-brief-->
+<p>Dnešní analýza zatím není k dispozici.</p>
+<!--/render:r-brief-->
+</div>
+</details>
+
+<div class="stack" style="gap: 8px">
+<h2 class="section-title">Archiv</h2>
+<div id="r-archive" style="display: flex; flex-direction: column; border-top: 1px solid var(--line)"><!--render:r-archive-->
+
+<!--/render:r-archive-->
+</div>
+<p id="r-archive-note" class="small muted">V archivu zatím nejsou starší analýzy.</p>
+</div>
+</div>
+<p class="small muted" style="max-width: 52em">Všechny analýzy každé ráno sám píše a nahrává model Grok podle dění na X a ve veřejných zdrojích. Nálada na sociální síti není fakt ani investiční doporučení a analýza může obsahovat chyby.</p>
 </div>
 </section>
 
@@ -280,6 +301,6 @@
 </footer>
 
 </div>
-<script src="/site.js?v=17" defer></script>
+<script src="/site.js?v=18" defer></script>
 </body>
 </html>

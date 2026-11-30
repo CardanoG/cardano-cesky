@@ -37,9 +37,9 @@ LANGS = {
         "home": "/en/",
         "day_url": "/en/news/{d}/",
         "news_hash": "#news",
-        "feeds": {"x": "briefing/en/", "a": "briefing/en/altcoins/", "k": "briefing/en/crypto/"},
-        "tab": {"x": "Cardano + Midnight", "a": "Altcoins", "k": "Crypto"},
-        "fallback": {"x": "Today’s briefing", "a": "Today’s altcoin briefing", "k": "Today’s crypto briefing"},
+        "feeds": {"x": "briefing/en/", "a": "briefing/en/altcoins/", "k": "briefing/en/crypto/", "r": "briefing/en/regulation/"},
+        "tab": {"x": "Cardano + Midnight", "a": "Altcoins", "k": "Crypto", "r": "Regulation"},
+        "fallback": {"x": "Today’s briefing", "a": "Today’s altcoin briefing", "k": "Today’s crypto briefing", "r": "Today’s regulation briefing"},
         "published": "Published",
         "permalink": "permanent link",
         "no_archive": "No older issues are available in the archive yet.",
@@ -54,7 +54,7 @@ LANGS = {
         "site": "Cardano in Focus",
         "back": "All daily news",
         "day_title": "Daily news",
-        "disclaimer": "Grok writes and publishes all three daily briefings using discussions on X and other public sources. "
+        "disclaimer": "Grok writes and publishes all daily briefings using discussions on X and other public sources. "
                       "Social media sentiment may be inaccurate, and the briefings are neither verified facts nor investment advice.",
     },
     "cs": {
@@ -62,9 +62,9 @@ LANGS = {
         "home": "/",
         "day_url": "/zpravy/{d}/",
         "news_hash": "#zpravy",
-        "feeds": {"x": "briefing/", "a": "briefing/alty/", "k": "briefing/krypto/"},
-        "tab": {"x": "Cardano + Midnight", "a": "Alty", "k": "Krypto"},
-        "fallback": {"x": "Dnešní analýza", "a": "Dnešní analýza altů", "k": "Dnešní krypto přehled"},
+        "feeds": {"x": "briefing/", "a": "briefing/alty/", "k": "briefing/krypto/", "r": "briefing/regulace/"},
+        "tab": {"x": "Cardano + Midnight", "a": "Alty", "k": "Krypto", "r": "Regulace"},
+        "fallback": {"x": "Dnešní analýza", "a": "Dnešní analýza altů", "k": "Dnešní krypto přehled", "r": "Dnešní přehled regulace"},
         "published": "Vydáno",
         "permalink": "trvalý odkaz",
         "no_archive": "V archivu zatím nejsou starší analýzy.",
@@ -79,12 +79,12 @@ LANGS = {
         "site": "Cardano pod lupou",
         "back": "Všechny denní zprávy",
         "day_title": "Denní zprávy",
-        "disclaimer": "Všechny tři analýzy každé ráno sám píše a nahrává model Grok podle dění na X a ve veřejných zdrojích. "
+        "disclaimer": "Všechny analýzy každé ráno sám píše a nahrává model Grok podle dění na X a ve veřejných zdrojích. "
                       "Nálada na sociální síti není fakt ani investiční doporučení a analýza může obsahovat chyby.",
     },
 }
 OTHER = {"en": "cs", "cs": "en"}
-FEEDS = ("x", "a", "k")  # tab order: Cardano + Midnight, altcoins, crypto
+FEEDS = ("x", "a", "k", "r")  # tab order: Cardano + Midnight, altcoins, crypto, regulation
 
 
 # ---------------------------------------------------------------- time
@@ -189,7 +189,7 @@ def text_of(node):
 def pretty(title):
     title = re.sub(r"\s+", " ", title or "").strip()
     title = re.sub(r"^ČÁST\s*\d+\s*[—–-]\s*", "", title, flags=re.I)
-    if title and title == title.upper():
+    if " " in title and title == title.upper():  # keep one-word acronyms like EU, USA
         title = title[0] + title[1:].lower()
     return title
 
@@ -493,6 +493,8 @@ def main():
             else:
                 page = replace_region(page, px + "-brief", f"<p>{html.escape(t['unavailable'])}</p>")
                 page = replace_text(page, px + "-updated", "")
+                # No issue: drop an old date so site.js tries to load the feed live.
+                page = re.sub(r'(<\w+\b[^>]*\bid="%s-brief"[^>]*?) data-issue-date="[^"]*"' % px, r"\1", page, count=1)
                 day = None
             # Every older issue, newest first, grouped by month; the latest month starts open.
             months = {}

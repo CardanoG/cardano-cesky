@@ -18,6 +18,7 @@ const copy = czech ? {
   today: 'Dnešní analýza',
   altcoinsToday: 'Dnešní analýza altů',
   cryptoToday: 'Dnešní krypto přehled',
+  regulationToday: 'Dnešní přehled regulace',
   loading: 'Načítám analýzu…',
   empty: 'Analýza je prázdná.',
   noArchive: 'V archivu zatím nejsou starší analýzy.',
@@ -31,6 +32,7 @@ const copy = czech ? {
   today: 'Today’s briefing',
   altcoinsToday: 'Today’s altcoin briefing',
   cryptoToday: 'Today’s crypto briefing',
+  regulationToday: 'Today’s regulation briefing',
   loading: 'Loading the briefing…',
   empty: 'The briefing is empty.',
   noArchive: 'No older issues are available in the archive yet.',
@@ -417,7 +419,7 @@ const copy = czech ? {
 
   function pretty(t) {
     t = (t || '').replace(/\s+/g, ' ').trim().replace(/^ČÁST\s*\d+\s*[—–-]\s*/i, '');
-    if (t && t === t.toUpperCase()) t = t.charAt(0) + t.slice(1).toLowerCase();
+    if (t && t.indexOf(' ') > 0 && t === t.toUpperCase()) t = t.charAt(0) + t.slice(1).toLowerCase();
     return t;
   }
 
@@ -530,8 +532,8 @@ const copy = czech ? {
       });
   }
 
-  /* Tabs: Cardano + Midnight / Alty / Krypto */
-  var tabs = [$('tab-cm'), $('tab-alt'), $('tab-kr')];
+  /* Tabs: Cardano + Midnight / Alty / Krypto / Regulace */
+  var tabs = [$('tab-cm'), $('tab-alt'), $('tab-kr'), $('tab-reg')];
   function select(tab, focus) {
     tabs.forEach(function (t) {
       var on = t === tab;
@@ -565,6 +567,7 @@ const copy = czech ? {
     feed('x', czech ? '/briefing/' : '/briefing/en/', copy.today);
     feed('a', czech ? '/briefing/alty/' : '/briefing/en/altcoins/', copy.altcoinsToday);
     feed('k', czech ? '/briefing/krypto/' : '/briefing/en/crypto/', copy.cryptoToday);
+    feed('r', czech ? '/briefing/regulace/' : '/briefing/en/regulation/', copy.regulationToday);
   }
   window.addEventListener('hashchange', startFeeds);
   startFeeds();

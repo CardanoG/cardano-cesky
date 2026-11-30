@@ -127,7 +127,7 @@
 <div class="wrap">
 <header class="page-intro">
 <div class="stack">
-<div class="eyebrow">Every morning · Cardano, Midnight, altcoins and crypto</div>
+<div class="eyebrow">Every morning · Cardano, Midnight, altcoins, crypto and regulation</div>
 <h1 class="page-title">Daily news</h1>
 </div>
 </header>
@@ -135,6 +135,7 @@
 <button type="button" role="tab" id="tab-cm" aria-controls="panel-cm" aria-selected="true" class="tab">Cardano + Midnight</button>
 <button type="button" role="tab" id="tab-alt" aria-controls="panel-alt" aria-selected="false" tabindex="-1" class="tab">Altcoins</button>
 <button type="button" role="tab" id="tab-kr" aria-controls="panel-kr" aria-selected="false" tabindex="-1" class="tab">Crypto</button>
+<button type="button" role="tab" id="tab-reg" aria-controls="panel-reg" aria-selected="false" tabindex="-1" class="tab">Regulation</button>
 </div>
 <div id="panel-cm" role="tabpanel" aria-labelledby="tab-cm" class="stack news-feed">
 <p id="x-updated" class="mono small muted">Published Monday 30 November · <a href="/en/news/2026-11-30/">permanent link</a></p>
@@ -222,7 +223,27 @@
 <p id="k-archive-note" class="small muted">No older issues are available in the archive yet.</p>
 </div>
 </div>
-<p class="small muted" style="max-width: 52em">Grok writes and publishes all three daily briefings using discussions on X and other public sources. Social media sentiment may be inaccurate, and the briefings are neither verified facts nor investment advice.</p>
+<div id="panel-reg" role="tabpanel" aria-labelledby="tab-reg" class="stack news-feed">
+<p id="r-updated" class="mono small muted"></p>
+<p id="r-stale" hidden class="panel s small" style="padding: 14px 18px">This English briefing is more than two days old. <a href="/#zpravy" hreflang="cs">Read the Czech edition</a> for more recent updates.</p>
+<details class="news-today" open>
+<summary><span id="r-today-title">Today’s regulation briefing</span></summary>
+<div id="r-brief" class="stack news-brief"><!--render:r-brief-->
+<p>Today’s briefing is not available yet.</p>
+<!--/render:r-brief-->
+</div>
+</details>
+
+<div class="stack" style="gap: 8px">
+<h2 class="section-title">Archive</h2>
+<div id="r-archive" style="display: flex; flex-direction: column; border-top: 1px solid var(--line)"><!--render:r-archive-->
+
+<!--/render:r-archive-->
+</div>
+<p id="r-archive-note" class="small muted">No older issues are available in the archive yet.</p>
+</div>
+</div>
+<p class="small muted" style="max-width: 52em">Grok writes and publishes all daily briefings using discussions on X and other public sources. Social media sentiment may be inaccurate, and the briefings are neither verified facts nor investment advice.</p>
 </div>
 </section>
 
@@ -280,6 +301,6 @@
 </footer>
 
 </div>
-<script src="/site.js?v=17" defer></script>
+<script src="/site.js?v=18" defer></script>
 </body>
 </html>
