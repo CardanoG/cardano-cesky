@@ -4,7 +4,7 @@ Grok uploads HTML fragments to briefing/. This script turns them into
 content that is visible without JavaScript:
 
 - today's briefings and the full archive go straight into index.html (English)
-  and cs/index.html (Czech), with en/index.html kept as an English alias,
+  and cs/index.html (Czech). Run render_guide.py afterwards to update the English alias,
 - every issue gets its own page: /zpravy/YYYY-MM-DD/ and /en/news/YYYY-MM-DD/,
 - sitemap.xml lists the homepages and daily issues,
 - issues older than a year are deleted (Grok's files and the day pages).
@@ -498,9 +498,6 @@ def main():
             page = replace_text(page, px + "-archive-note", "" if links else html.escape(t["no_archive"]))
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(page)
-        if lang == "en":
-            with open(os.path.join(ROOT, "en", "index.html"), "w", encoding="utf-8", newline="\n") as f:
-                f.write(page)
 
     # Sitemap with language alternates.
     rows = []
