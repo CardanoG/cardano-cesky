@@ -47,7 +47,8 @@ Publikuj do větve `main` repozitáře [CardanoG/cardano-cesky](https://github.c
 - **Cardano + Midnight:** komunita, vývoj, governance a novinky obou sítí.
 - **Alty:** tokeny a projekty z ekosystému Cardana a Midnightu (například Strike, Indigo, Liqwid, Hosky).
 - **Krypto:** technický pokrok a inovace u těchto projektů:
-  BTC, ETH, SOL, HYPE, ZCASH, DOGE, MONERO, LINK, NEAR, CC, AVAX, SUI, GBAR, ICP, DOT, KAS, LIT, ABR, ALGO.
+  BTC, ETH, SOL, HYPE, ZCASH, MONERO, LINK, NEAR, CC, AVAX, SUI, ICP, DOT, KAS, LIT, ALGO,
+  Base, MegaETH, Polygon, Monad a Robinhood Chain.
   - Patří sem jen technika: vydání a upgrady sítě, hard forky, návrhy na změnu protokolu
     (BIP, EIP, SIMD a podobně), testnety, nové verze klientů, výzkum, škálování,
     soukromí, bezpečnost a kryptografie, vývojářské nástroje.
