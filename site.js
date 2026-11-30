@@ -352,6 +352,20 @@ const copy = czech ? {
     }
   }
   window.addEventListener('hashchange', function () { route(true); });
+  /* The brand link leads to this same page, so switch to the home view here
+     instead of relying on the browser to reload the page without the #hash. */
+  brand.addEventListener('click', function (e) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (brand.pathname !== location.pathname) return;
+    e.preventDefault();
+    if (location.hash) {
+      history.pushState(null, '', location.pathname + location.search);
+      route(true);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  });
+  window.addEventListener('popstate', function () { route(true); });
   route(false);
 })();
 (function () {
