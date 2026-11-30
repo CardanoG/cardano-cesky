@@ -248,8 +248,7 @@ body{margin:0;background:var(--bg)}
   font: inherit;
 }
 .delegation-date:focus-visible { outline-offset: -2px; }
-.delegation-reset,
-.epoch-toggle {
+.delegation-reset {
   align-self: flex-start;
   min-height: 32px;
   padding: 0;
@@ -261,8 +260,7 @@ body{margin:0;background:var(--bg)}
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.delegation-reset:focus-visible,
-.epoch-toggle:focus-visible { outline: 2px solid var(--ada); outline-offset: 3px; }
+.delegation-reset:focus-visible { outline: 2px solid var(--ada); outline-offset: 3px; }
 .delegation-date:disabled, .delegation-reset:disabled, .range:disabled { opacity: .65; cursor: default; }
 .delegation-error { color: var(--signal); }
 .delegation-result { display: grid; gap: clamp(28px, 4.1vw, 52px); }
@@ -469,10 +467,6 @@ body{margin:0;background:var(--bg)}
 .obs-epoch progress::-webkit-progress-bar { background: var(--line); }
 .obs-epoch progress::-webkit-progress-value { background: var(--ada); }
 .obs-epoch progress::-moz-progress-bar { background: var(--ada); }
-.epoch-toggle {
-  justify-self: start;
-  font-size: .875rem;
-}
 .obs-topics { padding-block: clamp(24px, 3.4vw, 42px); }
 .obs-topic-list {
   display: grid;

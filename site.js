@@ -150,7 +150,6 @@ const copy = czech ? {
   var delegationError = $('delegation-error');
   var delegationAnnouncement = $('delegation-announcement');
   var epochProgress = $('epoch-progress');
-  var clockPaused = false;
   var delegationStorageKey = '45b.delegationUtc';
   var delegationDateFormat = new Intl.DateTimeFormat(locale, {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
@@ -159,9 +158,13 @@ const copy = czech ? {
 
   function updateClock(now, n) {
     var left = Math.ceil((startOf(n + 1) - now) / 1000);
-    var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    /* Whole minutes, rounded up: nothing on the page changes every second, so the clock needs no pause button. */
+    var minutes = Math.ceil(left / 60);
+    var d = Math.floor(minutes / 1440), h = Math.floor(minutes % 1440 / 60), m = minutes % 60;
+    var leftText = d + ' d ' + pad(h) + ':' + pad(m);
+    var leftCell = $('epoch-left');
+    if (leftCell.textContent !== leftText) leftCell.textContent = leftText;
     $('epoch-number').textContent = n;
-    $('epoch-left').textContent = d + ' d ' + pad(h) + ':' + pad(m) + ':' + pad(s);
     var inEpoch = now - startOf(n), progress = inEpoch / LEN * 100;
     epochProgress.value = progress;
     $('h-slotEpoch').textContent = num(Math.floor(inEpoch / 1000));
@@ -175,7 +178,7 @@ const copy = czech ? {
 
   function tick() {
     var now = Date.now(), n = epochOf(now);
-    if (epochProgress && !clockPaused) updateClock(now, n);
+    if (epochProgress) updateClock(now, n);
     if (delegationResult && !delegationInput.value && (lastPlanEpoch !== n || lastPlanDay !== Math.floor(now / DAY))) {
       plan(now);
     }
@@ -265,7 +268,7 @@ const copy = czech ? {
   var timer;
   function restartTimer() {
     clearInterval(timer);
-    if (document.hidden || (clockPaused && !delegationResult)) return;
+    if (document.hidden) return;
     tick();
     timer = setInterval(tick, 1000);
   }
@@ -273,16 +276,6 @@ const copy = czech ? {
     epochProgress.hidden = false;
     var readout = $('epoch-readout');
     if (readout) readout.hidden = false;
-    var clockToggle = $('epoch-toggle');
-    if (clockToggle) {
-      var pauseLabel = clockToggle.textContent;
-      clockToggle.hidden = false;
-      clockToggle.addEventListener('click', function () {
-        clockPaused = !clockPaused;
-        clockToggle.textContent = clockPaused ? clockToggle.dataset.resumeLabel : pauseLabel;
-        restartTimer();
-      });
-    }
   }
   restartTimer();
   document.addEventListener('visibilitychange', restartTimer);
