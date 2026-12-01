@@ -37,6 +37,9 @@ Opravu majitel předá Claudovi.
   nástrojem `tools/render_guide.py`. Stránky dnů a `sitemap.xml` generuje
   `tools/render_news.py` z Grokových souborů v `briefing/`. Generované soubory
   se ručně neupravují, chyba v nich se hlásí u zdroje.
+- Články (`/clanky/`, `/en/articles/`) píše majitel s Claudem do `src/articles/`
+  a generuje je `tools/render_articles.py`. Položka „Články“ je v menu jen tehdy,
+  když existuje aspoň jeden článek. Když chybí, není to chyba.
 - Web běží na GitHub Pages. Hlavičky jako HSTS nebo CSP v HTTP odpovědi
   nastavit nejde, CSP je v `<meta>` značce. To nehlas jako chybu.
 - Hodiny epochy se záměrně aktualizují jednou za minutu a nemají tlačítko

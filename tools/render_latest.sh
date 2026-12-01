@@ -12,12 +12,21 @@ for attempt in 1 2 3 4; do
   echo "Rendering $source_revision (attempt $attempt)"
 
   python tools/render_news.py
+  python tools/render_articles.py
   python tools/render_guide.py
+  python tools/render_articles.py --check
   python tools/render_guide.py --check
 
   git add -A -- index.html cs/index.html en/index.html 404.html sitemap.xml zpravy en/news news cs/zpravy briefing guide-sitemap.xml
   git add -A -- jak ekonomika staking ery sprava midnight zacit o-webu
   git add -A -- en/technology en/economics en/staking en/history en/governance en/midnight en/get-started en/about
+  git add -A -- articles-sitemap.xml
+  # The articles section exists only while there is an article; stage it also when it was removed.
+  for section in clanky en/articles; do
+    if [[ -e "$section" ]] || git ls-files --error-unmatch "$section" >/dev/null 2>&1; then
+      git add -A -- "$section"
+    fi
+  done
 
   if git diff --cached --quiet; then
     if [[ "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" == "$source_revision" ]]; then
