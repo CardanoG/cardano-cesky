@@ -1,0 +1,82 @@
+<!-- slug: fhe-obfuskace -->
+<!-- layout: wide -->
+<h1>Vitalik Buterin: po útoku na mřížky hledat úplně novou kryptografii</h1>
+<p class="lead">Den po zveřejnění nových kvantových útoků na strukturované mřížky napsal spoluzakladatel Etherea Vitalik Buterin úvahu o tom, co dál. Podle něj potřebujeme záložní stavební bloky pro „programovatelnou“ kryptografii. A cíl by měl být ambiciózní: obfuskace, tedy program, který funguje, ale nedá se do něj nahlédnout.</p>
+<p class="lead">Sám to označuje za předpovědi, které většina oboru nesdílí. Převádíme jeho text do srozumitelné řeči.</p>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">Co se stalo</h2>
+<p class="muted">Jak jsme popsali v článku <a href="/clanky/kvantova-odolnost/">o kvantové odolnosti Cardana</a>, nový výzkum ukázal kvantový algoritmus proti mřížkám se strukturou, tedy proti variantám Ring‑LWE a Module‑LWE. Prakticky je dnes nepoužitelný, autoři mu říkají „galaktický“. Obyčejné LWE bez struktury zůstalo nedotčené.</p>
+<p class="muted">Buterin upozorňuje na důsledek pro plně homomorfní šifrování (FHE). Všechny jeho efektivní varianty, například BFV a CKKS, stojí právě na strukturovaných mřížkách. Nezasažené zůstává schéma GSW, které potřebuje jen obyčejné LWE, je ale velmi pomalé. Jestli mřížky padnou dál, neví nikdo. I proto podle něj potřebujeme zálohu.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Slovníček</div>
+<p class="small muted"><strong>FHE</strong>: šifrování, nad kterým jde počítat. Server zpracuje vaše data, aniž by je kdy viděl rozšifrovaná.</p>
+<p class="small muted"><strong>Obfuskace</strong>: program „zamčený“ tak, že dělá svou práci, ale nikdo z něj nevyčte, jak ji dělá ani jaká tajemství obsahuje.</p>
+<p class="small muted"><strong>TEE</strong>: zabezpečená část procesoru (například Intel SGX). Dělá podobnou věc, jenže musíte věřit výrobci hardwaru.</p>
+<p class="small muted"><strong>Kryptografický předpoklad</strong>: matematická úloha, o které věříme, že je těžká. Bezpečnost šifer se na ni odvolává.</p>
+</div>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title">Tři hlavní myšlenky</h2>
+<ol class="flow a">
+<li><strong>Nové předpoklady už nejsou na desítky let</strong><span class="small muted">Dřív musel někdo prohlásit „tahle úloha je těžká“ a pak se ji roky marně snažili prolomit jiní. Důvěra rostla desetiletí. AI dnes velkou část kryptoanalýzy zrychlí, teorie složitosti líp ukazuje, kde hledat, a podle autora se objevují i první důkazy, že některé výpočty rychleji udělat nejdou.</span></li>
+<li><strong>Schovat výpočet do obřího objektu</strong><span class="small muted">Výpočet se ukryje do matematického objektu o velikosti zhruba 1 GB, nad kterým se dá dál počítat. Bezpečnost nestojí na hloubce jedné těžké úlohy, ale na velikosti, na „šířce“.</span></li>
+<li><strong>Jít rovnou po obfuskaci</strong><span class="small muted">Místo stavění obfuskace nad FHE, které dvacet let naráží na obří režii, navrhovat nové bloky přímo s cílem obfuskace.</span></li>
+</ol>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">Jak má schování fungovat</h2>
+<p class="muted">Představte si tajný výpočet jako malou krabičku schovanou v obrovském skladu. Každý krok výpočtu se zveřejní, ale v podobě, kde je pokyn „rozbal, proveď, zase zabal“ slitý do jednoho celku. Ten se nedá rozložit zpátky na části.</p>
+<p class="muted">Když má sklad kolem miliardy prvků (2<sup>30</sup>), stačí podle autora odolat útočníkovi, který zvládne zhruba čtvrtou mocninu této velikosti. I běžné algebraické útoky jsou na tak velkém objektu dražší.</p>
+<p class="muted">Druhý krok je <strong>dávkování</strong>. Do jednoho skladu se neschová jedna krabička, ale třeba milion. Navzájem se kryjí jako šum a jeden krok nad skladem posune všechny výpočty najednou. Režie tak klesne z miliardy na zhruba tisícinásobek.</p>
+</div>
+<div class="stack" style="gap: 14px">
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Existující pokusy</div>
+<p class="small muted"><strong>Local mixing</strong>: Buterinův vlastní text z roku 2026. Zakódovaný program má stovky kroků a kroky nezávislých částí se mezi sebou promíchají, takže nejde poznat, co patří k čemu.</p>
+<p class="small muted"><strong>Obfuskace pomocí tenzorových součinů</strong>: práce Gentryho, Jutly a Kanea z roku 2018. Schovává rovnou celý vektor hodnot, takže dávkování má v sobě.</p>
+<p class="small muted">Podle autora je potřeba hledat další konstrukce s podobnou vlastností.</p>
+</div>
+</div>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title" id="obf-table-title">Proč právě obfuskace</h2>
+<p class="muted">Buterin tvrdí, že kdyby obfuskace fungovala, dala by efektivní verzi skoro všeho ostatního. Dnešní vývojáři aplikací nad TEE už s „obfuskací“ ve skutečnosti pracují, jen ji opírají o důvěru v hardware.</p>
+<div class="tblwrap" role="region" aria-labelledby="obf-table-title" tabindex="0">
+<table class="tbl">
+<thead><tr><th scope="col">Co by obfuskace umožnila</th><th scope="col">V čem je to lepší</th></tr></thead>
+<tbody>
+<tr><th scope="row">Důkazy s nulovou znalostí (ZK‑SNARK) velké jako jeden podpis</th><td class="muted">menší důkazy než dnes, ovšem s potřebou důvěryhodného setupu</td></tr>
+<tr><th scope="row">Šifrování veřejným klíčem</th><td class="muted">šifrotexty malé a rychle rozšifrovatelné jako u symetrických šifer</td></tr>
+<tr><th scope="row">Aplikace FHE bez prahových komisí</th><td class="muted">odpadne skupina, které dnes musíte věřit, že se nespikne a data společně nerozšifruje</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted">Proč podle něj obfuskace nad mřížkami vázne: v mřížkách se dá snadno pohybovat uvnitř šifrovaného i nešifrovaného světa a těžko se tomu brání. Omezit jde jen přechod mezi nimi. Zámek typu „rozšifruj až po spuštění právě tohohle programu“ je proto v mřížkách mimořádně těžký. Buterin to považuje za vlastnost mřížek, ne obfuskace obecně.</p>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="panel n stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Cena</div>
+<h2 class="section-title">Programy velké kolem 1 GB</h2>
+<p class="small muted">Za realistickou bezpečnost se zaplatí obfuskovanými programy o velikosti kolem gigabajtu a podobně dlouhým během. Buterin to považuje za přijatelné. Po síti obvykle neputují programy, ale jejich vstupy a výstupy, a ty zůstanou malé. Počítače navíc kvůli lokálnímu běhu AI zvládají čím dál náročnější výpočty.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Jak to číst</div>
+<h2 class="section-title">Názor, ne plán</h2>
+<p class="small muted">Jde o výzkumný směr a osobní intuici, ne o hotové schéma. Žádná ze zmíněných konstrukcí nemá za sebou roky prověřování a obor jim zatím nevěří. Pro Cardano ani Midnight se dnes nic nemění. Zajímavé je to dlouhodobě: soukromé výpočty, které dnes stojí na důvěře v komise nebo v hardware, by šly dělat bez ní.</p>
+</div>
+</div>
+
+<div class="panel stack" style="gap: 10px">
+<h2 class="section-title">Shrnutí</h2>
+<p class="muted">Útok na strukturované mřížky zasáhl i efektivní homomorfní šifrování. Buterin z toho vyvozuje, že je čas zkoušet úplně nové kryptografické předpoklady. AI to podle něj zrychlí z desetiletí na roky. Doporučuje schovávat mnoho výpočtů najednou do obřích objektů a mířit rovnou na obfuskaci. Je to sázka s nejistým výsledkem, ale ukazuje, kam se po mřížkovém výzkumu může obor pohnout.</p>
+</div>
+
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://ethresear.ch/t/some-non-consensus-optimistic-predictions-on-the-future-of-fhe-and-obfuscation-given-recent-lattice-news/26316" rel="noopener">Vitalik Buterin: Some non-consensus optimistic predictions on the future of FHE (and obfuscation) given recent lattice news (ethresear.ch, 1. 12. 2026)</a> · <a href="https://github.com/anthropics/formal-math/tree/main/lattices" rel="noopener">Anthropic formal-math: práce o mřížkách</a> · <a href="https://vitalik.eth.limo/general/2026/08/21/obfuscation_part_iii_local_mixing.html" rel="noopener">Vitalik Buterin: Obfuscation (Part III): Local Mixing</a> · <a href="https://eprint.iacr.org/2018/756" rel="noopener">Gentry, Jutla, Kane: Obfuscation Using Tensor Products (2018)</a>. Článek převyprávěný vlastními slovy, názory patří autorovi původního textu. Stav k 1. prosinci 2026.</p>

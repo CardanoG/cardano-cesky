@@ -1,0 +1,82 @@
+<!-- slug: fhe-obfuscation -->
+<!-- layout: wide -->
+<h1>Vitalik Buterin: after the lattice attack, look for entirely new cryptography</h1>
+<p class="lead">A day after new quantum attacks on structured lattices were published, Ethereum co-founder Vitalik Buterin wrote about what comes next. In his view we need backup building blocks for “programmable” cryptography. And the goal should be ambitious: obfuscation, a program that works but cannot be looked into.</p>
+<p class="lead">He himself calls these predictions that most of the field does not share. We retell his post in plain language.</p>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">What happened</h2>
+<p class="muted">As we described in our article <a href="/en/articles/quantum/">on Cardano’s quantum resistance</a>, new research showed a quantum algorithm against structured lattices, the Ring‑LWE and Module‑LWE variants. In practice it is unusable today; its authors call it “galactic”. Plain, unstructured LWE was not affected.</p>
+<p class="muted">Buterin points out what this means for fully homomorphic encryption (FHE). All of its efficient variants, such as BFV and CKKS, rest on structured lattices. The GSW scheme, which needs only plain LWE, is untouched, but it is very slow. Nobody knows whether lattices will fall further. That is another reason, he says, to have a backup.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Glossary</div>
+<p class="small muted"><strong>FHE</strong>: encryption you can compute on. A server processes your data without ever seeing it decrypted.</p>
+<p class="small muted"><strong>Obfuscation</strong>: a program “locked” so that it does its job, but nobody can read out how it does it or what secrets it contains.</p>
+<p class="small muted"><strong>TEE</strong>: a secure area of a processor (Intel SGX, for example). It does something similar, but you have to trust the hardware maker.</p>
+<p class="small muted"><strong>Cryptographic assumption</strong>: a mathematical problem we believe is hard. The security of ciphers is reduced to it.</p>
+</div>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title">Three main ideas</h2>
+<ol class="flow a">
+<li><strong>New assumptions no longer take decades</strong><span class="small muted">Someone used to declare “this problem is hard”, and then others tried and failed to break it for years. Trust grew over decades. Today AI speeds up much of cryptanalysis, complexity theory better shows where to look, and according to the author the first proofs are appearing that some computations cannot be done faster.</span></li>
+<li><strong>Hide the computation in a giant object</strong><span class="small muted">The computation is hidden inside a mathematical object of about 1 GB that can still be computed on. Security comes not from the depth of one hard problem but from size, from “width”.</span></li>
+<li><strong>Go straight for obfuscation</strong><span class="small muted">Instead of building obfuscation on top of FHE, which has hit huge overhead for twenty years, design new building blocks with obfuscation as the direct goal.</span></li>
+</ol>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">How the hiding is meant to work</h2>
+<p class="muted">Picture the secret computation as a small box hidden in a huge warehouse. Each step of the computation is published, but in a form where the instruction “unpack, execute, pack again” is fused into a single whole that cannot be split back into its parts.</p>
+<p class="muted">If the warehouse has around a billion elements (2<sup>30</sup>), the author says it only has to withstand an attacker with roughly the fourth power of that size in computing power. Even standard algebraic attacks cost more than that on such a large object.</p>
+<p class="muted">The second step is <strong>batching</strong>. Instead of one box, you hide maybe a million in the same warehouse. They cover each other like noise, and a single step on the warehouse moves all the computations forward at once. The overhead drops from a billion to roughly a thousandfold.</p>
+</div>
+<div class="stack" style="gap: 14px">
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Existing attempts</div>
+<p class="small muted"><strong>Local mixing</strong>: Buterin’s own 2026 write-up. The encoded program has hundreds of steps, and the steps of independent parts are shuffled together so you can’t tell which belongs to which.</p>
+<p class="small muted"><strong>Obfuscation using tensor products</strong>: a 2018 paper by Gentry, Jutla and Kane. It hides a whole vector of values at once, so batching is built in.</p>
+<p class="small muted">The author says more constructions with this property should be sought out.</p>
+</div>
+</div>
+</div>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title" id="obf-table-title">Why obfuscation</h2>
+<p class="muted">Buterin argues that if obfuscation worked, it would give an efficient version of almost everything else. Developers building on TEEs are in effect already working with “obfuscation”, only backed by trust in hardware.</p>
+<div class="tblwrap" role="region" aria-labelledby="obf-table-title" tabindex="0">
+<table class="tbl">
+<thead><tr><th scope="col">What obfuscation would enable</th><th scope="col">Why it is better</th></tr></thead>
+<tbody>
+<tr><th scope="row">Zero-knowledge proofs (ZK‑SNARKs) the size of a signature</th><td class="muted">smaller proofs than today, though with a trusted setup</td></tr>
+<tr><th scope="row">Public-key encryption</th><td class="muted">ciphertexts as small and quick to decrypt as symmetric ones</td></tr>
+<tr><th scope="row">FHE applications without threshold committees</th><td class="muted">no more group you have to trust not to collude and decrypt the data together</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted">Why, in his view, obfuscation on lattices gets stuck: in lattices it is easy to move around within the encrypted world and within the plaintext world, and hard to prevent that. Only the crossing between the two can be restricted. A lock of the kind “decrypt only after running exactly this program” is therefore extremely hard on lattices. Buterin sees this as a property of lattices, not of obfuscation in general.</p>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="panel n stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">The price</div>
+<h2 class="section-title">Programs of around 1 GB</h2>
+<p class="small muted">Realistic security costs obfuscated programs of about a gigabyte and similarly long run times. Buterin finds this acceptable. What usually travels over the network is not the program but its inputs and outputs, and those stay small. Computers are also getting better at heavy local computation, partly thanks to demand for running AI locally.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">How to read it</div>
+<h2 class="section-title">An opinion, not a plan</h2>
+<p class="small muted">This is a research direction and a personal intuition, not a finished scheme. None of the constructions mentioned has years of scrutiny behind it, and the field does not trust them yet. Nothing changes for Cardano or Midnight today. The long-term interest is that private computation which today relies on trusting committees or hardware could be done without that trust.</p>
+</div>
+</div>
+
+<div class="panel stack" style="gap: 10px">
+<h2 class="section-title">Summary</h2>
+<p class="muted">The attack on structured lattices also hit efficient homomorphic encryption. Buterin concludes it is time to try entirely new cryptographic assumptions, and that AI can shorten the process from decades to years. He recommends hiding many computations at once inside giant objects and aiming straight for obfuscation. It is a bet with an uncertain outcome, but it shows where the field may move after the lattice research.</p>
+</div>
+
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://ethresear.ch/t/some-non-consensus-optimistic-predictions-on-the-future-of-fhe-and-obfuscation-given-recent-lattice-news/26316" rel="noopener">Vitalik Buterin: Some non-consensus optimistic predictions on the future of FHE (and obfuscation) given recent lattice news (ethresear.ch, 1 Dec 2026)</a> · <a href="https://github.com/anthropics/formal-math/tree/main/lattices" rel="noopener">Anthropic formal-math: the lattice papers</a> · <a href="https://vitalik.eth.limo/general/2026/08/21/obfuscation_part_iii_local_mixing.html" rel="noopener">Vitalik Buterin: Obfuscation (Part III): Local Mixing</a> · <a href="https://eprint.iacr.org/2018/756" rel="noopener">Gentry, Jutla, Kane: Obfuscation Using Tensor Products (2018)</a>. Retold in our own words; the opinions belong to the author of the original post. As of 1 December 2026.</p>

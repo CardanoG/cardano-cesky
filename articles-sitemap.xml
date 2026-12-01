@@ -36,4 +36,16 @@
     <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/clanky/kvantova-odolnost/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/articles/quantum/"/>
   </url>
+  <url>
+    <loc>https://45b.cz/clanky/fhe-obfuskace/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/clanky/fhe-obfuskace/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/articles/fhe-obfuscation/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/articles/fhe-obfuscation/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/clanky/fhe-obfuskace/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/articles/fhe-obfuscation/"/>
+  </url>
 </urlset>
