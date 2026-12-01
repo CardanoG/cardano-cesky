@@ -15,6 +15,7 @@ no attributes except https links, the same rules as site.js uses.
 Run from the repository root: python tools/render_news.py
 """
 import html
+import json
 import os
 import re
 import shutil
@@ -94,6 +95,7 @@ LANGS = {
 OTHER = {"en": "cs", "cs": "en"}
 FEEDS = ("x", "a", "k", "m")  # homepage tabs: Cardano + Midnight, altcoins, crypto, crypto macro
 AUDIO_FEEDS = {"x": "cardano-midnight", "m": "makro"}
+AUDIO_BASE = "https://cardanog.github.io/45b-audio/"  # only today's files, see tools/daily_audio.ps1
 # Day pages also show the regulation briefing, a former tab kept for its archive (1 December 2026).
 DAY_FEEDS = ("x", "a", "k", "r", "m")
 
@@ -363,7 +365,7 @@ def head_for(lang, title, description, url, alternate):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' https://cardanog.github.io; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#060A1A">
 <title>{html.escape(title)}</title>
@@ -389,13 +391,24 @@ def audio_file(feed, day):
     return f"{AUDIO_FEEDS[feed]}/{day}.m4a"
 
 
+def audio_manifest():
+    """audio.json: today's audio files, published by tools/daily_audio.ps1 to the CardanoG/45b-audio Pages site."""
+    try:
+        data = json.loads(read("audio.json") or "{}")
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
 def render_audio(lang, feed, day):
     if lang != "cs" or feed not in AUDIO_FEEDS:
         return ""
-    filename = audio_file(feed, day)
-    if not os.path.isfile(os.path.join(ROOT, "audio", filename)):
+    manifest = audio_manifest()
+    rel = (manifest.get("files") or {}).get(feed)
+    base = str(manifest.get("base") or "")
+    if manifest.get("day") != day or not rel or not base.startswith(AUDIO_BASE):
         return ""
-    url = f"/audio/{filename}"
+    url = html.escape(base + rel)
     heading = html.escape(LANGS[lang]["tab"][feed])
     title_id = f"daily-audio-title-{feed}"
     return f"""<figure class="stack" style="gap: 8px; margin: 0">

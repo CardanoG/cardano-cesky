@@ -95,6 +95,11 @@ async def generate(day, feeds, output_dir):
                     raise RuntimeError(f"{title}: the downloaded file is not M4A audio")
                 downloaded.replace(target)
             print(f"Saved {target}", flush=True)
+            # The notebook is no longer needed: delete it so the account's notebook limit is not exhausted.
+            try:
+                await client.notebooks.delete(notebook.id)
+            except Exception as exc:  # cleanup must not lose a finished recording
+                print(f"Could not delete notebook {notebook.id}: {exc}", flush=True)
 
 
 def main():
