@@ -65,20 +65,29 @@ Publikuj do větve `main` repozitáře [CardanoG/cardano-cesky](https://github.c
   Nadpis českého vydání: `Denní technický přehled krypta – 30. listopadu 2026`,
   anglického: `Daily crypto tech briefing – November 30, 2026`.
 
-- **Makro (kryptomakro):** celkový stav kryptotrhu a vlivy, které ho hýbou, za posledních 24 hodin.
-  Jedno `<h2>` na každou oblast, vždy v tomto pořadí:
-  - `<h2>Trh</h2>`: celková kapitalizace kryptotrhu, dominance BTC, objem obchodů, index strachu a chamtivosti.
-  - `<h2>ETF a instituce</h2>`: denní čisté toky do spotových ETF na BTC a ETH, nákupy firem do treasury.
-  - `<h2>Stablecoiny a likvidita</h2>`: celková zásoba stablecoinů a její změna, velké mince a pálení USDT a USDC.
-  - `<h2>Deriváty</h2>`: otevřené pozice (open interest), funding rate, likvidace za 24 hodin.
-  - `<h2>Makro a centrální banky</h2>`: rozhodnutí a výroky Fedu, ECB a ČNB, inflace a trh práce v USA,
-    dolarový index, výnosy dluhopisů. Jen to, co se dne týká kryptotrhu.
-  - `<h2>Týden dopředu</h2>`: termíny, které trh čeká (FOMC, CPI, velké odemykání tokenů, expirace opcí).
-  - U každého čísla uveď zdroj a čas odečtu v SEČ, například „podle CoinGlass k 5:30“.
-    Zdroje: CoinGecko nebo CoinMarketCap, Farside nebo vydavatelé ETF, DefiLlama, CoinGlass,
-    federalreserve.gov, ecb.europa.eu, cnb.cz, bls.gov.
-  - **Nepatří sem** cenové predikce, obchodní signály, rady co koupit nebo prodat, technický pokrok
-    jednotlivých projektů (ten patří do Krypta) ani regulace (jen pokud přímo hýbe trhem, jednou větou).
+- **Makro (kryptomakro):** hlavně cenové výhledy a makro komentáře vybraných účtů za posledních 24 hodin,
+  doplněné tvrdými daty. Jedno `<h2>` na každou oblast, vždy v tomto pořadí
+  (anglicky v závorce):
+  - `<h2>Cenové výhledy</h2>` (`Price outlooks`): výhledy a predikce cen BTC, ETH a trhu od sledovaných účtů.
+  - `<h2>Likvidita a makro cyklus</h2>` (`Liquidity and the macro cycle`): globální likvidita, Fed a centrální
+    banky, dolar, výnosy, fáze cyklu, jak je komentují sledované účty.
+  - `<h2>Makro tradeři a analytici</h2>` (`Macro traders and analysts`): co dnes říkají makro tradeři a analytici.
+  - `<h2>On-chain data</h2>` (`On-chain data`): data a komentáře z řetězce (glassnode, CryptoQuant, Checkmate…).
+  - `<h2>ETF a institucionální toky</h2>` (`ETF and institutional flows`): denní toky do spotových ETF,
+    nákupy firem a institucí.
+  - `<h2>Rychlé zprávy</h2>` (`Quick headlines`): krátké tržní zprávy dne, jedna odrážka na zprávu.
+- **Pravidla pro výhledy:** cenové výhledy a predikce jsou v Makru povolené. Každý musí mít autora
+  a odkaz na jeho příspěvek na X a musí být podaný jako jeho názor („@KobeissiLetter čeká…“,
+  „podle @CryptoHayes…“), nikdy jako fakt nebo doporučení. **Obchodní signály a rady co koupit
+  nebo prodat nepatří nikam**, ani do Makra.
+- **Čísla** (toky do ETF, funding, open interest, likvidace, on-chain metriky) piš přesně podle zdroje,
+  vždy se zdrojem a časem odečtu v SEČ, například „podle Farside k 5:30“. Co nejde ověřit, vynech.
+- **Zdroje Makra:** hlavně @NoLimitGains a @KobeissiLetter. Dál @LynAldenContact, @CryptoHayes,
+  @RaoulGMI, @TedTalksMacro, @fejau_inc, @krugermacro, @caprioleio, @10xResearch, @DylanLeClair,
+  @glassnode, @checkmatey, @ki_young_ju, @willywoo, @coinglass_com, @EricBalchunas, @JSeyff,
+  @FarsideUK, @matthew_sigel, @tier10k, @WuBlockchain, @DeItaone a @lookonchain (jen jako kontext,
+  ne jako jediný zdroj tvrzení).
+- Do Makra nepatří technický pokrok jednotlivých projektů (ten patří do Krypta).
 
   Nadpis českého vydání: `Denní kryptomakro – 2. prosince 2026`,
   anglického: `Daily crypto macro briefing – December 2, 2026`.
