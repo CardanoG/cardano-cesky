@@ -47,5 +47,8 @@ Opravu majitel předá Claudovi.
   přísného výkladu WCAG 2.2.2. Znovu to nehlas.
 - Přesměrování ze staré adresy `/cs/` zachová kotvu (`#jak`) jen s JavaScriptem.
   Záložní `meta refresh` bez JavaScriptu kotvu přenést neumí. Je to známé omezení.
+- Karty denních zpráv, které začínají tím, že není nic nového („Dnes nic nového“,
+  „žádná technická novinka“, „No technical news…“), web záměrně nezobrazuje.
+  V souborech v `briefing/` zůstávají. To není chybějící obsah.
 - Před hlášením si stáhni poslední stav (`git pull`) a přečti nejnovější commity.
   Chyba už může být opravená.

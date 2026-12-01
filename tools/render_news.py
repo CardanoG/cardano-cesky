@@ -221,13 +221,28 @@ def parse(raw):
     return res
 
 
+# A card that opens by saying there is no news ("Dnes nic nového.", "Za posledních 24 hodin žádná
+# technická novinka…", "No technical news in the last 48 hours…") is not shown. Same rule as site.js.
+NO_NEWS = re.compile(
+    r"^(?:dnes\s*:?\s*|today\s*:?\s*|za\s+posledních\s+\d+\s+hodin\s*,?\s*|in\s+the\s+(?:last|past)\s+\d+\s+hours\s*,?\s*)?"
+    r"(?:nic\s+nového|nic\s+podstatného|žádn\w*\s+(?:\w+\s+){0,3}novink\w*|bez\s+(?:\w+\s+){0,2}novinek"
+    r"|nothing\s+new|no\s+(?:\w+\s+){0,3}(?:news|updates|developments))",
+    re.I)
+
+
+def has_news(part):
+    text = " ".join("".join(text_of(n) for n in part["nodes"]).split())
+    return bool(text) and not NO_NEWS.match(text)
+
+
 def render_brief(b, empty_text):
     out = []
     if b["intro"]:
         out.append('<div class="brief brief-key">' + "".join(serialize(n) for n in b["intro"]) + "</div>")
-    if b["parts"]:
+    parts = [p for p in b["parts"] if has_news(p)]
+    if parts:
         cards = []
-        for part in b["parts"]:
+        for part in parts:
             cls = "brief brief-card brief-night" if re.search("midnight", part["title"], re.I) else "brief brief-card"
             cards.append(f'<article class="{cls}"><h2>{html.escape(part["title"], quote=False)}</h2>'
                          + "".join(serialize(n) for n in part["nodes"]) + "</article>")

@@ -84,6 +84,7 @@ Platí pro každou minci v Altech, každý projekt v Kryptu i každou kartu Regu
 když se za posledních 24 hodin nic nestalo, nadpis `<h2>` zůstane a pod ním je **jen jedna věta**,
 například `<p>Dnes nic nového.</p>` (anglicky `<p>Nothing new today.</p>`).
 Žádné starší zprávy, shrnutí platného stavu ani další podrobnosti.
+Web takovou kartu čtenářům nezobrazí, v souboru ale zůstane jako záznam, že sekce byla zkontrolovaná.
 
 ## Formát souboru
 

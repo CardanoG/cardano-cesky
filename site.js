@@ -442,6 +442,10 @@ const copy = czech ? {
     return res;
   }
 
+  var NO_NEWS = new RegExp('^(?:dnes\\s*:?\\s*|today\\s*:?\\s*|za\\s+posledních\\s+\\d+\\s+hodin\\s*,?\\s*|in\\s+the\\s+(?:last|past)\\s+\\d+\\s+hours\\s*,?\\s*)?' +
+    '(?:nic\\s+nového|nic\\s+podstatného|žádn\\S*\\s+(?:\\S+\\s+){0,3}novink\\S*|bez\\s+(?:\\S+\\s+){0,2}novinek' +
+    '|nothing\\s+new|no\\s+(?:\\S+\\s+){0,3}(?:news|updates|developments))', 'i');
+
   function render(target, b) {
     target.textContent = '';
     if (b.intro.length) {
@@ -449,9 +453,14 @@ const copy = czech ? {
       b.intro.forEach(function (n) { box.appendChild(n); });
       target.appendChild(box);
     }
-    if (b.parts.length) {
+    /* A card that opens by saying there is no news is not shown. Same rule as tools/render_news.py. */
+    var parts = b.parts.filter(function (part) {
+      var text = part.nodes.map(function (n) { return n.textContent; }).join('').replace(/\s+/g, ' ').trim();
+      return text && !NO_NEWS.test(text);
+    });
+    if (parts.length) {
       var grid = el('div', '', null, 'brief-grid');
-      b.parts.forEach(function (part) {
+      parts.forEach(function (part) {
         var dark = /midnight/i.test(part.title);
         var art = el('article', '', null, dark ? 'brief brief-card brief-night' : 'brief brief-card');
         art.appendChild(el('h2', '', part.title));
@@ -460,7 +469,7 @@ const copy = czech ? {
       });
       target.appendChild(grid);
     }
-    if (!b.intro.length && !b.parts.length) target.appendChild(el('p', '', copy.empty));
+    if (!b.intro.length && !parts.length) target.appendChild(el('p', '', copy.empty));
   }
 
   function get(url) {
