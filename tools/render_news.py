@@ -93,6 +93,7 @@ LANGS = {
 }
 OTHER = {"en": "cs", "cs": "en"}
 FEEDS = ("x", "a", "k", "m")  # homepage tabs: Cardano + Midnight, altcoins, crypto, crypto macro
+AUDIO_FEEDS = {"x": "cardano-midnight", "m": "makro"}
 # Day pages also show the regulation briefing, a former tab kept for its archive (1 December 2026).
 DAY_FEEDS = ("x", "a", "k", "r", "m")
 
@@ -383,6 +384,36 @@ def head_for(lang, title, description, url, alternate):
 """
 
 
+def audio_file(feed, day):
+    """Path of an audio edition relative to the site's audio directory."""
+    return f"{AUDIO_FEEDS[feed]}/{day}.m4a"
+
+
+def render_audio(lang, feed, day):
+    if lang != "cs" or feed not in AUDIO_FEEDS:
+        return ""
+    filename = audio_file(feed, day)
+    if not os.path.isfile(os.path.join(ROOT, "audio", filename)):
+        return ""
+    url = f"/audio/{filename}"
+    heading = html.escape(LANGS[lang]["tab"][feed])
+    title_id = f"daily-audio-title-{feed}"
+    return f"""<figure class="stack" style="gap: 8px; margin: 0">
+<figcaption id="{title_id}"><strong>Poslechnout přehled · {heading}</strong><br>
+<span class="small muted">Audiopřehled vytvořený pomocí AI v NotebookLM</span></figcaption>
+<audio controls preload="none" style="width: 100%; max-width: 32rem" aria-labelledby="{title_id}">
+<source src="{url}" type="audio/mp4">
+<a href="{url}">Stáhnout audio</a>
+</audio>
+</figure>"""
+
+
+def render_briefing_with_audio(lang, feed, day, briefing):
+    audio = render_audio(lang, feed, day)
+    content = render_brief(briefing, LANGS[lang]["unavailable"])
+    return audio + "\n" + content if audio else content
+
+
 def day_page(lang, day, briefs, alternate):
     t = LANGS[lang]
     d = date.fromisoformat(day)
@@ -405,7 +436,7 @@ def day_page(lang, day, briefs, alternate):
 <h2 class="section-title">{html.escape(t['tab'][px])}</h2>
 <h3 class="day-issue-title">{html.escape(b['title'] or t['fallback'][px])}</h3>{note}
 <div class="stack news-brief">
-{render_brief(b, t['unavailable'])}
+{render_briefing_with_audio(lang, px, day, b)}
 </div>
 </section>""")
     nav = []
@@ -509,7 +540,7 @@ def main():
             day, raw = feed["latest_day"], feed["latest_raw"]
             if raw:
                 b = parse(raw)
-                page = replace_region(page, px + "-brief", render_brief(b, t["unavailable"]))
+                page = replace_region(page, px + "-brief", render_briefing_with_audio(lang, px, day, b))
                 page = replace_text(page, px + "-today-title", html.escape(b["title"] or t["fallback"][px], quote=False))
                 url = t["day_url"].format(d=day)
                 page = replace_text(page, px + "-updated",
