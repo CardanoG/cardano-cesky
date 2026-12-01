@@ -4,8 +4,10 @@
 file is an HTML fragment written by the site owner with Claude:
 
     <!-- slug: kvantova-odolnost -->      optional, default: <id> without the date
+    <!-- layout: wide -->                 optional: full width for panels and tables
     <h1>Title</h1>
     <p class="lead">One or two sentences shown in the article list.</p>
+    <p class="lead">More lead paragraphs may follow; only the first goes to the list.</p>
     ... article body ...
 
 Output, in both editions:
@@ -89,13 +91,16 @@ def load_articles():
             slug = slug_m[1] if slug_m else m[2]
             if not SLUG.match(slug):
                 raise SystemExit(f"{file}: invalid slug {slug!r}")
+            wide = bool(re.search(r"<!--\s*layout:\s*wide\s*-->", text))
             text = re.sub(r"<!--.*?-->", "", text, flags=re.S).strip()
             title_m = re.search(r"<h1\b[^>]*>(.*?)</h1>", text, re.S)
-            lead_m = re.search(r'<p class="lead">(.*?)</p>', text, re.S)
-            if not title_m or not lead_m:
+            leads = re.findall(r'<p class="lead">(.*?)</p>', text, re.S)
+            if not title_m or not leads:
                 raise SystemExit(f"{file}: needs <h1> and <p class=\"lead\">")
-            body = text.replace(title_m[0], "", 1).replace(lead_m[0], "", 1).strip()
-            item["langs"][lang] = {"slug": slug, "title": title_m[1].strip(), "lead": lead_m[1].strip(),
+            body = text.replace(title_m[0], "", 1)
+            body = re.sub(r'\s*<p class="lead">.*?</p>', "", body, flags=re.S).strip()
+            item["langs"][lang] = {"slug": slug, "title": title_m[1].strip(), "lead": leads[0].strip(),
+                                   "leads": [l.strip() for l in leads], "wide": wide,
                                    "body": body, "path": f"{BASE[lang]}{slug}/"}
         if "cs" not in item["langs"]:
             raise SystemExit(f"src/articles/{folder.name}: the Czech version cs.html is required")
@@ -163,6 +168,10 @@ def article_page(lang, homepage, article):
     a = article["langs"][lang]
     c = COPY[lang]
     alternates = {code: v["path"] for code, v in article["langs"].items()}
+    leads = "\n".join(f'<p class="lead">{lead}</p>' for lead in a["leads"])
+    if len(a["leads"]) > 1:
+        leads = f'<div class="stack" style="gap: 16px">\n{leads}\n</div>'
+    body_style = "gap: 32px" if a["wide"] else "gap: 18px; max-width: 46em"
     content = f"""<article class="sec page">
 <div class="wrap stack" style="gap: 32px">
 <header class="page-intro">
@@ -170,9 +179,9 @@ def article_page(lang, homepage, article):
 <div class="eyebrow"><a href="{BASE[lang]}">{c['all']}</a> · <time datetime="{article['date']}">{long_date(lang, article['date'])}</time></div>
 <h1 class="page-title">{a['title']}</h1>
 </div>
-<p class="lead">{a['lead']}</p>
+{leads}
 </header>
-<div class="stack article-body" style="gap: 18px; max-width: 46em">
+<div class="stack article-body" style="{body_style}">
 {a['body']}
 </div>
 <p class="small muted" style="max-width: 46em">{c['note']}</p>

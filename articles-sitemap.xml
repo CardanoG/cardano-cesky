@@ -1,3 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://45b.cz/clanky/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/clanky/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/articles/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/articles/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/clanky/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/articles/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/clanky/kvantova-odolnost/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/clanky/kvantova-odolnost/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/articles/quantum/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/articles/quantum/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/clanky/kvantova-odolnost/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/articles/quantum/"/>
+  </url>
 </urlset>
