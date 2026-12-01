@@ -56,6 +56,8 @@ LANGS = {
         "site": "Cardano in Focus",
         "back": "All daily news",
         "day_title": "Daily news",
+        "macro_note": "Price outlooks are the opinions of the named authors, not facts or investment advice. "
+                      "Prices may move very differently.",
         "disclaimer": "Grok writes and publishes all daily briefings using discussions on X and other public sources. "
                       "Social media sentiment may be inaccurate, and the briefings are neither verified facts nor investment advice.",
     },
@@ -83,6 +85,8 @@ LANGS = {
         "site": "Cardano pod lupou",
         "back": "Všechny denní zprávy",
         "day_title": "Denní zprávy",
+        "macro_note": "Cenové výhledy jsou názory uvedených autorů, ne fakta ani investiční doporučení. "
+                      "Ceny se mohou vyvíjet úplně jinak.",
         "disclaimer": "Všechny analýzy každé ráno sám píše a nahrává model Grok podle dění na X a ve veřejných zdrojích. "
                       "Nálada na sociální síti není fakt ani investiční doporučení a analýza může obsahovat chyby.",
     },
@@ -395,9 +399,11 @@ def day_page(lang, day, briefs, alternate):
         b = briefs.get(px)
         if not b:
             continue
+        note = (f'\n<p class="small muted" style="max-width: 52em">{html.escape(t["macro_note"])}</p>'
+                if px == "m" else "")
         sections.append(f"""<section class="stack news-feed day-issue">
 <h2 class="section-title">{html.escape(t['tab'][px])}</h2>
-<h3 class="day-issue-title">{html.escape(b['title'] or t['fallback'][px])}</h3>
+<h3 class="day-issue-title">{html.escape(b['title'] or t['fallback'][px])}</h3>{note}
 <div class="stack news-brief">
 {render_brief(b, t['unavailable'])}
 </div>
