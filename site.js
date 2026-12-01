@@ -18,7 +18,7 @@ const copy = czech ? {
   today: 'Dnešní analýza',
   altcoinsToday: 'Dnešní analýza altů',
   cryptoToday: 'Dnešní krypto přehled',
-  regulationToday: 'Dnešní přehled regulace',
+  macroToday: 'Dnešní kryptomakro',
   loading: 'Načítám analýzu…',
   empty: 'Analýza je prázdná.',
   noArchive: 'V archivu zatím nejsou starší analýzy.',
@@ -32,7 +32,7 @@ const copy = czech ? {
   today: 'Today’s briefing',
   altcoinsToday: 'Today’s altcoin briefing',
   cryptoToday: 'Today’s crypto briefing',
-  regulationToday: 'Today’s regulation briefing',
+  macroToday: 'Today’s crypto macro briefing',
   loading: 'Loading the briefing…',
   empty: 'The briefing is empty.',
   noArchive: 'No older issues are available in the archive yet.',
@@ -541,8 +541,8 @@ const copy = czech ? {
       });
   }
 
-  /* Tabs: Cardano + Midnight / Alty / Krypto / Regulace */
-  var tabs = [$('tab-cm'), $('tab-alt'), $('tab-kr'), $('tab-reg')];
+  /* Tabs: Cardano + Midnight / Alty / Krypto / Makro */
+  var tabs = [$('tab-cm'), $('tab-alt'), $('tab-kr'), $('tab-mk')];
   function select(tab, focus) {
     tabs.forEach(function (t) {
       var on = t === tab;
@@ -576,7 +576,7 @@ const copy = czech ? {
     feed('x', czech ? '/briefing/' : '/briefing/en/', copy.today);
     feed('a', czech ? '/briefing/alty/' : '/briefing/en/altcoins/', copy.altcoinsToday);
     feed('k', czech ? '/briefing/krypto/' : '/briefing/en/crypto/', copy.cryptoToday);
-    feed('r', czech ? '/briefing/regulace/' : '/briefing/en/regulation/', copy.regulationToday);
+    feed('m', czech ? '/briefing/makro/' : '/briefing/en/macro/', copy.macroToday);
   }
   window.addEventListener('hashchange', startFeeds);
   startFeeds();

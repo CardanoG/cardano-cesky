@@ -37,9 +37,11 @@ LANGS = {
         "home": "/en/",
         "day_url": "/en/news/{d}/",
         "news_hash": "#news",
-        "feeds": {"x": "briefing/en/", "a": "briefing/en/altcoins/", "k": "briefing/en/crypto/", "r": "briefing/en/regulation/"},
-        "tab": {"x": "Cardano + Midnight", "a": "Altcoins", "k": "Crypto", "r": "Regulation"},
-        "fallback": {"x": "Today’s briefing", "a": "Today’s altcoin briefing", "k": "Today’s crypto briefing", "r": "Today’s regulation briefing"},
+        "feeds": {"x": "briefing/en/", "a": "briefing/en/altcoins/", "k": "briefing/en/crypto/", "m": "briefing/en/macro/",
+                  "r": "briefing/en/regulation/"},
+        "tab": {"x": "Cardano + Midnight", "a": "Altcoins", "k": "Crypto", "m": "Macro", "r": "Regulation"},
+        "fallback": {"x": "Today’s briefing", "a": "Today’s altcoin briefing", "k": "Today’s crypto briefing", "m": "Today’s crypto macro briefing",
+                     "r": "Today’s regulation briefing"},
         "published": "Published",
         "permalink": "permanent link",
         "no_archive": "No older issues are available in the archive yet.",
@@ -62,9 +64,11 @@ LANGS = {
         "home": "/",
         "day_url": "/zpravy/{d}/",
         "news_hash": "#zpravy",
-        "feeds": {"x": "briefing/", "a": "briefing/alty/", "k": "briefing/krypto/", "r": "briefing/regulace/"},
-        "tab": {"x": "Cardano + Midnight", "a": "Alty", "k": "Krypto", "r": "Regulace"},
-        "fallback": {"x": "Dnešní analýza", "a": "Dnešní analýza altů", "k": "Dnešní krypto přehled", "r": "Dnešní přehled regulace"},
+        "feeds": {"x": "briefing/", "a": "briefing/alty/", "k": "briefing/krypto/", "m": "briefing/makro/",
+                  "r": "briefing/regulace/"},
+        "tab": {"x": "Cardano + Midnight", "a": "Alty", "k": "Krypto", "m": "Makro", "r": "Regulace"},
+        "fallback": {"x": "Dnešní analýza", "a": "Dnešní analýza altů", "k": "Dnešní krypto přehled", "m": "Dnešní kryptomakro",
+                     "r": "Dnešní přehled regulace"},
         "published": "Vydáno",
         "permalink": "trvalý odkaz",
         "no_archive": "V archivu zatím nejsou starší analýzy.",
@@ -84,7 +88,9 @@ LANGS = {
     },
 }
 OTHER = {"en": "cs", "cs": "en"}
-FEEDS = ("x", "a", "k", "r")  # tab order: Cardano + Midnight, altcoins, crypto, regulation
+FEEDS = ("x", "a", "k", "m")  # homepage tabs: Cardano + Midnight, altcoins, crypto, crypto macro
+# Day pages also show the regulation briefing, a former tab kept for its archive (1 December 2026).
+DAY_FEEDS = ("x", "a", "k", "r", "m")
 
 
 # ---------------------------------------------------------------- time
@@ -385,7 +391,7 @@ def day_page(lang, day, briefs, alternate):
     switch_en = alternate if lang == "cs" else LANGS["en"]["day_url"].format(d=day)
     switch_cs = alternate if lang == "en" else LANGS["cs"]["day_url"].format(d=day)
     sections = []
-    for px in FEEDS:
+    for px in DAY_FEEDS:
         b = briefs.get(px)
         if not b:
             continue
@@ -478,7 +484,7 @@ def main():
         days = sorted(set(d for px in data[lang] for d in data[lang][px]["dated"] if d <= today.isoformat()))
         other_days = set(d for px in data[OTHER[lang]] for d in data[OTHER[lang]][px]["dated"])
         for day in days:
-            briefs = {px: parse(data[lang][px]["dated"][day]) for px in FEEDS if day in data[lang][px]["dated"]}
+            briefs = {px: parse(data[lang][px]["dated"][day]) for px in DAY_FEEDS if day in data[lang][px]["dated"]}
             alternate = LANGS[OTHER[lang]]["day_url"].format(d=day) if day in other_days else None
             url = t["day_url"].format(d=day)
             path = os.path.join(ROOT, url.strip("/").replace("/", os.sep), "index.html")

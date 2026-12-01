@@ -1,12 +1,13 @@
 # Zadání pro Groka k vydávání denních zpráv
 
 Každé ráno připrav čtyři přehledy pro 45b.cz: o Cardanu a Midnightu, o altcoinech,
-o technickém pokroku dalších kryptoprojektů a o regulaci krypta. Každý napiš česky i anglicky. Obě jazykové verze
+o technickém pokroku dalších kryptoprojektů a o kryptomakru. Každý napiš česky i anglicky. Obě jazykové verze
 mají stejné datum, zprávy a odkazy na konkrétní zdroje.
 
 ## Co smíš měnit
 
-Zapisuj **jen do složky `briefing/`** a jejích podsložek `alty/`, `krypto/`, `regulace/`, `en/`, `en/altcoins/`, `en/crypto/` a `en/regulation/`.
+Zapisuj **jen do složky `briefing/`** a jejích podsložek `alty/`, `krypto/`, `makro/`, `en/`, `en/altcoins/`, `en/crypto/` a `en/macro/`.
+Složky `regulace/` a `en/regulation/` jsou archiv bývalé záložky, nic do nich nepiš ani je nemaž.
 Žádný soubor mimo `briefing/` nikdy neměň, nepřepisuj ani nemaž. Patří sem hlavně
 `index.html`, `en/index.html`, `cs/`, `src/`, `tools/`, `.github/`, `site.css`, `site.js`, `CNAME`, `robots.txt`,
 `sitemap.xml` a tento soubor `GROK.md`. Jejich změna by mohla rozbít web nebo doménu 45b.cz.
@@ -26,11 +27,11 @@ Publikuj do větve `main` repozitáře [CardanoG/cardano-cesky](https://github.c
 | Angličtina | Cardano + Midnight | `briefing/en/latest.html` | `briefing/en/YYYY-MM-DD.html` |
 | Angličtina | Altcoins | `briefing/en/altcoins/latest.html` | `briefing/en/altcoins/YYYY-MM-DD.html` |
 | Angličtina | Crypto | `briefing/en/crypto/latest.html` | `briefing/en/crypto/YYYY-MM-DD.html` |
-| Angličtina | Regulation | `briefing/en/regulation/latest.html` | `briefing/en/regulation/YYYY-MM-DD.html` |
+| Angličtina | Macro | `briefing/en/macro/latest.html` | `briefing/en/macro/YYYY-MM-DD.html` |
 | Čeština | Cardano + Midnight | `briefing/latest.html` | `briefing/YYYY-MM-DD.html` |
 | Čeština | Alty | `briefing/alty/latest.html` | `briefing/alty/YYYY-MM-DD.html` |
 | Čeština | Krypto | `briefing/krypto/latest.html` | `briefing/krypto/YYYY-MM-DD.html` |
-| Čeština | Regulace | `briefing/regulace/latest.html` | `briefing/regulace/YYYY-MM-DD.html` |
+| Čeština | Makro | `briefing/makro/latest.html` | `briefing/makro/YYYY-MM-DD.html` |
 
 - Pro každý řádek ulož totožný obsah do `latest.html` i souboru `YYYY-MM-DD.html`.
   Do názvu souboru i nadpisu použij datum vydání podle časového pásma `Europe/Prague`.
@@ -64,23 +65,27 @@ Publikuj do větve `main` repozitáře [CardanoG/cardano-cesky](https://github.c
   Nadpis českého vydání: `Denní technický přehled krypta – 30. listopadu 2026`,
   anglického: `Daily crypto tech briefing – November 30, 2026`.
 
-- **Regulace:** aktuální stav regulace krypta a co se za posledních 24 hodin změnilo.
-  - Oblasti: **EU** (MiCA, přechodná období a licence CASP, AMLR a pravidlo pro převody, DAC8),
-    **Česko** (zákon o kryptoaktivech, ČNB, daně), **USA** (SEC, CFTC, zákony o stablecoinech
-    a struktuře trhu, výkonná nařízení) a **svět** (Velká Británie, Asie, FATF, BIS).
-  - U každé změny napiš, v jaké fázi je: návrh, schváleno, účinné od data.
-  - Fakta ber z primárních zdrojů: EUR-Lex, ESMA, EBA, cnb.cz, zakonyprolidi.cz, sec.gov, cftc.gov,
-    congress.gov, federalregister.gov. Komentáře právníků a médií označ jako názor.
-  - Nepatří sem ceny, obchodování ani rady, co dělat. Přehled není právní poradenství.
+- **Makro (kryptomakro):** celkový stav kryptotrhu a vlivy, které ho hýbou, za posledních 24 hodin.
+  Jedno `<h2>` na každou oblast, vždy v tomto pořadí:
+  - `<h2>Trh</h2>`: celková kapitalizace kryptotrhu, dominance BTC, objem obchodů, index strachu a chamtivosti.
+  - `<h2>ETF a instituce</h2>`: denní čisté toky do spotových ETF na BTC a ETH, nákupy firem do treasury.
+  - `<h2>Stablecoiny a likvidita</h2>`: celková zásoba stablecoinů a její změna, velké mince a pálení USDT a USDC.
+  - `<h2>Deriváty</h2>`: otevřené pozice (open interest), funding rate, likvidace za 24 hodin.
+  - `<h2>Makro a centrální banky</h2>`: rozhodnutí a výroky Fedu, ECB a ČNB, inflace a trh práce v USA,
+    dolarový index, výnosy dluhopisů. Jen to, co se dne týká kryptotrhu.
+  - `<h2>Týden dopředu</h2>`: termíny, které trh čeká (FOMC, CPI, velké odemykání tokenů, expirace opcí).
+  - U každého čísla uveď zdroj a čas odečtu v SEČ, například „podle CoinGlass k 5:30“.
+    Zdroje: CoinGecko nebo CoinMarketCap, Farside nebo vydavatelé ETF, DefiLlama, CoinGlass,
+    federalreserve.gov, ecb.europa.eu, cnb.cz, bls.gov.
+  - **Nepatří sem** cenové predikce, obchodní signály, rady co koupit nebo prodat, technický pokrok
+    jednotlivých projektů (ten patří do Krypta) ani regulace (jen pokud přímo hýbe trhem, jednou větou).
 
-  Dej jedno `<h2>` na každou oblast: `<h2>EU</h2>`, `<h2>Česko</h2>`, `<h2>USA</h2>`, `<h2>Svět</h2>`.
-  Kartu má každá oblast, i když se nic nezměnilo (viz „Den bez novinek“ níže).
-  Nadpis českého vydání: `Denní přehled regulace krypta – 30. listopadu 2026`,
-  anglického: `Daily crypto regulation briefing – November 30, 2026`.
+  Nadpis českého vydání: `Denní kryptomakro – 2. prosince 2026`,
+  anglického: `Daily crypto macro briefing – December 2, 2026`.
 
 ### Den bez novinek
 
-Platí pro každou minci v Altech, každý projekt v Kryptu i každou kartu Regulace:
+Platí pro každou minci v Altech, každý projekt v Kryptu i každou kartu Makra:
 když se za posledních 24 hodin nic nestalo, nadpis `<h2>` zůstane a pod ním je **jen jedna věta**,
 například `<p>Dnes nic nového.</p>` (anglicky `<p>Nothing new today.</p>`).
 Žádné starší zprávy, shrnutí platného stavu ani další podrobnosti.
