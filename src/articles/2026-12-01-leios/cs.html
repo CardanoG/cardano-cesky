@@ -1,0 +1,86 @@
+<!-- slug: leios -->
+<!-- layout: wide -->
+<h1>Leios: co přesně přinese Cardanu a co ne</h1>
+<p class="lead">O Ouroboros Leios se mluví jako o největším upgradu Cardana. Přidává k dnešnímu řetězci druhou cestu pro transakce a má několikanásobně zvednout, kolik dat síť za sekundu zpracuje.</p>
+<p class="lead">Neznamená to ale okamžitě rychlejší potvrzení, levnější poplatky ani vyšší cenu ADA. Vysvětlujeme, jak Leios funguje, co ukázal testnet a co ještě musí proběhnout, než se na mainnetu opravdu zapne.</p>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">Jaký problém řeší</h2>
+<p class="muted">Cardano dnes běží na protokolu Ouroboros Praos. Slot trvá jednu sekundu a blok vzniká v průměru jednou za 20 sekund. Každý nový blok se musí rozšířit po celé síti zhruba do pěti sekund, jinak by vznikalo víc forků a slábla bezpečnost. Tohle okno omezuje, jak velký blok může být.</p>
+<p class="muted">IOG proto uvádí strop Praos kolem <strong>4,5 kilobajtu transakcí za sekundu</strong> (TxkB/s). Jde o objem dat, ne o počet transakcí: jednoduchý převod je malý, složitá interakce s chytrým kontraktem mnohem větší. Když poptávka strop přesáhne, transakce čekají déle ve frontě (mempoolu).</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Propustnost není rychlost</div>
+<p class="small muted">Propustnost říká, kolik dat síť zvládne za čas. Doba potvrzení říká, jak dlouho čeká jedna transakce. Leios zvedá hlavně to první.</p>
+<p class="small muted">Transakce, které se vejdou do běžného bloku, budou stejně rychlé jako dnes. Ty, které půjdou přes Leios, se podle IOG dostanou do účetní knihy zhruba za 45 až 60 sekund. Rychlejší konečné potvrzení má přinést až další upgrade, Peras.</p>
+</div>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">Jak Leios funguje</h2>
+<p class="muted">Řetězec Praos zůstává, jeho bloky se teď nazývají <strong>ranking blocks</strong> (RB). Když se čekající transakce do RB nevejdou, může tvůrce bloku navíc ohlásit <strong>endorser block</strong> (EB). Ten neobsahuje transakce samotné, jen jejich seřazený seznam. Uzly si stáhnou jen ty transakce, které ještě nemají.</p>
+<p class="muted">EB se nestane platným jen proto, že ho někdo zveřejnil. Musí ho schválit komise poolů.</p>
+</div>
+<ol class="flow a">
+<li><strong>Ohlášení</strong><span class="small muted">Pool, který vyhrál slot, vyrobí běžný blok a v jeho hlavičce ohlásí EB.</span></li>
+<li><strong>Hlasování</strong><span class="small muted">Komise největších poolů (návrh CIP-164 počítá asi s 900 místy, tedy zhruba 99 % aktivního stake) EB ověří a podepíše hlas klíčem BLS.</span></li>
+<li><strong>Certifikát</strong><span class="small muted">Hlasy za aspoň 75 % aktivního stake se sloučí do certifikátu o velikosti pár set bajtů.</span></li>
+<li><strong>Zápis</strong><span class="small muted">Některý z dalších běžných bloků vloží certifikát místo vlastních transakcí a transakce z EB tím vstoupí do účetní knihy.</span></li>
+</ol>
+</div>
+<p class="small muted">Pokud další blok přijde moc brzy (návrh počítá asi se 14 sekundami na celý proces), EB propadne a blok nese transakce přímo, jako dnes. Podle návrhu se to stane zhruba u poloviny bloků. Leios tedy nedělá bloky prostě větší. Mění, jak se další data šíří, ověřují a zapisují, a bezpečnost Praos přitom nechává beze změny.</p>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title" id="musashi-table-title">Co ukázal testnet MusashiNet</h2>
+<p class="muted">První fáze veřejného testnetu (Earth) běžela 41 dní a výsledky tým zveřejnil v srpnu 2026.</p>
+<div class="tblwrap" role="region" aria-labelledby="musashi-table-title" tabindex="0">
+<table class="tbl">
+<thead><tr><th scope="col">Ukazatel</th><th scope="col">Hodnota</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bloky</th><td>přes 127 000</td></tr>
+<tr><th scope="row">Ohlášené endorser blocky</th><td>30 000, na řetězci skoro 8 000 certifikátů</td></tr>
+<tr><th scope="row">Pooly</th><td>63 registrovaných, v nejlepší epoše 40 tvořilo bloky</td></tr>
+<tr><th scope="row">Špičková propustnost</th><td class="y">26,8 TxkB/s, asi 6× víc než strop mainnetu (4,51 TxkB/s)</td></tr>
+<tr><th scope="row">Podíl Leios</th><td>54 % všeho, co se v klidných posledních dnech dostalo na řetězec</td></tr>
+<tr><th scope="row">Potíže</th><td class="x">pod plnou zátěží přes 40 % bloků dorazilo se zpožděním přes sekundu, kvůli mempoolu navrženému pro Praos</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted">Tým popsal pět incidentů, mimo jiné únik paměti, forky pod zátěží a jedno zastavení celé sítě kvůli neplatnému podpisu certifikátu. Za chyby návrhu je nepovažuje, šlo o chyby implementace. Red team podle týmu vrstvu Praos neohrozil. Testnet ale není záruka výkonu mainnetu.</p>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">Cesta na mainnet</h2>
+<p class="muted">Leios přijde s hard forkem Dijkstra. Plán, který IOG zveřejnilo 20. října 2026, má pět kroků, poslední dva tu spojujeme. Pevné datum neuvádí. Novější zprávy z vývoje mluví o cíli v prvním čtvrtletí 2027.</p>
+<ol class="flow">
+<li><strong>Úprava ústavy</strong><span class="small muted">Mantinely pro nové parametry. Hlasují DRepové (75 %) a Ústavní výbor.</span></li>
+<li><strong>Hard fork Dijkstra</strong><span class="small muted">Nová pravidla protokolu. Hlasují DRepové, SPO a Ústavní výbor.</span></li>
+<li><strong>Registrace klíčů BLS</strong><span class="small muted">Každý pool si vygeneruje a zaregistruje klíč. Leios se zapne, až klíče pokryjí asi 90 až 95 % delegovaného stake.</span></li>
+<li><strong>Testy a zvyšování</strong><span class="small muted">Plánované nárazy provozu přímo na mainnetu. Kapacita nejdřív asi 3 až 5× dnešní strop, po aspoň dvou změnách parametrů 10 až 15×. Každá změna potřebuje hlasování.</span></li>
+</ol>
+</div>
+<div class="stack" style="gap: 14px">
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Pro provozovatele poolů</div>
+<p class="small muted">Proč tak vysoký práh? Certifikát potřebuje hlasy za 75 % veškerého aktivního stake. Registrace musí mít rezervu na pooly, které jsou zrovna offline nebo pomalé. Pool bez klíče BLS dál tvoří běžné bloky, jen nehlasuje o EB. Na koordinaci SPO tedy závisí, kdy se Leios zapne.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Pro vývojáře</div>
+<p class="small muted">Víc místa na řetězci pomůže DEXům, půjčkám, stablecoinům a platbám ve špičkách. Jednotlivé kontrakty ale Leios automaticky nezlevní ani nezrychlí. Pořád rozhoduje návrh kontraktu, velikost transakcí a parametry sítě.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Pro držitele ADA</div>
+<p class="small muted">Nic dělat nemusíte. Kapacita sama poptávku nevytvoří. Podle návrhu CIP-164 by poplatky vyrovnaly náklady sítě až při trvalém provozu kolem 50 až 70 TxkB/s, tedy víc než desetinásobku dnešního stropu. Do té doby odměny dál kryje hlavně rezerva.</p>
+</div>
+</div>
+</div>
+
+<div class="panel stack" style="gap: 10px">
+<h2 class="section-title">Shrnutí</h2>
+<p class="muted">Leios je promyšlený způsob, jak Cardanu přidat kapacitu bez opuštění Praos. Testnet ukázal šestinásobek dnešního stropu a odhalil skutečné problémy, které tým opravuje. Na mainnetu se kapacita bude zvedat postupně a pod kontrolou správy sítě, ne najednou. Nevyřeší poplatky, likviditu ani adopci. Dá ale aplikacím prostor růst, až o něj bude zájem.</p>
+</div>
+
+<p class="small muted section-sources"><strong>Zdroje:</strong> <a href="https://www.iog.io/news/leios-is-coming-how-it-reaches-cardano-mainnet" rel="noopener">IOG: Leios is coming, how it reaches Cardano mainnet (20. 10. 2026)</a> · <a href="https://leios.cardano-scaling.org/blog/musashinet-earth-phase/" rel="noopener">Tým Leios: MusashiNet, fáze Earth</a> · <a href="https://cardano.org/news/2026-08-27-leios-6x-throughput/" rel="noopener">Cardano.org: Leios hits 6x Cardano’s throughput</a> · <a href="https://forum.cardano.org/t/digest-october-28-cardano-developer-survey-leios-and-dijkstra-testnet-five-new-iog-research-papers-cip-updates-100-000-farms-registered-on-cardano-intersect-returns-unspent-treasury-funds-and-more/157612" rel="noopener">Cardano Forum: přehled z 28. 10. 2026</a>. Termín Dijkstra v 1. čtvrtletí 2027 pochází z médií, ne od IOG. Stav k 1. prosinci 2026.</p>

@@ -1,0 +1,86 @@
+<!-- slug: leios -->
+<!-- layout: wide -->
+<h1>Leios: what it will and won’t bring to Cardano</h1>
+<p class="lead">Ouroboros Leios is often called Cardano’s biggest upgrade. It adds a second path for transactions alongside today’s chain and aims to raise, several times over, how much data the network processes per second.</p>
+<p class="lead">It does not mean instantly faster confirmations, cheaper fees or a higher ADA price. Here is how Leios works, what the testnet showed, and what still has to happen before it is really switched on mainnet.</p>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">The problem it solves</h2>
+<p class="muted">Cardano runs on the Ouroboros Praos protocol today. A slot lasts one second and a block is produced every 20 seconds on average. Each new block has to reach the whole network within roughly five seconds, otherwise forks become more frequent and security weakens. That window limits how large a block can be.</p>
+<p class="muted">IOG therefore puts the Praos ceiling at about <strong>4.5 kilobytes of transactions per second</strong> (TxkB/s). That is a volume of data, not a transaction count: a simple transfer is small, a complex smart-contract interaction much larger. When demand exceeds the ceiling, transactions wait longer in the queue (the mempool).</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">Throughput is not speed</div>
+<p class="small muted">Throughput says how much data the network handles over time. Confirmation time says how long one transaction waits. Leios mainly raises the former.</p>
+<p class="small muted">Transactions that fit into a regular block stay as fast as today. Those that go through Leios reach the ledger in roughly 45 to 60 seconds, according to IOG. Faster settlement is the job of a later upgrade, Peras.</p>
+</div>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">How Leios works</h2>
+<p class="muted">The Praos chain stays; its blocks are now called <strong>ranking blocks</strong> (RBs). When pending transactions don’t fit into an RB, the block producer can also announce an <strong>endorser block</strong> (EB). It doesn’t contain the transactions themselves, only an ordered list of them. Nodes download only the transactions they don’t already have.</p>
+<p class="muted">An EB doesn’t become valid just because someone published it. A committee of pools has to approve it.</p>
+</div>
+<ol class="flow a">
+<li><strong>Announcement</strong><span class="small muted">The pool that won the slot produces a regular block and announces the EB in its header.</span></li>
+<li><strong>Voting</strong><span class="small muted">A committee of the largest pools (the CIP-164 proposal assumes about 900 seats, roughly 99% of active stake) validates the EB and signs a vote with a BLS key.</span></li>
+<li><strong>Certificate</strong><span class="small muted">Votes for at least 75% of active stake are aggregated into a certificate of a few hundred bytes.</span></li>
+<li><strong>Inclusion</strong><span class="small muted">One of the following regular blocks carries the certificate instead of its own transactions, and the EB’s transactions enter the ledger.</span></li>
+</ol>
+</div>
+<p class="small muted">If the next block arrives too soon (the proposal allows about 14 seconds for the whole process), the EB is dropped and the block carries transactions directly, as today. The proposal expects this for roughly half of all blocks. So Leios doesn’t simply make blocks bigger. It changes how extra data is propagated, validated and recorded, while leaving Praos security untouched.</p>
+
+<div class="stack" style="gap: 16px">
+<h2 class="section-title" id="musashi-table-title">What the MusashiNet testnet showed</h2>
+<p class="muted">The first phase of the public testnet (Earth) ran for 41 days; the team published the results in August 2026.</p>
+<div class="tblwrap" role="region" aria-labelledby="musashi-table-title" tabindex="0">
+<table class="tbl">
+<thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Blocks</th><td>over 127,000</td></tr>
+<tr><th scope="row">Endorser blocks announced</th><td>30,000, with nearly 8,000 certificates on chain</td></tr>
+<tr><th scope="row">Pools</th><td>63 registered, 40 producing blocks in the best epoch</td></tr>
+<tr><th scope="row">Peak throughput</th><td class="y">26.8 TxkB/s, about 6× the mainnet ceiling (4.51 TxkB/s)</td></tr>
+<tr><th scope="row">Leios share</th><td>54% of everything that reached the chain in the calm final days</td></tr>
+<tr><th scope="row">Problems</th><td class="x">under full load over 40% of blocks arrived more than a second late, due to a mempool designed for Praos</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted">The team described five incidents, including a memory leak, forks under load and one network-wide halt caused by an invalid certificate signature. It counts them as implementation bugs, not design failures. According to the team, the red team did not threaten the Praos layer. Still, a testnet is no guarantee of mainnet performance.</p>
+</div>
+
+<div class="g2" style="align-items: start">
+<div class="stack" style="gap: 14px">
+<h2 class="section-title">The road to mainnet</h2>
+<p class="muted">Leios arrives with the Dijkstra hard fork. The plan IOG published on 20 October 2026 has five steps (we merge the last two here) and gives no fixed date. More recent development reports point to a target in the first quarter of 2027.</p>
+<ol class="flow">
+<li><strong>Constitution update</strong><span class="small muted">Guardrails for the new parameters. DReps (75%) and the Constitutional Committee vote.</span></li>
+<li><strong>Dijkstra hard fork</strong><span class="small muted">New protocol rules. DReps, SPOs and the Constitutional Committee vote.</span></li>
+<li><strong>BLS key registration</strong><span class="small muted">Each pool generates and registers a key. Leios switches on once keys cover about 90 to 95% of delegated stake.</span></li>
+<li><strong>Tests and increases</strong><span class="small muted">Scheduled traffic bursts directly on mainnet. Capacity first about 3 to 5× today’s ceiling, then 10 to 15× after at least two parameter changes. Each change needs a vote.</span></li>
+</ol>
+</div>
+<div class="stack" style="gap: 14px">
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">For stake pool operators</div>
+<p class="small muted">Why such a high threshold? A certificate needs votes for 75% of all active stake, so registration needs headroom for pools that are offline or slow. A pool without a BLS key still produces regular blocks; it just doesn’t vote on EBs. When Leios switches on therefore depends on SPO coordination.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">For developers</div>
+<p class="small muted">More room on chain helps DEXs, lending, stablecoins and payments at peak times. But Leios doesn’t automatically make individual contracts cheaper or faster. Contract design, transaction size and network parameters still decide that.</p>
+</div>
+<div class="panel stack" style="gap: 10px">
+<div class="eyebrow n" style="font-size: 11px">For ADA holders</div>
+<p class="small muted">You don’t need to do anything. Capacity doesn’t create demand by itself. According to the CIP-164 proposal, fees would cover the network’s costs only at sustained traffic of about 50 to 70 TxkB/s, more than ten times today’s ceiling. Until then, rewards keep coming mainly from the reserve.</p>
+</div>
+</div>
+</div>
+
+<div class="panel stack" style="gap: 10px">
+<h2 class="section-title">Summary</h2>
+<p class="muted">Leios is a carefully designed way to add capacity to Cardano without leaving Praos. The testnet reached six times today’s ceiling and exposed real problems that the team is fixing. On mainnet, capacity will rise step by step under governance control, not all at once. It won’t solve fees, liquidity or adoption. But it gives applications room to grow once there is demand.</p>
+</div>
+
+<p class="small muted section-sources"><strong>Sources:</strong> <a href="https://www.iog.io/news/leios-is-coming-how-it-reaches-cardano-mainnet" rel="noopener">IOG: Leios is coming, how it reaches Cardano mainnet (20 Oct 2026)</a> · <a href="https://leios.cardano-scaling.org/blog/musashinet-earth-phase/" rel="noopener">Leios team: MusashiNet, Earth phase</a> · <a href="https://cardano.org/news/2026-08-27-leios-6x-throughput/" rel="noopener">Cardano.org: Leios hits 6x Cardano’s throughput</a> · <a href="https://forum.cardano.org/t/digest-october-28-cardano-developer-survey-leios-and-dijkstra-testnet-five-new-iog-research-papers-cip-updates-100-000-farms-registered-on-cardano-intersect-returns-unspent-treasury-funds-and-more/157612" rel="noopener">Cardano Forum: digest of 28 Oct 2026</a>. The Q1 2027 Dijkstra target comes from media reports, not from IOG. As of 1 December 2026.</p>

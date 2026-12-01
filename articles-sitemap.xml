@@ -13,6 +13,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/articles/"/>
   </url>
   <url>
+    <loc>https://45b.cz/clanky/leios/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/clanky/leios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/articles/leios/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/articles/leios/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/clanky/leios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/articles/leios/"/>
+  </url>
+  <url>
     <loc>https://45b.cz/clanky/kvantova-odolnost/</loc>
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/clanky/kvantova-odolnost/"/>
