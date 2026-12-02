@@ -25,7 +25,7 @@ from generate_audio import edition_text  # noqa: E402  (same text selection as t
 from render_news import AUDIO_BASE, AUDIO_FEEDS, audio_file, prague_now  # noqa: E402
 
 HOSTS = {"A": ("Jana", "Kore"), "B": ("Tomáš", "Puck")}  # speaker label -> (name, prebuilt voice)
-TTS_MODEL = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
+TTS_MODELS = [m for m in (os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts"), "gemini-3.8-flash-lite-tts") if m]
 WORDS = {"x": 2300, "m": 3000}  # about 15 and 20 minutes of speech
 CHUNK_CHARS = 2400  # one speech request
 SAMPLE_RATE = 24000
@@ -69,11 +69,12 @@ def retry(label, func, attempts=4):
             time.sleep(10 * i)
 
 
-def pick_text_model(client):
-    """The newest plain Gemini Flash model that supports generateContent (override: GEMINI_TEXT_MODEL)."""
+def pick_text_models(client):
+    """Plain Gemini Flash models that support generateContent, newest first (override: GEMINI_TEXT_MODEL).
+    The newest one is often overloaded (503), so the caller falls back to older ones."""
     forced = os.environ.get("GEMINI_TEXT_MODEL")
     if forced:
-        return forced
+        return [forced]
     found = []
     for model in client.models.list():
         name = (getattr(model, "name", "") or "").removeprefix("models/")
@@ -82,18 +83,19 @@ def pick_text_model(client):
                 r"tts|image|live|audio|embed|lite|thinking|exp|vision|robotics|computer|-\d{2}-\d{2}", name):
             version = tuple(float(v) for v in re.findall(r"\d+(?:\.\d+)?", name)) or (0,)
             found.append((version, name))
-    if not found:
-        return "gemini-2.5-flash"
     found.sort(reverse=True)
-    log("Text models:", [n for _, n in found[:5]])
-    return found[0][1]
+    names = [n for _, n in found[:5]]
+    if "gemini-2.5-flash" not in names:
+        names.append("gemini-2.5-flash")
+    log("Text models:", names)
+    return names
 
 
-def write_script(client, model, feed, text, day):
+def write_script(client, models, feed, text, day):
     prompt = SCRIPT_PROMPT.format(a=HOSTS["A"][0], b=HOSTS["B"][0], extra=EXTRA[feed], words=WORDS[feed],
                                   text=text)
 
-    def call():
+    def call(model):
         response = client.models.generate_content(
             model=model, contents=prompt,
             config={"response_mime_type": "application/json", "temperature": 0.7})
@@ -104,7 +106,16 @@ def write_script(client, model, feed, text, day):
             raise ValueError(f"script too short ({len(turns)} turns)")
         return turns
 
-    turns = retry(f"{feed} script", call)
+    turns, last = None, None
+    for model in models:
+        try:
+            turns = retry(f"{feed} script ({model})", lambda m=model: call(m), attempts=2)
+            break
+        except Exception as exc:
+            last = exc
+            log(f"{feed}: model {model} failed, trying the next one")
+    if turns is None:
+        raise last
     words = sum(len(t["text"].split()) for t in turns)
     log(f"{feed}: script {len(turns)} turns, {words} words")
     return turns
@@ -133,13 +144,13 @@ def pcm_from_audio(data):
     return data
 
 
-def speak(client, turns):
+def speak(client, turns, model):
     names = {label: HOSTS[label][0] for label in HOSTS}
     voices = [{"speaker": HOSTS[l][0], "voice": HOSTS[l][1]} for l in HOSTS]
     content = [{"type": "text", "text": t["text"],
                 "annotations": [{"type": "speech_metadata", "speaker": names[t["speaker"]]}]} for t in turns]
     interaction = client.interactions.create(
-        model=TTS_MODEL,
+        model=model,
         input=[{"type": "user_input", "content": content}],
         response_format={"type": "audio"},
         generation_config={"speech_config": {"speakers": voices}},
@@ -162,18 +173,29 @@ def encode_m4a(pcm, target):
         out.replace(target)
 
 
-def make_feed(client, text_model, feed, day, out):
+def speak_with_fallback(client, feed, n, chunk):
+    last = None
+    for model in TTS_MODELS:
+        try:
+            return retry(f"{feed} speech {n} ({model})", lambda m=model: speak(client, chunk, m), attempts=3)
+        except Exception as exc:
+            last = exc
+            log(f"{feed}: speech model {model} failed, trying the next one")
+    raise last
+
+
+def make_feed(client, text_models, feed, day, out):
     target = out / audio_file(feed, day)
     if target.is_file() and target.stat().st_size > 1024:
         log(f"{feed}: already available")
         return target
-    turns = write_script(client, text_model, feed, edition_text(feed, day), day)
+    turns = write_script(client, text_models, feed, edition_text(feed, day), day)
     silence = b"\x00\x00" * int(SAMPLE_RATE * 0.4)
     parts = []
     chunks = chunk_turns(turns)
     for n, chunk in enumerate(chunks, 1):
         log(f"{feed}: speech {n}/{len(chunks)} ({sum(len(t['text']) for t in chunk)} chars)")
-        parts.append(retry(f"{feed} speech {n}", lambda c=chunk: speak(client, c)))
+        parts.append(speak_with_fallback(client, feed, n, chunk))
     pcm = silence.join(parts)
     minutes = len(pcm) / 2 / SAMPLE_RATE / 60
     log(f"{feed}: {minutes:.1f} min of audio")
@@ -195,14 +217,15 @@ def main():
     feeds = [slug_to_feed[s] for s in dict.fromkeys(args.feed or slug_to_feed)]
 
     from google import genai
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options={"api_version": "v1beta"})
-    text_model = pick_text_model(client)
-    log(f"Day {day}, text model {text_model}, speech model {TTS_MODEL}")
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                          http_options={"api_version": "v1beta", "timeout": 240000})
+    text_models = pick_text_models(client)
+    log(f"Day {day}, text models {text_models}, speech models {TTS_MODELS}")
 
     files = {}
     for feed in feeds:
         try:
-            make_feed(client, text_model, feed, day, args.out)
+            make_feed(client, text_models, feed, day, args.out)
             files[feed] = audio_file(feed, day)
         except Exception as exc:
             log(f"{feed}: FAILED: {type(exc).__name__}: {str(exc)[:500]}")
