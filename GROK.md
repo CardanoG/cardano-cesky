@@ -7,7 +7,6 @@ mají stejné datum, zprávy a odkazy na konkrétní zdroje.
 ## Co smíš měnit
 
 Zapisuj **jen do složky `briefing/`** a jejích podsložek `alty/`, `krypto/`, `makro/`, `en/`, `en/altcoins/`, `en/crypto/` a `en/macro/`.
-Složky `regulace/` a `en/regulation/` jsou archiv bývalé záložky, nic do nich nepiš ani je nemaž.
 Žádný soubor mimo `briefing/` nikdy neměň, nepřepisuj ani nemaž. Patří sem hlavně
 `index.html`, `en/index.html`, `cs/`, `src/`, `tools/`, `.github/`, `site.css`, `site.js`, `CNAME`, `robots.txt`,
 `sitemap.xml` a tento soubor `GROK.md`. Jejich změna by mohla rozbít web nebo doménu 45b.cz.
