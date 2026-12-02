@@ -96,7 +96,7 @@ LANGS = {
 OTHER = {"en": "cs", "cs": "en"}
 FEEDS = ("x", "a", "k", "m")  # homepage tabs: Cardano + Midnight, altcoins, crypto, crypto macro
 AUDIO_FEEDS = {"x": "cardano-midnight", "m": "makro"}
-AUDIO_BASE = "https://cardanog.github.io/45b-audio/"  # only today's files, see tools/generate_audio_gemini.py
+AUDIO_BASE = "https://cardanog.github.io/45b-audio/"  # only today's files, made by notebooklm-audio.yml in CardanoG/45b-audio
 # Day pages also show the regulation briefing, a former tab kept for its archive (1 December 2026).
 DAY_FEEDS = ("x", "a", "k", "r", "m")
 
@@ -353,7 +353,6 @@ def stylesheet_href():
 
 
 def head_for(lang, title, description, url, alternate):
-    t = LANGS[lang]
     # hreflang lists every language version including this page; x-default points to the Czech one.
     versions = {lang: url}
     if alternate:

@@ -50,5 +50,10 @@ Opravu majitel předá Claudovi.
 - Karty denních zpráv, které začínají tím, že není nic nového („Dnes nic nového“,
   „žádná technická novinka“, „No technical news…“), web záměrně nezobrazuje.
   V souborech v `briefing/` zůstávají. To není chybějící obsah.
+- Audio k denním zprávám (jen česky, Cardano + Midnight a Makro) vzniká každý den v 7:00 v NotebookLM
+  přes GitHub Action repozitáře `CardanoG/45b-audio` a hraje z `https://cardanog.github.io/45b-audio/`.
+  Drží se jen dnešní nahrávka, starší se mažou, takže přehrávač je jen u vydání se stejným datem
+  a stránky starších dnů ho nemají. CSP proto povoluje `media-src https://cardanog.github.io`.
+- Záložka Regulace skončila 1. 12. 2026. Její vydání zůstává jen jako archiv na stránce toho dne.
 - Před hlášením si stáhni poslední stav (`git pull`) a přečti nejnovější commity.
   Chyba už může být opravená.

@@ -1,6 +1,7 @@
 """Generate Czech 45b.cz audio with notebooklm-py==0.8.6.
 
-Use the same NOTEBOOKLM_HOME as the dedicated NotebookLM login.
+Runs every morning in the CardanoG/45b-audio Action notebooklm-audio.yml, which signs in with the dedicated
+account's master token. Locally it uses the profile in NOTEBOOKLM_HOME.
 Example: python -B tools/generate_audio.py --feed cardano-midnight --day 2026-12-01
 """
 import argparse

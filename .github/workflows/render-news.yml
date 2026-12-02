@@ -6,7 +6,7 @@ on:
     branches: [main]
   schedule:
     - cron: "15 3 * * *"
-    # After the audio Action of CardanoG/45b-audio (see tools/generate_audio_gemini.py): the page then picks up its audio.json.
+    # After the 07:00 Prague audio Action of CardanoG/45b-audio (notebooklm-audio.yml): the pages then pick up its audio.json.
     - cron: "30 6 * * *"
     - cron: "30 7 * * *"
   workflow_dispatch:
