@@ -20,6 +20,7 @@ import os
 import re
 import shutil
 import sys
+import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 
@@ -95,7 +96,7 @@ LANGS = {
 OTHER = {"en": "cs", "cs": "en"}
 FEEDS = ("x", "a", "k", "m")  # homepage tabs: Cardano + Midnight, altcoins, crypto, crypto macro
 AUDIO_FEEDS = {"x": "cardano-midnight", "m": "makro"}
-AUDIO_BASE = "https://cardanog.github.io/45b-audio/"  # only today's files, see tools/daily_audio.ps1
+AUDIO_BASE = "https://cardanog.github.io/45b-audio/"  # only today's files, see tools/generate_audio_gemini.py
 # Day pages also show the regulation briefing, a former tab kept for its archive (1 December 2026).
 DAY_FEEDS = ("x", "a", "k", "r", "m")
 
@@ -391,13 +392,28 @@ def audio_file(feed, day):
     return f"{AUDIO_FEEDS[feed]}/{day}.m4a"
 
 
+_AUDIO_MANIFEST = []
+
+
 def audio_manifest():
-    """audio.json: today's audio files, published by tools/daily_audio.ps1 to the CardanoG/45b-audio Pages site."""
-    try:
-        data = json.loads(read("audio.json") or "{}")
-    except ValueError:
-        return {}
-    return data if isinstance(data, dict) else {}
+    """Today's audio files: audio.json on the CardanoG/45b-audio Pages site, written by its daily Action.
+
+    Fetched once per run; AUDIO_MANIFEST_FILE=<path> reads a local file instead (tests). No manifest means
+    no players, the site works the same without audio."""
+    if not _AUDIO_MANIFEST:
+        data = {}
+        try:
+            local = os.environ.get("AUDIO_MANIFEST_FILE")
+            if local:
+                with open(local, encoding="utf-8") as f:
+                    data = json.load(f)
+            else:
+                with urllib.request.urlopen(AUDIO_BASE + "audio.json", timeout=15) as r:
+                    data = json.loads(r.read().decode("utf-8"))
+        except Exception:
+            data = {}
+        _AUDIO_MANIFEST.append(data if isinstance(data, dict) else {})
+    return _AUDIO_MANIFEST[0]
 
 
 def render_audio(lang, feed, day):
