@@ -1,0 +1,40 @@
+# Starts the daily audio in CardanoG/45b-audio every morning.
+#
+# GitHub's scheduler does not fire reliably in the small audio repository, while it does here. So this
+# repository sends the start command (workflow_dispatch with auto=true). The audio workflow itself checks the
+# 07:00-08:59 Prague window and skips when today's audio is already published, so the extra times are harmless.
+# Needs the secret AUDIO_DISPATCH_TOKEN: a fine-grained token for CardanoG/45b-audio with Actions read and write.
+name: Start daily audio
+
+on:
+  schedule:
+    - cron: "7 5 * * *"
+    - cron: "37 5 * * *"
+    - cron: "7 6 * * *"
+    - cron: "37 6 * * *"
+    - cron: "7 7 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send the start command
+        env:
+          GH_TOKEN: ${{ secrets.AUDIO_DISPATCH_TOKEN }}
+        run: |
+          HOUR="$(TZ=Europe/Prague date +%H)"
+          echo "Prague hour: $HOUR"
+          if [[ "$HOUR" != "07" && "$HOUR" != "08" ]]; then
+            echo "Outside the 07:00-08:59 Prague window, nothing to do."
+            exit 0
+          fi
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "The secret AUDIO_DISPATCH_TOKEN is not set." >&2
+            exit 1
+          fi
+          gh workflow run notebooklm-audio.yml -R CardanoG/45b-audio -f auto=true
+          echo "Start command sent."
