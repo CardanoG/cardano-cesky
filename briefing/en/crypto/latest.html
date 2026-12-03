@@ -1,30 +1,26 @@
-<h1 data-issue-date="2026-12-02">Daily crypto tech briefing – December 2, 2026</h1>
+<h1 data-issue-date="2026-12-03">Daily crypto tech briefing – December 3, 2026</h1>
 <p><strong>Key points</strong></p>
 <ul>
-<li>Ethereum: Glamsterdam activates on the Hoodi testnet on December 15 at 19:12:24 UTC. <a href="https://x.com/benjaminion_xyz/status/2127786204481585560">Glamsterdam on Hoodi</a></li>
-<li>Zcash: the NU7.1 poll ended with rough consensus on 20-second blocks and a fund lockbox; Zebra 7.2.0 shipped with three security fixes. <a href="https://x.com/Zcash/status/2127824494332977324">NU7.1 results</a></li>
-<li>Solana: Agave 4.5 requires sBPF v3 and adds syscalls for P-256 and SHA-512. <a href="https://x.com/__lostin__/status/2127842178391265494">Agave 4.5</a></li>
-<li>Monad launched Private Settlement on testnet, and Algorand is opening to the EVM ecosystem. <a href="https://x.com/monad/status/2127817463668592865">Monad Private Settlement</a></li>
+<li>The Ethereum Foundation targets post-quantum security for Ethereum by the end of 2027. <a href="https://x.com/ethereumfndn/status/2128199550837948711">EF on PQ</a></li>
+<li>Solana: SIMD-0449 and SIMD-0512 are live on mainnet. <a href="https://x.com/anza_xyz/status/2128040220423565576">SIMD-0512</a></li>
+<li>Zcash: the Epoch team is choosing between STARKs and lattice SNARKs for a post-quantum shielded pool. <a href="https://x.com/ShieldedLabs/status/2128184288038232330">Epoch</a></li>
+<li>Polygon launched fast confirmations with a 200 ms signal. <a href="https://x.com/0xPolygon/status/2128202979421634576">Polygon</a></li>
 </ul>
 
 <h2>Bitcoin (BTC)</h2>
 <p>Nothing new today.</p>
 
 <h2>Ethereum (ETH)</h2>
-<p><strong>Glamsterdam on Hoodi.</strong> The Glamsterdam upgrade, which had been paused, is going ahead: it activates on the Hoodi testnet on December 15, 2026 at 19:12:24 UTC. Node operators should update their clients; the mainnet date will be set once Hoodi goes smoothly. <a href="https://x.com/benjaminion_xyz/status/2127786204481585560">@benjaminion_xyz on Glamsterdam</a> The Ethereum Foundation also flagged it officially. <a href="https://x.com/ethereumfndn/status/2127798628223947200">EF: Hoodi upgrade on December 15</a></p>
-<p><strong>Inference Proofs.</strong> The EF backs Inference Proofs, an open benchmark for verifiable AI inference, meaning cryptographic verification of which model produced a given response. Lucid leads the initiative; the EF dAI team will contribute technical review and testing. <a href="https://x.com/ethereumfndn/status/2127787320703418763">EF on Inference Proofs</a></p>
+<p><strong>Post-quantum security by end of 2027.</strong> The Ethereum Foundation said it is putting its full weight behind helping Ethereum reach post-quantum security before the end of 2027, without compromising existing security guarantees, liveness or decentralization. <a href="https://x.com/ethereumfndn/status/2128199550837948711">EF on PQ security</a></p>
 
 <h2>Solana (SOL)</h2>
-<p><strong>Agave 4.5.</strong> According to a summary by @__lostin__ that Anza shared, Agave 4.5 (still at the release-candidate stage) requires sBPF v3 for all new programs and upgrades, adds p-ATA with far lower compute-unit use for ATA operations, a new open-source Agave dashboard, and new syscalls for the P-256 curve, more efficient CPI and SHA-512. <a href="https://x.com/__lostin__/status/2127842178391265494">Agave 4.5</a></p>
+<p><strong>SIMD-0449 and SIMD-0512 on mainnet.</strong> According to Anza, SIMD-0449 is live as of epoch 1102: programs get a pointer to each account up front, so entrypoints skip parsing the account list. SIMD-0512 is live as of epoch 1103 and adds the sol_sha512 syscall with a 64-byte digest. <a href="https://x.com/anza_xyz/status/2127657659704983783">SIMD-0449</a> <a href="https://x.com/anza_xyz/status/2128040220423565576">SIMD-0512</a> Solana Developers also shipped updated developer docs and a new Solana Playground. <a href="https://x.com/solana_devs/status/2128167450575618527">Docs and Playground</a></p>
 
 <h2>Hyperliquid (HYPE)</h2>
 <p>Nothing new today.</p>
 
 <h2>Zcash (ZEC)</h2>
-<p><strong>Zebra 7.2.0.</strong> The Zcash Foundation released the Zebra 7.2.0 node: faster delivery of mining work after each block, three security fixes, and new pasta_curves and halo2 library releases. All node operators should upgrade. <a href="https://x.com/ZcashFoundation/status/2127868314965660052">Zebra 7.2.0</a></p>
-<p><strong>Zinder.</strong> The Zcash Foundation's new Zinder indexer is live on mainnet; the foundation says it has eight times the wallet restore throughput of Go lightwalletd. <a href="https://x.com/ZcashFoundation/status/2127837565101175232">Zinder</a></p>
-<p><strong>NU7.1.</strong> NU7.1 polling results showed rough consensus on two items: a Future Dev and Legal Defense Fund lockbox and 20-second block times. Engineering teams will now coordinate implementation and a target activation date. <a href="https://x.com/Zcash/status/2127824494332977324">Zcash on NU7.1 results</a></p>
-<p><strong>Research.</strong> Shielded Labs assembled the Epoch team, aiming for a high-throughput post-quantum shielded pool for Zcash, similar to Tachyon. <a href="https://x.com/ShieldedLabs/status/2127847520197898297">Epoch team</a> It also published the HashSmash results in a paper. <a href="https://x.com/ShieldedLabs/status/2127869704869957946">HashSmash</a></p>
+<p><strong>Epoch: a post-quantum shielded pool.</strong> Shielded Labs says the Epoch team is building a binary-field proof system (Binius64-style) and designing the core circuits; a key decision ahead is hash-based STARKs or lattice-based SNARKs. <a href="https://x.com/ShieldedLabs/status/2128184288038232330">Shielded Labs on Epoch</a></p>
 
 <h2>Monero (XMR)</h2>
 <p>Nothing new today.</p>
@@ -33,11 +29,10 @@
 <p>Nothing new today.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<p>Nothing new today.</p>
+<p><strong>Post-quantum roadmap.</strong> NEAR says it is one of the first blockchains to support post-quantum signing and published a roadmap toward post-quantum readiness. <a href="https://x.com/NEARProtocol/status/2128301985015148872">NEAR and PQ</a></p>
 
 <h2>Canton Network (CC)</h2>
-<p><strong>Developer tools.</strong> The @CantonFdn MCP server is now at version 4.0.0; it keeps a maintained knowledge base of the Canton dev stack and fetches CIP text into coding tools. <a href="https://x.com/CantonNetwork/status/2127917159456391539">MCP server 4.0.0</a></p>
-<p><strong>Testnets.</strong> Native CC can now move across testnets: @RomeProtocol's Ostia zk-EVM moved into Canton TestNet on November 21, and its bridge links Canton TestNet to Solana devnet and Ethereum Sepolia. <a href="https://x.com/CantonNetwork/status/2127844681773899926">CC across testnets</a></p>
+<p><strong>CIP-0129.</strong> Canton Network presented, in an interview, CIP-0129, which plans to unify Canton's two economies (universal burn, validators and synchronizers). <a href="https://x.com/CantonNetwork/status/2128200274799968333">CIP-0129</a></p>
 
 <h2>Avalanche (AVAX)</h2>
 <p>Nothing new today.</p>
@@ -49,7 +44,7 @@
 <p>Nothing new today.</p>
 
 <h2>Polkadot (DOT)</h2>
-<p><strong>Per-app accounts.</strong> Parity explains how the Trinity host in the Polkadot ecosystem derives a different account for each product: the derivation is one-way, accounts from different products cannot be linked, and keys never leave the host; products only request accounts and signatures. <a href="https://x.com/paritytech/status/2127338630477660398">Parity on Trinity accounts</a></p>
+<p>Nothing new today.</p>
 
 <h2>Kaspa (KAS)</h2>
 <p>Nothing new today.</p>
@@ -58,7 +53,7 @@
 <p>Nothing new today.</p>
 
 <h2>Algorand (ALGO)</h2>
-<p><strong>EVM connectivity.</strong> Algorand announced it is opening to the EVM ecosystem: ERC-20 tokens in Pera Wallet, swaps between Algorand and EVM chains, securing assets in post-quantum (PQ) accounts on Algorand, and building with Solidity in early access. <a href="https://x.com/Algorand/status/2127805430298775861">Algorand and EVM</a></p>
+<p>Nothing new today.</p>
 
 <h2>Base</h2>
 <p>Nothing new today.</p>
@@ -67,10 +62,10 @@
 <p>Nothing new today.</p>
 
 <h2>Polygon (POL)</h2>
-<p>Nothing new today.</p>
+<p><strong>Fast confirmations.</strong> Fast confirmations are live on Polygon Chain: apps learn within 200 milliseconds that a transaction is in the block, while the block is still being built. <a href="https://x.com/0xPolygon/status/2128202979421634576">Polygon: fast confirmations</a></p>
 
 <h2>Monad (MON)</h2>
-<p><strong>Private Settlement on testnet.</strong> Monad launched Monad Private Settlement on testnet, designed to let institutions execute transactions confidentially within private settlement domains connected to the wider Monad ecosystem. <a href="https://x.com/monad/status/2127817463668592865">Monad Private Settlement</a></p>
+<p>Nothing new today.</p>
 
 <h2>Robinhood Chain</h2>
 <p>Nothing new today.</p>
