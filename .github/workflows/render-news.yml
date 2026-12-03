@@ -8,7 +8,10 @@ on:
     - cron: "15 3 * * *"
     # After the 07:00 Prague audio Action of CardanoG/45b-audio (notebooklm-audio.yml): the pages then pick up its audio.json.
     - cron: "30 6 * * *"
+    - cron: "50 6 * * *"
     - cron: "30 7 * * *"
+    - cron: "50 7 * * *"
+    - cron: "30 8 * * *"
   workflow_dispatch:
 
 concurrency:
