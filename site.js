@@ -501,6 +501,68 @@ const copy = czech ? {
     });
   }
 
+  /* Daily audio (Czech edition only). tools/render_news.py embeds the players at build time;
+     this adds them in the browser when the build was late. Same markup as render_audio(). */
+  var AUDIO_BASE = 'https://cardanog.github.io/45b-audio/';
+  var AUDIO_LABEL = { x: 'Cardano + Midnight', m: 'Makro' };
+  var audioManifest = null;
+
+  /* Returns { day: 'YYYY-MM-DD', urls: { x: url, m: url } } or null for an untrusted manifest. */
+  function audioFromManifest(m) {
+    if (!m || typeof m !== 'object' || m.base !== AUDIO_BASE) return null;
+    if (typeof m.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(m.day) || isNaN(Date.parse(m.day))) return null;
+    var files = m.files && typeof m.files === 'object' ? m.files : {}, urls = {};
+    Object.keys(AUDIO_LABEL).forEach(function (px) {
+      var rel = Object.prototype.hasOwnProperty.call(files, px) ? files[px] : null;
+      if (typeof rel === 'string' && /^(cardano-midnight|makro)\/\d{4}-\d{2}-\d{2}\.m4a$/.test(rel)) urls[px] = AUDIO_BASE + rel;
+    });
+    return { day: m.day, urls: urls };
+  }
+
+  /* True when the player for this tab belongs into the briefing of the given issue day. */
+  function audioWanted(audio, px, issueDate, hasAudio) {
+    return !!(audio && issueDate && issueDate === audio.day && audio.urls[px] && !hasAudio);
+  }
+
+  function placeAudio(px) {
+    var target = $(px + '-brief');
+    if (!audioManifest || !target) return;
+    var url = audioManifest.urls[px];
+    if (!audioWanted(audioManifest, px, target.getAttribute('data-issue-date'), !!target.querySelector('audio'))) return;
+    var titleId = 'daily-audio-title-' + px;
+    var figure = el('figure', 'gap: 8px; margin: 0', null, 'stack');
+    var caption = el('figcaption');
+    caption.id = titleId;
+    caption.appendChild(el('strong', '', 'Poslechnout přehled · ' + AUDIO_LABEL[px]));
+    caption.appendChild(document.createElement('br'));
+    caption.appendChild(el('span', '', 'Audiopřehled vytvořený pomocí AI v NotebookLM', 'small muted'));
+    var audio = el('audio', 'width: 100%; max-width: 32rem');
+    audio.controls = true;
+    audio.preload = 'none';
+    audio.setAttribute('aria-labelledby', titleId);
+    var source = document.createElement('source');
+    source.src = url;
+    source.type = 'audio/mp4';
+    var link = el('a', '', 'Stáhnout audio');
+    link.href = url;
+    audio.appendChild(source);
+    audio.appendChild(link);
+    figure.appendChild(caption);
+    figure.appendChild(audio);
+    target.insertBefore(figure, target.firstChild);
+  }
+
+  function loadAudio() {
+    if (!czech || typeof fetch !== 'function') return;
+    fetch(AUDIO_BASE + 'audio.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (m) {
+        audioManifest = audioFromManifest(m);
+        Object.keys(AUDIO_LABEL).forEach(placeAudio);
+      })
+      .catch(function () {});
+  }
+
   function feed(px, base, fallbackTitle) {
     /* tools/render_news.py already wrote the briefing and archive into the page: keep them. */
     var rendered = $(px + '-brief').getAttribute('data-issue-date');
@@ -514,6 +576,8 @@ const copy = czech ? {
       .then(function (r) {
         var b = parse(r.text);
         render($(px + '-brief'), b);
+        if (b.issueDate) $(px + '-brief').setAttribute('data-issue-date', b.issueDate);
+        if (czech) placeAudio(px);
         var t = r.modified ? new Date(r.modified) : null;
         if (b.issueDate) {
           $(px + '-updated').textContent = copy.published + ' ' + longDate(b.issueDate);
@@ -577,6 +641,7 @@ const copy = czech ? {
     feed('a', czech ? '/briefing/alty/' : '/briefing/en/altcoins/', copy.altcoinsToday);
     feed('k', czech ? '/briefing/krypto/' : '/briefing/en/crypto/', copy.cryptoToday);
     feed('m', czech ? '/briefing/makro/' : '/briefing/en/macro/', copy.macroToday);
+    loadAudio();
   }
   window.addEventListener('hashchange', startFeeds);
   startFeeds();
