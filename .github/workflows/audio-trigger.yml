@@ -1,12 +1,17 @@
 # Starts the daily audio in CardanoG/45b-audio every morning.
 #
-# GitHub's scheduler does not fire reliably in the small audio repository, while it does here. So this
-# repository sends the start command (workflow_dispatch with auto=true). The audio workflow itself checks the
-# 07:00-08:59 Prague window and skips when today's audio is already published, so the extra times are harmless.
+# GitHub's cron scheduler fires late, at random times or not at all, so the main trigger is a push to main:
+# Grok's morning briefing commit (and the morning check's corrections) always arrive here. Each push sends the
+# start command (workflow_dispatch with auto=true). The audio workflow waits until 07:00 Prague, then generates
+# from the latest briefings, and skips when today's audio is already published, so extra pushes are harmless.
+# The cron times below are only a backup.
 # Needs the secret AUDIO_DISPATCH_TOKEN: a fine-grained token for CardanoG/45b-audio with Actions read and write.
 name: Start daily audio
 
 on:
+  push:
+    branches: [main]
+    paths: ["briefing/**"]
   schedule:
     - cron: "7 5 * * *"
     - cron: "37 5 * * *"
@@ -28,8 +33,8 @@ jobs:
         run: |
           HOUR="$(TZ=Europe/Prague date +%H)"
           echo "Prague hour: $HOUR"
-          if [[ "$HOUR" != "07" && "$HOUR" != "08" ]]; then
-            echo "Outside the 07:00-08:59 Prague window, nothing to do."
+          if (( 10#$HOUR < 5 || 10#$HOUR > 12 )); then
+            echo "Outside the 05:00-12:59 Prague window, nothing to do."
             exit 0
           fi
           if [[ -z "$GH_TOKEN" ]]; then
