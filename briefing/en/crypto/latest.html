@@ -1,26 +1,26 @@
-<h1 data-issue-date="2026-12-03">Daily crypto tech briefing – December 3, 2026</h1>
+<h1 data-issue-date="2026-12-04">Daily crypto tech briefing – December 4, 2026</h1>
 <p><strong>Key points</strong></p>
 <ul>
-<li>The Ethereum Foundation targets post-quantum security for Ethereum by the end of 2027. <a href="https://x.com/ethereumfndn/status/2128199550837948711">EF on PQ</a></li>
-<li>Solana: SIMD-0449 and SIMD-0512 are live on mainnet. <a href="https://x.com/anza_xyz/status/2128040220423565576">SIMD-0512</a></li>
-<li>Zcash: the Epoch team is choosing between STARKs and lattice SNARKs for a post-quantum shielded pool. <a href="https://x.com/ShieldedLabs/status/2128184288038232330">Epoch</a></li>
-<li>Polygon launched fast confirmations with a 200 ms signal. <a href="https://x.com/0xPolygon/status/2128202979421634576">Polygon</a></li>
+<li>Bitcoin: nine developers make PQ signatures a priority (secondary source). <a href="https://x.com/WuBlockchain/status/2128605092781928775">WuBlockchain</a></li>
+<li>Ethereum: FOCIL deferred from Hegota; Vitalik outlined a path via EIP-8141. <a href="https://x.com/VitalikButerin/status/2128671226604495203">Vitalik</a></li>
+<li>Solana: PQ prototype cluster on Agave, Phase 1 by March 2027. <a href="https://x.com/anza_xyz/status/2128393766587551945">Anza</a></li>
+<li>Sui and Polygon accelerate PQ: ML-DSA and PQ signatures on devnet. <a href="https://x.com/SuiNetwork/status/2128522046774927737">Sui</a> <a href="https://x.com/0xPolygon/status/2128574733054566784">Polygon</a></li>
 </ul>
 
 <h2>Bitcoin (BTC)</h2>
-<p>Nothing new today.</p>
+<p><strong>Post-quantum signatures as a priority.</strong> According to @WuBlockchain, nine Bitcoin developers including Matt Corallo and Pieter Wuille issued a joint statement making post-quantum signature support their top priority, with draft proposals planned by the end of January 2027. Secondary source only. <a href="https://x.com/WuBlockchain/status/2128605092781928775">WuBlockchain on developers</a></p>
 
 <h2>Ethereum (ETH)</h2>
-<p><strong>Post-quantum security by end of 2027.</strong> The Ethereum Foundation said it is putting its full weight behind helping Ethereum reach post-quantum security before the end of 2027, without compromising existing security guarantees, liveness or decentralization. <a href="https://x.com/ethereumfndn/status/2128199550837948711">EF on PQ security</a></p>
+<p><strong>FOCIL deferred, path to PQ.</strong> The Ethereum Foundation shared the FOCIL co-author's explanation of deferring it from Hegota as attention shifts to PQ transitions. <a href="https://x.com/ethereumfndn/status/2128548613483876480">EF on FOCIL</a> Justin Drake urged custodians, bridge operators and security councils to review key management; everyday users need not act. <a href="https://x.com/ethereumfndn/status/2128548783864603050">EF: Drake</a> Vitalik Buterin wrote that on the execution layer EIP-8141 (Frames) plus a few companion EIPs, such as SETCODEFROM and a leanSPHINCS frame, are enough. <a href="https://x.com/VitalikButerin/status/2128671226604495203">Vitalik on EIP-8141</a></p>
 
 <h2>Solana (SOL)</h2>
-<p><strong>SIMD-0449 and SIMD-0512 on mainnet.</strong> According to Anza, SIMD-0449 is live as of epoch 1102: programs get a pointer to each account up front, so entrypoints skip parsing the account list. SIMD-0512 is live as of epoch 1103 and adds the sol_sha512 syscall with a 64-byte digest. <a href="https://x.com/anza_xyz/status/2127657659704983783">SIMD-0449</a> <a href="https://x.com/anza_xyz/status/2128040220423565576">SIMD-0512</a> Solana Developers also shipped updated developer docs and a new Solana Playground. <a href="https://x.com/solana_devs/status/2128167450575618527">Docs and Playground</a></p>
+<p><strong>Post-quantum prototype.</strong> Anza runs a post-quantum prototype cluster on Agave where every signature uses PQ cryptography, at ~18,500 TPS; Phase 1 (securing assets) is due on mainnet by March 31, 2027. <a href="https://x.com/anza_xyz/status/2128393766587551945">Anza</a> <a href="https://x.com/solana/status/2128392754850054634">Solana</a></p>
 
 <h2>Hyperliquid (HYPE)</h2>
 <p>Nothing new today.</p>
 
 <h2>Zcash (ZEC)</h2>
-<p><strong>Epoch: a post-quantum shielded pool.</strong> Shielded Labs says the Epoch team is building a binary-field proof system (Binius64-style) and designing the core circuits; a key decision ahead is hash-based STARKs or lattice-based SNARKs. <a href="https://x.com/ShieldedLabs/status/2128184288038232330">Shielded Labs on Epoch</a></p>
+<p><strong>Bonsai.</strong> Zcash introduced Bonsai, a proposed post-quantum signature scheme for the transparent pool with compact signatures, efficient verification and hardware wallet support. <a href="https://x.com/Zcash/status/2128435273877049768">Bonsai</a></p>
 
 <h2>Monero (XMR)</h2>
 <p>Nothing new today.</p>
@@ -29,16 +29,16 @@
 <p>Nothing new today.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<p><strong>Post-quantum roadmap.</strong> NEAR says it is one of the first blockchains to support post-quantum signing and published a roadmap toward post-quantum readiness. <a href="https://x.com/NEARProtocol/status/2128301985015148872">NEAR and PQ</a></p>
+<p>Nothing new today.</p>
 
 <h2>Canton Network (CC)</h2>
-<p><strong>CIP-0129.</strong> Canton Network presented, in an interview, CIP-0129 (approved on 23 Oct 2026), which plans to unify Canton's two economies (universal burn, validators and synchronizers). <a href="https://x.com/CantonNetwork/status/2128200274799968333">CIP-0129</a></p>
+<p><strong>On-chain protocol upgrades.</strong> Canton MainNet now coordinates protocol upgrades on-chain; validators keep local history when moving to a new version (logical synchronizer upgrade). <a href="https://x.com/CantonNetwork/status/2128600411510550530">Canton</a></p>
 
 <h2>Avalanche (AVAX)</h2>
-<p>Nothing new today.</p>
+<p><strong>Post-quantum preparation.</strong> Emin Gün Sirer (@el33th4xor) explains why Avalanche is architecturally positioned for the move to PQ cryptography and the work already underway. <a href="https://x.com/avax/status/2128528401921355813">Avalanche on PQ</a></p>
 
 <h2>Sui (SUI)</h2>
-<p>Nothing new today.</p>
+<p><strong>Accelerated PQ roadmap.</strong> In line with NSA guidance, Sui is accelerating its roadmap: address aliases for key rotation without changing accounts and ML-DSA signing, including multisig, are coming soon, with core protocol upgrades in the coming months. <a href="https://x.com/SuiNetwork/status/2128522046774927737">Sui roadmap</a></p>
 
 <h2>Internet Computer (ICP)</h2>
 <p>Nothing new today.</p>
@@ -53,7 +53,7 @@
 <p>Nothing new today.</p>
 
 <h2>Algorand (ALGO)</h2>
-<p>Nothing new today.</p>
+<p><strong>PQ accounts in DeFi.</strong> The Algorand Foundation says Folks Finance, Hay, Pact and Tinyman support native post-quantum accounts. <a href="https://x.com/AlgoFoundation/status/2128538510156238965">Algorand Foundation</a></p>
 
 <h2>Base</h2>
 <p>Nothing new today.</p>
@@ -62,10 +62,10 @@
 <p>Nothing new today.</p>
 
 <h2>Polygon (POL)</h2>
-<p><strong>Fast confirmations.</strong> Fast confirmations are live on Polygon Chain: apps learn within 200 milliseconds that a transaction is in the block, while the block is still being built. <a href="https://x.com/0xPolygon/status/2128202979421634576">Polygon: fast confirmations</a></p>
+<p><strong>PQ signatures on devnet.</strong> Native post-quantum signatures are live on Polygon devnet, with Amoy testnet next and mainnet after; the aim is to support both NIST PQ signature standards. <a href="https://x.com/0xPolygon/status/2128574733054566784">Polygon on PQ</a></p>
 
 <h2>Monad (MON)</h2>
-<p>Nothing new today.</p>
+<p><strong>Quantum Cadence.</strong> Monad presented its "Quantum Cadence" plan to prepare the network for a post-quantum future. <a href="https://x.com/monad/status/2128490012954222814">Monad</a></p>
 
 <h2>Robinhood Chain</h2>
 <p>Nothing new today.</p>
