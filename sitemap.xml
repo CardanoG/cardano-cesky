@@ -2,15 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://45b.cz/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/"/>
   </url>
   <url>
     <loc>https://45b.cz/en/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/zpravy/2026-12-05/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/zpravy/2026-12-05/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/news/2026-12-05/"/>
   </url>
   <url>
     <loc>https://45b.cz/zpravy/2026-12-04/</loc>
@@ -47,6 +53,12 @@
     <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/zpravy/2026-11-29/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/news/2026-11-29/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/news/2026-12-05/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/news/2026-12-05/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/zpravy/2026-12-05/"/>
   </url>
   <url>
     <loc>https://45b.cz/en/news/2026-12-04/</loc>
