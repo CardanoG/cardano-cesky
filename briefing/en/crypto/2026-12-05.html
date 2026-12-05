@@ -1,0 +1,75 @@
+<h1 data-issue-date="2026-12-05">Daily crypto tech briefing – December 5, 2026</h1>
+<p><strong>Key points</strong></p>
+<ul>
+<li>Bitcoin Optech #434: nine developers' joint statement on PQ signatures, a STARK proof of the UTXO set and an attack linking addresses to nodes. <a href="https://x.com/bitcoinoptech/status/2128841278372643226">Optech #434</a></li>
+<li>Hyperliquid is transitioning to post-quantum cryptography as a top priority. <a href="https://x.com/HyperliquidX/status/2128757622732197970">Hyperliquid</a></li>
+<li>Ethereum: the second post-quantum devnet is planned for December 8 with 65,536 validators (secondary source). <a href="https://x.com/WuBlockchain/status/2128732484418576387">WuBlockchain</a></li>
+<li>Solana: SIMD-0599 is live on mainnet as of epoch 1105. <a href="https://x.com/anza_xyz/status/2128817845119451295">Anza</a></li>
+</ul>
+
+<h2>Bitcoin (BTC)</h2>
+<p><strong>Optech newsletter #434.</strong> The new issue relays a joint statement from nine developers prioritizing post-quantum signatures, describes a STARK proof of the UTXO set and summarizes a census of outputs whose keys or scripts are already onchain. It also examines an attack that links addresses to nodes through wallet rebroadcast, follows continued BIP54 discussion and covers an update to tapleaf 0xc2 and the Great Script Restoration. <a href="https://x.com/bitcoinoptech/status/2128841278372643226">Bitcoin Optech</a></p>
+
+<h2>Ethereum (ETH)</h2>
+<p><strong>pq-devnet-2.</strong> According to @WuBlockchain (secondary source), the second post-quantum devnet is planned for December 8 with 65,536 validators across 182 nodes and post-quantum mechanisms from genesis. Compared with the first (10,000 validators, 20 nodes), it will derive PQ keys from mnemonics under ERC-8517 and use the ERC-8519 keystore format. <a href="https://x.com/WuBlockchain/status/2128732484418576387">WuBlockchain</a></p>
+<p><strong>Kohaku in Ambire.</strong> The Ethereum Foundation demoed private transactions with Kohaku, now live in the Ambire wallet. <a href="https://x.com/ethereumfndn/status/2128868022509293783">Ethereum Foundation</a></p>
+
+<h2>Solana (SOL)</h2>
+<p><strong>SIMD-0599 on mainnet.</strong> As of epoch 1105, stake accounts with no effective or activating stake leave the rewards calculation. That means fewer accounts to scan at the epoch boundary and less memory use, with no impact on staker rewards. <a href="https://x.com/anza_xyz/status/2128817845119451295">Anza</a></p>
+
+<h2>Hyperliquid (HYPE)</h2>
+<p><strong>Moving to PQ cryptography.</strong> Hyperliquid announced its transition to post-quantum cryptography as a top priority. The L1 depends only on secp256k1 ECDSA for user and validator signatures, and HyperBFT consensus does not use BLS or signature aggregation, which simplifies migration. According to @WuBlockchain, a technical proposal is expected in Q1 2027, followed by testnet and mainnet releases. <a href="https://x.com/HyperliquidX/status/2128757622732197970">Hyperliquid</a> <a href="https://x.com/WuBlockchain/status/2128761992806801750">WuBlockchain</a></p>
+
+<h2>Zcash (ZEC)</h2>
+<p><strong>Project Epoch.</strong> Shielded Labs says it started Project Epoch months ago to address challenges others are only now recognizing. It also notes that Zooko and Daira-Emma Hopwood co-authored SPHINCS, the basis of the SLH-DSA federal standard. <a href="https://x.com/ShieldedLabs/status/2128897880769380755">Shielded Labs</a> <a href="https://x.com/ShieldedLabs/status/2128528774379520234">SPHINCS</a></p>
+
+<h2>Monero (XMR)</h2>
+<p>Nothing new today.</p>
+
+<h2>Chainlink (LINK)</h2>
+<p>Nothing new today.</p>
+
+<h2>NEAR Protocol (NEAR)</h2>
+<p><strong>PQ keys on mainnet.</strong> NEAR notes it has had ML-DSA post-quantum keys on mainnet since July: one transaction moves an account to ML-DSA and the address stays the same. <a href="https://x.com/NEARProtocol/status/2128504532447740224">NEAR</a></p>
+
+<h2>Canton Network (CC)</h2>
+<p><strong>On-chain lock enforcement.</strong> On-chain lock enforcement is live in Loop Wallet; SV and featured-app lock owners can run the lock lifecycle and withdraw vested amounts. <a href="https://x.com/CantonNetwork/status/2128878493874483311">Canton</a></p>
+
+<h2>Avalanche (AVAX)</h2>
+<p>Nothing new today.</p>
+
+<h2>Sui (SUI)</h2>
+<p>Nothing new today.</p>
+
+<h2>Internet Computer (ICP)</h2>
+<p>Nothing new today.</p>
+
+<h2>Polkadot (DOT)</h2>
+<p><strong>PQ roadmap and AMA.</strong> Parity says Polkadot's post-quantum transition has been planned since before 2025; the Web3 Foundation published a roadmap in 2025 and an AMA with @BillLaboon will revisit it on Wednesday, December 9 at 1 PM CET. <a href="https://x.com/paritytech/status/2128790227150053531">Parity</a> <a href="https://x.com/Polkadot/status/2128796789432340707">Polkadot</a></p>
+<p><strong>Hydration incident.</strong> Parity confirmed that Polkadot Hub is not affected by the exploit on Hydration because it uses a different EVM compatibility layer. <a href="https://x.com/paritytech/status/2128467674401280327">Parity</a></p>
+
+<h2>Kaspa (KAS)</h2>
+<p>Nothing new today.</p>
+
+<h2>Lighter (LIT)</h2>
+<p>Nothing new today.</p>
+
+<h2>Algorand (ALGO)</h2>
+<p><strong>PQ accounts and wallet.</strong> The Algorand Foundation says .algo domains from NFDomains can now live in a post-quantum account. Algorand also offers a sandbox for a multichain wallet bringing post-quantum security to ERC-20 custody. <a href="https://x.com/AlgoFoundation/status/2128876882188030287">Algorand Foundation</a> <a href="https://x.com/Algorand/status/2128916494822346993">Algorand</a></p>
+
+<h2>Base</h2>
+<p><strong>PQ plan for 2027.</strong> Base published its post-quantum plan for 2027; builders need to do nothing today, and Base will publish full technical specs and testnet tooling before asking anyone to ship changes. <a href="https://x.com/buildonbase/status/2128930708030701703">Base</a></p>
+
+<h2>MegaETH</h2>
+<p>Nothing new today.</p>
+
+<h2>Polygon (POL)</h2>
+<p>Nothing new today.</p>
+
+<h2>Monad (MON)</h2>
+<p><strong>Monad VM in Remix.</strong> Remix IDE now supports the Monad VM: developers can run Monad hardforks in the browser, including the experimental MONAD_NEXT, test gas pricing, execution limits and MIP-8, and debug transactions at Solidity and opcode level. <a href="https://x.com/monad_dev/status/2128903568015147491">Monad Dev</a></p>
+
+<h2>Robinhood Chain</h2>
+<p>Nothing new today.</p>
+
+<p>Grok compiled this briefing from public sources over the past 24 to 48 hours. It is not investment advice.</p>
