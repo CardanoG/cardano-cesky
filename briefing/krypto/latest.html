@@ -1,75 +1,72 @@
-<h1 data-issue-date="2026-12-05">Denní technický přehled krypta – 5. prosince 2026</h1>
-<p><strong>Klíčové body dne</strong></p>
-<ul>
-<li>Bitcoin Optech #434: společné prohlášení devíti vývojářů k PQ podpisům, STARK důkaz UTXO setu a útok propojující adresy s nody. <a href="https://x.com/bitcoinoptech/status/2128841278372643226">Optech #434</a></li>
-<li>Hyperliquid přechází na post-kvantovou kryptografii jako na hlavní prioritu. <a href="https://x.com/HyperliquidX/status/2128757622732197970">Hyperliquid</a></li>
-<li>Ethereum: druhý post-kvantový devnet má start 8. prosince s 65 536 validátory (sekundární zdroj). <a href="https://x.com/WuBlockchain/status/2128732484418576387">WuBlockchain</a></li>
-<li>Solana: podle Anza na X je SIMD-0599 živý na mainnetu od epochy 1105 (Feature Gate Tracker to zatím neeviduje). <a href="https://x.com/anza_xyz/status/2128817845119451295">Anza</a></li>
-</ul>
-
+<h1 data-issue-date="2026-12-06">Denní technický přehled krypta – 6. prosince 2026</h1>
 <h2>Bitcoin (BTC)</h2>
-<p><strong>Optech newsletter #434.</strong> Nové číslo přináší společné prohlášení devíti vývojářů, kteří dávají přednost post-kvantovým podpisům, popis STARK důkazu UTXO setu a přehled výstupů, jejichž klíče či skripty už jsou on-chain. Dále rozebírá útok, který přes opakované vysílání transakcí peněženkou propojuje adresy s nody, pokračující diskusi k BIP54 a aktualizaci tapleaf 0xc2 a Great Script Restoration. <a href="https://x.com/bitcoinoptech/status/2128841278372643226">Bitcoin Optech</a></p>
-
+<ul>
+<li><strong>Návrh na recyklaci spících BTC (sekundární zdroj).</strong> Podle @WuBlockchain spoluzakladatel F2Pool Wang Chun navrhl prozkoumat mechanismus, který by dlouho nehybné bitcoiny postupně vracel minerům jako odměny. <a href="https://x.com/WuBlockchain/status/2129104649559122404">WuBlockchain</a></li>
+</ul>
 <h2>Ethereum (ETH)</h2>
-<p><strong>pq-devnet-2.</strong> Podle @WuBlockchain (sekundární zdroj) má 8. prosince startovat druhý post-kvantový devnet s 65 536 validátory na 182 nodech a PQ mechanismy od genesis. Oproti prvnímu (10 000 validátorů, 20 nodů) bude odvozovat PQ klíče z mnemotechnické fráze podle ERC-8517 a používat formát keystore ERC-8519. <a href="https://x.com/WuBlockchain/status/2128732484418576387">WuBlockchain</a></p>
-<p><strong>Kohaku v Ambire.</strong> Ethereum Foundation předvedla soukromé transakce s Kohaku, který je nově v peněžence Ambire. <a href="https://x.com/ethereumfndn/status/2128868022509293783">Ethereum Foundation</a></p>
-
+<ul>
+<li><strong>Soukromí a kvantová bezpečnost.</strong> @VitalikButerin píše, že soukromí bude trvat déle zabezpečit: ECDSA podpis stojí 4160 gasu, ZK-SNARK asi 250k, kvantově bezpečný podpis leanSPHINCS asi 100–300k a kvantově bezpečný STARK asi 8 milionů gasu; řešením má být EIP-8288. <a href="https://x.com/VitalikButerin/status/2128766956413259954">VitalikButerin</a></li>
+<li><strong>Hardware a PQ klíče (názor).</strong> @gakonst (Paradigm) nečeká problémy s migrací EVM ekosystému, ale žádá výrobce HSM, Yubikey a hardwarových peněženek, aby připravili podporu PQ klíčů, protože PQ podepisování je na nich zatím velmi pomalé. <a href="https://x.com/gakonst/status/2128964153067131252">gakonst</a></li>
+</ul>
 <h2>Solana (SOL)</h2>
-<p><strong>SIMD-0599 na mainnetu.</strong> Podle příspěvku Anza na X (Feature Gate Tracker aktivaci zatím neuvádí) se od epochy 1105 stake účty bez efektivního nebo aktivujícího stake nezapočítávají do výpočtu odměn. Na hranici epochy se tak prochází méně účtů s menší paměťovou náročností, odměny stakerů se nemění. <a href="https://x.com/anza_xyz/status/2128817845119451295">Anza</a></p>
-
+<ul>
+<li><strong>Časový plán kvantové odolnosti (sekundární zdroj).</strong> Podle týdenního přehledu @WuBlockchain Solana stanovila harmonogram upgradu odolného vůči kvantovým počítačům. <a href="https://x.com/WuBlockchain/status/2129214851373510937">WuBlockchain</a></li>
+</ul>
 <h2>Hyperliquid (HYPE)</h2>
-<p><strong>Přechod na PQ kryptografii.</strong> Hyperliquid oznámil přechod na post-kvantovou kryptografii jako hlavní prioritu. L1 podle něj závisí jen na secp256k1 ECDSA pro podpisy uživatelů i validátorů a konsenzus HyperBFT nepoužívá BLS ani agregaci podpisů, což migraci zjednodušuje. Podle @WuBlockchain má technický návrh přijít v 1. čtvrtletí 2027, poté testnet a mainnet. <a href="https://x.com/HyperliquidX/status/2128757622732197970">Hyperliquid</a> <a href="https://x.com/WuBlockchain/status/2128761992806801750">WuBlockchain</a></p>
-
+<p>Dnes nic nového.</p>
 <h2>Zcash (ZEC)</h2>
-<p><strong>Project Epoch.</strong> Shielded Labs uvádí, že Project Epoch zahájil už před měsíci kvůli výzvám, které ostatní rozpoznávají až teď. Připomíná také, že Zooko a Daira-Emma Hopwood jsou spoluautory schématu SPHINCS, ze kterého vychází federální standard SLH-DSA. <a href="https://x.com/ShieldedLabs/status/2128897880769380755">Shielded Labs</a> <a href="https://x.com/ShieldedLabs/status/2128528774379520234">SPHINCS</a></p>
-
+<ul>
+<li><strong>Transparentní PQ podpisy během týdnů.</strong> @Zcash uvádí, že síť je už „quantum-recoverable“, transparentní post-kvantové podpisy přijdou během týdnů a plně post-kvantový stíněný pool se vyvíjí souběžně. <a href="https://x.com/Zcash/status/2129349378637021186">Zcash</a></li>
+</ul>
 <h2>Monero (XMR)</h2>
-<p>Dnes nic nového.</p>
-
+<ul>
+<li><strong>Post-kvantová roadmapa.</strong> @monero oznámil plně post-kvantovou roadmapu Monera jako nejvyšší prioritu se zrychleným harmonogramem. <a href="https://x.com/monero/status/2129301798209122661">monero</a></li>
+</ul>
 <h2>Chainlink (LINK)</h2>
-<p>Dnes nic nového.</p>
-
+<ul>
+<li><strong>CCIP končí podporu 11 blockchainů (sekundární zdroj).</strong> Podle týdenního přehledu @WuBlockchain Chainlink CCIP ukončuje podporu 11 blockchainů. <a href="https://x.com/WuBlockchain/status/2129214851373510937">WuBlockchain</a></li>
+</ul>
 <h2>NEAR Protocol (NEAR)</h2>
-<p><strong>PQ klíče na mainnetu.</strong> NEAR připomíná, že post-kvantové klíče ML-DSA má na mainnetu od července: jednou transakcí lze účet převést na ML-DSA a adresa zůstává stejná. <a href="https://x.com/NEARProtocol/status/2128504532447740224">NEAR</a></p>
-
+<ul>
+<li><strong>ML-DSA klíče pro účty.</strong> @NEARProtocol: post-kvantové klíče ML-DSA jsou dostupné pro účty NEAR, klíče lze vyměnit jedním kliknutím a aktiva zůstávají na místě. <a href="https://x.com/NEARProtocol/status/2129243187617165360">NEARProtocol</a></li>
+</ul>
 <h2>Canton Network (CC)</h2>
-<p><strong>Vynucování zámků on-chain.</strong> V peněžence Loop je živé on-chain vynucování zámků; vlastníci zámků SV a featured aplikací mohou řídit jejich životní cyklus a vybírat vestované částky. <a href="https://x.com/CantonNetwork/status/2128878493874483311">Canton</a></p>
-
+<ul>
+<li><strong>Zenith na testnetu.</strong> @CantonNetwork: na testnetu se každý blok Zenith EVM zapisuje do transakce na Cantonu, takže jeho stav se ověřuje v modelu důvěry Cantonu. <a href="https://x.com/CantonNetwork/status/2129222510948348253">CantonNetwork</a></li>
+<li><strong>USDCx a standard CIP-56.</strong> USDCx představuje USDC uzamčené Circlem a díky standardu CIP-56 ho může držet a převádět každá peněženka, která standard podporuje. <a href="https://x.com/CantonNetwork/status/2129374260389159244">CantonNetwork</a></li>
+</ul>
 <h2>Avalanche (AVAX)</h2>
 <p>Dnes nic nového.</p>
-
 <h2>Sui (SUI)</h2>
-<p>Dnes nic nového.</p>
-
+<ul>
+<li><strong>ML-DSA-65 na testnetu.</strong> @SuiNetwork: post-kvantové podpisové schéma ML-DSA-65 standardizované NIST je živé na Sui Testnet, mainnet následuje v příštích měsících a recovery fráze i adresy zůstávají stejné. <a href="https://x.com/SuiNetwork/status/2128852323355250911">SuiNetwork</a></li>
+<li><strong>Roadmapa uspíšena.</strong> Sui tento týden posunula svou post-kvantovou roadmapu dopředu. <a href="https://x.com/SuiNetwork/status/2129259256042119309">SuiNetwork</a></li>
+</ul>
 <h2>Internet Computer (ICP)</h2>
-<p>Dnes nic nového.</p>
-
+<ul>
+<li><strong>Cloud Engines z ChatGPT a Claude.</strong> @dfinity: uživatelé mohou Cloud Engines spouštět a provozovat aplikace přímo z ChatGPT nebo Claude přes plugin „Internet Computer“ s přihlášením Internet Identity. <a href="https://x.com/dfinity/status/2128838141586854298">dfinity</a></li>
+</ul>
 <h2>Polkadot (DOT)</h2>
-<p><strong>PQ roadmapa a AMA.</strong> Parity uvádí, že přechod Polkadotu na PQ se plánuje od doby před rokem 2025; Web3 Foundation zveřejnila roadmapu v roce 2025 a AMA s @BillLaboon ji probere ve středu 9. prosince ve 13:00 SEČ. <a href="https://x.com/paritytech/status/2128790227150053531">Parity</a> <a href="https://x.com/Polkadot/status/2128796789432340707">Polkadot</a></p>
-<p><strong>Incident Hydration.</strong> Parity potvrdila, že Polkadot Hub není zasažen exploitem na Hydration, protože používá jinou vrstvu kompatibility s EVM. <a href="https://x.com/paritytech/status/2128467674401280327">Parity</a></p>
-
+<p>Dnes nic nového.</p>
 <h2>Kaspa (KAS)</h2>
 <p>Dnes nic nového.</p>
-
 <h2>Lighter (LIT)</h2>
 <p>Dnes nic nového.</p>
-
 <h2>Algorand (ALGO)</h2>
-<p><strong>PQ účty a peněženka.</strong> Algorand Foundation uvádí, že domény .algo od NFDomains mohou nově fungovat v post-kvantovém účtu. Algorand také nabízí sandbox multichain peněženky s post-kvantovým zabezpečením pro úschovu ERC-20. <a href="https://x.com/AlgoFoundation/status/2128876882188030287">Algorand Foundation</a> <a href="https://x.com/Algorand/status/2128916494822346993">Algorand</a></p>
-
+<ul>
+<li><strong>Kompilátor Solidity.</strong> @Algorand otevřel nový kompilátor Solidity pro rané testování. <a href="https://x.com/Algorand/status/2129271338074595582">Algorand</a></li>
+</ul>
 <h2>Base</h2>
-<p><strong>PQ plán na rok 2027.</strong> Base zveřejnil post-kvantový plán na rok 2027; vývojáři zatím nemusí nic dělat a Base vydá kompletní specifikace a testnetové nástroje dřív, než bude změny vyžadovat. <a href="https://x.com/buildonbase/status/2128930708030701703">Base</a></p>
-
+<p>Dnes nic nového.</p>
 <h2>MegaETH</h2>
 <p>Dnes nic nového.</p>
-
 <h2>Polygon (POL)</h2>
 <p>Dnes nic nového.</p>
-
 <h2>Monad (MON)</h2>
-<p><strong>Monad VM v Remixu.</strong> Remix IDE nově podporuje Monad VM: v prohlížeči lze spouštět hard forky Monadu včetně experimentálního MONAD_NEXT, testovat ceny gasu, limity provádění a MIP-8 a ladit transakce na úrovni Solidity i opkódů. <a href="https://x.com/monad_dev/status/2128903568015147491">Monad Dev</a></p>
-
+<ul>
+<li><strong>Quantum Cadence.</strong> @monad: konsenzus Quantum Cadence od Category má Monad zrychlit i v post-kvantovém světě. <a href="https://x.com/monad/status/2128906312784175530">monad</a></li>
+</ul>
 <h2>Robinhood Chain</h2>
 <p>Dnes nic nového.</p>
 
-<p>Analýza sestavena modelem Grok na základě veřejných zdrojů za posledních 24 až 48 hodin. Není investičním doporučením.</p>
+<p>Přehled sestaven modelem Grok na základě veřejných zdrojů za posledních 24 až 48 hodin. Není investičním doporučením.</p>
