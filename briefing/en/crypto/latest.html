@@ -1,51 +1,37 @@
-<h1 data-issue-date="2026-12-06">Daily crypto tech briefing – December 6, 2026</h1>
+<h1 data-issue-date="2026-12-07">Daily crypto tech briefing – December 7, 2026</h1>
 <h2>Bitcoin (BTC)</h2>
 <ul>
-<li><strong>Proposal to recycle dormant BTC (secondary source).</strong> According to @WuBlockchain, F2Pool co-founder Wang Chun suggested exploring a mechanism to reclaim long-dormant bitcoin and gradually redistribute it to miners as rewards. <a href="https://x.com/WuBlockchain/status/2129104649559122404">WuBlockchain</a></li>
+<li><strong>BIP-361 in the debate (secondary source).</strong> According to @Lucasdb86, the BIP-361 proposal (Jameson Lopp and co-authors, still a draft) would first block sends to quantum-vulnerable addresses and then restrict spends with old ECDSA/Schnorr signatures about five years after activation. <a href="https://x.com/Lucasdb86/status/2129702668142543106">Lucasdb86</a></li>
+<li><strong>A sequence proposed by @FarsideUK (opinion).</strong> Farside suggests first a soft fork for hash-based signatures while monitoring adoption, then possibly a soft fork for a larger ECC curve, and only with more evidence of a 256-bit ECC break a soft fork with an on-chain proof trigger to freeze coins, alongside recovery systems. <a href="https://x.com/FarsideUK/status/2129669268727857192">FarsideUK</a></li>
 </ul>
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>Privacy and quantum safety.</strong> @VitalikButerin writes that privacy will take longer to make quantum-safe: an ECDSA signature costs 4160 gas, a ZK-SNARK ~250k, a quantum-safe leanSPHINCS signature ~100–300k and a quantum-safe STARK ~8m gas; the proposed solution is EIP-8288. <a href="https://x.com/VitalikButerin/status/2128766956413259954">VitalikButerin</a></li>
-<li><strong>Hardware and PQ keys (opinion).</strong> @gakonst (Paradigm) does not worry about the EVM ecosystem's migration but asks HSM, Yubikey and hardware-wallet vendors to prepare PQ key support, as PQ signing on such devices is still very slow. <a href="https://x.com/gakonst/status/2128964153067131252">gakonst</a></li>
+<li><strong>Treat BN254 as insecure.</strong> According to @WuBlockchain, the Ethereum Foundation warned on December 6 that the BN254 elliptic curve, used by Tornado Cash and other SNARK-based systems, should be treated as insecure even against classical attackers, and urged Tornado Cash users to withdraw. <a href="https://x.com/WuBlockchain/status/2129581715584897044">WuBlockchain</a></li>
+<li><strong>Vitalik on BN254.</strong> @VitalikButerin says BN254 is already down to about 78 bits of security without any new attacks, which is why the shift to BLS12-381 began; whisper networks, he says, point strongly toward elliptic curves having been significantly weakened. <a href="https://x.com/VitalikButerin/status/2129619575419617493">VitalikButerin</a></li>
 </ul>
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>Quantum-resistance timeline (secondary source).</strong> According to @WuBlockchain's weekly roundup, Solana set a timeline for a quantum-resistant upgrade. <a href="https://x.com/WuBlockchain/status/2129214851373510937">WuBlockchain</a></li>
+<li><strong>Quantumglow.</strong> @solana introduced Quantumglow, Alpenglow adapted to protect consensus and preserve fast finality. <a href="https://x.com/solana/status/2129469218186010899">solana</a></li>
+<li><strong>PQ asset security by March 31, 2027.</strong> Per @solana’s weekly roundup, protocol teams Anza and Firedancer aim to bring post-quantum asset security to mainnet by March 31, 2027; an Agave prototype is already running at about 18,500 TPS. <a href="https://x.com/solana/status/2129595229175152868">solana</a></li>
 </ul>
 <h2>Hyperliquid (HYPE)</h2>
 <p>Nothing new today.</p>
 <h2>Zcash (ZEC)</h2>
-<ul>
-<li><strong>Transparent PQ signatures within weeks.</strong> @Zcash says the network is already quantum-recoverable, transparent post-quantum signatures ship in weeks, and a full PQ shielded pool is being built in parallel. <a href="https://x.com/Zcash/status/2129349378637021186">Zcash</a></li>
-</ul>
+<p>Nothing new today.</p>
 <h2>Monero (XMR)</h2>
-<ul>
-<li><strong>Post-quantum roadmap.</strong> @monero announced a fully post-quantum Monero roadmap as a top priority with an accelerated timeline. <a href="https://x.com/monero/status/2129301798209122661">monero</a></li>
-</ul>
+<p>Nothing new today.</p>
 <h2>Chainlink (LINK)</h2>
-<ul>
-<li><strong>CCIP ends support for 11 blockchains (secondary source).</strong> According to @WuBlockchain's weekly roundup, Chainlink CCIP is ending support for 11 blockchains. <a href="https://x.com/WuBlockchain/status/2129214851373510937">WuBlockchain</a></li>
-</ul>
+<p>Nothing new today.</p>
 <h2>NEAR Protocol (NEAR)</h2>
-<ul>
-<li><strong>ML-DSA keys for accounts.</strong> @NEARProtocol: post-quantum ML-DSA keys are available for NEAR accounts, keys can be rotated in one click and assets stay where they are. <a href="https://x.com/NEARProtocol/status/2129243187617165360">NEARProtocol</a></li>
-</ul>
+<p>Nothing new today.</p>
 <h2>Canton Network (CC)</h2>
-<ul>
-<li><strong>Zenith on testnet.</strong> @CantonNetwork: on testnet each Zenith EVM block is committed in a Canton transaction, so its state is validated under Canton's trust model. <a href="https://x.com/CantonNetwork/status/2129222510948348253">CantonNetwork</a></li>
-<li><strong>USDCx and the CIP-56 standard.</strong> USDCx represents USDC locked by Circle and, following the CIP-56 token standard, any wallet supporting it can hold and transfer it. <a href="https://x.com/CantonNetwork/status/2129374260389159244">CantonNetwork</a></li>
-</ul>
+<p>Nothing new today.</p>
 <h2>Avalanche (AVAX)</h2>
 <p>Nothing new today.</p>
 <h2>Sui (SUI)</h2>
-<ul>
-<li><strong>ML-DSA-65 on testnet.</strong> @SuiNetwork: the NIST-standardised post-quantum signature scheme ML-DSA-65 is live on Sui Testnet, mainnet follows in the coming months, and recovery phrases and addresses stay the same. <a href="https://x.com/SuiNetwork/status/2128852323355250911">SuiNetwork</a></li>
-<li><strong>Roadmap brought forward.</strong> Sui moved its post-quantum roadmap up this week. <a href="https://x.com/SuiNetwork/status/2129259256042119309">SuiNetwork</a></li>
-</ul>
+<p>Nothing new today.</p>
 <h2>Internet Computer (ICP)</h2>
-<ul>
-<li><strong>Cloud Engines from ChatGPT and Claude.</strong> @dfinity: users can launch Cloud Engines and run apps directly from ChatGPT or Claude via the "Internet Computer" plugin, signing in with Internet Identity. <a href="https://x.com/dfinity/status/2128838141586854298">dfinity</a></li>
-</ul>
+<p>Nothing new today.</p>
 <h2>Polkadot (DOT)</h2>
 <p>Nothing new today.</p>
 <h2>Kaspa (KAS)</h2>
@@ -53,19 +39,17 @@
 <h2>Lighter (LIT)</h2>
 <p>Nothing new today.</p>
 <h2>Algorand (ALGO)</h2>
-<ul>
-<li><strong>Solidity compiler.</strong> @Algorand opened its new Solidity compiler for early testing. <a href="https://x.com/Algorand/status/2129271338074595582">Algorand</a></li>
-</ul>
-<h2>Base</h2>
 <p>Nothing new today.</p>
+<h2>Base</h2>
+<ul>
+<li><strong>Multiple proof systems.</strong> @base responded to the Ethereum Foundation’s BN254 warning: Base runs more than one proof system so a flaw in one can’t compromise the chain, and no action is needed from users. <a href="https://x.com/base/status/2129651698176016753">base</a></li>
+</ul>
 <h2>MegaETH</h2>
 <p>Nothing new today.</p>
 <h2>Polygon (POL)</h2>
 <p>Nothing new today.</p>
 <h2>Monad (MON)</h2>
-<ul>
-<li><strong>Quantum Cadence.</strong> @monad: Category's Quantum Cadence consensus is meant to make Monad even faster in a post-quantum world. <a href="https://x.com/monad/status/2128906312784175530">monad</a></li>
-</ul>
+<p>Nothing new today.</p>
 <h2>Robinhood Chain</h2>
 <p>Nothing new today.</p>
 
