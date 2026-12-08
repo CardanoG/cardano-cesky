@@ -1,19 +1,16 @@
-<h1 data-issue-date="2026-12-07">Daily crypto tech briefing – December 7, 2026</h1>
+<h1 data-issue-date="2026-12-08">Daily crypto tech briefing – December 8, 2026</h1>
 <h2>Bitcoin (BTC)</h2>
 <ul>
-<li><strong>BIP-361 in the debate (secondary source).</strong> According to @Lucasdb86, the BIP-361 proposal (Jameson Lopp and co-authors, still a draft) would first block sends to quantum-vulnerable addresses and then restrict spends with old ECDSA/Schnorr signatures about five years after activation. <a href="https://x.com/Lucasdb86/status/2129702668142543106">Lucasdb86</a></li>
-<li><strong>A sequence proposed by @FarsideUK (opinion).</strong> Farside suggests first a soft fork for hash-based signatures while monitoring adoption, then possibly a soft fork for a larger ECC curve, and only with more evidence of a 256-bit ECC break a soft fork with an on-chain proof trigger to freeze coins, alongside recovery systems. <a href="https://x.com/FarsideUK/status/2129669268727857192">FarsideUK</a></li>
+<li><strong>Optech Newsletter #433.</strong> @bitcoinoptech's recap covered the disclosure of a medium-severity vulnerability in Bitcoin Core, a DoS vulnerability in CLN, and a discussion on refreshing BIP editors. <a href="https://x.com/bitcoinoptech/status/2129922580228227363">bitcoinoptech</a></li>
+<li><strong>Post-quantum drafts (secondary source).</strong> @matthew_sigel quotes that Bitcoin Core contributors will present drafts of a new quantum-signature scheme (end-January timeline) and a potential new address type, P2MQ, over the next few weeks; SHRINCS is the leading draft. <a href="https://x.com/matthew_sigel/status/2129962852102320427">matthew_sigel</a></li>
 </ul>
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>Treat BN254 as insecure.</strong> According to @WuBlockchain, the Ethereum Foundation warned on December 6 that the BN254 elliptic curve, used by Tornado Cash and other SNARK-based systems, should be treated as insecure even against classical attackers, and urged Tornado Cash users to withdraw. <a href="https://x.com/WuBlockchain/status/2129581715584897044">WuBlockchain</a></li>
-<li><strong>Vitalik on BN254.</strong> @VitalikButerin says BN254 is already down to about 78 bits of security without any new attacks, which is why the shift to BLS12-381 began; whisper networks, he says, point strongly toward elliptic curves having been significantly weakened. <a href="https://x.com/VitalikButerin/status/2129619575419617493">VitalikButerin</a></li>
+<li><strong>Aztec and BN254 risk.</strong> @VitalikButerin says Aztec has a layer of protection (if you use the right bridges) through a 2-of-2 between cryptography and TEEs; he advocated this "additive" use of TEEs as an extra defense layer for zk rollups 1-2 years ago. <a href="https://x.com/VitalikButerin/status/2129827340578640150">VitalikButerin</a></li>
+<li><strong>Research on "AI math".</strong> Vitalik published a look at a sub-n-log-n multiplication algorithm as a view inside "superhuman AI math"; he adds that he expects the "AI cryptography apocalypse" to be a one-time event followed by a new normal. <a href="https://x.com/VitalikButerin/status/2129805681176051802">VitalikButerin</a> <a href="https://x.com/VitalikButerin/status/2129807379802018193">VitalikButerin</a></li>
 </ul>
 <h2>Solana (SOL)</h2>
-<ul>
-<li><strong>Quantumglow.</strong> @solana introduced Quantumglow, Alpenglow adapted to protect consensus and preserve fast finality. <a href="https://x.com/solana/status/2129469218186010899">solana</a></li>
-<li><strong>PQ asset security by March 31, 2027.</strong> Per @solana’s weekly roundup, protocol teams Anza and Firedancer aim to bring post-quantum asset security to mainnet by March 31, 2027; an Agave prototype is already running at about 18,500 TPS. <a href="https://x.com/solana/status/2129595229175152868">solana</a></li>
-</ul>
+<p><strong>BN254 does not affect consensus.</strong> @solana_devs says Solana's consensus and standard transaction signatures do not rely on BN254 and are unaffected by the advisory; some applications use it to verify zero-knowledge proofs. <a href="https://x.com/solana_devs/status/2130112830653260128">solana_devs</a></p>
 <h2>Hyperliquid (HYPE)</h2>
 <p>Nothing new today.</p>
 <h2>Zcash (ZEC)</h2>
@@ -21,15 +18,18 @@
 <h2>Monero (XMR)</h2>
 <p>Nothing new today.</p>
 <h2>Chainlink (LINK)</h2>
-<p>Nothing new today.</p>
+<p><strong>Post-quantum cryptography across the platform.</strong> @chainlink says it has been implementing post-quantum cryptography across its platform against advances in AI-assisted cryptanalysis and quantum computing, building on research by cryptographers including Ari Juels. <a href="https://x.com/chainlink/status/2130093101293162677">chainlink</a></p>
 <h2>NEAR Protocol (NEAR)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Cryptographic agility.</strong> @NEARProtocol quotes that the protocol is designed not just with upgradable cryptography but general "cryptographic agility": keys and algorithms can be switched without disrupting the network. <a href="https://x.com/NEARProtocol/status/2130060535836094760">NEARProtocol</a></li>
+<li><strong>Verifiable privacy in NEAR AI.</strong> Brave Leo runs private inference on NEAR AI Cloud, with chats sealed in hardware enclaves. <a href="https://x.com/NEARProtocol/status/2130018315938717733">NEARProtocol</a></li>
+</ul>
 <h2>Canton Network (CC)</h2>
 <p>Nothing new today.</p>
 <h2>Avalanche (AVAX)</h2>
-<p>Nothing new today.</p>
+<p><strong>Post-quantum signature PoC.</strong> Per @avax, Ava Labs engineers published a working proof-of-concept for native post-quantum signature verification. <a href="https://x.com/avax/status/2129977844335837471">avax</a></p>
 <h2>Sui (SUI)</h2>
-<p>Nothing new today.</p>
+<p><strong>PQ signatures on testnet.</strong> Post-quantum signatures are live on Sui Testnet, with mainnet next; Mysten Labs researcher Aniket Kate says the news only changed the pace of moving long-running research into production. <a href="https://x.com/SuiNetwork/status/2130090025971044469">SuiNetwork</a></p>
 <h2>Internet Computer (ICP)</h2>
 <p>Nothing new today.</p>
 <h2>Polkadot (DOT)</h2>
@@ -39,17 +39,18 @@
 <h2>Lighter (LIT)</h2>
 <p>Nothing new today.</p>
 <h2>Algorand (ALGO)</h2>
-<p>Nothing new today.</p>
-<h2>Base</h2>
 <ul>
-<li><strong>Multiple proof systems.</strong> @base responded to the Ethereum Foundation’s BN254 warning: Base runs more than one proof system so a flaw in one can’t compromise the chain, and no action is needed from users. <a href="https://x.com/base/status/2129651698176016753">base</a></li>
+<li><strong>Mainnet TPS record.</strong> @AlgoFoundation reports a peak of 25,000+ TPS, 21,000 TPS averaged across 10 blocks and 75,000+ transactions in a single block. <a href="https://x.com/AlgoFoundation/status/2129604276703911957">AlgoFoundation</a></li>
+<li><strong>Falcon stays safe.</strong> Algorand's Chief Scientific Officer Chris Peikert explains why Anthropic's current findings on lattice cryptography pose no practical threat to Falcon signatures. <a href="https://x.com/Algorand/status/2129920359944310822">Algorand</a></li>
 </ul>
+<h2>Base</h2>
+<p>Nothing new today.</p>
 <h2>MegaETH</h2>
 <p>Nothing new today.</p>
 <h2>Polygon (POL)</h2>
 <p>Nothing new today.</p>
 <h2>Monad (MON)</h2>
-<p>Nothing new today.</p>
+<p><strong>Roadmap and privacy.</strong> Co-founder Keone Hon discusses Monad's roadmap, Monad Private Settlement and selective disclosure in the age of AI and quantum computing. <a href="https://x.com/monad/status/2130034204075315547">monad</a></p>
 <h2>Robinhood Chain</h2>
 <p>Nothing new today.</p>
 

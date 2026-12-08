@@ -1,19 +1,16 @@
-<h1 data-issue-date="2026-12-07">Denní technický přehled krypta – 7. prosince 2026</h1>
+<h1 data-issue-date="2026-12-08">Denní technický přehled krypta – 8. prosince 2026</h1>
 <h2>Bitcoin (BTC)</h2>
 <ul>
-<li><strong>BIP-361 v debatě (sekundární zdroj).</strong> Podle @Lucasdb86 by návrh BIP-361 (Jameson Lopp a spoluautoři, zatím draft) nejprve zablokoval posílání na adresy zranitelné kvantovým útokem a zhruba pět let po aktivaci omezil utrácení přes staré podpisy ECDSA/Schnorr. <a href="https://x.com/Lucasdb86/status/2129702668142543106">Lucasdb86</a></li>
-<li><strong>Postup podle @FarsideUK (názor).</strong> Farside navrhuje nejprve soft fork pro podpisy založené na hashích a sledovat adopci, pak případně soft fork pro větší ECC křivku a teprve při dalších důkazech o prolomení 256bitové ECC soft fork s on-chain důkazem jako spouštěčem zmrazení spolu se systémy obnovy. <a href="https://x.com/FarsideUK/status/2129669268727857192">FarsideUK</a></li>
+<li><strong>Optech Newsletter #433.</strong> @bitcoinoptech v podcastu probral zveřejnění zranitelnosti střední závažnosti v Bitcoin Core, zranitelnosti typu DoS v CLN a diskusi o obměně editorů BIP. <a href="https://x.com/bitcoinoptech/status/2129922580228227363">bitcoinoptech</a></li>
+<li><strong>Post-kvantové návrhy (sekundární zdroj).</strong> @matthew_sigel cituje, že přispěvatelé Bitcoin Core během několika týdnů představí návrhy nového post-kvantového podpisového schématu (s termínem do konce ledna) a možného nového typu adresy P2MQ; vedoucím návrhem je SHRINCS. <a href="https://x.com/matthew_sigel/status/2129962852102320427">matthew_sigel</a></li>
 </ul>
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>BN254 považovat za nebezpečnou.</strong> Podle @WuBlockchain Ethereum Foundation 6. prosince varovala, že eliptickou křivku BN254, kterou používá Tornado Cash a další systémy se SNARK důkazy, je třeba považovat za nebezpečnou i vůči klasickým útočníkům, a vyzvala uživatele Tornado Cash k výběru. <a href="https://x.com/WuBlockchain/status/2129581715584897044">WuBlockchain</a></li>
-<li><strong>Vitalik k BN254.</strong> @VitalikButerin uvádí, že BN254 má i bez nových útoků jen asi 78 bitů bezpečnosti, což byl důvod přechodu k BLS12-381; neformální zdroje podle něj silně naznačují výrazné oslabení eliptických křivek. <a href="https://x.com/VitalikButerin/status/2129619575419617493">VitalikButerin</a></li>
+<li><strong>Aztec a ochrana proti riziku BN254.</strong> @VitalikButerin uvádí, že Aztec má (při použití správných mostů) vrstvu ochrany díky kombinaci 2-z-2 mezi kryptografií a TEE; takové „aditivní“ použití TEE jako další obranné vrstvy prosazoval pro zk rollupy už před 1–2 lety. <a href="https://x.com/VitalikButerin/status/2129827340578640150">VitalikButerin</a></li>
+<li><strong>Výzkum „AI matematiky“.</strong> Vitalik zveřejnil rozbor algoritmu násobení pod n·log n jako pohled na to, jak vypadá „nadlidská AI matematika“ zevnitř; dodává, že čeká, že „AI kryptografická apokalypsa“ bude jednorázová událost, po které nastane nový normál. <a href="https://x.com/VitalikButerin/status/2129805681176051802">VitalikButerin</a> <a href="https://x.com/VitalikButerin/status/2129807379802018193">VitalikButerin</a></li>
 </ul>
 <h2>Solana (SOL)</h2>
-<ul>
-<li><strong>Quantumglow.</strong> @solana představila Quantumglow, úpravu konsenzu Alpenglow, která má chránit konsenzus a zachovat rychlou finalitu. <a href="https://x.com/solana/status/2129469218186010899">solana</a></li>
-<li><strong>PQ ochrana aktiv do 31. března 2027.</strong> Podle týdenního přehledu @solana chtějí protokolové týmy Anza a Firedancer přinést na mainnet post-kvantovou ochranu aktiv do 31. března 2027; prototyp v Agave už běží rychlostí asi 18 500 TPS. <a href="https://x.com/solana/status/2129595229175152868">solana</a></li>
-</ul>
+<p><strong>BN254 se konsenzu netýká.</strong> @solana_devs uvádí, že konsenzus Solany ani standardní podpisy transakcí na BN254 nestojí a varování se jich netýká; některé aplikace ji ale k ověřování zk důkazů používají. <a href="https://x.com/solana_devs/status/2130112830653260128">solana_devs</a></p>
 <h2>Hyperliquid (HYPE)</h2>
 <p>Dnes nic nového.</p>
 <h2>Zcash (ZEC)</h2>
@@ -21,15 +18,18 @@
 <h2>Monero (XMR)</h2>
 <p>Dnes nic nového.</p>
 <h2>Chainlink (LINK)</h2>
-<p>Dnes nic nového.</p>
+<p><strong>Post-kvantová kryptografie v platformě.</strong> @chainlink uvádí, že zavádí post-kvantovou kryptografii napříč platformou kvůli pokrokům v kryptoanalýze s pomocí AI a kvantových počítačů; práce stojí na výzkumu kryptografů včetně Ariho Juelse. <a href="https://x.com/chainlink/status/2130093101293162677">chainlink</a></p>
 <h2>NEAR Protocol (NEAR)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Kryptografická agilita.</strong> @NEARProtocol cituje, že protokol je navržen nejen s upgradovatelnou kryptografií, ale s obecnou „kryptografickou agilitou“: klíče a algoritmy lze měnit bez narušení sítě. <a href="https://x.com/NEARProtocol/status/2130060535836094760">NEARProtocol</a></li>
+<li><strong>Ověřitelné soukromí v NEAR AI.</strong> Brave Leo běží s privátní inferencí na NEAR AI Cloud; konverzace zůstávají v hardwarových enklávách. <a href="https://x.com/NEARProtocol/status/2130018315938717733">NEARProtocol</a></li>
+</ul>
 <h2>Canton Network (CC)</h2>
 <p>Dnes nic nového.</p>
 <h2>Avalanche (AVAX)</h2>
-<p>Dnes nic nového.</p>
+<p><strong>PoC post-kvantových podpisů.</strong> Inženýři Ava Labs podle @avax zveřejnili funkční proof-of-concept nativního ověřování post-kvantových podpisů. <a href="https://x.com/avax/status/2129977844335837471">avax</a></p>
 <h2>Sui (SUI)</h2>
-<p>Dnes nic nového.</p>
+<p><strong>PQ podpisy na testnetu.</strong> Post-kvantové podpisy jsou živé na Sui Testnetu, mainnet je další na řadě; výzkumník Mysten Labs Aniket Kate uvádí, že zprávy jen urychlily přechod dlouholetého výzkumu do produkce. <a href="https://x.com/SuiNetwork/status/2130090025971044469">SuiNetwork</a></p>
 <h2>Internet Computer (ICP)</h2>
 <p>Dnes nic nového.</p>
 <h2>Polkadot (DOT)</h2>
@@ -39,17 +39,18 @@
 <h2>Lighter (LIT)</h2>
 <p>Dnes nic nového.</p>
 <h2>Algorand (ALGO)</h2>
-<p>Dnes nic nového.</p>
-<h2>Base</h2>
 <ul>
-<li><strong>Více důkazových systémů.</strong> @base reaguje na varování Ethereum Foundation k BN254: Base používá více než jeden důkazový systém, takže chyba v jednom nemůže ohrozit řetězec, a uživatelé nemusí nic dělat. <a href="https://x.com/base/status/2129651698176016753">base</a></li>
+<li><strong>Rekord TPS na mainnetu.</strong> @AlgoFoundation hlásí špičku přes 25 000 TPS, průměr 21 000 TPS přes 10 bloků a přes 75 000 transakcí v jediném bloku. <a href="https://x.com/AlgoFoundation/status/2129604276703911957">AlgoFoundation</a></li>
+<li><strong>Falcon v bezpečí.</strong> Hlavní vědec Algorandu Chris Peikert v analýze vysvětluje, proč současná zjištění Anthropicu o mřížkové kryptografii nepředstavují praktickou hrozbu pro podpisy Falcon. <a href="https://x.com/Algorand/status/2129920359944310822">Algorand</a></li>
 </ul>
+<h2>Base</h2>
+<p>Dnes nic nového.</p>
 <h2>MegaETH</h2>
 <p>Dnes nic nového.</p>
 <h2>Polygon (POL)</h2>
 <p>Dnes nic nového.</p>
 <h2>Monad (MON)</h2>
-<p>Dnes nic nového.</p>
+<p><strong>Roadmapa a soukromí.</strong> Spoluzakladatel Keone Hon v rozhovoru probírá roadmapu Monadu, Monad Private Settlement a selektivní zpřístupnění v době AI a kvantových počítačů. <a href="https://x.com/monad/status/2130034204075315547">monad</a></p>
 <h2>Robinhood Chain</h2>
 <p>Dnes nic nového.</p>
 
