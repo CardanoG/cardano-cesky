@@ -1,18 +1,20 @@
-<h1 data-issue-date="2026-12-09">Denní technický přehled krypta – 9. prosince 2026</h1>
+<h1 data-issue-date="2026-12-10">Denní technický přehled krypta – 10. prosince 2026</h1>
 
 <h2>Bitcoin (BTC)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Optech: newsletter #434.</strong> @bitcoinoptech zve na diskusi k newsletteru #434. Mezi tématy v přehledu jsou společné prohlášení o upřednostnění post-kvantových podpisů, STARK důkaz UTXO sady v bloku 972 500, sčítání výstupů s odhaleným veřejným klíčem, pokračující diskuse o BIP54, Tapleaf 0xc2, kanál LN-Symmetry na signetu, post-kvantový rámec pro obnovu a analýza bezpečnosti SHRINCS, dále vydání Eclair 0.14.7 a Core Lightning 26.12rc3. <a href="https://x.com/bitcoinoptech/status/2130444259912294866">bitcoinoptech</a></li>
+</ul>
 
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>„War Mode“ a Hegotá v 1. čtvrtletí 2027.</strong> @ethereumfndn píše, že příští rok bude pro Ethereum náročný, ale sjednocující, a podporuje výzvy, aby se celý ekosystém plně soustředil na existenční přechod PQAI, tedy post-kvantovou a post-AI bezpečnost („War Mode“). Prvním obranným krokem je podle EF upřednostnit na mainnetu v 1. čtvrtletí 2027 upgrade Hegotá věnovaný PQAI. <a href="https://x.com/ethereumfndn/status/2130342309174837580">ethereumfndn</a></li>
-<li><strong>Otevřený výzkum místo fám.</strong> Podle EF je distribuovaný autoresearch jeden z nejlepších nástrojů, jak udržet pokroky PQAI otevřené, místo aby zůstaly uvězněné v chaotických fámách AI laboratoří; obránci podle ní musí znát skutečnou zranitelnost dřív, než útočník stihne jednat na základě fámy. V dalším příspěvku EF píše, že kryptografie se nestává bezpečnější, když se základní matematika a kryptoanalýza zavřou za zavřené dveře, a že otevřená kontrola je způsob, jak slabiny odhalit brzy. <a href="https://x.com/ethereumfndn/status/2130414617193336937">ethereumfndn</a> <a href="https://x.com/ethereumfndn/status/2130425928647893476">ethereumfndn</a></li>
-<li><strong>Vitalik: upgrade jen s EIP-8288 a leanPCS do června (názor).</strong> @VitalikButerin píše, že jeho současný názor je „sprintovat“ upgrade obsahující jen EIP-8288 s leanPCS a možná jednu nebo dvě drobnosti a dostat ho na mainnet do června. Velkou část naléhavosti pro něj představují protokoly pro soukromí: vzhledem ke stavu BN254 podle něj dnes neexistuje dobrá možnost dělat soukromě věci v řádu 100 mil. USD. leanPCS podle něj umožňuje ověřovat STARK důkazy on-chain, bez trusted setupu, s výrazně rychlejším dokazováním na straně klienta a se sdílenou kryptografií a nástroji formální verifikace s konsenzuální vrstvou. Nejjednodušší verze by podle něj zpočátku vynechala leanSPHINCS z agregace, takže by se případné kryptografické riziko týkalo jen uživatelů leanPCS. <a href="https://x.com/VitalikButerin/status/2130159061694119978">VitalikButerin</a></li>
+<li><strong>Ethereum Kernel.</strong> @ethereumfndn představuje Ethereum Kernel: mapu funkcí, na kterých Ethereum závisí, a vodítko pro financování toho, co je nejdůležitější. <a href="https://x.com/ethereumfndn/status/2130785007623078286">ethereumfndn</a></li>
+<li><strong>Vitalik: více než 128bitová bezpečnost struktury bloků (názor).</strong> @VitalikButerin píše, že v Ethereu je teď silná nálada pro bezpečnost vyšší než 128 bitů a že stojí za to domyslet všechny důsledky. Nejtěžší na změnu jsou podle něj struktura bloků a stavový strom: exekuční vrstva používá keccak a kombinaci RLP a MPT, konsenzuální vrstva SHA256 a SSZ, vše s 32bajtovými hashi (128bitová bezpečnost proti kolizím). Bloky, receipts a stav by podle něj měly vydržet sto let, mimo jiné kvůli hardwarovým ověřovatelům, soukromé account abstraction a komunikaci mezi řetězci. Prakticky to podle něj pravděpodobně znamená, že exekuční i konsenzuální vrstva přejdou na SHA3-384, takže Merkle větve budou mít 48 bajtů (nebo alespoň 40) místo 32. Velké kolo změn očekává v letech 2027–2028 a chce, aby bylo poslední. Jde o jeho názor. <a href="https://x.com/VitalikButerin/status/2130830849767829834">VitalikButerin</a></li>
 </ul>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>Agave v4.5.0 doporučen pro mainnet.</strong> @anza_xyz vyzývá validátory mainnetu: „Agave v4.5.0 je doporučen pro obecnou adopci. Upgradujte nyní.“ <a href="https://x.com/anza_xyz/status/2130441218119307309">anza_xyz</a></li>
+<li><strong>Snížení rentu, třetí krok SIMD-0437.</strong> @anza_xyz píše, že třetí krok snižování rentu (SIMD-0437) je na mainnetu živý od epochy 1110. Rent je nyní 2 575 lamportů za bajt, dolů z 5 080. Jde podle Anzy o největší jednotlivé snížení v pětikrokovém plánu a o 63 % pod původních 6 960 od genesis. Zbývají dva kroky. <a href="https://x.com/anza_xyz/status/2130751837749891294">anza_xyz</a></li>
+<li><strong>Post-kvantová pracovní skupina Solany.</strong> @solana oznamuje Post-Quantum Working Group, která má spojit vývojáře, kryptografy, peněženky a instituce při přípravě Solany na post-kvantovou budoucnost. Mezi počátečními členy uvádí mimo jiné Alchemy, Anza, Firedancer, Google Cloud, Chainlink, Coinbase a desítky dalších. <a href="https://x.com/solana/status/2130665286491672655">solana</a></li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
@@ -20,37 +22,39 @@
 
 <h2>Zcash (ZEC)</h2>
 <ul>
-<li><strong>Formální verifikace s pomocí AI.</strong> @ShieldedLabs píše, že díky AI se formální verifikace stává praktickou a že na rozdíl od většiny pokroků AI, kde spolu soupeří útočníci i obránci, formální verifikace zvýhodňuje obránce. Zcash ji podle Shielded Labs nasadil do produkce se shielded poolem Ironwood a BLAKE3-Servil od Shielded Labs byla raná, s pomocí AI formálně verifikovaná implementace hashe. <a href="https://x.com/ShieldedLabs/status/2130418139171282946">ShieldedLabs</a></li>
+<li><strong>Nový odhad bezpečnosti BN-254.</strong> @ShieldedLabs píše, že nový výzkum odhaduje bezpečnost BN-254 až na 68 bitů. Velká část krypta se na ni historicky spoléhala, od Etherea po původní pool Sprout u Zcash. Když se začaly objevovat trhliny, Sean Bowe ze Zcash navrhl BLS12-381 se silnější bezpečnostní rezervou, který zůstal praktický pro zk-SNARKy; Zcash ji přijal s upgradem Sapling v roce 2018 a křivka se od té doby rozšířila, včetně konsenzuální vrstvy Etherea. <a href="https://x.com/ShieldedLabs/status/2130758345501905237">ShieldedLabs</a></li>
 </ul>
 
 <h2>Monero (XMR)</h2>
 <ul>
-<li><strong>CLI v0.18.5.5 „Fluorine Fermi“.</strong> @monero oznámil vydání CLI v0.18.5.5 „Fluorine Fermi“. Jde podle něj o doporučené vydání, které obsahuje opravy chyb. <a href="https://x.com/monero/status/2130388966612308361">monero</a></li>
+<li><strong>GUI v0.18.5.5 „Fluorine Fermi“.</strong> @monero oznámil vydání GUI v0.18.5.5 „Fluorine Fermi“. Jde podle něj o menší vydání, které obsahuje opravy chyb. <a href="https://x.com/monero/status/2130751392616755696">monero</a></li>
 </ul>
 
 <h2>Chainlink (LINK)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<ul>
-<li><strong>Zpevněné kvantové zabezpečení v 1. čtvrtletí 2027.</strong> @NEARProtocol píše, že na NEAR přichází v 1. čtvrtletí 2027 „zpevněné kvantové zabezpečení“ (hardened quantum safeguards). <a href="https://x.com/NEARProtocol/status/2130433490726383869">NEARProtocol</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Canton Network (CC)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Post-kvantové podpisy ML-DSA.</strong> @CantonNetwork píše, že post-kvantové podpisy ML-DSA jsou na Cantonu už implementované. Na MainNetu se aktivují 19. prosince 2026, po DevNetu 14. prosince a TestNetu 15. prosince. Plná podpora napříč podepisováním, šifrováním a hashováním je naplánována do července 2027. <a href="https://x.com/CantonNetwork/status/2130685475929411990">CantonNetwork</a></li>
+</ul>
 
 <h2>Avalanche (AVAX)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>Sui (SUI)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Post-kvantové podpisy na mainnetu.</strong> @SuiNetwork píše, že post-kvantové podpisy jsou nyní živé na mainnetu Sui. Sui podle něj přináší ML-DSA-65, podle doporučení NIST standardizovaného schématu podpisů, do uživatelských transakcí; implementoval to core kryptografický tým Sui. Vývojáři mají upgradovat na nejnovější verzi SDK. @SlushWallet má v příštích týdnech vydat alfa verzi s podporou post-kvantových adres. <a href="https://x.com/SuiNetwork/status/2130679748468883574">SuiNetwork</a></li>
+</ul>
 
 <h2>Internet Computer (ICP)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>Polkadot (DOT)</h2>
 <ul>
-<li><strong>DotNS a hostování aplikací.</strong> @paritytech popisuje, co se stane po zadání adresy: DotNS přeloží jméno on-chain, soubory aplikace se stáhnou podle content hashe z Bulletin Chain a načtou se do sandboxovaného zobrazení uvnitř aplikace Polkadot, odkud aplikace přistupuje k účtům, řetězcům a úložišti. <a href="https://x.com/paritytech/status/2129840609766650321">paritytech</a></li>
+<li><strong>Ring VRF.</strong> @paritytech píše, že online si obvykle musíte vybrat: zůstat v soukromí, nebo dokázat, že jste skutečný člověk, který dostane jen jeden hlas. Ring VRF podle něj znamená, že si vybírat nemusíte: můžete dokázat, že jste jedním ze skupiny ověřených lidí, aniž byste prozradili kterým. Fórum, které ho používá, u vás vidí jeden alias. <a href="https://x.com/paritytech/status/2130566769899168071">paritytech</a></li>
 </ul>
 
 <h2>Kaspa (KAS)</h2>
@@ -60,9 +64,7 @@
 <p>Dnes nic nového.</p>
 
 <h2>Algorand (ALGO)</h2>
-<ul>
-<li><strong>„Roadmapa není post-kvantová bezpečnost.“</strong> @Algorand píše: „Post-kvantová roadmapa není post-kvantová bezpečnost.“ Zatímco velká část odvětví podle něj spěchá oznámit první PQ milníky, Algorand nasazuje PQC na mainnetu od roku 2022 a jeho cíl pro rok 2027 je plná kvantová odolnost napříč protokolem. <a href="https://x.com/Algorand/status/2130370827506086230">Algorand</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Base</h2>
 <p>Dnes nic nového.</p>
@@ -74,7 +76,9 @@
 <p>Dnes nic nového.</p>
 
 <h2>Monad (MON)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Post-kvantové upgrady.</strong> @monad píše, že práce na post-kvantových upgradech Monadu pokračuje. Cílem jsou kvantově odolné účty v 1. čtvrtletí 2027 a upgrady konsenzu v 1. pololetí 2027, s cestou k 3× rychlejšímu vypořádání a bez nutnosti migrovat existující účty. <a href="https://x.com/monad/status/2130741725497065733">monad</a></li>
+</ul>
 
 <h2>Robinhood Chain</h2>
 <p>Dnes nic nového.</p>

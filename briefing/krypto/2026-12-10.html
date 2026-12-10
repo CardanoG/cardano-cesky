@@ -1,0 +1,86 @@
+<h1 data-issue-date="2026-12-10">Denní technický přehled krypta – 10. prosince 2026</h1>
+
+<h2>Bitcoin (BTC)</h2>
+<ul>
+<li><strong>Optech: newsletter #434.</strong> @bitcoinoptech zve na diskusi k newsletteru #434. Mezi tématy v přehledu jsou společné prohlášení o upřednostnění post-kvantových podpisů, STARK důkaz UTXO sady v bloku 972 500, sčítání výstupů s odhaleným veřejným klíčem, pokračující diskuse o BIP54, Tapleaf 0xc2, kanál LN-Symmetry na signetu, post-kvantový rámec pro obnovu a analýza bezpečnosti SHRINCS, dále vydání Eclair 0.14.7 a Core Lightning 26.12rc3. <a href="https://x.com/bitcoinoptech/status/2130444259912294866">bitcoinoptech</a></li>
+</ul>
+
+<h2>Ethereum (ETH)</h2>
+<ul>
+<li><strong>Ethereum Kernel.</strong> @ethereumfndn představuje Ethereum Kernel: mapu funkcí, na kterých Ethereum závisí, a vodítko pro financování toho, co je nejdůležitější. <a href="https://x.com/ethereumfndn/status/2130785007623078286">ethereumfndn</a></li>
+<li><strong>Vitalik: více než 128bitová bezpečnost struktury bloků (názor).</strong> @VitalikButerin píše, že v Ethereu je teď silná nálada pro bezpečnost vyšší než 128 bitů a že stojí za to domyslet všechny důsledky. Nejtěžší na změnu jsou podle něj struktura bloků a stavový strom: exekuční vrstva používá keccak a kombinaci RLP a MPT, konsenzuální vrstva SHA256 a SSZ, vše s 32bajtovými hashi (128bitová bezpečnost proti kolizím). Bloky, receipts a stav by podle něj měly vydržet sto let, mimo jiné kvůli hardwarovým ověřovatelům, soukromé account abstraction a komunikaci mezi řetězci. Prakticky to podle něj pravděpodobně znamená, že exekuční i konsenzuální vrstva přejdou na SHA3-384, takže Merkle větve budou mít 48 bajtů (nebo alespoň 40) místo 32. Velké kolo změn očekává v letech 2027–2028 a chce, aby bylo poslední. Jde o jeho názor. <a href="https://x.com/VitalikButerin/status/2130830849767829834">VitalikButerin</a></li>
+</ul>
+
+<h2>Solana (SOL)</h2>
+<ul>
+<li><strong>Snížení rentu, třetí krok SIMD-0437.</strong> @anza_xyz píše, že třetí krok snižování rentu (SIMD-0437) je na mainnetu živý od epochy 1110. Rent je nyní 2 575 lamportů za bajt, dolů z 5 080. Jde podle Anzy o největší jednotlivé snížení v pětikrokovém plánu a o 63 % pod původních 6 960 od genesis. Zbývají dva kroky. <a href="https://x.com/anza_xyz/status/2130751837749891294">anza_xyz</a></li>
+<li><strong>Post-kvantová pracovní skupina Solany.</strong> @solana oznamuje Post-Quantum Working Group, která má spojit vývojáře, kryptografy, peněženky a instituce při přípravě Solany na post-kvantovou budoucnost. Mezi počátečními členy uvádí mimo jiné Alchemy, Anza, Firedancer, Google Cloud, Chainlink, Coinbase a desítky dalších. <a href="https://x.com/solana/status/2130665286491672655">solana</a></li>
+</ul>
+
+<h2>Hyperliquid (HYPE)</h2>
+<p>Dnes nic nového.</p>
+
+<h2>Zcash (ZEC)</h2>
+<ul>
+<li><strong>Nový odhad bezpečnosti BN-254.</strong> @ShieldedLabs píše, že nový výzkum odhaduje bezpečnost BN-254 až na 68 bitů. Velká část krypta se na ni historicky spoléhala, od Etherea po původní pool Sprout u Zcash. Když se začaly objevovat trhliny, Sean Bowe ze Zcash navrhl BLS12-381 se silnější bezpečnostní rezervou, který zůstal praktický pro zk-SNARKy; Zcash ji přijal s upgradem Sapling v roce 2018 a křivka se od té doby rozšířila, včetně konsenzuální vrstvy Etherea. <a href="https://x.com/ShieldedLabs/status/2130758345501905237">ShieldedLabs</a></li>
+</ul>
+
+<h2>Monero (XMR)</h2>
+<ul>
+<li><strong>GUI v0.18.5.5 „Fluorine Fermi“.</strong> @monero oznámil vydání GUI v0.18.5.5 „Fluorine Fermi“. Jde podle něj o menší vydání, které obsahuje opravy chyb. <a href="https://x.com/monero/status/2130751392616755696">monero</a></li>
+</ul>
+
+<h2>Chainlink (LINK)</h2>
+<p>Dnes nic nového.</p>
+
+<h2>NEAR Protocol (NEAR)</h2>
+<p>Dnes nic nového.</p>
+
+<h2>Canton Network (CC)</h2>
+<ul>
+<li><strong>Post-kvantové podpisy ML-DSA.</strong> @CantonNetwork píše, že post-kvantové podpisy ML-DSA jsou na Cantonu už implementované. Na MainNetu se aktivují 19. prosince 2026, po DevNetu 14. prosince a TestNetu 15. prosince. Plná podpora napříč podepisováním, šifrováním a hashováním je naplánována do července 2027. <a href="https://x.com/CantonNetwork/status/2130685475929411990">CantonNetwork</a></li>
+</ul>
+
+<h2>Avalanche (AVAX)</h2>
+<p>Dnes nic nového.</p>
+
+<h2>Sui (SUI)</h2>
+<ul>
+<li><strong>Post-kvantové podpisy na mainnetu.</strong> @SuiNetwork píše, že post-kvantové podpisy jsou nyní živé na mainnetu Sui. Sui podle něj přináší ML-DSA-65, podle doporučení NIST standardizovaného schématu podpisů, do uživatelských transakcí; implementoval to core kryptografický tým Sui. Vývojáři mají upgradovat na nejnovější verzi SDK. @SlushWallet má v příštích týdnech vydat alfa verzi s podporou post-kvantových adres. <a href="https://x.com/SuiNetwork/status/2130679748468883574">SuiNetwork</a></li>
+</ul>
+
+<h2>Internet Computer (ICP)</h2>
+<p>Dnes nic nového.</p>
+
+<h2>Polkadot (DOT)</h2>
+<ul>
+<li><strong>Ring VRF.</strong> @paritytech píše, že online si obvykle musíte vybrat: zůstat v soukromí, nebo dokázat, že jste skutečný člověk, který dostane jen jeden hlas. Ring VRF podle něj znamená, že si vybírat nemusíte: můžete dokázat, že jste jedním ze skupiny ověřených lidí, aniž byste prozradili kterým. Fórum, které ho používá, u vás vidí jeden alias. <a href="https://x.com/paritytech/status/2130566769899168071">paritytech</a></li>
+</ul>
+
+<h2>Kaspa (KAS)</h2>
+<p>Dnes nic nového.</p>
+
+<h2>Lighter (LIT)</h2>
+<p>Dnes nic nového.</p>
+
+<h2>Algorand (ALGO)</h2>
+<p>Dnes nic nového.</p>
+
+<h2>Base</h2>
+<p>Dnes nic nového.</p>
+
+<h2>MegaETH</h2>
+<p>Dnes nic nového.</p>
+
+<h2>Polygon (POL)</h2>
+<p>Dnes nic nového.</p>
+
+<h2>Monad (MON)</h2>
+<ul>
+<li><strong>Post-kvantové upgrady.</strong> @monad píše, že práce na post-kvantových upgradech Monadu pokračuje. Cílem jsou kvantově odolné účty v 1. čtvrtletí 2027 a upgrady konsenzu v 1. pololetí 2027, s cestou k 3× rychlejšímu vypořádání a bez nutnosti migrovat existující účty. <a href="https://x.com/monad/status/2130741725497065733">monad</a></li>
+</ul>
+
+<h2>Robinhood Chain</h2>
+<p>Dnes nic nového.</p>
+
+<p>Přehled sestaven modelem Grok na základě veřejných zdrojů za posledních 24 až 48 hodin. Není investičním doporučením.</p>
