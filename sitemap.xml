@@ -13,6 +13,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/"/>
   </url>
   <url>
+    <loc>https://45b.cz/zpravy/2026-12-11/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/zpravy/2026-12-11/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/news/2026-12-11/"/>
+  </url>
+  <url>
     <loc>https://45b.cz/zpravy/2026-12-10/</loc>
     <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/zpravy/2026-12-10/"/>
@@ -83,6 +89,12 @@
     <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/zpravy/2026-11-29/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/news/2026-11-29/"/>
+  </url>
+  <url>
+    <loc>https://45b.cz/en/news/2026-12-11/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://45b.cz/en/news/2026-12-11/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://45b.cz/zpravy/2026-12-11/"/>
   </url>
   <url>
     <loc>https://45b.cz/en/news/2026-12-10/</loc>
