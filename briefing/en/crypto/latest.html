@@ -1,20 +1,21 @@
-<h1 data-issue-date="2026-12-10">Daily crypto tech briefing – December 10, 2026</h1>
+<h1 data-issue-date="2026-12-11">Daily crypto tech briefing – December 11, 2026</h1>
 
 <h2>Bitcoin (BTC)</h2>
 <ul>
-<li><strong>Optech: newsletter #434.</strong> @bitcoinoptech points to a discussion of newsletter #434. Topics in the rundown include a joint statement on post-quantum signature prioritization, a STARK proof of the UTXO set at block 972,500, a census of exposed outputs, continued discussion of BIP54, Tapleaf 0xc2, an LN-Symmetry channel on signet, a post-quantum recovery framework and a SHRINCS security analysis, plus the releases Eclair 0.14.7 and Core Lightning 26.12rc3. <a href="https://x.com/bitcoinoptech/status/2130444259912294866">bitcoinoptech</a></li>
+<li><strong>Vitalik on a non-paternalistic path to post-quantum signatures (opinion).</strong> @VitalikButerin writes that a natural non-paternalistic path is a new version of Taproot without a spending path via an elliptic-curve key, and a signature-check opcode that understands SHRINCS (a 32-byte public key, the rest in the signature). That, he says, is enough for all the proposed spending paths with short bitcoin scripts that combine signature checks, OR and AND. If a sentinel should be able to turn off quantum-vulnerable signatures on users’ behalf, a flag is added for when a transaction can claim an unspent UTXO state without claiming the UTXO itself. This is his opinion and it is not the official Bitcoin account. <a href="https://x.com/VitalikButerin/status/2130954846870376560">VitalikButerin</a></li>
 </ul>
 
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>Ethereum Kernel.</strong> @ethereumfndn is introducing the Ethereum Kernel: a map of the functions that Ethereum depends on, and a guide for funding what matters most. <a href="https://x.com/ethereumfndn/status/2130785007623078286">ethereumfndn</a></li>
-<li><strong>Vitalik: more than 128-bit security for block structure (opinion).</strong> @VitalikButerin writes that there is recently a strong mood for greater than 128-bit security in Ethereum, and that it is worth following through on the full set of implications. The hardest things to change, he says, are the block structure and the state tree: the execution layer uses keccak and a combination of RLP and MPT, the consensus layer uses SHA256 and SSZ, all with 32-byte hashes (128-bit security against collisions). Blocks, receipts and state, he says, should harden and not change for a hundred years, among other reasons because of hardware-enshrined verifiers, private account abstraction and cross-blockchain communication. Practically, this probably means both the execution and consensus layers upgrade to SHA3-384, so Merkle branches are 48 bytes (or at least 40) rather than 32. He expects a big round of changes in 2027–2028 and wants it to be the last round. This is his opinion. <a href="https://x.com/VitalikButerin/status/2130830849767829834">VitalikButerin</a></li>
+<li><strong>ACD: non-critical EIPs out of H*, a fast path to PQAI consensus.</strong> @VitalikButerin writes that at the ACD that just ended, core developers agreed to remove non-critical EIPs from the H* upgrade to free the way for a fast upgrade to PQAI consensus. They discussed a first large draft of a detailed specification. The problem, he says: BLS aggregation is dead because it is not quantum-safe; STARK aggregation via leanVM is not mature, and the uncertainty is which month of 2027 it will be mature enough for a $200 billion network; unaggregated hash-based signatures are large, and you cannot have about 32 thousand of them per slot, which would mean 64 MB blocks. The solution is to revive a 2024 idea for single-slot finality, Orbit, in a simplified form: a validator above a higher minimum (for example 2048 ETH, or dynamically the top 4–8 thousand) attests every block as before, and the others only when they are randomly selected. Both groups get similar rewards and can be slashed; economic finality comes only from the first group. At a cap of 8 thousand validators that is about 256 per slot, so about 500 kB of signature overhead per block. Work on finishing the specification and on devnets has already started, he says. <a href="https://x.com/VitalikButerin/status/2131050822008263015">VitalikButerin</a></li>
+<li><strong>Faster and smaller recursive proofs.</strong> @ethereumfndn writes that with @yukonresearch they built a tool meant to make recursive proofs faster and smaller for scaling Ethereum. ZK rollups can settle many batches of transactions with one proof, so faster proving can shorten the wait for settlement. The available post text is cut mid-sentence about a smaller proof. <a href="https://x.com/ethereumfndn/status/2131072664072798566">ethereumfndn</a></li>
 </ul>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>Rent reduction, step three of SIMD-0437.</strong> @anza_xyz writes that rent reduction step three (SIMD-0437) is live on mainnet as of epoch 1110. Rent is now 2,575 lamports per byte, down from 5,080. It is the biggest single cut in the five-step schedule, and 63% below the original 6,960 since genesis. Two steps left. <a href="https://x.com/anza_xyz/status/2130751837749891294">anza_xyz</a></li>
-<li><strong>Solana's Post-Quantum Working Group.</strong> @solana announces its Post-Quantum Working Group, bringing developers, cryptographers, wallets and institutions together to prepare Solana for a post-quantum future. Initial members listed include Alchemy, Anza, Firedancer, Google Cloud, Chainlink, Coinbase and dozens of others. <a href="https://x.com/solana/status/2130665286491672655">solana</a></li>
+<li><strong>SIMD-0500: mainnet requires SBPFv3 for deployment.</strong> @anza_xyz writes that SIMD-0500 has been live on mainnet since epoch 1111. Mainnet rejects deploys, upgrades and finalizations of programs built for SBPFv0, v1 or v2. Already deployed programs keep running. Developers should rebuild programs for SBPFv3. <a href="https://x.com/anza_xyz/status/2130960714026176651">anza_xyz</a></li>
+<li><strong>STARKraft on devnet.</strong> @solana_devs writes that STARKraft is a STARK verifier that enables a post-quantum zero-knowledge proof of wallet ownership, and that it is live on Solana Devnet. @solana confirms: STARKraft from @blueshift is live on devnet and shows how users could prove wallet ownership in a post-quantum world. <a href="https://x.com/solana_devs/status/2131074497004368176">solana_devs</a> <a href="https://x.com/solana/status/2131116374676418995">solana</a></li>
+<li><strong>Lusterna: formal verification for Solana programs.</strong> @solana_devs writes that Certora is making formal verification available to Solana developers with Lusterna, an open-source formal-verification workflow for Solana programs. <a href="https://x.com/solana_devs/status/2131050363939901787">solana_devs</a></li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
@@ -22,23 +23,27 @@
 
 <h2>Zcash (ZEC)</h2>
 <ul>
-<li><strong>New estimate of BN-254 security.</strong> @ShieldedLabs writes that new research estimates BN-254's security as low as 68 bits. Much of the crypto space has historically relied on it, from Ethereum to Zcash's original Sprout pool. When cracks started to appear, Zcash's Sean Bowe designed BLS12-381, which offered a stronger security margin while remaining practical for zk-SNARKs; Zcash adopted it with the Sapling upgrade in 2018, and the curve has since seen widespread adoption, including in Ethereum's consensus layer. <a href="https://x.com/ShieldedLabs/status/2130758345501905237">ShieldedLabs</a></li>
+<li><strong>Arborist call cancelled to focus on the post-quantum response.</strong> @ZcashFoundation wrote on December 9 that tomorrow’s Arborist call is cancelled. The community, it says, is focused on the post-quantum response and would rather keep all engineers on that than pull them onto a public call. The teams involved are in direct contact. Regular updates resume at the next Arborist on January 7, 2027. <a href="https://x.com/ZcashFoundation/status/2130773280466317728">ZcashFoundation</a></li>
 </ul>
 
 <h2>Monero (XMR)</h2>
 <ul>
-<li><strong>GUI v0.18.5.5 "Fluorine Fermi".</strong> @monero announced that GUI v0.18.5.5 "Fluorine Fermi" has been released. It is a minor release that includes bug fixes. <a href="https://x.com/monero/status/2130751392616755696">monero</a></li>
+<li><strong>Justin Berman’s proposal: audits of the FCMP++ integration.</strong> @monero writes that Justin Berman submitted a proposal to continue part-time on Monero development, focused on audits of the Full-Chain Membership Proofs (FCMP++) integration. It quotes him: he is moving to part-time on this CCS so he can start taking on work on Serai independently of this CCS, and on FCMP++ they are, he says, mostly in the review phase. The proposal is open for funding. <a href="https://x.com/monero/status/2131113740175368402">monero</a></li>
 </ul>
 
 <h2>Chainlink (LINK)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Chainlink for Prediction Markets.</strong> @chainlink presents Chainlink for Prediction Markets as an end-to-end solution that it says powers more than 100 thousand markets a month. It consists of Chainlink Market Engine (market definition, obtaining and delivering outcome data, powered by Chainlink Runtime Environment), Market Catalog and Market Generator AI, where AI proposes rules and several frontier models propose an outcome backed by evidence; the venue evaluates and settles the outcome under its own rules. Chainlink Data Streams supply reference prices. According to Chainlink the solution is already live in production, including at Polymarket and world_xyz. This is a product announcement from the official account, not a protocol change. <a href="https://x.com/chainlink/status/2131026479945253258">chainlink</a></li>
+</ul>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Post-quantum roadmap and key rotation in Meteor Wallet.</strong> @NEARProtocol quotes co-founder @ilblackdragon: “We're focusing on enabling users to be post-quantum secure now. In Meteor Wallet you can just click a button to rotate your keys.” It explains steps users can take today and NEAR’s longer-term post-quantum roadmap. <a href="https://x.com/NEARProtocol/status/2131147660232896711">NEARProtocol</a></li>
+</ul>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>ML-DSA post-quantum signatures.</strong> @CantonNetwork writes that ML-DSA post-quantum signatures are already implemented on Canton. They activate on MainNet on December 19, 2026, after DevNet on December 14 and TestNet on December 15. Full-stack support across signing, encryption and hashing is scheduled by July 2027. <a href="https://x.com/CantonNetwork/status/2130685475929411990">CantonNetwork</a></li>
+<li><strong>Cryptography separated from ledger logic.</strong> @CantonNetwork writes that ledgers need room to change schemas. Canton, it says, keeps cryptography separate from ledger logic so institutions can migrate cleanly as standards evolve, including post-quantum ones. It points to Digital Asset’s view of Anthropic’s announcement, shared by @YuvalRooz. <a href="https://x.com/CantonNetwork/status/2131158014266888323">CantonNetwork</a></li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
@@ -46,15 +51,17 @@
 
 <h2>Sui (SUI)</h2>
 <ul>
-<li><strong>Post-quantum signatures on mainnet.</strong> @SuiNetwork writes that post-quantum signatures are now live on Sui Mainnet. Sui is bringing ML-DSA-65, following NIST-standardized signature scheme recommendations, to user transactions, implemented by the Sui core cryptography team. Developers are asked to upgrade to the latest SDK version. @SlushWallet will be releasing an alpha version supporting post-quantum addresses in the coming weeks. <a href="https://x.com/SuiNetwork/status/2130679748468883574">SuiNetwork</a></li>
+<li><strong>Further post-quantum pieces: TLS, checkpoints and consensus.</strong> @SuiNetwork writes that post-quantum signatures reached Sui mainnet through a regular protocol upgrade and that Sui has been designed for this since 2022. Signatures, it says, are the latest piece; post-quantum TLS, checkpoints and consensus are to follow in the coming months. <a href="https://x.com/SuiNetwork/status/2131117515048984777">SuiNetwork</a></li>
 </ul>
 
 <h2>Internet Computer (ICP)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Cloud Engines.</strong> @dfinity describes a cloud engine as a sovereign cloud made of replicas the user chooses. With four replicas one can fail and the engine keeps running, with seven two, with thirteen four. If a replica fails, it can be replaced without switching over. The available text is cut after this sentence. <a href="https://x.com/dfinity/status/2131044088828903817">dfinity</a></li>
+</ul>
 
 <h2>Polkadot (DOT)</h2>
 <ul>
-<li><strong>Ring VRF.</strong> @paritytech writes that online you usually have to pick one: stay private, or prove you're a real person who gets only one vote. Ring VRF means you don't have to choose: you can prove you're one of a group of verified people without revealing which one. A forum using it sees one alias for you. <a href="https://x.com/paritytech/status/2130566769899168071">paritytech</a></li>
+<li><strong>Post-quantum transition from accounts to validator keys.</strong> @paritytech writes that quantum computing and AI are changing how long today’s cryptography can be trusted, and points to how work on Polkadot’s post-quantum transition is accelerating, from user accounts to the validator keys that secure the network. The details are in the linked material, not in the post text. <a href="https://x.com/paritytech/status/2130991828321316872">paritytech</a></li>
 </ul>
 
 <h2>Kaspa (KAS)</h2>
@@ -64,7 +71,9 @@
 <p>Nothing new today.</p>
 
 <h2>Algorand (ALGO)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Falcon-1024 in native post-quantum accounts.</strong> @Algorand writes that their CSO @ChrisPeikert spoke with IEEE Spectrum about what recent AI findings mean for cryptography. His advice: use the largest security parameters the application allows. Native post-quantum accounts on Algorand already use Falcon-1024, which targets NIST’s highest security level, they say. <a href="https://x.com/Algorand/status/2131083272495263947">Algorand</a></li>
+</ul>
 
 <h2>Base</h2>
 <p>Nothing new today.</p>
@@ -77,7 +86,7 @@
 
 <h2>Monad (MON)</h2>
 <ul>
-<li><strong>Post-quantum upgrades.</strong> @monad writes that work on Monad's post-quantum upgrades is progressing. It is targeting quantum-resistant accounts in Q1 2027 and consensus upgrades in H1 2027, with a path to 3x faster settlement and no need to migrate existing accounts. <a href="https://x.com/monad/status/2130741725497065733">monad</a></li>
+<li><strong>Private Settlement domains.</strong> @monad_dev writes that Monad Private Settlement domains let institutions create a private environment on top of the Monad blockchain, give regulators read-only access, and still keep composability with applications on Monad. According to the post they are now live on Monad. <a href="https://x.com/monad_dev/status/2131041264942666211">monad_dev</a></li>
 </ul>
 
 <h2>Robinhood Chain</h2>
