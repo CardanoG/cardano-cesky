@@ -1,21 +1,18 @@
-<h1 data-issue-date="2026-12-11">Denní technický přehled krypta – 11. prosince 2026</h1>
+<h1 data-issue-date="2026-12-12">Denní technický přehled krypta – 12. prosince 2026</h1>
 
 <h2>Bitcoin (BTC)</h2>
 <ul>
-<li><strong>Vitalik o nepaternalistické cestě k post-kvantovým podpisům (názor).</strong> @VitalikButerin píše, že přirozená nepaternalistická cesta je nová verze Taprootu bez utrácecí cesty přes klíč eliptické křivky a opcode pro kontrolu podpisu, který rozumí SHRINCS (veřejný klíč 32 bajtů, zbytek v podpisu). To podle něj stačí pro všechny navrhované utrácecí cesty krátkými bitcoinovými skripty, které kombinují kontroly podpisů, OR a AND. Pokud má sentinel moci vypnout kvantově zranitelné podpisy za uživatele, přidává se příznak, kdy transakce může tvrdit neutracený stav UTXO, aniž by ho nárokovala. Jde o jeho názor a nejde o oficiální účet Bitcoinu. <a href="https://x.com/VitalikButerin/status/2130954846870376560">VitalikButerin</a></li>
+<li><strong>Zranitelnost starších verzí bitcoinové aplikace Ledger.</strong> @WuBlockchain s odkazem na Galaxy Research píše, že zranitelnost ve starších verzích bitcoinové aplikace Ledger může odhalit soukromé klíče u často opakovaně používaných Taproot adres (bc1p) a ohrožuje zhruba 1 200 BTC. Ledger podle citovaného upozornění radí jednat těm, kdo posílali z Taproot adresy s aplikací starší než 2.6.0. Jde o sekundární zdroj, ne o oficiální účet Bitcoinu. <a href="https://x.com/WuBlockchain/status/2131266265625059545">WuBlockchain</a> <a href="https://x.com/hoskytoken/status/2131411196364341312">hoskytoken</a></li>
+<li><strong>Hashcover: minimalistická ochrana proti prolomení ECC.</strong> @_Checkmatey_ podporuje návrh Hashcover jako první krok proti prolomení kryptografie eliptických křivek: nabízí podle něj minimalistický „dvojitý“ přístup, kdy při oslabení secp256k1 nastoupí SHRINCS, a nezavazuje se k velkému složitému řešení na základě fám. Jde o jeho názor a o sekundární zdroj. <a href="https://x.com/_Checkmatey_/status/2131534903632416850">_Checkmatey_</a></li>
 </ul>
 
 <h2>Ethereum (ETH)</h2>
-<ul>
-<li><strong>ACD: nekritické EIP ven z H*, rychlá cesta k PQAI konsenzu.</strong> @VitalikButerin píše, že na právě skončeném ACD se core vývojáři dohodli odstranit nekritické EIP z upgradu H*, aby uvolnili cestu rychlému upgradu na PQAI konsenzus. Probírali první velký návrh podrobné specifikace. Problém podle něj: agregace BLS je mrtvá, protože není kvantově bezpečná; agregace STARK přes leanVM není zralá a nejistota je, který měsíc roku 2027 bude dost zralá pro síť za 200 miliard USD; neagregované hash-based podpisy jsou velké a nelze jich mít asi 32 tisíc na slot, což by znamenalo bloky 64 MB. Řešením je oživit nápad z roku 2024 na single-slot finality, Orbit, ve zjednodušené podobě: validátor nad vyšším minimem (například 2048 ETH, nebo dynamicky nejvyšší 4–8 tisíc) attestuje každý blok jako dřív, ostatní jen když jsou náhodně vybráni. Obě skupiny dostávají podobné odměny a mohou být slashnuty; ekonomická finalita přichází jen od první skupiny. Při stropu 8 tisíc validátorů je to asi 256 na slot, tedy asi 500 kB režie podpisů na blok. Práce na dokončení specifikace a na devnetech už podle něj začala. <a href="https://x.com/VitalikButerin/status/2131050822008263015">VitalikButerin</a></li>
-<li><strong>Rychlejší a menší rekurzivní důkazy.</strong> @ethereumfndn píše, že s @yukonresearch postavili nástroj, který má udělat rekurzivní důkazy rychlejší a menší pro škálování Etherea. ZK rollupy mohou jedním důkazem vypořádat mnoho dávek transakcí, takže rychlejší dokazování může zkrátit čekání na vypořádání. Dostupný text příspěvku je useknutý uprostřed věty o menším důkazu. <a href="https://x.com/ethereumfndn/status/2131072664072798566">ethereumfndn</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>SIMD-0500: mainnet vyžaduje SBPFv3 pro nasazení.</strong> @anza_xyz píše, že SIMD-0500 je na mainnetu živý od epochy 1111. Mainnet odmítá nasazení, upgrady a finalizace programů postavených pro SBPFv0, v1 nebo v2. Už nasazené programy dál běží. Vývojáři mají programy přestavět pro SBPFv3. <a href="https://x.com/anza_xyz/status/2130960714026176651">anza_xyz</a></li>
-<li><strong>STARKraft na devnetu.</strong> @solana_devs píše, že STARKraft je STARK verifier, který umožňuje post-kvantový zero-knowledge důkaz vlastnictví peněženky, a že je živě na Solana Devnet. @solana to potvrzuje: STARKraft od @blueshift je živě na devnetu a ukazuje, jak by uživatelé mohli dokázat vlastnictví peněženky v post-kvantovém světě. <a href="https://x.com/solana_devs/status/2131074497004368176">solana_devs</a> <a href="https://x.com/solana/status/2131116374676418995">solana</a></li>
-<li><strong>Lusterna: formální verifikace pro programy Solany.</strong> @solana_devs píše, že Certora zpřístupňuje formální verifikaci vývojářům Solany pomocí Lusterny, open-source workflow formální verifikace pro programy Solany. <a href="https://x.com/solana_devs/status/2131050363939901787">solana_devs</a></li>
+<li><strong>SIMD-0433: programy si při upgradu samy mění velikost.</strong> @anza_xyz píše, že od epochy 1112 je na mainnetu SIMD-0433: při upgradu se data programu automaticky přizpůsobí velikosti nového ELF. Větší binárka účet zvětší, u menší se přebytečný rent vrátí na spill účet a krok ExtendProgram odpadá. <a href="https://x.com/anza_xyz/status/2131530216753570079">anza_xyz</a></li>
+<li><strong>Anza v post-kvantové pracovní skupině Solany.</strong> @anza_xyz píše, že je hlavním členem Solana Post-Quantum Working Group a zavazuje se dodat post-kvantovou Solanu a průběžně sdílet implementační detaily, návrhová rozhodnutí a aktualizace plánu. <a href="https://x.com/anza_xyz/status/2131075499153903737">anza_xyz</a></li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
@@ -23,27 +20,23 @@
 
 <h2>Zcash (ZEC)</h2>
 <ul>
-<li><strong>Arborist call zrušen kvůli post-kvantové reakci.</strong> @ZcashFoundation 9. prosince napsala, že zítřejší Arborist call je zrušen. Komunita se podle ní soustředí na post-kvantovou reakci a raději nechá všechny inženýry na ní, než je tahat na veřejný call. Zapojené týmy jsou v přímém kontaktu. Pravidelné aktualizace se obnoví na dalším Arboristu 7. ledna 2027. <a href="https://x.com/ZcashFoundation/status/2130773280466317728">ZcashFoundation</a></li>
+<li><strong>NU8 je aktivní na veřejném testnetu.</strong> @Zcash píše, že upgrade NU8 běží na veřejném testnetu od výšky 4 726 000: aktivní jsou post-kvantové transparentní adresy (Bonsai), transakce V7 a zmrazení vkladů do Sapling. Uzly je třeba aktualizovat na zebrad 8.0.0-rc.0 nebo Zakura 1.9.3; termín pro mainnet zatím není. @ZcashFoundation dodává, že NU8 přináší první post-kvantové ochrany Zcashe podle ZIP 280. <a href="https://x.com/Zcash/status/2131275193280798756">Zcash</a> <a href="https://x.com/ZcashFoundation/status/2131403898137059501">ZcashFoundation</a></li>
 </ul>
 
 <h2>Monero (XMR)</h2>
 <ul>
-<li><strong>Návrh Justina Bermana: audity integrace FCMP++.</strong> @monero píše, že Justin Berman předložil návrh pokračovat na částečný úvazek ve vývoji Monera se zaměřením na audity integrace Full-Chain Membership Proofs (FCMP++). Cituje ho: přechází na částečný úvazek u tohoto CCS, aby začal nabírat práci na Serai nezávisle na tomto CCS, a u FCMP++ jsou podle něj většinou ve fázi review. Návrh je otevřený pro financování. <a href="https://x.com/monero/status/2131113740175368402">monero</a></li>
+<li><strong>Zrychlený upgrade FCMP++ s 384bitovými křivkami.</strong> @monero píše, že Monero Research Lab a vývojáři podrobně jednali o prioritizaci zrychleného plánovaného upgradu sítě pro Full-Chain Membership Proofs (FCMP++) s 384bitovými eliptickými křivkami pro vyšší bezpečnost, předběžně s cílem v březnu 2027. <a href="https://x.com/monero/status/2131476125645750501">monero</a></li>
 </ul>
 
 <h2>Chainlink (LINK)</h2>
-<ul>
-<li><strong>Chainlink for Prediction Markets.</strong> @chainlink představuje Chainlink for Prediction Markets jako end-to-end řešení, které podle něj pohání přes 100 tisíc trhů měsíčně. Skládá se z Chainlink Market Engine (definice trhů, získávání a doručení dat o výsledku, poháněné Chainlink Runtime Environment), Market Catalog a Market Generator AI, kde AI navrhuje pravidla a více frontier modelů navrhuje výsledek podložený důkazy; venue výsledek vyhodnotí a vypořádá podle vlastních pravidel. Chainlink Data Streams dodávají referenční ceny. Podle Chainlinku je řešení už živě v produkci. Jde o produktové oznámení oficiálního účtu, ne o změnu protokolu. <a href="https://x.com/chainlink/status/2131026479945253258">chainlink</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<ul>
-<li><strong>Post-kvantová mapa a rotace klíčů v Meteor Wallet.</strong> @NEARProtocol cituje spoluzakladatele @ilblackdragon: „We're focusing on enabling users to be post-quantum secure now. In Meteor Wallet you can just click a button to rotate your keys.“ Vysvětluje kroky, které mohou uživatelé udělat už dnes, a dlouhodobou post-kvantovou mapu NEAR. <a href="https://x.com/NEARProtocol/status/2131147660232896711">NEARProtocol</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>Kryptografie oddělená od logiky ledgeru.</strong> @CantonNetwork píše, že ledgery potřebují prostor měnit schémata. Canton podle něj drží kryptografii oddělenou od logiky ledgeru, aby instituce mohly čistě migrovat, jak se standardy vyvíjejí, včetně post-kvantových. Odkazuje na pohled Digital Asset na oznámení Anthropicu, který sdílí @YuvalRooz. <a href="https://x.com/CantonNetwork/status/2131158014266888323">CantonNetwork</a></li>
+<li><strong>Řazení transakcí nad šifrovanými zprávami.</strong> @CantonNetwork popisuje, že Global Synchronizer řadí transakce a zajišťuje konsenzus nad šifrovanými zprávami a výsledky potvrzení, zatímco data ukládají validátoři stran, které hostují. Ve vlákně dále rozebírá cestu jedné transakce od odeslání po potvrzení ve třech krocích: pohledy, doručení a ověření. <a href="https://x.com/CantonNetwork/status/2131475103422816674">CantonNetwork</a> <a href="https://x.com/CantonNetwork/status/2131520401893408914">CantonNetwork</a></li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
@@ -51,29 +44,25 @@
 
 <h2>Sui (SUI)</h2>
 <ul>
-<li><strong>Další post-kvantové části: TLS, checkpointy a konsenzus.</strong> @SuiNetwork píše, že post-kvantové podpisy se na mainnet Sui dostaly běžným upgradem protokolu a že Sui je na to navržené od roku 2022. Podpisy jsou podle něj nejnovější část; post-kvantové TLS, checkpointy a konsenzus mají následovat v příštích měsících. <a href="https://x.com/SuiNetwork/status/2131117515048984777">SuiNetwork</a></li>
+<li><strong>ML-DSA-65 na mainnetu.</strong> @SuiNetwork píše, že Sui Mainnet nově podporuje ML-DSA-65, post-kvantový způsob podepisování transakcí; síť ověřuje podpis vytvořený soukromým klíčem pomocí veřejného klíče. <a href="https://x.com/SuiNetwork/status/2131389045024694473">SuiNetwork</a></li>
 </ul>
 
 <h2>Internet Computer (ICP)</h2>
-<ul>
-<li><strong>Cloud Engines.</strong> @dfinity popisuje cloud engine jako suverénní cloud složený z replik, které si uživatel vybere. Se čtyřmi replikami může jedna vypadnout a engine běží dál, se sedmi dvě, se třinácti čtyři. Pokud replika vypadne, lze ji vyměnit bez přepínání. Dostupný text je za touto větou useknutý. <a href="https://x.com/dfinity/status/2131044088828903817">dfinity</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Polkadot (DOT)</h2>
-<ul>
-<li><strong>Post-kvantový přechod od účtů po klíče validátorů.</strong> @paritytech píše, že kvantové počítání a AI mění, jak dlouho lze dnešní kryptografii důvěřovat, a odkazuje na to, jak se práce na post-kvantovém přechodu Polkadotu zrychluje, od uživatelských účtů po klíče validátorů, které zabezpečují síť. Podrobnosti jsou v odkazovaném materiálu, ne v textu příspěvku. <a href="https://x.com/paritytech/status/2130991828321316872">paritytech</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Kaspa (KAS)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>Lighter (LIT)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>BN254 nahrazena BLS12-381.</strong> @Lighter_xyz oznámil, že ze svého systému důkazů odstranil křivku BN254 ve prospěch BLS12-381. Další podrobnosti příspěvek neuvádí. <a href="https://x.com/Lighter_xyz/status/2131419010709483683">Lighter_xyz</a></li>
+</ul>
 
 <h2>Algorand (ALGO)</h2>
-<ul>
-<li><strong>Falcon-1024 v nativních post-kvantových účtech.</strong> @Algorand píše, že jejich CSO @ChrisPeikert mluvil s IEEE Spectrum o tom, co nedávná zjištění o AI znamenají pro kryptografii. Jeho rada: použít největší bezpečnostní parametry, které aplikace dovolí. Nativní post-kvantové účty na Algorandu už podle nich používají Falcon-1024, který cílí na nejvyšší bezpečnostní úroveň NIST. <a href="https://x.com/Algorand/status/2131083272495263947">Algorand</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Base</h2>
 <p>Dnes nic nového.</p>
@@ -85,9 +74,7 @@
 <p>Dnes nic nového.</p>
 
 <h2>Monad (MON)</h2>
-<ul>
-<li><strong>Private Settlement domains.</strong> @monad_dev píše, že Monad Private Settlement domains umožňují institucím vytvořit soukromé prostředí nad blockchainem Monadu, poskytnout regulátorům přístup jen pro čtení a zároveň zachovat kompozabilitu s aplikacemi na Monadu. Podle příspěvku jsou nyní živě na Monadu. <a href="https://x.com/monad_dev/status/2131041264942666211">monad_dev</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Robinhood Chain</h2>
 <p>Dnes nic nového.</p>
