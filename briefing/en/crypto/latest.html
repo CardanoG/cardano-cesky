@@ -1,18 +1,23 @@
-<h1 data-issue-date="2026-12-16">Daily crypto tech briefing – December 16, 2026</h1>
+<h1 data-issue-date="2026-12-17">Daily crypto tech briefing – December 17, 2026</h1>
+<p><strong>Key points</strong></p>
+<ul>
+<li>Zcash activated the NU8 upgrade on mainnet, with quantum-resistant transparent addresses and v7 transactions. <a href="https://x.com/Zcash/status/2133409720325042643">Zcash</a></li>
+<li>Anza tested ML-DSA-44 (21,000 TPS) and SLH-DSA-128s (11,000 TPS) signatures on a Solana prototype cluster; a public PQ testnet is coming. <a href="https://x.com/anza_xyz/status/2133215587967086714">anza_xyz</a></li>
+<li>NEAR made post-quantum ML-DSA keys available for accounts; Canton is set to activate ML-DSA on mainnet on 19 December. <a href="https://x.com/NEARProtocol/status/2133238222604169646">NEARProtocol</a> <a href="https://x.com/CantonNetwork/status/2133206260535476324">CantonNetwork</a></li>
+<li>Algorand launched Algorand Solidity in alpha. <a href="https://x.com/Algorand/status/2133248537991475315">Algorand</a></li>
+</ul>
 
 <h2>Bitcoin (BTC)</h2>
 <ul>
-<li><strong>Bitcoin Optech: Newsletter #435 recap.</strong> Craig Raw, mutatrum and Jarol Rodriguez joined Optech to discuss a design for a Bitcoin cryptography upgrade and draft BIPs for canonical descriptors, signing device messages and a local mining protocol. Also covered: LDK v0.2.9, LDK v0.3-rc5, Eclair v0.14.9, BTCPay Server 2.5.0 and Core Lightning 26.12rc4, Floresta 0.10.0 with SwiftSync, Sparrow 2.5.7 with testnet5 support, and Bitcoin Core changes (#36506, #36948, #35433). <a href="https://x.com/bitcoinoptech/status/2132943265871638879">bitcoinoptech</a></li>
+<li><strong>SHRINCS assigned BIP 363.</strong> The post-quantum Bitcoin framework SHRINCS has officially been assigned BIP 363, according to a post shared by the Sui account. Sui commented that Bitcoin contributors have put a concrete post-quantum design on the table; this is a relayed report, not an announcement by Bitcoin developers. <a href="https://x.com/SuiNetwork/status/2133258032671055929">SuiNetwork</a></li>
 </ul>
 
 <h2>Ethereum (ETH)</h2>
-<ul>
-<li><strong>OpenAC+: more private credential verification.</strong> The Ethereum Foundation's EPIC team published OpenAC+, which extends OpenAC with generalized predicates (AND, OR, NOT over attributes), issuer hiding via a LeanIMT Merkle tree, and private revocation checks using a shared registry on Ethereum. On an iPhone 17 Pro, median Show time with both checks was 1.923 s and verification took 325 ms; a post-quantum variant is planned next. The paper and an open-source implementation are available. <a href="https://x.com/ethereumfndn/status/2132952453285097664">ethereumfndn</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>Post-quantum multisig on mainnet.</strong> A 2-of-3 Squads multisig transaction approval was completed on Solana mainnet with two types of post-quantum signers, ML-DSA-44 and Falcon-512. <a href="https://x.com/solana/status/2132690896843931861">solana</a></li>
+<li><strong>Anza tests more post-quantum signatures.</strong> On the Agave PQ prototype cluster, transactions signed with ML-DSA-44 reached 21,000 TPS (3.9 kB per transfer) and with SLH-DSA-128s 11,000 TPS (8 kB); on 3 Dec, Falcon-512 had reached 18,400 TPS. Shreds are signed with Ed25519 per the SIMD-0759 design, and validator votes use a post-quantum hash-based scheme. An average mainnet transaction (1,097 bytes) fits the proposed 8,192-byte limit with ML-DSA-44 but not with SLH-DSA-128s; the next step is raising the 16k data-shred-per-block limit (IBRL work), and a public PQ testnet cluster is coming soon. <a href="https://x.com/anza_xyz/status/2133215587967086714">anza_xyz</a> <a href="https://x.com/solana_devs/status/2133218288599695739">solana_devs</a></li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
@@ -20,38 +25,33 @@
 
 <h2>Zcash (ZEC)</h2>
 <ul>
-<li><strong>Zebra 8.0.0 released with NU8.</strong> The Zcash Foundation released Zebra 8.0.0, which activates NU8 on mainnet at block 3,685,000 (Thu 17 Dec around 03:22 UTC), bringing V7 transactions and post-quantum transparent payments; every mainnet Zebra node must upgrade before then. Operators coming from 7.x must stop Zebra and any Zaino or Zallet. Version 8.0.0 runs until block 3,777,123 (around 12 Jan). <a href="https://x.com/ZcashFoundation/status/2132840429477380452">ZcashFoundation</a></li>
+<li><strong>NU8 activated on mainnet.</strong> Network Upgrade 8 has successfully activated on Zcash mainnet. It brings Bonsai quantum-resistant transparent addresses, the extensible v7 transaction format, disabling of new Sapling deposits, explicit transaction fees and voluntary removal of ZEC from circulation via the Network Sustainability Mechanism; the team calls it the start of a fully post-quantum Zcash. <a href="https://x.com/Zcash/status/2133409720325042643">Zcash</a></li>
 </ul>
 
 <h2>Monero (XMR)</h2>
-<ul>
-<li><strong>Atomic swaps in Cake Wallet.</strong> Cake Wallet will soon support native atomic swaps; a demo showed a BTC-to-XMR swap over Tor connected to an onion node. <a href="https://x.com/monero/status/2132563290480099787">monero</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Chainlink (LINK)</h2>
 <p>Nothing new today.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Post-quantum ML-DSA keys for accounts.</strong> NEAR users can now add post-quantum ML-DSA keys to their accounts; according to NEAR, switching takes one click. <a href="https://x.com/NEARProtocol/status/2133238222604169646">NEARProtocol</a></li>
+</ul>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>CIP-0133 approved.</strong> Super Validators approved Fairmint's CIP-0133, an open NFT standard for financial assets, on 8 Dec. Fairmint TA will first use it to let shareholders show lenders proof of their onchain shares; SAFEs, convertibles and warrants are planned uses. <a href="https://x.com/CantonNetwork/status/2132843621523075434">CantonNetwork</a></li>
-<li><strong>Post-quantum ML-DSA keys in MPC.</strong> Silence Labs generated ML-DSA keys on a Canton test network as shares under a 2-of-3 threshold and signed through the existing external-party flow. According to Silence Labs, Canton is scheduled to activate ML-DSA-65 on mainnet on 19 December. <a href="https://x.com/CantonNetwork/status/2132920628433047966">CantonNetwork</a></li>
+<li><strong>ML-DSA mainnet activation approaching.</strong> According to the Canton Foundation, ML-DSA activation on MainNet will give node, wallet and party signing keys a production-ready post-quantum option; the post-quantum upgrade is set for 19 December. CertiK has also added Canton to its post-quantum tracker. <a href="https://x.com/CantonNetwork/status/2133227399894704585">CantonNetwork</a> <a href="https://x.com/CantonNetwork/status/2133206260535476324">CantonNetwork</a></li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
 <p>Nothing new today.</p>
 
 <h2>Sui (SUI)</h2>
-<ul>
-<li><strong>Ledger security issue does not affect the Hashi protocol.</strong> Sui clarified that Ledger's security report covers its Hashi device app, not the Hashi protocol; BTC deposited into Hashi and hBTC on Sui are not affected. Users who signed with the Hashi app on a Ledger should follow Ledger's steps. <a href="https://x.com/SuiNetwork/status/2132586647737037228">SuiNetwork</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Internet Computer (ICP)</h2>
-<ul>
-<li><strong>Linux in a canister.</strong> DFINITY highlighted a demo of Linux running inside an Internet Computer canister (smart contract). <a href="https://x.com/dfinity/status/2132507662029922648">dfinity</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Polkadot (DOT)</h2>
 <p>Nothing new today.</p>
@@ -63,7 +63,10 @@
 <p>Nothing new today.</p>
 
 <h2>Algorand (ALGO)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Algorand Solidity in alpha.</strong> Solidity developers can now bring their smart contracts to Algorand without learning a new language; Algorand Solidity is in alpha. According to the (truncated in the catalog) post, tests showed that about 81% of 907K unique verified Ethereum contracts… (the rest of the figure is missing from the text). <a href="https://x.com/Algorand/status/2133248537991475315">Algorand</a></li>
+<li><strong>Post-quantum status.</strong> Algorand says it has run PQC in production since 2022, with native post-quantum accounts live and 6M+ PQ transactions on mainnet; it targets full quantum resilience in 2027. <a href="https://x.com/Algorand/status/2132821227513491525">Algorand</a></li>
+</ul>
 
 <h2>Base</h2>
 <p>Nothing new today.</p>
@@ -72,14 +75,10 @@
 <p>Nothing new today.</p>
 
 <h2>Polygon (POL)</h2>
-<ul>
-<li><strong>Polygon Chain performance for Polymarket.</strong> Since July 2025 Polygon shipped 20 mainnet upgrades and scaled execution capacity 5×, adding 83% more block space in February. The chain offers 1.5-second blocks, up to 6,900 payments/sec, private mempool protection and stress tests above mainnet load; according to Polygon, Polymarket's new engine delivers over 200× faster order placement and 10× more throughput. <a href="https://x.com/0xPolygon/status/2132842745618378899">0xPolygon</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Monad (MON)</h2>
-<ul>
-<li><strong>Research: Quantum Cadence.</strong> On Wednesday 16 Dec at 15:00 UTC, a Monad devrel livestream will cover the research behind Quantum Cadence, a quantum-resistant consensus that does not rely on signatures for safety and liveness. <a href="https://x.com/monad_dev/status/2132489801077235911">monad_dev</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Robinhood Chain</h2>
 <p>Nothing new today.</p>

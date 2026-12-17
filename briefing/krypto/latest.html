@@ -1,18 +1,23 @@
-<h1 data-issue-date="2026-12-16">Denní technický přehled krypta – 16. prosince 2026</h1>
+<h1 data-issue-date="2026-12-17">Denní technický přehled krypta – 17. prosince 2026</h1>
+<p><strong>Klíčové body dne</strong></p>
+<ul>
+<li>Zcash aktivoval na mainnetu upgrade NU8 s kvantově odolnými transparentními adresami a transakcemi v7. <a href="https://x.com/Zcash/status/2133409720325042643">Zcash</a></li>
+<li>Anza na prototypovém clusteru Solany otestovala podpisy ML-DSA-44 (21 000 TPS) a SLH-DSA-128s (11 000 TPS); chystá veřejný PQ testnet. <a href="https://x.com/anza_xyz/status/2133215587967086714">anza_xyz</a></li>
+<li>NEAR zpřístupnil post-kvantové klíče ML-DSA pro účty, Canton má aktivovat ML-DSA na mainnetu 19. prosince. <a href="https://x.com/NEARProtocol/status/2133238222604169646">NEARProtocol</a> <a href="https://x.com/CantonNetwork/status/2133206260535476324">CantonNetwork</a></li>
+<li>Algorand spustil alfa verzi Algorand Solidity. <a href="https://x.com/Algorand/status/2133248537991475315">Algorand</a></li>
+</ul>
 
 <h2>Bitcoin (BTC)</h2>
 <ul>
-<li><strong>Bitcoin Optech: rozbor zpravodaje #435.</strong> Craig Raw, mutatrum a Jarol Rodriguez v pořadu Optech probrali návrh upgradu kryptografie Bitcoinu a návrhy BIP pro kanonické deskriptory, zprávy podepisovacích zařízení a lokální těžební protokol. Zazněla i vydání LDK v0.2.9, LDK v0.3-rc5, Eclair v0.14.9, BTCPay Server 2.5.0 a Core Lightning 26.12rc4, Floresta 0.10.0 se SwiftSync, Sparrow 2.5.7 s podporou testnet5 a změny v Bitcoin Core (#36506, #36948, #35433). <a href="https://x.com/bitcoinoptech/status/2132943265871638879">bitcoinoptech</a></li>
+<li><strong>SHRINCS dostal číslo BIP 363.</strong> Post-kvantový rámec pro Bitcoin SHRINCS byl podle příspěvku, který sdílel účet Sui, oficiálně označen jako BIP 363. Sui to komentuje tak, že přispěvatelé Bitcoinu předložili konkrétní post-kvantový návrh; jde o přeposlanou zprávu, ne o oznámení vývojářů Bitcoinu. <a href="https://x.com/SuiNetwork/status/2133258032671055929">SuiNetwork</a></li>
 </ul>
 
 <h2>Ethereum (ETH)</h2>
-<ul>
-<li><strong>OpenAC+: soukromější ověřování digitálních identit.</strong> Tým EPIC z Ethereum Foundation zveřejnil studii OpenAC+, která na OpenAC navazuje obecnými predikáty (AND, OR, NOT nad atributy), skrytím vydavatele přes Merkleův strom LeanIMT a soukromou kontrolou revokace se sdíleným registrem na Ethereu. Na iPhonu 17 Pro trvalo vytvoření důkazu s oběma kontrolami v mediánu 1,923 s a ověření 325 ms; jako další krok tým plánuje post-kvantovou variantu. K dispozici je studie i open-source implementace. <a href="https://x.com/ethereumfndn/status/2132952453285097664">ethereumfndn</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>Post-kvantový multisig na mainnetu.</strong> Na mainnetu Solany proběhlo schválení transakce v multisigu Squads 2 ze 3 se dvěma typy post-kvantových podpisů, ML-DSA-44 a Falcon-512. <a href="https://x.com/solana/status/2132690896843931861">solana</a></li>
+<li><strong>Anza otestovala další post-kvantové podpisy.</strong> Na prototypovém clusteru Agave PQ běžely transakce podepsané ML-DSA-44 (21 000 TPS při 3,9 kB na převod) a SLH-DSA-128s (11 000 TPS při 8 kB); 3. prosince předtím Falcon-512 dosáhl 18 400 TPS. Shredy se podepisují Ed25519 podle návrhu SIMD-0759, hlasy validátorů post-kvantovým hashovým schématem. Průměrná transakce na mainnetu (1 097 bajtů) se s ML-DSA-44 vejde do navrhovaného limitu 8 192 bajtů, s SLH-DSA-128s ne; dalším krokem je zvýšení limitu 16 000 datových shredů na blok (práce IBRL) a brzy má přijít veřejný PQ testnet. <a href="https://x.com/anza_xyz/status/2133215587967086714">anza_xyz</a> <a href="https://x.com/solana_devs/status/2133218288599695739">solana_devs</a></li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
@@ -20,38 +25,33 @@
 
 <h2>Zcash (ZEC)</h2>
 <ul>
-<li><strong>Vyšla Zebra 8.0.0 s NU8.</strong> Zcash Foundation vydala Zebru 8.0.0, která aktivuje NU8 na mainnetu v bloku 3 685 000 (čt 17. 12. kolem 3:22 UTC) s transakcemi V7 a post-kvantovými transparentními platbami; každý uzel Zebra musí být aktualizován předem. Při přechodu z 7.x je nutné zastavit Zebru i Zaino či Zallet. Verze 8.0.0 poběží do bloku 3 777 123 (kolem 12. 1.). <a href="https://x.com/ZcashFoundation/status/2132840429477380452">ZcashFoundation</a></li>
+<li><strong>NU8 aktivován na mainnetu.</strong> Upgrade sítě Network Upgrade 8 byl úspěšně aktivován na mainnetu Zcash. Přináší kvantově odolné transparentní adresy Bonsai, rozšiřitelný formát transakcí v7, vypnutí nových vkladů do Sapling, explicitní transakční poplatky a dobrovolné vyřazení ZEC z oběhu přes Network Sustainability Mechanism; tým to označuje za začátek plně post-kvantového Zcash. <a href="https://x.com/Zcash/status/2133409720325042643">Zcash</a></li>
 </ul>
 
 <h2>Monero (XMR)</h2>
-<ul>
-<li><strong>Atomické swapy v Cake Wallet.</strong> Cake Wallet brzy podpoří nativní atomické swapy; ukázka předvedla swap BTC na XMR přes Tor s připojením k onion uzlu. <a href="https://x.com/monero/status/2132563290480099787">monero</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Chainlink (LINK)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Post-kvantové klíče ML-DSA pro účty.</strong> Uživatelé NEAR si mohou ke svému účtu už nyní nastavit post-kvantové klíče ML-DSA; přepnutí má podle NEAR zabrat jedno kliknutí. <a href="https://x.com/NEARProtocol/status/2133238222604169646">NEARProtocol</a></li>
+</ul>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>Schválen standard CIP-0133.</strong> Super Validátoři 8. 12. schválili CIP-0133 od Fairmintu, otevřený NFT standard pro finanční aktiva. Fairmint TA jej nejprve využije k tomu, aby akcionáři mohli věřitelům doložit vlastnictví onchain akcií; dalšími plánovanými použitími jsou SAFE, konvertibilní nástroje a warranty. <a href="https://x.com/CantonNetwork/status/2132843621523075434">CantonNetwork</a></li>
-<li><strong>Post-kvantové klíče ML-DSA v MPC.</strong> Silence Labs vygenerovaly na testovací síti Cantonu klíče ML-DSA jako podíly s prahem 2 ze 3 a podepisovaly přes stávající postup pro externí strany. Podle Silence Labs má Canton aktivovat ML-DSA-65 na mainnetu 19. prosince. <a href="https://x.com/CantonNetwork/status/2132920628433047966">CantonNetwork</a></li>
+<li><strong>Blíží se aktivace ML-DSA na mainnetu.</strong> Podle Canton Foundation dá aktivace ML-DSA na MainNetu klíčům uzlů, peněženek i stran produkčně připravenou post-kvantovou možnost; post-kvantový upgrade je naplánován na 19. prosince. CertiK zároveň přidal Canton do svého přehledu post-kvantové připravenosti. <a href="https://x.com/CantonNetwork/status/2133227399894704585">CantonNetwork</a> <a href="https://x.com/CantonNetwork/status/2133206260535476324">CantonNetwork</a></li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>Sui (SUI)</h2>
-<ul>
-<li><strong>Bezpečnostní chyba Ledgeru se protokolu Hashi netýká.</strong> Sui upřesnilo, že bezpečnostní zpráva Ledgeru se týká aplikace Hashi v zařízení, nikoli protokolu Hashi; BTC uložené v Hashi a hBTC na Sui nejsou zasaženy. Kdo podepisoval aplikací Hashi na Ledgeru, má postupovat podle pokynů Ledgeru. <a href="https://x.com/SuiNetwork/status/2132586647737037228">SuiNetwork</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Internet Computer (ICP)</h2>
-<ul>
-<li><strong>Linux v canisteru.</strong> DFINITY upozornila na ukázku Linuxu běžícího uvnitř canisteru (chytrého kontraktu) Internet Computeru. <a href="https://x.com/dfinity/status/2132507662029922648">dfinity</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Polkadot (DOT)</h2>
 <p>Dnes nic nového.</p>
@@ -63,7 +63,10 @@
 <p>Dnes nic nového.</p>
 
 <h2>Algorand (ALGO)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Algorand Solidity v alfě.</strong> Vývojáři v Solidity mohou nově přenášet chytré kontrakty na Algorand bez učení nového jazyka; Algorand Solidity je v alfa verzi. Podle (v katalogu zkráceného) příspěvku testy ukázaly, že zhruba 81 % z 907 tisíc unikátních ověřených kontraktů z Etherea… (zbytek údaje v textu chybí). <a href="https://x.com/Algorand/status/2133248537991475315">Algorand</a></li>
+<li><strong>Stav post-kvantové kryptografie.</strong> Algorand uvádí, že PQC provozuje od roku 2022, nativní post-kvantové účty jsou spuštěné a na mainnetu proběhlo přes 6 milionů PQ transakcí; plnou kvantovou odolnost cílí na rok 2027. <a href="https://x.com/Algorand/status/2132821227513491525">Algorand</a></li>
+</ul>
 
 <h2>Base</h2>
 <p>Dnes nic nového.</p>
@@ -72,14 +75,10 @@
 <p>Dnes nic nového.</p>
 
 <h2>Polygon (POL)</h2>
-<ul>
-<li><strong>Výkon Polygon Chain pro Polymarket.</strong> Polygon od července 2025 nasadil 20 upgradů mainnetu a zvýšil výpočetní kapacitu pětkrát; v únoru přidal 83 % prostoru v blocích. Síť má 1,5sekundové bloky, až 6 900 plateb za sekundu, ochranu soukromým mempoolem a zátěžové testy nad úrovní mainnetu; nový engine Polymarketu podle Polygonu umožňuje přes 200× rychlejší zadávání příkazů a 10× vyšší propustnost. <a href="https://x.com/0xPolygon/status/2132842745618378899">0xPolygon</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Monad (MON)</h2>
-<ul>
-<li><strong>Výzkum: Quantum Cadence.</strong> Monad ve středu 16. 12. v 15:00 UTC představí ve vývojářském livestreamu výzkum kvantově odolného konsenzu Quantum Cadence, který nespoléhá na podpisy pro bezpečnost ani živost sítě. <a href="https://x.com/monad_dev/status/2132489801077235911">monad_dev</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Robinhood Chain</h2>
 <p>Dnes nic nového.</p>
