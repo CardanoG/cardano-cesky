@@ -1,21 +1,26 @@
-<h1 data-issue-date="2026-12-17">Daily crypto tech briefing – December 17, 2026</h1>
+<h1 data-issue-date="2026-12-18">Daily crypto tech briefing – December 18, 2026</h1>
 <p><strong>Key points</strong></p>
 <ul>
-<li>Zcash activated the NU8 upgrade on mainnet, with quantum-resistant transparent addresses and v7 transactions. <a href="https://x.com/Zcash/status/2133409720325042643">Zcash</a></li>
-<li>Anza tested ML-DSA-44 (21,000 TPS) and SLH-DSA-128s (11,000 TPS) signatures on a Solana prototype cluster; a public PQ testnet is coming. <a href="https://x.com/anza_xyz/status/2133215587967086714">anza_xyz</a></li>
-<li>NEAR made post-quantum ML-DSA keys available for accounts; Canton is set to activate ML-DSA on mainnet on 19 December. <a href="https://x.com/NEARProtocol/status/2133238222604169646">NEARProtocol</a> <a href="https://x.com/CantonNetwork/status/2133206260535476324">CantonNetwork</a></li>
-<li>Algorand launched Algorand Solidity in alpha. <a href="https://x.com/Algorand/status/2133248537991475315">Algorand</a></li>
+<li>Solana accelerated its mainnet post-quantum signing timeline from March to February 2027 (SIMD-0742 and SIMD-0772) and opened a public post-quantum Agave test cluster with ML-DSA-44 and 8 KB transactions. <a href="https://x.com/anza_xyz/status/2133605137499496705">@anza_xyz</a> <a href="https://x.com/solana_devs/status/2133669471399092685">@solana_devs</a></li>
+<li>Base launched the Base Post-Quantum Working Group with 33 founding members to review integrations, test post-quantum accounts on testnet, and prepare for mainnet. <a href="https://x.com/base/status/2133623775396860330">@base</a> <a href="https://x.com/buildonbase/status/2133624293347258644">@buildonbase</a></li>
+<li>Vitalik Buterin highlighted at least three parallel Ethereum PQAI efforts (CL, EL, cryptography) and expressed strong optimism on Ethereum privacy over a 6-month timescale. <a href="https://x.com/VitalikButerin/status/2133499513226539240">@VitalikButerin</a></li>
+<li>Algorand surpassed 6 million post-quantum mainnet transactions; Polygon Agglayer opened a ZK-secured route to Solana via Rome Protocol's Rubicon chain. <a href="https://x.com/Algorand/status/2133619995385147731">@Algorand</a> <a href="https://x.com/0xPolygon/status/2133571172289962448">@0xPolygon</a></li>
+<li>Robinhood Chain is rolling out two opt-in chain infrastructure features with Offchain Labs: Fast Feed and Priority Gas Auctions (PGA). <a href="https://x.com/RobinhoodCrypto/status/2133616043733971209">@RobinhoodCrypto</a></li>
 </ul>
 
 <h2>Bitcoin (BTC)</h2>
 <p>Nothing new today.</p>
 
 <h2>Ethereum (ETH)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Coordinating Ethereum's PQAI transition across CL, EL, and cryptography.</strong> Vitalik Buterin highlighted at least three separate efforts (consensus layer, execution layer, and cryptography) across the Ethereum Foundation, @ethlabs_org, and client teams working daily to make the quantum- and AI-safe (PQAI) transition fast and safe. He added that the accelerated work is also advancing features significant enough to be seen as "Ethereum 3.0," expressing high optimism for Ethereum privacy on a 6-month timescale. <a href="https://x.com/VitalikButerin/status/2133499513226539240">@VitalikButerin</a></li>
+<li><strong>Ethereum privacy overview thread.</strong> The official @ethereum account shared a guest thread from @ethbeat_org reviewing the state of privacy and cryptographic challenges on Ethereum. <a href="https://x.com/ethereum/status/2133596646516936789">@ethereum</a></li>
+</ul>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>Anza tests more post-quantum signatures.</strong> On the Agave PQ prototype cluster, transactions signed with ML-DSA-44 reached 21,000 TPS (3.9 kB per transfer) and with SLH-DSA-128s 11,000 TPS (8 kB); on 3 Dec, Falcon-512 had reached 18,400 TPS. Shreds are signed with Ed25519 per the SIMD-0759 design, and validator votes use a post-quantum hash-based scheme. An average mainnet transaction (1,097 bytes) fits the proposed 8,192-byte limit with ML-DSA-44 but not with SLH-DSA-128s; the next step is raising the 16k data-shred-per-block limit (IBRL work), and a public PQ testnet cluster is coming soon. <a href="https://x.com/anza_xyz/status/2133215587967086714">anza_xyz</a> <a href="https://x.com/solana_devs/status/2133218288599695739">solana_devs</a></li>
+<li><strong>Post-quantum mainnet timeline accelerated from March to February 2027.</strong> Core developer team Anza moved up Solana's mainnet post-quantum roadmap by a month: January brings 8 kB transactions (SIMD-0742), followed in February by 12 kB transactions, post-quantum signatures starting with ML-DSA-44, and PQ finality and consensus safety (SIMD-0772). The official @solana account confirmed Anza's PQ cluster tests across Falcon-512, ML-DSA-44, and SLH-DSA-128s. <a href="https://x.com/anza_xyz/status/2133605137499496705">@anza_xyz</a> <a href="https://x.com/solana/status/2133605046889636017">@solana</a></li>
+<li><strong>Public post-quantum Agave test cluster now open to developers.</strong> @solana_devs announced that developers can now test apps on a public post-quantum Agave cluster featuring ML-DSA-44 post-quantum signing and 8 KB transactions, double the current mainnet limit. <a href="https://x.com/solana_devs/status/2133669471399092685">@solana_devs</a></li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
@@ -23,33 +28,41 @@
 
 <h2>Zcash (ZEC)</h2>
 <ul>
-<li><strong>NU8 activated on mainnet.</strong> Network Upgrade 8 has successfully activated on Zcash mainnet. It brings Bonsai quantum-resistant transparent addresses, the extensible v7 transaction format, disabling of new Sapling deposits, explicit transaction fees and voluntary removal of ZEC from circulation via the Network Sustainability Mechanism; the team calls it the start of a fully post-quantum Zcash. <a href="https://x.com/Zcash/status/2133409720325042643">Zcash</a></li>
+<li><strong>Post-NU8 technical note: 160-bit hashes for Bonsai.</strong> Following NU8 mainnet activation, the Zcash Foundation highlighted that post-quantum Bonsai signatures are now part of the Zcash protocol using 160-bit hashes, shipping two weeks after the NSA's December 2 call for faster post-quantum migration. <a href="https://x.com/ZcashFoundation/status/2133504797332382124">@ZcashFoundation</a></li>
 </ul>
 
 <h2>Monero (XMR)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Browser extension released for native atomic swaps.</strong> The official @monero account noted that Eigenwallet and OrangeFren released a browser extension enabling native atomic swaps. <a href="https://x.com/monero/status/2133650450285269311">@monero</a></li>
+</ul>
 
 <h2>Chainlink (LINK)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>AWS publishes official reference architecture powered by Chainlink.</strong> Per @chainlink, Amazon Web Services (@awscloud) published an official reference architecture for building verifiable controls for tokenized assets powered by Chainlink. <a href="https://x.com/chainlink/status/2133568080370450759">@chainlink</a></li>
+</ul>
 
 <h2>NEAR Protocol (NEAR)</h2>
 <ul>
-<li><strong>Post-quantum ML-DSA keys for accounts.</strong> NEAR users can now add post-quantum ML-DSA keys to their accounts; according to NEAR, switching takes one click. <a href="https://x.com/NEARProtocol/status/2133238222604169646">NEARProtocol</a></li>
+<li><strong>DeepSeek V4.1 Flash 1214 deployed inside a secure enclave on NEAR AI Cloud.</strong> NEAR Protocol launched DeepSeek V4.1 Flash 1214 — abliterated in-house for defensive security work — on NEAR AI Cloud, keeping prompts and code private inside a hardware secure enclave. <a href="https://x.com/NEARProtocol/status/2133442141607145817">@NEARProtocol</a></li>
 </ul>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>ML-DSA mainnet activation approaching.</strong> According to the Canton Foundation, ML-DSA activation on MainNet will give node, wallet and party signing keys a production-ready post-quantum option; the post-quantum upgrade is set for 19 December. CertiK has also added Canton to its post-quantum tracker. <a href="https://x.com/CantonNetwork/status/2133227399894704585">CantonNetwork</a> <a href="https://x.com/CantonNetwork/status/2133206260535476324">CantonNetwork</a></li>
+<li><strong>Technical breakdown of atomic swaps across separate Daml synchronizers.</strong> Canton Network published a technical thread explaining how atomic swaps work when cash and securities live on separate synchronizers: because a Daml transaction can only reference contracts on the same synchronizer, cross-synchronizer settlement requires an additional coordination step. <a href="https://x.com/CantonNetwork/status/2133694730080854185">@CantonNetwork</a></li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Ava Labs' Quill for institutional post-quantum transaction workflows.</strong> Avalanche highlighted Quill, developed by Ava Labs to let institutions adopt post-quantum cryptography without disrupting their existing transaction approval processes. <a href="https://x.com/avax/status/2133609114299416849">@avax</a></li>
+</ul>
 
 <h2>Sui (SUI)</h2>
 <p>Nothing new today.</p>
 
 <h2>Internet Computer (ICP)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Cloud Engines adds "Ask the agent" log debugging and North American replica pinning.</strong> DFINITY rolled out an "Ask the agent" feature in Cloud Engines for app-aware log error diagnostics, and noted developers can pin every replica of a Cloud Engine to data centers across the US and Canada for regional data residency. <a href="https://x.com/dfinity/status/2133562868339745198">@dfinity</a> <a href="https://x.com/dfinity/status/2133594577252524304">@dfinity</a></li>
+</ul>
 
 <h2>Polkadot (DOT)</h2>
 <p>Nothing new today.</p>
@@ -62,23 +75,28 @@
 
 <h2>Algorand (ALGO)</h2>
 <ul>
-<li><strong>Algorand Solidity in alpha.</strong> Solidity developers can now bring their smart contracts to Algorand without learning a new language; Algorand Solidity is in alpha. <a href="https://x.com/Algorand/status/2133248537991475315">Algorand</a></li>
-<li><strong>Post-quantum status.</strong> Algorand says it has run PQC in production since 2022, with native post-quantum accounts live and 6M+ PQ transactions on mainnet; it targets full quantum resilience in 2027. <a href="https://x.com/Algorand/status/2132821227513491525">Algorand</a></li>
+<li><strong>Over 6 million post-quantum transactions on mainnet.</strong> Algorand announced it has surpassed 6 million post-quantum transactions on mainnet, supported across ecosystem wallets and dApps including Pera, LuteWallet, Folks Finance, Tinyman, and Pact. <a href="https://x.com/Algorand/status/2133619995385147731">@Algorand</a></li>
 </ul>
 
 <h2>Base</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Base Post-Quantum Working Group launches with 33 founding members.</strong> Base introduced the Base Post-Quantum Working Group, bringing together 33 founding members to review integrations, test post-quantum accounts on testnet, and prepare the ecosystem for mainnet deployment. <a href="https://x.com/base/status/2133623775396860330">@base</a> <a href="https://x.com/buildonbase/status/2133624293347258644">@buildonbase</a></li>
+</ul>
 
 <h2>MegaETH</h2>
 <p>Nothing new today.</p>
 
 <h2>Polygon (POL)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Agglayer opens a ZK-secured route to Solana via Rome Protocol's Rubicon.</strong> Polygon announced that Agglayer now has a route to Solana through Rome Protocol's Rubicon chain, allowing Ethereum assets to reach Solana apps secured by Agglayer's ZK proofs (bridging EVM and SVM). <a href="https://x.com/0xPolygon/status/2133571172289962448">@0xPolygon</a></li>
+</ul>
 
 <h2>Monad (MON)</h2>
 <p>Nothing new today.</p>
 
 <h2>Robinhood Chain</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Opt-in Fast Feed and Priority Gas Auctions (PGA) rolling out with Offchain Labs.</strong> Robinhood Chain is introducing two opt-in infrastructure upgrades alongside Offchain Labs: Fast Feed (open onchain subscriptions for lower-latency access to executed transactions while free public feeds remain open) and Priority Gas Auctions (optional onchain tips to boost priority for time-sensitive transactions). <a href="https://x.com/RobinhoodCrypto/status/2133616043733971209">@RobinhoodCrypto</a></li>
+</ul>
 
 <p>Grok compiled this briefing from public sources over the past 24 to 48 hours. It is not investment advice.</p>
