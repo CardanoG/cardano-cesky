@@ -1,26 +1,25 @@
-<h1 data-issue-date="2026-12-19">Daily crypto tech briefing – December 19, 2026</h1>
+<h1 data-issue-date="2026-12-20">Daily crypto tech briefing – December 20, 2026</h1>
 <p><strong>Key points</strong></p>
 <ul>
-<li>Sui Mainnet activated optional ML-DSA-65 post-quantum signatures and launched the public beta of on-chain spending controls via Sui Agent Payments. <a href="https://x.com/SuiNetwork/status/2134015875498057809">@SuiNetwork</a> <a href="https://x.com/SuiNetwork/status/2133698511120281899">@SuiNetwork</a></li>
-<li>Solana's Anza opened <em>edgenet</em>, a new public Agave test cluster supporting v2 transactions signed by ML-DSA-44 post-quantum keys without an Ed25519 fee payer. <a href="https://x.com/anza_xyz/status/2133947902955508031">@anza_xyz</a></li>
-<li>DFINITY confirmed two Internet Computer subnets already run post-quantum encryption with all subnets next, and Bitcoin Optech published its 2026 Year-in-Review Special (#436). <a href="https://x.com/dfinity/status/2133971446305333316">@dfinity</a> <a href="https://x.com/bitcoinoptech/status/2133899022565851196">@bitcoinoptech</a></li>
+<li><strong>Post-quantum cryptography</strong> dominated the past 48 hours: <strong>Canton Network</strong> (Splice 0.10.6) and <strong>Sui</strong> (ML-DSA-65) activated production post-quantum signing on mainnet, <strong>Solana</strong> (Anza) launched ML-DSA-44 transactions on its edgenet test cluster, <strong>ICP</strong> is encrypting two subnets with ML-KEM, and <strong>Algorand</strong> announced native ML-DSA accounts and Falcon-512 support for early next year.</li>
+<li><strong>Canton Network</strong> also brought <strong>Zenith EVM</strong> to TestNet, while <strong>Algorand</strong> reported ~81% of 907K verified Ethereum mainnet Solidity contracts compiled within AVM limits.</li>
+<li><strong>Internet Computer</strong> teased running Codex on Linux inside canister smart contracts, <strong>Polkadot</strong> detailed its SignerManager API, and <strong>Base</strong> outlined its AI security flywheel.</li>
 </ul>
 
 <h2>Bitcoin (BTC)</h2>
 <ul>
-<li><strong>Bitcoin Optech #436 (2026 Year-in-Review Special):</strong> Bitcoin Optech released its annual technical review covering 2026 vulnerability disclosures, silent payments, quantum readiness, soft-fork proposals, Ark, and major client releases. <a href="https://x.com/bitcoinoptech/status/2133899022565851196">@bitcoinoptech</a></li>
-<li><strong>Post-quantum output debate — Waystone vs. Hashcover (secondary source):</strong> Analysts @_Checkmatey_ and @FarsideUK summarized ongoing technical discussion around P2MR post-quantum outputs: Waystone pre-defines safe spending leaves, whereas Hashcover supplies opcodes and leaves leaf design to wallet developers, with both sides considering P521 alongside SHRINCS. <a href="https://x.com/_Checkmatey_/status/2133823481800483003">@_Checkmatey_</a> <a href="https://x.com/FarsideUK/status/2134078548344262686">@FarsideUK</a></li>
+<li><strong>Post-quantum "hashstone" and hybrid signature discussions (secondary sources):</strong> Technical debate continues over the compromise post-quantum "hashstone" / "waystone" proposals, bc1z address migration, and whether hybrid signatures are needed alongside a secp256k1-only leaf. Commentators also discussed an off-chain beacon signed by notable individuals to alert wallet developers if secp256k1 is deemed compromised. <a href="https://x.com/_Checkmatey_/status/2134385280299995316">@_Checkmatey_</a> <a href="https://x.com/_Checkmatey_/status/2134387875227877849">@_Checkmatey_</a> <a href="https://x.com/FarsideUK/status/2134364945424994526">@FarsideUK</a></li>
 </ul>
 
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>Post-quantum signature debate — Circle pushes ML-DSA-65 vs. leanSPHINCS (secondary source):</strong> According to @WuBlockchain, Circle urged Ethereum developers to support NIST-standardized lattice scheme ML-DSA-65 in Ethereum's post-quantum upgrade while core developers favor leanSPHINCS; Circle principal software engineer Mira Belenkiy cited compliance requirements and higher gas and performance costs for SLH-DSA. <a href="https://x.com/WuBlockchain/status/2133888086522425636">@WuBlockchain</a></li>
-<li><strong>Vitalik Buterin on unaccepted major EIPs:</strong> Vitalik Buterin highlighted the value of contributors who work on major protocol EIPs that ultimately go unaccepted, outlining the coordination trade-offs between researchers and client developers. <a href="https://x.com/VitalikButerin/status/2134125605926904042">@VitalikButerin</a></li>
+<li><strong>Post-quantum signature experiments and EIP reflections:</strong> Researcher <strong>@christine_dkim</strong> and <strong>@austingriffith</strong> shared hands-on experiments creating Safes and constructing post-quantum signatures on Ethereum. Meanwhile, <strong>@VitalikButerin</strong> highlighted the importance of appreciating contributors who spend years working on major EIPs that ultimately do not get accepted. <a href="https://x.com/christine_dkim/status/2134000750116405308">@christine_dkim</a> <a href="https://x.com/VitalikButerin/status/2134125605926904042">@VitalikButerin</a></li>
+<li><strong>Glamsterdam upgrade could triple gas limit (secondary source):</strong> A weekly project digest by <strong>@WuBlockchain</strong> noted that Ethereum's upcoming Glamsterdam upgrade may triple the network's gas limit. <a href="https://x.com/WuBlockchain/status/2134289259528110438">@WuBlockchain</a></li>
 </ul>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>Post-quantum transactions live on public edgenet cluster:</strong> Anza launched <em>edgenet</em>, a new public test cluster running Agave where developers can send v2 transactions signed with ML-DSA-44 keys without an Ed25519 fee payer, alongside 8 KB transactions (double the current mainnet limit). <a href="https://x.com/anza_xyz/status/2133947902955508031">@anza_xyz</a> <a href="https://x.com/solana_devs/status/2133669471399092685">@solana_devs</a></li>
+<li><strong>Post-quantum transactions live on edgenet (Agave):</strong> <strong>@anza_xyz</strong> announced that post-quantum transactions are live on edgenet, a new public test cluster running Agave, allowing v2 transactions signed by an ML-DSA-44 key without requiring an Ed25519 fee payer. Anza CEO <strong>@bw_solana</strong> added that the team aims for Solana to be the first network to deliver a full end-to-end post-quantum solution. <a href="https://x.com/anza_xyz/status/2133947902955508031">@anza_xyz</a> <a href="https://x.com/solana/status/2134002587871633688">@solana</a></li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
@@ -33,16 +32,17 @@
 <p>Nothing new today.</p>
 
 <h2>Chainlink (LINK)</h2>
-<ul>
-<li><strong>USDai migrates to Chainlink CCIP and new Data Streams integrations:</strong> USDai deprecated its legacy bridge and migrated to Chainlink CCIP as its exclusive cross-chain infrastructure for USDai, sUSDai, and CHIP. Separately, @goldfishggbr integrated CCIP for Ethereum–Base transfers and @loanlends integrated Data Streams for collateral management and liquidations. <a href="https://x.com/chainlink/status/2133926876313710725">@chainlink</a> <a href="https://x.com/chainlink/status/2134061153840148564">@chainlink</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>2026 technical recap:</strong> <strong>@NEARProtocol</strong> published its 2026 year-in-review highlighting shipped technical milestones including post-quantum signing on mainnet, NEAR Intents infrastructure, and private AI at scale. <a href="https://x.com/NEARProtocol/status/2134348792434712813">@NEARProtocol</a> <a href="https://x.com/NEARProtocol/status/2133976312914059654">@NEARProtocol</a></li>
+</ul>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>Validator footprint and Daml contract immutability:</strong> Canton Network reported surpassing 700 total validators and 67 Super Validators, and published a technical explainer on how Daml contract immutability—archiving old contracts and creating new ones on state changes—underpins Canton's privacy and integrity guarantees. <a href="https://x.com/CantonNetwork/status/2134057117011046610">@CantonNetwork</a> <a href="https://x.com/CantonNetwork/status/2134007791891124522">@CantonNetwork</a></li>
+<li><strong>Production post-quantum signing live on Canton MainNet:</strong> <strong>@CantonNetwork</strong> and <strong>@digitalasset</strong> announced that post-quantum signing is now available for production use on Canton MainNet following a Logical Synchronizer Upgrade and coordinated rollout of Splice 0.10.6. <a href="https://x.com/CantonNetwork/status/2134298457510936603">@CantonNetwork</a> <a href="https://x.com/digitalasset/status/2134303802937455004">@digitalasset</a></li>
+<li><strong>Zenith EVM live on Canton TestNet:</strong> <strong>@CantonNetwork</strong> reported that Zenith EVM now runs on Canton TestNet, allowing existing TestNet participants to reuse their connection, parties, and Ledger API users. <a href="https://x.com/CantonNetwork/status/2134347027609780273">@CantonNetwork</a></li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
@@ -50,18 +50,18 @@
 
 <h2>Sui (SUI)</h2>
 <ul>
-<li><strong>ML-DSA-65 post-quantum signatures live on Sui Mainnet:</strong> Sui confirmed that Mainnet now supports ML-DSA-65 as an optional post-quantum signature scheme, with a live technical Q&amp;A scheduled for Monday, December 21 on wallet impacts and migration steps. <a href="https://x.com/SuiNetwork/status/2134015875498057809">@SuiNetwork</a> <a href="https://x.com/SuiNetwork/status/2133925542709903610">@SuiNetwork</a></li>
-<li><strong>Sui Agent Payments enters public beta on Mainnet:</strong> The new on-chain framework lets users enforce budgets, per-payment caps, and expiry limits directly on-chain for AI agents paying in USDC across 50+ services. <a href="https://x.com/SuiNetwork/status/2133698511120281899">@SuiNetwork</a></li>
+<li><strong>ML-DSA-65 post-quantum signatures live on Sui Mainnet:</strong> <strong>@SuiNetwork</strong> confirmed that Sui Mainnet now supports ML-DSA-65, an optional post-quantum signature scheme, with <strong>@EmanAbio</strong>, <strong>@aniketpkate</strong>, and <strong>@technicaldebtor</strong> scheduled to host a technical Q&amp;A on December 21. <a href="https://x.com/SuiNetwork/status/2134015875498057809">@SuiNetwork</a> <a href="https://x.com/SuiNetwork/status/2133925542709903610">@SuiNetwork</a></li>
 </ul>
 
 <h2>Internet Computer (ICP)</h2>
 <ul>
-<li><strong>Post-quantum encryption live on two subnets and tamperproof agent build:</strong> DFINITY stated that two Internet Computer subnets already run post-quantum encryption with all remaining subnets next, adding that the upgrade is designed to make ICP faster rather than slower. Dominic Williams also teased Codex running on Linux inside an ICP smart contract as a tamperproof agent build. <a href="https://x.com/dfinity/status/2133971446305333316">@dfinity</a> <a href="https://x.com/dfinity/status/2134041103040970883">@dfinity</a></li>
+<li><strong>ML-KEM post-quantum inter-node encryption on two subnets:</strong> <strong>@dfinity</strong> reported that two ICP subnets already encrypt inter-node traffic using NIST post-quantum standard ML-KEM, with all remaining subnets next. Founder <strong>@dominic_w</strong> added that ICP's PQAI protocol adjustments are expected to yield a network speedup. <a href="https://x.com/dfinity/status/2134205062666969359">@dfinity</a> <a href="https://x.com/dfinity/status/2133971446305333316">@dfinity</a> <a href="https://x.com/dominic_w/status/2133958882758160823">@dominic_w</a></li>
+<li><strong>Codex on Linux inside canister smart contracts:</strong> <strong>@dominic_w</strong> and <strong>@dfinity</strong> teased running Codex instances on Linux directly inside ICP canister smart contracts as a tamperproof agent build. <a href="https://x.com/dominic_w/status/2133960766038348143">@dominic_w</a> <a href="https://x.com/dfinity/status/2134041103040970883">@dfinity</a></li>
 </ul>
 
 <h2>Polkadot (DOT)</h2>
 <ul>
-<li><strong>Open-source Polkadot app code and SignerManager API:</strong> Parity highlighted that the Polkadot app's accounts, signing, messaging, and storage code is open source on GitHub, while @PolkadotDevs detailed the key-isolated <em>SignerManager</em> interface (<em>connect()</em>, <em>getSigner()</em>, <em>tx.signAndSubmit()</em>) so apps never touch private keys. <a href="https://x.com/paritytech/status/2133861582597685373">@paritytech</a> <a href="https://x.com/PolkadotDevs/status/2133864866980986988">@PolkadotDevs</a></li>
+<li><strong>SignerManager API and open-source Polkadot app code:</strong> <strong>@PolkadotDevs</strong> detailed how apps built for the Polkadot app use SignerManager (connect(), getSigner(), tx.signAndSubmit(signer)) without ever touching private keys, while <strong>@paritytech</strong> noted that the open-source code for accounts, signing, messaging, and storage is published on GitHub. <a href="https://x.com/PolkadotDevs/status/2133864866980986988">@PolkadotDevs</a> <a href="https://x.com/paritytech/status/2133861582597685373">@paritytech</a></li>
 </ul>
 
 <h2>Kaspa (KAS)</h2>
@@ -71,11 +71,14 @@
 <p>Nothing new today.</p>
 
 <h2>Algorand (ALGO)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Native ML-DSA accounts and Falcon-512 coming early next year:</strong> <strong>@Algorand</strong>, which has used Falcon-1024 post-quantum signatures on mainnet since 2022, announced that native ML-DSA accounts and Falcon-512 support are coming to the network early next year. <a href="https://x.com/Algorand/status/2134326392561299606">@Algorand</a></li>
+<li><strong>Solidity compilation benchmarks on AVM:</strong> <strong>@algodevs</strong> (Dev Tooling / <strong>@Argirand</strong>) shared test results for Solidity on Algorand showing that roughly 81% of 907K unique, verified Ethereum mainnet contract sources compiled and fit within AVM limits. <a href="https://x.com/algodevs/status/2134336712428208164">@algodevs</a></li>
+</ul>
 
 <h2>Base</h2>
 <ul>
-<li><strong>AI security flywheel across the security lifecycle:</strong> Base published an overview of its "AI security flywheel", detailing how AI is applied across every stage of Base's security lifecycle. <a href="https://x.com/base/status/2134026278357672306">@base</a> <a href="https://x.com/jessepollak/status/2134033377640796330">@jessepollak</a></li>
+<li><strong>AI security flywheel across the security lifecycle:</strong> <strong>@base</strong> and <strong>@BuildOnBase</strong> published an overview of their AI security flywheel, applying AI across invariant checks, audits, and security competitions to harden upgrades. <a href="https://x.com/base/status/2134026278357672306">@base</a> <a href="https://x.com/BuildOnBase/status/2134026039567532451">@BuildOnBase</a></li>
 </ul>
 
 <h2>MegaETH</h2>

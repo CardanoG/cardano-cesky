@@ -1,26 +1,25 @@
-<h1 data-issue-date="2026-12-19">Denní technický přehled krypta – 19. prosince 2026</h1>
+<h1 data-issue-date="2026-12-20">Denní technický přehled krypta – 20. prosince 2026</h1>
 <p><strong>Klíčové body dne</strong></p>
 <ul>
-<li>Sui Mainnet aktivoval volitelné post-kvantové podpisy ML-DSA-65 a spustil veřejnou betu on-chain limitů Sui Agent Payments. <a href="https://x.com/SuiNetwork/status/2134015875498057809">@SuiNetwork</a> <a href="https://x.com/SuiNetwork/status/2133698511120281899">@SuiNetwork</a></li>
-<li>Tým Anza na Solaně otevřel veřejný testovací cluster <em>edgenet</em> běžící na klientovi Agave pro transakce v2 podepsané post-kvantovým klíčem ML-DSA-44. <a href="https://x.com/anza_xyz/status/2133947902955508031">@anza_xyz</a></li>
-<li>DFINITY potvrdila, že dvě podsítě Internet Computer již používají post-kvantové šifrování a další budou následovat; Bitcoin Optech vydal výroční přehled #436. <a href="https://x.com/dfinity/status/2133971446305333316">@dfinity</a> <a href="https://x.com/bitcoinoptech/status/2133899022565851196">@bitcoinoptech</a></li>
+<li>Hlavním technickým tématem posledních 48 hodin je <strong>postkvantová kryptografie</strong>: produkční nasazení oznámily <strong>Canton Network</strong> (Splice 0.10.6) a <strong>Sui</strong> (ML-DSA-65), testovací síť <strong>edgenet</strong> s ML-DSA-44 spustila <strong>Solana</strong> (Anza), <strong>ICP</strong> šifruje dva subnety pomocí ML-KEM a <strong>Algorand</strong> chystá nativní ML-DSA účty a Falcon-512.</li>
+<li><strong>Canton Network</strong> navíc spustil na TestNetu <strong>Zenith EVM</strong> a <strong>Algorand</strong> zveřejnil testy kompilace Solidity kontraktů na AVM (~81 % z 907 tis. ověřených Ethereum kontraktů).</li>
+<li><strong>Internet Computer</strong> testuje běh instancí Codex na Linuxu uvnitř canister smart kontraktů, <strong>Polkadot</strong> představil SignerManager API a <strong>Base</strong> popsala svůj „AI security flywheel“.</li>
 </ul>
 
 <h2>Bitcoin (BTC)</h2>
 <ul>
-<li><strong>Bitcoin Optech #436 (výroční speciál 2026):</strong> Newsletter Bitcoin Optech vydal výroční souhrn vývoje Bitcoinu v roce 2026 zaměřený na odhalené zranitelnosti, Silent Payments, kvantovou odolnost, návrhy soft forků, protokol Ark a hlavní vydání klientů. <a href="https://x.com/bitcoinoptech/status/2133899022565851196">@bitcoinoptech</a></li>
-<li><strong>Debata nad post-kvantovými návrhy Waystone vs. Hashcover (sekundární zdroj):</strong> Analytici @_Checkmatey_ a @FarsideUK shrnuli probíhající technickou debatu o novém formátu výstupů (P2MR): návrh Waystone předem definuje bezpečné výdajové cesty, zatímco Hashcover vkládá opkódy a nechává volbu na vývojářích peněženek; obě strany zvažují začlenění P521 vedle SHRINCS. <a href="https://x.com/_Checkmatey_/status/2133823481800483003">@_Checkmatey_</a> <a href="https://x.com/FarsideUK/status/2134078548344262686">@FarsideUK</a></li>
+<li><strong>Diskuse o postkvantových návrzích „hashstone“ a hybridních podpisech (sekundární zdroje):</strong> V komunitě probíhá technická debata kolem kompromisního postkvantového návrhu „hashstone“ / „waystone“, adres bc1z a otázky, zda vyžadovat hybridní podpisy vedle větve secp256k1. Komentátoři zmiňují také variantu off-chain signálu („beacon“) podepsaného významnými osobnostmi pro včasné upozornění vývojářů peněženek v případě prolomení křivky secp256k1. <a href="https://x.com/_Checkmatey_/status/2134385280299995316">@_Checkmatey_</a> <a href="https://x.com/_Checkmatey_/status/2134387875227877849">@_Checkmatey_</a> <a href="https://x.com/FarsideUK/status/2134364945424994526">@FarsideUK</a></li>
 </ul>
 
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>Spor o post-kvantové podpisové schéma ML-DSA-65 vs. leanSPHINCS (sekundární zdroj):</strong> Podle zprávy @WuBlockchain vyzval Circle vývojáře Etherea k podpoře mřížkového schématu ML-DSA-65 standardizovaného NIST v připravovaném post-kvantovém upgradu, zatímco vývojáři Etherea preferují leanSPHINCS; hlavní inženýrka Circle Mira Belenkiy argumentovala soulad s regulací a vyššími náklady SLH-DSA na gas a výkon. <a href="https://x.com/WuBlockchain/status/2133888086522425636">@WuBlockchain</a></li>
-<li><strong>Vitalik Buterin k práci na nepřijatých EIP:</strong> Vitalik Buterin vyzdvihl přínos výzkumníků a vývojářů, kteří pracují na velkých protokolových návrzích EIP, jež se nakonec nedostanou do specifikace, a popsal rizika souladu mezi výzkumníky a vývojáři klientů. <a href="https://x.com/VitalikButerin/status/2134125605926904042">@VitalikButerin</a></li>
+<li><strong>Experimenty s postkvantovými podpisy a reflexe návrhů EIP:</strong> Výzkumnice <strong>@christine_dkim</strong> společně s <strong>@austingriffith</strong> představila experimenty se zakládáním trezorů (Safes) a konstrukcí postkvantových podpisů na Ethereu. <strong>@VitalikButerin</strong> zároveň ocenil práci vývojářů a výzkumníků, kteří dlouhodobě pracovali na velkých návrzích EIP, jež nakonec nebyly přijaty do protokolu. <a href="https://x.com/christine_dkim/status/2134000750116405308">@christine_dkim</a> <a href="https://x.com/VitalikButerin/status/2134125605926904042">@VitalikButerin</a></li>
+<li><strong>Upgrade Glamsterdam a možný trojnásobný gas limit (sekundární zdroj):</strong> Týdenní technický souhrn <strong>@WuBlockchain</strong> upozornil, že připravovaný upgrade Etherea Glamsterdam může ztrojnásobit gas limit sítě. <a href="https://x.com/WuBlockchain/status/2134289259528110438">@WuBlockchain</a></li>
 </ul>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>Post-kvantové transakce živě na veřejném clusteru edgenet:</strong> Vývojářský tým Anza spustil nový veřejný testovací cluster <em>edgenet</em> běžící na klientovi Agave, kde lze odesílat transakce verze v2 podepsané post-kvantovým klíčem ML-DSA-44 bez potřeby plátce poplatků s Ed25519 (s 8kB transakcemi, což je dvojnásobek stávajícího limitu mainnetu). <a href="https://x.com/anza_xyz/status/2133947902955508031">@anza_xyz</a> <a href="https://x.com/solana_devs/status/2133669471399092685">@solana_devs</a></li>
+<li><strong>Postkvantové transakce živě na testovací síti edgenet (Agave):</strong> Vývojářský tým <strong>@anza_xyz</strong> oznámil, že na novém veřejném testovacím clusteru edgenet s klientem Agave běží postkvantové transakce — uživatelé mohou odesílat transakce verze v2 podepsané klíčem ML-DSA-44 bez nutnosti Ed25519 plátce poplatků. Generální ředitel Anza <strong>@bw_solana</strong> dodal, že tým cílí na to, aby Solana jako první dodala kompletní end-to-end postkvantové řešení. <a href="https://x.com/anza_xyz/status/2133947902955508031">@anza_xyz</a> <a href="https://x.com/solana/status/2134002587871633688">@solana</a></li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
@@ -33,16 +32,17 @@
 <p>Dnes nic nového.</p>
 
 <h2>Chainlink (LINK)</h2>
-<ul>
-<li><strong>Migrace USDai na Chainlink CCIP a nové integrace Data Streams:</strong> Projekt USDai ukončil svůj starší most a migroval na Chainlink CCIP jako výhradní cross-chain infrastrukturu pro tokeny USDai, sUSDai a CHIP. Současně byly nasazeny integrace CCIP pro převody GGBR mezi Ethereem a Base (@goldfishggbr) a Data Streams pro správu kolaterálu a likvidací (@loanlends). <a href="https://x.com/chainlink/status/2133926876313710725">@chainlink</a> <a href="https://x.com/chainlink/status/2134061153840148564">@chainlink</a></li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Roční technická rekapitulace 2026:</strong> <strong>@NEARProtocol</strong> zveřejnil roční technický přehled dodaných novinek za rok 2026, v němž vyzdvihl spuštění postkvantového podepisování na mainnetu, infrastrukturu NEAR Intents a škálování soukromé AI. <a href="https://x.com/NEARProtocol/status/2134348792434712813">@NEARProtocol</a> <a href="https://x.com/NEARProtocol/status/2133976312914059654">@NEARProtocol</a></li>
+</ul>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>Stav validátorů a neměnnost kontraktů Daml:</strong> Canton Network zveřejnil aktuální technický přehled sítě přesahující 700 validátorů a 67 Super Validátorů a publikoval technické vysvětlení neměnnosti kontraktů v jazyce Daml (každá změna archivuje původní kontrakt a vytváří nový), která je základem garancí soukromí a integrity. <a href="https://x.com/CantonNetwork/status/2134057117011046610">@CantonNetwork</a> <a href="https://x.com/CantonNetwork/status/2134007791891124522">@CantonNetwork</a></li>
+<li><strong>Produkční postkvantové podepisování na Canton MainNetu:</strong> <strong>@CantonNetwork</strong> a <strong>@digitalasset</strong> oznámily, že po úspěšném Logical Synchronizer Upgrade a koordinovaném nasazení verze Splice 0.10.6 je na Canton MainNetu k dispozici postkvantové podepisování pro produkční provoz. <a href="https://x.com/CantonNetwork/status/2134298457510936603">@CantonNetwork</a> <a href="https://x.com/digitalasset/status/2134303802937455004">@digitalasset</a></li>
+<li><strong>Zenith EVM běží na Canton TestNetu:</strong> Na testovací síti Canton TestNet byl spuštěn Zenith EVM; týmy, které již na TestNetu provozují uzly, mohou bez změn znovu využít své stávající připojení, entity i uživatele Ledger API. <a href="https://x.com/CantonNetwork/status/2134347027609780273">@CantonNetwork</a></li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
@@ -50,18 +50,18 @@
 
 <h2>Sui (SUI)</h2>
 <ul>
-<li><strong>Post-kvantové podpisy ML-DSA-65 na Sui Mainnetu:</strong> Sui oficiálně potvrdil aktivaci volitelného post-kvantového podpisového schématu ML-DSA-65 na mainnetu; na pondělí 21. prosince tým naplánoval živou technickou Q&amp;A relaci k dopadům na peněženky a migraci. <a href="https://x.com/SuiNetwork/status/2134015875498057809">@SuiNetwork</a> <a href="https://x.com/SuiNetwork/status/2133925542709903610">@SuiNetwork</a></li>
-<li><strong>Sui Agent Payments ve veřejné betě na mainnetu:</strong> Nový on-chain mechanismus umožňuje nastavit AI agentům rozpočet, limit na jednotlivou platbu a dobu platnosti vynucované přímo na blockchainu pro platby v USDC u více než 50 služeb. <a href="https://x.com/SuiNetwork/status/2133698511120281899">@SuiNetwork</a></li>
+<li><strong>Postkvantové podpisy ML-DSA-65 aktivní na Sui Mainnetu:</strong> <strong>@SuiNetwork</strong> potvrdil nasazení volitelného postkvantového podpisového schématu ML-DSA-65 přímo na Sui Mainnetu; technický tým (<strong>@EmanAbio</strong>, <strong>@aniketpkate</strong> a <strong>@technicaldebtor</strong>) k upgradu uspořádá 21. prosince otevřené Q&amp;A. <a href="https://x.com/SuiNetwork/status/2134015875498057809">@SuiNetwork</a> <a href="https://x.com/SuiNetwork/status/2133925542709903610">@SuiNetwork</a></li>
 </ul>
 
 <h2>Internet Computer (ICP)</h2>
 <ul>
-<li><strong>Post-kvantové šifrování na dvou podsítích a plán pro celou síť:</strong> DFINITY uvedla, že dvě podsítě Internet Computer již běží na post-kvantovém šifrování a další podsítě budou následovat, přičemž upgrade má síť zrychlit, nikoli zpomalit. Dominic Williams zároveň ukázal ukázku běhu nástroje Codex na Linuxu přímo uvnitř chytrého kontraktu (tamperproof agent build). <a href="https://x.com/dfinity/status/2133971446305333316">@dfinity</a> <a href="https://x.com/dfinity/status/2134041103040970883">@dfinity</a></li>
+<li><strong>Postkvantové šifrování ML-KEM mezi uzly na dvou subnetech:</strong> <strong>@dfinity</strong> oznámila, že dva subnety Internet Computeru již šifrují komunikaci mezi uzly pomocí postkvantového standardu NIST ML-KEM a zbývající subnety budou následovat. Zakladatel <strong>@dominic_w</strong> doplnil, že připravované postkvantové úpravy protokolu přinesou síti dokonce zrychlení. <a href="https://x.com/dfinity/status/2134205062666969359">@dfinity</a> <a href="https://x.com/dfinity/status/2133971446305333316">@dfinity</a> <a href="https://x.com/dominic_w/status/2133958882758160823">@dominic_w</a></li>
+<li><strong>Běh Codex na Linuxu uvnitř canister smart kontraktů:</strong> <strong>@dominic_w</strong> a <strong>@dfinity</strong> představili interní experiment, v němž běží instance Codex na Linuxu přímo uvnitř canister smart kontraktů na ICP jako „tamperproof“ agentní prostředí. <a href="https://x.com/dominic_w/status/2133960766038348143">@dominic_w</a> <a href="https://x.com/dfinity/status/2134041103040970883">@dfinity</a></li>
 </ul>
 
 <h2>Polkadot (DOT)</h2>
 <ul>
-<li><strong>Otevřený zdrojový kód aplikace Polkadot a rozhraní SignerManager:</strong> Parity připomněla otevřenou publikaci kódu aplikace Polkadot na GitHubu (účty, podepisování, zprávy, úložiště) a @PolkadotDevs popsali vývojářské rozhraní <em>SignerManager</em> (<em>connect()</em>, <em>getSigner()</em>, <em>tx.signAndSubmit()</em>), díky němuž aplikace nikdy nepřicházejí do přímého styku se soukromými klíči. <a href="https://x.com/paritytech/status/2133861582597685373">@paritytech</a> <a href="https://x.com/PolkadotDevs/status/2133864866980986988">@PolkadotDevs</a></li>
+<li><strong>Rozhraní SignerManager a open-source kód Polkadot app:</strong> <strong>@PolkadotDevs</strong> popsal práci s SignerManager (connect(), getSigner(), tx.signAndSubmit(signer)), díky němuž vývojáři aplikací pro Polkadot app nikdy přímo nepřicházejí do styku s privátními klíči. <strong>@paritytech</strong> zároveň zdůraznila, že kompletní kód pro účty, podepisování, zprávy a úložiště je veřejně dostupný jako open-source na GitHubu. <a href="https://x.com/PolkadotDevs/status/2133864866980986988">@PolkadotDevs</a> <a href="https://x.com/paritytech/status/2133861582597685373">@paritytech</a></li>
 </ul>
 
 <h2>Kaspa (KAS)</h2>
@@ -71,11 +71,14 @@
 <p>Dnes nic nového.</p>
 
 <h2>Algorand (ALGO)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Nativní účty ML-DSA a podpora Falcon-512 začátkem příštího roku:</strong> <strong>@Algorand</strong>, který na mainnetu využívá postkvantové podpisy Falcon-1024 od roku 2022, oznámil, že na začátku příštího roku přidá nativní účty ML-DSA a podporu pro Falcon-512. <a href="https://x.com/Algorand/status/2134326392561299606">@Algorand</a></li>
+<li><strong>Testy kompilace Solidity kontraktů na AVM:</strong> Tým <strong>@algodevs</strong> (Dev Tooling / <strong>@Argirand</strong>) zveřejnil výsledky testů Solidity na Algorandu — z 907 000 unikátních ověřených zdrojových kódů kontraktů z Ethereum mainnetu se zhruba 81 % úspěšně zkompilovalo a vešlo do limitů AVM. <a href="https://x.com/algodevs/status/2134336712428208164">@algodevs</a></li>
+</ul>
 
 <h2>Base</h2>
 <ul>
-<li><strong>AI security flywheel napříč bezpečnostním cyklem:</strong> Tým Base zveřejnil technický přehled „AI security flywheel“, který popisuje zapojení umělé inteligence ve všech fázích bezpečnostního životního cyklu sítě a jejích komponent. <a href="https://x.com/base/status/2134026278357672306">@base</a> <a href="https://x.com/jessepollak/status/2134033377640796330">@jessepollak</a></li>
+<li><strong>AI security flywheel napříč bezpečnostním cyklem:</strong> <strong>@base</strong> a <strong>@BuildOnBase</strong> představily svůj „AI security flywheel“, tedy zapojení umělé inteligence do každé fáze bezpečnostního životního cyklu od invariantních kontrol přes audity až po bezpečnostní soutěže. <a href="https://x.com/base/status/2134026278357672306">@base</a> <a href="https://x.com/BuildOnBase/status/2134026039567532451">@BuildOnBase</a></li>
 </ul>
 
 <h2>MegaETH</h2>
