@@ -1,29 +1,26 @@
-<h1 data-issue-date="2026-12-21">Daily crypto tech briefing – December 21, 2026</h1>
-<p><strong>Key points</strong></p>
-<ul>
-<li><strong>Post-quantum wave across L1 networks:</strong> according to posts on X, Canton Network enabled ML-DSA post-quantum signing on MainNet (Splice 0.10.6), Solana moved its target for both PQC signatures and consensus safety up to February 2027, Algorand announced native ML-DSA accounts and Falcon-512 support, ICP is encrypting two subnets with ML-KEM, and Hyperliquid enabled SLH-DSA on testnet.</li>
-<li><strong>Developer tooling and EVM compatibility:</strong> Canton TestNet launched Zenith EVM, Algorand reported ~81% of 907K verified Ethereum mainnet Solidity contracts compiled within AVM limits, and ICP added "Ask the agent" log debugging in Cloud Engines.</li>
-<li><strong>Security incident on Robinhood Chain:</strong> Secondary sources reported a compromise of two signing accounts and malicious beacon upgrades on DexFi vaults across Base, Arbitrum, and Robinhood Chain.</li>
-</ul>
+<h1 data-issue-date="2026-12-22">Daily crypto tech briefing – December 22, 2026</h1>
 
 <h2>Bitcoin (BTC)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Post-quantum transaction demonstrated without consensus rule changes (secondary source):</strong> According to secondary source <strong>@NoLimitGains</strong>, researchers at Yale and NYU demonstrated <em>Practical Quantum Safe Bitcoin</em>, protecting Bitcoin against quantum computers without altering protocol rules. They demonstrated the method with a live mainnet transaction that took roughly 20 seconds to sign on a laptop and cost about $2. <a href="https://x.com/NoLimitGains/status/2135036460826784090">@NoLimitGains</a></li>
+</ul>
 
 <h2>Ethereum (ETH)</h2>
 <p>Nothing new today.</p>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>Post-quantum upgrade target accelerated to February 2027:</strong> According to posts by <strong>@solana</strong> on X, core developers are now targeting February 2027 for both post-quantum asset security (PQC signatures) and consensus safety/finality on mainnet — one month earlier for asset security and nine months earlier for consensus safety. The update recapped live milestones: Quantumglow proposal (July 2026), PQC Agave prototype cluster (October 2026), and December 2026 launches of the PQC Agave public testnet and PQC multisig on mainnet. <a href="https://x.com/solana/status/2134683681398612105">@solana</a> <a href="https://x.com/solana/status/2134650036814488064">@solana</a></li>
+<li><strong>Codama v2 release candidate for developers and indexers:</strong> <strong>@anza_xyz</strong> (amplified by <strong>@solana_devs</strong>) announced Codama v2 as a release candidate, with the stable release scheduled for January 2027. Teams running explorers, wallets, or indexers that fetch IDLs from the Program Metadata program are urged to upgrade now. <a href="https://x.com/anza_xyz/status/2135047353396785436">@anza_xyz</a> <a href="https://x.com/solana_devs/status/2135052098194542867">@solana_devs</a></li>
+<li><strong>STRIDE and SIRN free incident response tooling:</strong> Via <strong>@solana</strong>, Solana Foundation CISO @_mwc broke down STRIDE and SIRN, providing free incident response for Solana teams in under one minute. <a href="https://x.com/solana/status/2134952022122115406">@solana</a></li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
-<ul>
-<li><strong>SLH-DSA post-quantum signatures enabled on HyperCore testnet (secondary source):</strong> According to secondary source <strong>@WuBlockchain</strong> (citing Hyperliquid Labs co-founder and CEO Jeff Yan on Discord), HyperCore enabled SLH-DSA-SHA2-128s post-quantum signatures on testnet only to gather feedback from users and developers. <a href="https://x.com/WuBlockchain/status/2134698444099047667">@WuBlockchain</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Zcash (ZEC)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Network Sustainability Mechanism for long-term security funding:</strong> <strong>@ShieldedLabs</strong> highlighted the Network Sustainability Mechanism (NSM), designed so economic activity today contributes to long-term Zcash network security for future generations. <a href="https://x.com/ShieldedLabs/status/2135131815870443825">@ShieldedLabs</a></li>
+</ul>
 
 <h2>Monero (XMR)</h2>
 <p>Nothing new today.</p>
@@ -32,29 +29,30 @@
 <p>Nothing new today.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Cross-chain AI agent payment spec merged for x402 and NEAR Intents:</strong> <strong>@NEARProtocol</strong> announced that the specification enabling AI agents using @x402 to pay across chains via NEAR Intents has been merged. Agents pay with assets they already hold while sellers receive the exact requested amount on their preferred chain, with the SDK up next. <a href="https://x.com/NEARProtocol/status/2135030236849029171">@NEARProtocol</a></li>
+</ul>
 
 <h2>Canton Network (CC)</h2>
-<ul>
-<li><strong>Post-quantum signing (ML-DSA) live on Canton MainNet:</strong> According to posts by <strong>@CantonNetwork</strong> on X, following a successful Logical Synchronizer Upgrade and coordinated rollout of Splice 0.10.6, post-quantum signing (ML-DSA) is available for production use on Canton MainNet in response to the NSA's call to accelerate the PQC transition. <a href="https://x.com/CantonNetwork/status/2134298457510936603">@CantonNetwork</a> <a href="https://x.com/CantonNetwork/status/2134716461637931025">@CantonNetwork</a></li>
-<li><strong>Zenith EVM running on Canton TestNet:</strong> According to posts by <strong>@CantonNetwork</strong> on X, Zenith EVM now runs on Canton TestNet, allowing teams already operating TestNet participants to reuse their existing connections, parties, and Ledger API users. <a href="https://x.com/CantonNetwork/status/2134347027609780273">@CantonNetwork</a></li>
-<li><strong>CC minting and universal burn research:</strong> <strong>@CantonNetwork</strong> shared Alea Research's analysis of how Global Synchronizer fees burn CC and how operators' own synchronizers will join when universal burn arrives (estimated for early 2027), alongside a technical thread detailing how round-by-round CC minting tracks recorded activity. <a href="https://x.com/CantonNetwork/status/2134774091357765777">@CantonNetwork</a> <a href="https://x.com/CantonNetwork/status/2134674434728624205">@CantonNetwork</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Avalanche (AVAX)</h2>
 <p>Nothing new today.</p>
 
 <h2>Sui (SUI)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Post-quantum accounts in Slush Wallet developer alpha and mainnet design:</strong> <strong>@SuiNetwork</strong> launched post-quantum accounts in @SlushWallet as an early developer alpha, with full public release expected in early 2027 using the same wallet and address. <strong>@Mysten_Labs</strong> added that post-quantum signatures reached Sui Mainnet through pluggable signature types, early cryptography R&amp;D, and address aliases. <a href="https://x.com/SuiNetwork/status/2135164164666761229">@SuiNetwork</a> <a href="https://x.com/Mysten_Labs/status/2135080598113009920">@Mysten_Labs</a></li>
+</ul>
 
 <h2>Internet Computer (ICP)</h2>
 <ul>
-<li><strong>Cryptographic agility and ML-KEM subnet encryption:</strong> According to posts by <strong>@dfinity</strong> on X, ICP uses cryptographic agility to swap in stronger algorithms against post-quantum AI threats (PQAI), with two subnets already encrypting inter-node traffic using the NIST ML-KEM post-quantum standard. <a href="https://x.com/dfinity/status/2134205062666969359">@dfinity</a></li>
-<li><strong>"Ask the agent" log debugging in Cloud Engines:</strong> <strong>@dfinity</strong> introduced "Ask the agent" in Cloud Engines, which reads application logs directly so developers can troubleshoot errors without manually copying log excerpts. <a href="https://x.com/dfinity/status/2134605568794886490">@dfinity</a></li>
+<li><strong>Log-aware "Ask the agent" debugging and multi-provider Cloud Engines:</strong> <strong>@dfinity</strong> highlighted "Ask the agent" in Cloud Engines, which reads application logs directly for troubleshooting, alongside Dominic Williams explaining how a Cloud Engine can span independent providers to survive a single data-center outage. <a href="https://x.com/dfinity/status/2134605568794886490">@dfinity</a> <a href="https://x.com/dfinity/status/2134944671570735421">@dfinity</a></li>
 </ul>
 
 <h2>Polkadot (DOT)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Revive Solidity compiler tested against ~3,200 semantic tests on PolkaVM:</strong> <strong>@paritytech</strong> detailed how Revive—the Solidity compiler for Polkadot Hub's PolkaVM—runs roughly 3,200 tests from the Solidity semantic suite against the reference EVM on both backends and publicly documents any divergences. <a href="https://x.com/paritytech/status/2134994242497831147">@paritytech</a></li>
+</ul>
 
 <h2>Kaspa (KAS)</h2>
 <p>Nothing new today.</p>
@@ -64,8 +62,7 @@
 
 <h2>Algorand (ALGO)</h2>
 <ul>
-<li><strong>Native ML-DSA accounts and Falcon-512 support coming early 2027:</strong> According to posts by <strong>@Algorand</strong> on X, mainnet has used Falcon-1024 post-quantum signatures since 2022 with native ML-DSA accounts and Falcon-512 support coming early next year. <a href="https://x.com/Algorand/status/2134326392561299606">@Algorand</a></li>
-<li><strong>Solidity compilation tests on AVM:</strong> <strong>@algodevs</strong> published a technical breakdown of Solidity on Algorand (by <strong>@Argirand</strong>), reporting that ~81% of 907K unique verified Ethereum mainnet contract sources compiled and fit within AVM limits in their tests. <a href="https://x.com/algodevs/status/2134336712428208164">@algodevs</a></li>
+<li><strong>EVM asset support and post-quantum account creation in Pera Wallet:</strong> <strong>@Algorand</strong> noted that @getpera lets users keep EVM assets, swap to Algorand, and create a post-quantum account directly within the wallet. <a href="https://x.com/Algorand/status/2135072055540498698">@Algorand</a></li>
 </ul>
 
 <h2>Base</h2>
@@ -78,11 +75,11 @@
 <p>Nothing new today.</p>
 
 <h2>Monad (MON)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Technical walkthrough of two-round validator voting in Quantum Cadence:</strong> <strong>@monad_dev</strong> published a breakdown of Quantum Cadence explaining how validators can directly query one another's votes across two rounds and what each validator must hear in every round. <a href="https://x.com/monad_dev/status/2135047123137929614">@monad_dev</a></li>
+</ul>
 
 <h2>Robinhood Chain</h2>
-<ul>
-<li><strong>DexFi vault exploit and Uniswap v4 testnet vaults (secondary sources):</strong> According to secondary sources <strong>@weekend_sea_</strong> (citing a Dec 21 01:46 UTC / 02:46 CET update from <strong>@DexFinance</strong>) and <strong>@paodun777</strong> (citing Blockaid monitoring), two signing accounts were compromised and DexFi vault beacon contracts were upgraded to attacker code across Base, Arbitrum, and Robinhood Chain on Dec 20, draining over $1.2M in LP positions before both addresses were replaced. Separately, <strong>@mesarisRH</strong> deployed automated Uniswap v4 liquidity vaults (re-centering ERC-20 shares) on Robinhood Chain Testnet. <a href="https://x.com/weekend_sea_/status/2134844014033555682">@weekend_sea_</a> <a href="https://x.com/mesarisRH/status/2134847100445987017">@mesarisRH</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <p>Grok compiled this briefing from public sources and discussions over the past 24–48 hours. It is not investment advice.</p>
