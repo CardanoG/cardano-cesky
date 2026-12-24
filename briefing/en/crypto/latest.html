@@ -1,50 +1,47 @@
-<h1 data-issue-date="2026-12-23">Daily crypto tech briefing – December 23, 2026</h1>
-<p><strong>Key points</strong></p>
-<ul>
-<li><strong>Post-quantum cryptography leads technical updates:</strong> Solana targets post-quantum readiness in February 2027 and launched developer challenges, Sui opened post-quantum accounts in Slush Wallet developer alpha, Polygon went live with Aragon's post-quantum security, and Zcash reported 41% of its Sapling pool migrated to Ironwood in 30 days.</li>
-<li>Vitalik Buterin detailed private account abstraction for <strong>Ethereum</strong> via <strong>EIP-8288</strong> in the I* upgrade and cautioned against hype over a new XiO obfuscation protocol.</li>
-<li><strong>NEAR</strong> merged its x402 cross-chain AI-agent payment spec, and <strong>Polkadot</strong> detailed Revive's 3,200-test Solidity semantic suite for PolkaVM.</li>
-</ul>
+<h1 data-issue-date="2026-12-24">Daily crypto tech briefing – December 24, 2026</h1>
 
 <h2>Bitcoin (BTC)</h2>
 <ul>
-<li><strong>Bitcoin Optech 2026 Year-in-Review (#436):</strong> Bitcoin Optech published Newsletter #436 (2026 Year-in-Review Special) alongside a podcast episode with Mark "Murch" Erhardt and Mike Schmidt covering Bitcoin's 2026 technical developments. <a href="https://x.com/bitcoinoptech/status/2135486484081934505">@bitcoinoptech</a></li>
-<li><strong>Secondary source — Anthropic cryptography notes on Bitcoin:</strong> According to secondary source @WuBlockchain, Anthropic published a GitHub repository with over 200 cryptography research notes, including one examining a proposed Bitcoin upgrade for post-quantum security. <a href="https://x.com/WuBlockchain/status/2135479597752070277">@WuBlockchain</a></li>
+<li><strong>Bitcoin Optech Newsletter #436 (2026 Year-in-Review Special):</strong> <a href="https://x.com/bitcoinoptech/status/2135427373021516049">@bitcoinoptech</a> published its 2026 Year-in-Review Special alongside a podcast discussion (<a href="https://x.com/bitcoinoptech/status/2135486484081934505">@bitcoinoptech</a>) in which Mark "Murch" Erhardt and Mike Schmidt review the year's key protocol and client developments.</li>
 </ul>
 
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>Private account abstraction with EIP-8288 in I*:</strong> Vitalik Buterin explained that EIP-8288 will enable private account abstraction in the I* upgrade, letting a single policy control all Ethereum accounts and compatible privacy protocol notes. Benefits include hiding account policies (singlesig vs. multisig, active signers, leanSPHINCS or lattice-based schemes), social recovery without guardians seeing assets, and ultra-cheap gas costs. <a href="https://x.com/VitalikButerin/status/2135383223748407527">@VitalikButerin</a>, <a href="https://x.com/VitalikButerin/status/2135393806660833338">@VitalikButerin</a></li>
-<li><strong>Caution on a new XiO obfuscation protocol:</strong> Vitalik Buterin urged caution regarding a newly discussed obfuscation protocol, pointing out its "galactic" complexity ("2^2^2^2^42000") and noting that even if heavily optimized it constructs XiO rather than full iO directly. <a href="https://x.com/VitalikButerin/status/2135524736793006571">@VitalikButerin</a></li>
+<li><strong>Private Account Abstraction (Private AA) proposed for I* via EIP-8288:</strong> <a href="https://x.com/VitalikButerin/status/2135383223748407527">@VitalikButerin</a> detailed a draft WIP ERC (with @ncsgy) building on EIP-8141 and EIP-8288 so a single policy in one location can control all Ethereum accounts and compatible privacy protocol notes without linking them. In a follow-up (<a href="https://x.com/VitalikButerin/status/2135393806660833338">@VitalikButerin</a>), he highlighted hiding account policies (singlesig vs. multisig, leanSPHINCS or lattice-based schemes), social recovery where guardians cannot see assets, and low gas costs (~20–40k with leanPCS, potentially ~5k with leanSTARK) with potential cross-L2 key control.</li>
+<li><strong>Skepticism on practical feasibility of a new XiO obfuscation protocol:</strong> <a href="https://x.com/VitalikButerin/status/2135524736793006571">@VitalikButerin</a> cautioned that a newly discussed cryptographic obfuscation construction is computationally "galactic" and only builds XiO, requiring further complex transformations to reach general iO.</li>
 </ul>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>February 2027 post-quantum target and developer challenges:</strong> @solana stated that Solana will be post-quantum in February 2027, with post-quantum transactions already live on Solana's public testnet. @solana_devs also launched 10 hands-on <em>Solana Quantum Readiness Challenges</em> with a leaderboard to help developers master post-quantum cryptography on Solana. <a href="https://x.com/solana/status/2135564675127591303">@solana</a>, <a href="https://x.com/solana_devs/status/2135412695109185563">@solana_devs</a></li>
+<li><strong>Agave v5.0 release schedule posted:</strong> <a href="https://x.com/anza_xyz/status/2135768563625636163">@anza_xyz</a> posted the Agave v5.0 release schedule and noted that an Agave v5.0 Activation Update covering feature gate activations will follow after the holidays.</li>
+<li><strong>Post-quantum testnet transactions, February 2027 target, and developer challenges:</strong> <a href="https://x.com/solana/status/2135564675127591303">@solana</a> stated the network targets post-quantum readiness in February 2027, with post-quantum transactions already live on Solana's public testnet (<a href="https://x.com/solana/status/2135420193694220533">@solana</a>). Meanwhile, <a href="https://x.com/solana_devs/status/2135412695109185563">@solana_devs</a> launched Solana Quantum Readiness Challenges — 10 hands-on exercises for building with post-quantum cryptography on Solana.</li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>HyperCore precompile reads on Elysium testnet (secondary source):</strong> Independent developer <a href="https://x.com/DennisFurrer/status/2135939946581995635">@DennisFurrer</a> reported enabling HyperCore reads on the Elysium testnet (addresses 0x800 and 0x80f returning prices, balances, margin, and best bid/offer; 20 of 21 reads matching), while <a href="https://x.com/shawmakesmagic/status/2135939500572619033">@shawmakesmagic</a> reported being 86% done with an open-source mainnet-compatible Hyperliquid implementation (secondary sources; no official announcement from HyperliquidX).</li>
+</ul>
 
 <h2>Zcash (ZEC)</h2>
 <ul>
-<li><strong>41% of Sapling pool migrated to Ironwood and Zkool 6.40.1+ guide:</strong> Over 30 days, 41% of the Sapling pool's ZEC balance migrated predominantly into the quantum-recoverable Ironwood shielded pool. Shielded Labs shared a one-minute migration guide using Zkool (requiring v6.40.1 or later since NU8) and highlighted the Network Sustainability Mechanism for long-term network security. <a href="https://x.com/Zcash/status/2134991575600205896">@Zcash</a>, <a href="https://x.com/ShieldedLabs/status/2135449623246364726">@ShieldedLabs</a></li>
+<li><strong>Post-quantum soundness for Ironwood and Sapling migration via Zkool 6.40.1+:</strong> <a href="https://x.com/Zcash/status/2135792362400202950">@Zcash</a> named post-quantum soundness and privacy for Ironwood as the next major technical milestone. <a href="https://x.com/ShieldedLabs/status/2135449623246364726">@ShieldedLabs</a> published a roughly one-minute guide to moving funds from Sapling to Ironwood with Zkool, noting that Zkool 6.40.1 or later is required since the NU8 upgrade.</li>
 </ul>
 
 <h2>Monero (XMR)</h2>
 <p>Nothing new today.</p>
 
 <h2>Chainlink (LINK)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>2026 technical milestones recap: CCIP 2.0 and Chainlink Fulcrum:</strong> <a href="https://x.com/chainlink/status/2135737199211761990">@chainlink</a> recapped 2026 product milestones including CCIP 2.0 (adding independent verification, flexible settlement speeds, and built-in compliance across public and private blockchains) and the introduction of Chainlink Fulcrum for collateral management without venue lock-in.</li>
+</ul>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<ul>
-<li><strong>x402 cross-chain AI-agent payment spec merged:</strong> NEAR announced that the spec enabling AI agents using @x402 to pay across chains via NEAR Intents has been merged, with the SDK next — letting agents pay with assets they already hold while sellers receive the exact requested asset on their chosen chain. <a href="https://x.com/NEARProtocol/status/2135030236849029171">@NEARProtocol</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>Sub-transaction privacy architecture:</strong> Canton detailed how it sends each validator only its own portion of a transaction so validators with no stake in another part see nothing of its payload, parties, or existence, while the synchronizer handles encrypted messages throughout. <a href="https://x.com/CantonNetwork/status/2135506165291487291">@CantonNetwork</a></li>
+<li><strong>CIP-103 Wallet Gateway, CIP-112 netted batch settlement, and zero-downtime Daml upgrades:</strong> <a href="https://x.com/CantonNetwork/status/2135909321607385457">@CantonNetwork</a> highlighted CIP-103, under which Canton's dApp SDK routes wallet discovery, accounts, and signing through a Wallet Gateway to validators and signing providers. It also detailed zero-downtime Smart Contract Upgrade letting two versions of a Daml package coexist on the ledger (<a href="https://x.com/CantonNetwork/status/2135869559752249617">@CantonNetwork</a>) and CIP-112 netted batch settlement accompanied by Hacken's audit guide (<a href="https://x.com/CantonNetwork/status/2135824512876745018">@CantonNetwork</a>).</li>
+<li><strong>Pending-burn locking and pre-execution blocklists in DA Registry:</strong> <a href="https://x.com/digitalasset/status/2135760592170602915">@digitalasset</a> outlined DA Registry's two-step burn flow — locking requested burn amounts until registrar acceptance or rejection — and on-ledger blocklists enforced before execution (<a href="https://x.com/digitalasset/status/2135397952562557078">@digitalasset</a>).</li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
@@ -52,45 +49,47 @@
 
 <h2>Sui (SUI)</h2>
 <ul>
-<li><strong>Post-quantum accounts in Slush Wallet alpha and signature architecture:</strong> Sui launched post-quantum accounts in @SlushWallet as an early developer alpha ahead of a full release expected in early 2027 (keeping the same wallet and address). Mysten Labs explained that post-quantum signatures reached Sui Mainnet through modular signature types and address aliases built early on. <a href="https://x.com/SuiNetwork/status/2135164164666761229">@SuiNetwork</a>, <a href="https://x.com/Mysten_Labs/status/2135080598113009920">@Mysten_Labs</a></li>
+<li><strong>Ecosystem apps adopt ML-DSA-65 post-quantum signatures on mainnet:</strong> Following Sui Mainnet's December 9 activation of post-quantum user transaction signatures, <a href="https://x.com/SuiNetwork/status/2135887428649164817">@SuiNetwork</a> highlighted app-level adoption: Cetus Protocol accepted a mainnet transaction signed with ML-DSA-65, Perpsplexity allows switching to a post-quantum key while preserving address and history (and defaults new one-click trading agents to PQ signatures), and Blast.fun upgraded its bots and multisig to post-quantum keys.</li>
 </ul>
 
 <h2>Internet Computer (ICP)</h2>
 <ul>
-<li><strong>Cloud Engines fault tolerance and cryptographic agility:</strong> DFINITY outlined Cloud Engines running across seven replicas holding full state — allowing two replicas to go offline without interrupting apps and new replicas to be swapped in live — alongside the network's cryptographic agility. <a href="https://x.com/dfinity/status/2135361097834094809">@dfinity</a></li>
+<li><strong>Cloud Engines seven-replica fault tolerance:</strong> <a href="https://x.com/dfinity/status/2135361097834094809">@dfinity</a> detailed Cloud Engines' seven-replica architecture where every replica holds full cloud state, up to two can go offline without interrupting apps, and new replicas can be swapped in live.</li>
 </ul>
 
 <h2>Polkadot (DOT)</h2>
 <ul>
-<li><strong>Revive Solidity compiler compatibility testing for PolkaVM:</strong> Parity Technologies reported that Revive, the Solidity compiler for Polkadot Hub's PolkaVM, runs around 3,200 tests from the Solidity semantic suite against the reference EVM on both backends and documents every discrepancy in a public list. <a href="https://x.com/paritytech/status/2134994242497831147">@paritytech</a></li>
+<li><strong>Transaction tracing enabled on Polkadot Hub public ETH-RPC endpoints:</strong> <a href="https://x.com/paritytech/status/2135667116925747455">@paritytech</a> announced that Polkadot Hub's public ETH-RPC endpoints now support debug_traceTransaction, debug_traceCall, and debug_traceBlockByNumber with callTracer and prestateTracer without requiring a custom node.</li>
 </ul>
 
 <h2>Kaspa (KAS)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>KasGate Wave 4 live on mainnet and testnet (secondary ecosystem source):</strong> Ecosystem project <a href="https://x.com/KasGateHQ/status/2135939780429168794">@KasGateHQ</a> (and developer <a href="https://x.com/KyleKasGate/status/2135939946615918737">@KyleKasGate</a>) shipped Wave 4 (KasRelay Upgrade and Fee v2) on Kaspa Mainnet and Testnet, adding signed Proof of Delivery receipts across SDKs, idempotent retries without double charging, and reputation-based node routing (secondary source).</li>
+</ul>
 
 <h2>Lighter (LIT)</h2>
 <p>Nothing new today.</p>
 
 <h2>Algorand (ALGO)</h2>
 <ul>
-<li><strong>Falcon State Proofs cited in Anthropic research and open-source ZeroSignal:</strong> Algorand noted that its Falcon-based State Proofs (running post-quantum cryptography on mainnet since 2022) were referenced several times in @AnthropicAI's latest cryptography research notes. Algorand Foundation also highlighted @zerosignal_ai open-sourcing its private AI chat app settled on Algorand. <a href="https://x.com/Algorand/status/2135500366762664256">@Algorand</a>, <a href="https://x.com/AlgoFoundation/status/2135053188416020921">@AlgoFoundation</a></li>
+<li><strong>Falcon State Proofs cited in Anthropic cryptography notes:</strong> <a href="https://x.com/Algorand/status/2135500366762664256">@Algorand</a> noted multiple citations of its Falcon-based State Proofs in Anthropic's newly released cryptography research notes, reiterating that Algorand has run post-quantum cryptography on mainnet since 2022 (<a href="https://x.com/Algorand/status/2135794572089504073">@Algorand</a>).</li>
 </ul>
 
 <h2>Base</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Technical recap of four protocol upgrades in 2026:</strong> <a href="https://x.com/base/status/2135815283365281882">@base</a> and <a href="https://x.com/buildonbase/status/2135816481619284132">@buildonbase</a> recapped four upgrades shipped in six months — Azul, Beryl, Cobalt, and Denim — improving chain speed, safety, and developer ergonomics.</li>
+</ul>
 
 <h2>MegaETH</h2>
 <p>Nothing new today.</p>
 
 <h2>Polygon (POL)</h2>
 <ul>
-<li><strong>Aragon post-quantum security live:</strong> Polygon announced that post-quantum security from @AragonProject is now live on Polygon. <a href="https://x.com/0xPolygon/status/2135382030460580260">@0xPolygon</a></li>
+<li><strong>Post-quantum security from Aragon Project live on Polygon and wallet breach guide:</strong> <a href="https://x.com/0xPolygon/status/2135382030460580260">@0xPolygon</a> announced that post-quantum security from @AragonProject is live on Polygon. Separately, <a href="https://x.com/0xPolygon/status/2135786270383308915">@0xPolygon</a> published an interactive security guide examining defenses beyond enclaves in the event of a wallet-provider breach.</li>
 </ul>
 
 <h2>Monad (MON)</h2>
-<ul>
-<li><strong>DevRel livestream with Cortex Monad Working Group:</strong> @monad_dev announced a DevRel livestream on Thursday, December 24 at 15:00 UTC (16:00 CET) with @japarjam from @Cortex_Global_ covering the Cortex Monad Working Group and what builders should be shipping on Monad. <a href="https://x.com/monad_dev/status/2135465546930143366">@monad_dev</a></li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Robinhood Chain</h2>
 <p>Nothing new today.</p>
