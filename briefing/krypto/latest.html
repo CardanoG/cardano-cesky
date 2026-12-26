@@ -1,96 +1,83 @@
-<h1 data-issue-date="2026-12-25">Denní technický přehled krypta – 25. prosince 2026</h1>
+<h1 data-issue-date="2026-12-26">Denní technický přehled krypta – 26. prosince 2026</h1>
+<p><strong>Klíčové body dne</strong></p>
+<ul>
+<li>Kaspa nasadila Testnet14 s novým UTXO závazkem QuHash a novými postkvantovými opkódy pro SPHINCS+, WOTS+C a operace nad konečnými tělesy.</li>
+<li>Canton Network popsal bezplatné potvrzovací odpovědi validátorů dle CIP-0104 od Splice 0.5.11, zveřejnil 8 vývojářských průvodců k DPM závislostem a přiblížil architekturu Global Synchronizeru.</li>
+<li>Parity upozornila na open-source Statement Store pro bezserverovou výměnu podepsaných zpráv na Polkadotu, Vitalik Buterin sdílel schéma kryptografické obfuskace pomocí tenzorových součinů a Solana vykázala přes 32 miliard non-vote transakcí za rok 2026.</li>
+<li>Většina ostatních sledovaných projektů měla přes vánoční svátky technickou pauzu bez nových vydání.</li>
+</ul>
 
 <h2>Bitcoin (BTC)</h2>
 <ul>
-  <li><strong>První vydání přemostěného USDT na mainnetu Bitcoinu přes protokol RGB:</strong> Podle sekundárních zpráv <a href="https://x.com/WuBlockchain/status/2135969197742227718">@WuBlockchain</a> a <a href="https://x.com/BitcoinMagazine/status/2135786020561899526">@BitcoinMagazine</a> zahájil startup Utexo (podporovaný Tetherem) po testování na testnetu vydávání přemostěného USDT přímo na bitcoinovém mainnetu. Token využívá protokol RGB, podporuje soukromé převody a je podle Utexo kryt 1:1 tokenem USDT0 uzamčeným na Arbitru.</li>
-  <li><strong>Migrace bitcoinových UTXO na adresy se skrytými veřejnými klíči:</strong> Sekundární zdroj <a href="https://x.com/BitcoinMagazine/status/2135852212505248011">@BitcoinMagazine</a> s odkazem na data CryptoQuant uvedl, že objem kvantově exponovaných bitcoinů klesl na historické minimum po přesunu 1,8 mil. BTC za poslední měsíc na adresy se skrytými veřejnými klíči. Podle téhož zdroje dokončila burza Gemini migraci 99,87 % svých BTC a UTXO aktiv (<a href="https://x.com/BitcoinMagazine/status/2135920194526515375">@BitcoinMagazine</a>) a Binance přesunula 506 428 BTC (<a href="https://x.com/BitcoinMagazine/status/2136143123189264814">@BitcoinMagazine</a>).</li>
+<li><strong>Kryptografická diskuse o 80bitové bezpečnosti secp256k1:</strong> Vývojář Bitcoin Core <a href="https://x.com/ajtowns/status/2135986826229973427">@ajtowns</a> otevřel technické ankety o tom, kdy podle komunity může bezpečnost křivek P-256 (HTTPS certifikáty) nebo secp256k1 (Bitcoin) klesnout na úroveň 80 bitů či níže.</li>
+<li><strong>Komentář k nutnosti průběžných kryptografických upgradů (sekundární zdroj):</strong> Podle zprávy <a href="https://x.com/WuBlockchain/status/2136612964983615549">@WuBlockchain</a> zakladatel Binance Changpeng Zhao (CZ) v podcastu New Era Finance uvedl, že AI a kvantové výpočty by mohly Bitcoin časem překonat, pokud by se protokol přestal upgradovat, zatímco pokračující podpora kryptografických upgradů může síť naopak dlouhodobě posílit.</li>
 </ul>
 
 <h2>Ethereum (ETH)</h2>
 <ul>
-  <li><strong>Geth v1.17.12 „Beacon Optics“ naplánoval fork Glamsterdam:</strong> Vývojáři <a href="https://x.com/go_ethereum/status/2135723532340588877">@go_ethereum</a> vydali klienta Geth v1.17.12 „Beacon Optics“, který plánuje mainnetový hard fork Amsterdam („Glamsterdam“) na 26. ledna 2027 ve 14:40:23 UTC a vyzývá provozovatele uzlů ke včasnému upgradu.</li>
-  <li><strong>Nová podpora jmenného prostoru trace API v Gethu:</strong> Součástí verze Geth v1.17.12 je rovněž povolení implementace jmenného prostoru trace API pro podrobnou diagnostiku transakcí (<a href="https://x.com/go_ethereum/status/2135723638213275905">@go_ethereum</a>).</li>
+<li><strong>Výzkumné schéma kryptografické obfuskace:</strong> <a href="https://x.com/VitalikButerin/status/2136355502506508365">@VitalikButerin</a> zveřejnil SVG diagram ilustrující fungování kryptografického návrhu „Obfuscation Using Tensor Products“ (Gentry, Jutla a Kane, 2018) postaveného na maticových větvících programech (matrix branching programs).</li>
 </ul>
 
 <h2>Solana (SOL)</h2>
 <ul>
-  <li><strong>Harmonogram vydání klienta Agave v5.0:</strong> Tým <a href="https://x.com/anza_xyz/status/2135768563625636163">@anza_xyz</a> zveřejnil harmonogram vydání validačního klienta Agave v5.0 s tím, že navazující dokument Agave v5.0 Activation Update popisující aktivace feature gates vyjde po svátcích.</li>
-  <li><strong>Přehled postkvantového plánu Solany:</strong> Vývojářský účet <a href="https://x.com/solana_devs/status/2136099072918561133">@solana_devs</a> sdílel technický rozbor postkvantového plánu Solany od @SolPlay_jonas.</li>
+<li><strong>Milníky propustnosti non-vote transakcí v roce 2026:</strong> Oficiální účet <a href="https://x.com/solana/status/2136122229972996470">@solana</a> oznámil, že síť v roce 2026 překročila 32 miliard non-vote transakcí (nárůst o 43 % oproti stejnému období roku 2025) a zaznamenala 86 dní s více než 100 miliony úspěšných non-vote transakcí oproti 0 takovým dnům v roce 2025 (<a href="https://x.com/solana/status/2135988225999282341">@solana</a>). Na úterý 29. prosince zároveň svolal závěrečný letošní Solana Ecosystem Call (<a href="https://x.com/solana/status/2136069406539047151">@solana</a>).</li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>Zcash (ZEC)</h2>
-<ul>
-  <li><strong>Postkvantová bezpečnost pro milník Ironwood:</strong> Oficiální účet <a href="https://x.com/Zcash/status/2135792362400202950">@Zcash</a> označil za další hlavní technický milník projektu dosažení postkvantové bezpečnosti (soundness) a soukromí pro upgrade Ironwood. <a href="https://x.com/ZcashFoundation/status/2136112621434601582">@ZcashFoundation</a> zároveň připomněla, že pravidelný vývojářský hovor Arborist se o svátcích nekoná a příští proběhne 7. ledna 2027.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Monero (XMR)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>Chainlink (LINK)</h2>
-<ul>
-  <li><strong>Roční rekapitulace technických milníků včetně CCIP 2.0:</strong> <a href="https://x.com/chainlink/status/2135737199211761990">@chainlink</a> shrnul letošní technické milníky infrastruktury, v čele se spuštěním CCIP 2.0, které přidalo nezávislé ověřování a flexibilní rychlost vypořádání mezi řetězci.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<ul>
-  <li><strong>Důvěrný ETH trezor bez odhalení adresy a novinky v NEAR AI Cloud:</strong> <a href="https://x.com/NEARProtocol/status/2136158278799552778">@NEARProtocol</a> představil funkci soukromého ETH trezoru, který přijímá vklad bez odhalení adresy uživatele (vedle důvěrných plateb v ZEC a NEAR, <a href="https://x.com/NEARProtocol/status/2135798844122415339">@NEARProtocol</a>). Na infrastruktuře NEAR AI Cloud navíc během posledních tří dnů přibyly modely Claude Opus 5.6, Sonnet 5.6, Gemini Helium a Uncensored Kimi K3.1 Pro s různými úrovněmi soukromí (<a href="https://x.com/NEARProtocol/status/2136295031388483681">@NEARProtocol</a>).</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-  <li><strong>CIP-112 pro netované dávkové vypořádání a auditní průvodce Hacken:</strong> <a href="https://x.com/CantonNetwork/status/2135824512876745018">@CantonNetwork</a> přiblížil návrh CIP-112, který zavádí netované dávkové vypořádání tokenů na Cantonu s oboustrannou alokací, a sdílel auditní průvodce a kontrolní seznam od firmy Hacken.</li>
-  <li><strong>Upgrady chytrých kontraktů bez výpadku a CIP-103 Wallet Gateway:</strong> <a href="https://x.com/CantonNetwork/status/2135869559752249617">@CantonNetwork</a> popsal mechanismus Smart Contract Upgrade, díky němuž mohou na ledgeru souběžně běžet dvě kompatibilní verze Daml balíčku bez výpadku existujících kontraktů, a standard CIP-103 směrující požadavky dApp SDK přes Wallet Gateway k validátoru a poskytovatelům podpisů (<a href="https://x.com/CantonNetwork/status/2135909321607385457">@CantonNetwork</a>).</li>
-  <li><strong>Architektura DA Registry a časové lhůty v Daml:</strong> <a href="https://x.com/digitalasset/status/2135760592170602915">@digitalasset</a> vysvětlil technické fungování čekajícího pálení tokenů (tokeny jsou uzamčeny do potvrzení registrátorem) a neměnného nastavení funkce force transfer při emisi (<a href="https://x.com/digitalasset/status/2136123231417638977">@digitalasset</a>); <a href="https://x.com/CantonNetwork/status/2136231192630562920">@CantonNetwork</a> doplnil popis časově omezených voleb (deadlines) v jazyce Daml.</li>
+<li><strong>CIP-0104 a bezplatné potvrzovací odpovědi od Splice 0.5.11:</strong> Tým <a href="https://x.com/CantonNetwork/status/2136631580927869397">@CantonNetwork</a> vysvětlil změnu zavedenou návrhem CIP-0104 od verze Splice 0.5.11: validátor platí za síťový provoz pouze u transakcí, které sám podává, zatímco potvrzovací odpovědi v souladu s protokolem pro transakce ostatních nenesou žádný poplatek (<a href="https://x.com/CantonNetwork/status/2136631581859098874">2/3</a>).</li>
+<li><strong>Vývojářské průvodce pro DPM závislosti:</strong> <a href="https://x.com/CantonNetwork/status/2136593077154287743">@CantonNetwork</a> zveřejnil sérii osmi technických průvodců pro správu DPM závislostí — od nastavení vícebalíčkových projektů a data-dependencies přes instalaci z Gitu jedním příkazem až po publikování DAR balíčků na GitHub Releases.</li>
+<li><strong>Architektura Global Synchronizeru a multi-validátorů:</strong> Ve dvou technických přehledech <a href="https://x.com/CantonNetwork/status/2136550546785903056">@CantonNetwork</a> popsal, jak synchronizéry propojují nezávislé validátory, přičemž každý uzel uchovává pouze vlastní výsek dat (<a href="https://x.com/CantonNetwork/status/2136105363544133851">@CantonNetwork</a>) a žádný jednotlivý validátor nevidí všechny transakce v síti.</li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>Sui (SUI)</h2>
-<ul>
-  <li><strong>Přechod aplikací na postkvantové podpisy na mainnetu:</strong> Po spuštění podpory postkvantových podpisů uživatelských transakcí na mainnetu Sui (9. prosince) představil <a href="https://x.com/SuiNetwork/status/2135887428649164817">@SuiNetwork</a> adopci napříč ekosystémovými aplikacemi v čele s protokolem @CetusProtocol, který již postkvantové podpisy přijímá.</li>
-  <li><strong>Sui Agent Payments ve veřejné betě na mainnetu:</strong> <a href="https://x.com/SuiNetwork/status/2136100353783550223">@SuiNetwork</a> oznámil spuštění veřejné bety Sui Agent Payments na mainnetu, která přímo na řetězci vynucuje rozpočet, limit na jednotlivou platbu a časovou platnost pro platby prováděné AI agenty.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Internet Computer (ICP)</h2>
-<ul>
-  <li><strong>Zakládání cloud engines přímo z chatu:</strong> <a href="https://x.com/dfinity/status/2136062666300952948">@dfinity</a> informovala, že cloud engines na Internet Computeru lze nově nastavit přímo v konverzaci s Claude nebo ChatGPT a v témže rozhovoru na nich ihned vyvíjet aplikace.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Polkadot (DOT)</h2>
 <ul>
-  <li><strong>Podpora trasovacích metod ETH-RPC na Polkadot Hubu:</strong> <a href="https://x.com/paritytech/status/2135667116925747455">@paritytech</a> oznámila, že veřejné ETH-RPC koncové body na Polkadot Hubu podporují diagnostické metody debug_traceTransaction, debug_traceCall a debug_traceBlockByNumber umožňující krok za krokem sledovat volání, předané hodnoty i změny stavu neúspěšných transakcí.</li>
+<li><strong>Open-source Statement Store pro bezserverové zasílání zpráv:</strong> Tým <a href="https://x.com/paritytech/status/2136481945794097267">@paritytech</a> představil open-source komponentu Statement Store pro aplikace potřebující vyměňovat podepsané zprávy bez provozu vlastního serveru. Aplikace publikují prohlášení do témat (topics) a odběratelé si je stahují přímo ze sítě; stejný základ pohání i chat v aplikaci Polkadot.</li>
 </ul>
 
 <h2>Kaspa (KAS)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Nasazení Testnet14 s postkvantovými opkódy a QuHash:</strong> Vývojář <a href="https://x.com/OriNewman/status/2136461638140088690">@OriNewman</a> (sdíleno hlavním výzkumníkem <a href="https://x.com/michaelsuttonil/status/2136464800754336147">@michaelsuttonil</a>) oznámil nasazení sítě Testnet14. Testuje nový UTXO závazek QuHash a nové postkvantové opkódy pro schémata SPHINCS+, WOTS+C a operace nad konečnými tělesy; vývojáři mohou síť spustit příkazem kaspad --testnet --netsuffix=14 --utxoindex a zapojit se do připomínkování před finalizací.</li>
+</ul>
 
 <h2>Lighter (LIT)</h2>
-<ul>
-  <li><strong>Spuštění funkce Burst Orders:</strong> <a href="https://x.com/Lighter_xyz/status/2136122151401103762">@Lighter_xyz</a> aktivoval funkci Burst Orders, která umožňuje odeslat více příkazů v rámci jediného požadavku pro efektivnější exekuci.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Algorand (ALGO)</h2>
-<ul>
-  <li><strong>Testovací síť FNet podporuje 9 nativních podpisových metod včetně Falcon-512 a ML-DSA:</strong> <a href="https://x.com/Algorand/status/2136056134327054371">@Algorand</a> představil náhled lednového upgradu: preview síť FNet nově podporuje 9 nativních podpisových metod včetně postkvantových algoritmů Falcon-512 a ML-DSA, přičemž vedoucí inženýrství @d13_co předvedl všech 9 metod v jediné atomické skupině transakcí.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Base</h2>
-<ul>
-  <li><strong>Rekapitulace čtyř technických upgradů za šest měsíců:</strong> <a href="https://x.com/base/status/2135815283365281882">@base</a> zveřejnil technické shrnutí čtyř hlavních upgradů provedených za posledních šest měsíců roku 2026, zaměřených na vyšší rychlost, bezpečnost a snazší vývoj na síti.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>MegaETH</h2>
 <p>Dnes nic nového.</p>
 
 <h2>Polygon (POL)</h2>
-<ul>
-  <li><strong>Zmínka o Miden VM v kryptografické zprávě Anthropic:</strong> <a href="https://x.com/sandeepnailwal/status/2136094594940940720">@sandeepnailwal</a> upozornil, že projekt Miden byl zmíněn v kryptografické zprávě společnosti Anthropic jako architektura navržená od základu pro nativní soukromí a kvantovou odolnost na úrovni virtuálního stroje Miden VM.</li>
-  <li><strong>Interaktivní bezpečnostní průvodce pro peněženky:</strong> <a href="https://x.com/0xPolygon/status/2135786270383308915">@0xPolygon</a> vydal interaktivního průvodce zaměřeného na obranu uživatelských prostředků za hranicí hardwarových enkláv pro případ kompromitace poskytovatele peněženky.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Monad (MON)</h2>
 <p>Dnes nic nového.</p>
