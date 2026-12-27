@@ -1,25 +1,20 @@
-<h1 data-issue-date="2026-12-26">Daily crypto tech briefing – December 26, 2026</h1>
+<h1 data-issue-date="2026-12-27">Daily crypto tech briefing – December 27, 2026</h1>
 <p><strong>Key points</strong></p>
 <ul>
-<li>Kaspa deployed Testnet14 to test the new QuHash UTXO commitment and post-quantum opcodes for SPHINCS+, WOTS+C, and finite field operations.</li>
-<li>Canton Network detailed CIP-0104 free validator confirmation responses since Splice 0.5.11, published 8 developer walkthroughs on DPM dependencies, and outlined its Global Synchronizer architecture.</li>
-<li>Parity highlighted its open-source Statement Store for serverless signed messaging on Polkadot, Vitalik Buterin shared an SVG diagram of tensor-product obfuscation, and Solana reported crossing 32 billion non-vote transactions in 2026.</li>
-<li>Most other tracked projects had a quiet holiday window with no new protocol releases.</li>
+<li>A transaction with two ML-DSA-44 post-quantum signatures went live on Solana's edgenet through an Anchor escrow, with no PQ code in the program.</li>
+<li>Canton Network published guides to its privacy model and multi-sig setup; Polygon described the three-party approval of Polygon Wallets enclave updates.</li>
+<li>Most other tracked projects took a holiday technical pause with no new releases.</li>
 </ul>
 
 <h2>Bitcoin (BTC)</h2>
-<ul>
-<li><strong>Cryptographic discussion on 80-bit security for secp256k1:</strong> Bitcoin Core developer <a href="https://x.com/ajtowns/status/2135986826229973427">@ajtowns</a> posted technical polls asking when observers expect the security of P-256 (HTTPS certificates) or secp256k1 (Bitcoin's signature curve) to drop to or below the 80-bit level.</li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Ethereum (ETH)</h2>
-<ul>
-<li><strong>Research diagram on tensor-product obfuscation:</strong> <a href="https://x.com/VitalikButerin/status/2136355502506508365">@VitalikButerin</a> shared an SVG diagram explaining how the 2018 "Obfuscation Using Tensor Products" cryptographic proposal by Gentry, Jutla, and Kane works on top of matrix branching programs.</li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>2026 non-vote transaction throughput milestones:</strong> <a href="https://x.com/solana/status/2136122229972996470">@solana</a> reported crossing 32 billion non-vote transactions in 2026 (up 43% from the same point in 2025) and logging 86 days with 100M+ successful non-vote transactions compared to 0 in 2025 (<a href="https://x.com/solana/status/2135988225999282341">@solana</a>). The team also scheduled the final Solana Ecosystem Call of the year for Tuesday, December 29 (<a href="https://x.com/solana/status/2136069406539047151">@solana</a>).</li>
+<li><strong>ML-DSA-44 post-quantum signatures on edgenet:</strong> <a href="https://x.com/solana_devs/status/2136840770116375015">@solana_devs</a> shared a demo saying "Solana is going post-quantum. Fast." According to <a href="https://x.com/andrescorreia/status/2136644062585425930">@andrescorreia</a>, a transaction with two ML-DSA-44 signatures went live on edgenet, with a maker and taker swapping tokens through an Anchor escrow; the program itself has no PQ code, the validator does the work.</li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
@@ -39,9 +34,8 @@
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>CIP-0104 free confirmation responses since Splice 0.5.11:</strong> <a href="https://x.com/CantonNetwork/status/2136631580927869397">@CantonNetwork</a> explained that under CIP-0104 (active since Splice 0.5.11), validators pay traffic costs only for transactions they submit, while protocol-conformant confirmation responses for others' transactions carry no charge (<a href="https://x.com/CantonNetwork/status/2136631581859098874">2/3</a>).</li>
-<li><strong>Developer walkthroughs for DPM dependencies:</strong> <a href="https://x.com/CantonNetwork/status/2136593077154287743">@CantonNetwork</a> published eight walkthroughs covering DPM dependencies for Canton builders, from multi-package setup and data-dependencies to one-command Git installs and publishing DARs on GitHub releases.</li>
-<li><strong>Global Synchronizer and multi-validator architecture:</strong> In two technical explainers, <a href="https://x.com/CantonNetwork/status/2136550546785903056">@CantonNetwork</a> outlined how synchronizers link independent validators while each organization's node retains only its own slice of data (<a href="https://x.com/CantonNetwork/status/2136105363544133851">@CantonNetwork</a>), ensuring no single validator sees all network transactions.</li>
+<li><strong>Privacy Model guide:</strong> <a href="https://x.com/CantonNetwork/status/2136830139187310861">@CantonNetwork</a> explained that a party who sees an action on Canton also sees the contracts it creates or archives, so each party can verify the outcome itself; Daml developers should plan for this when modeling privacy (link to the Privacy Model guide in the docs).</li>
+<li><strong>Multi-Sig guide:</strong> Per <a href="https://x.com/CantonNetwork/status/2136883743243592009">@CantonNetwork</a>, three kinds of transactions need signatures — submissions, confirmations and topology transactions — and multi-sig can be applied to any of them. Each layer has its own setup: a decentralized namespace governs topology changes, decentralized party hosting splits confirmation across nodes, and command submission can use Daml delegation workflows or external signing (<a href="https://x.com/CantonNetwork/status/2136883744275300823">@CantonNetwork</a>).</li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
@@ -54,14 +48,10 @@
 <p>Nothing new today.</p>
 
 <h2>Polkadot (DOT)</h2>
-<ul>
-<li><strong>Open-source Statement Store for serverless messaging:</strong> <a href="https://x.com/paritytech/status/2136481945794097267">@paritytech</a> highlighted Statement Store, open-source code from Parity allowing apps to exchange signed messages without running a server by publishing statements to topics that subscribers fetch from the network; it also powers chat in the Polkadot app.</li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Kaspa (KAS)</h2>
-<ul>
-<li><strong>Testnet14 deployed with post-quantum opcodes and QuHash:</strong> Developer <a href="https://x.com/OriNewman/status/2136461638140088690">@OriNewman</a> (amplified by <a href="https://x.com/michaelsuttonil/status/2136464800754336147">@michaelsuttonil</a>) announced the deployment of Testnet14 to test the new QuHash UTXO commitment alongside new post-quantum opcodes for SPHINCS+, WOTS+C, and finite field operations, inviting builders to compile and run kaspad --testnet --netsuffix=14 --utxoindex and provide feedback before finalization.</li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Lighter (LIT)</h2>
 <p>Nothing new today.</p>
@@ -76,10 +66,14 @@
 <p>Nothing new today.</p>
 
 <h2>Polygon (POL)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Approval of Polygon Wallets enclave updates:</strong> <a href="https://x.com/0xPolygon/status/2136511045569270095">@0xPolygon</a> said every update to the enclave that handles users' keys in Polygon Wallets needs approval from Polygon, @Quantstamp and @Coincoverglobal, so the provider cannot change that code on its own.</li>
+</ul>
 
 <h2>Monad (MON)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>AI developer tooling demo:</strong> <a href="https://x.com/monad_dev/status/2136534186257473779">@monad_dev</a> showed how Claude, with access to the open-source trading framework monte, built a market-making bot in 28:41, tested it on recorded data and ran a simulation on live MON market data from Kuru; @port_dev walks through the build.</li>
+</ul>
 
 <h2>Robinhood Chain</h2>
 <p>Nothing new today.</p>

@@ -1,25 +1,20 @@
-<h1 data-issue-date="2026-12-26">Denní technický přehled krypta – 26. prosince 2026</h1>
+<h1 data-issue-date="2026-12-27">Denní technický přehled krypta – 27. prosince 2026</h1>
 <p><strong>Klíčové body dne</strong></p>
 <ul>
-<li>Kaspa nasadila Testnet14 s novým UTXO závazkem QuHash a novými postkvantovými opkódy pro SPHINCS+, WOTS+C a operace nad konečnými tělesy.</li>
-<li>Canton Network popsal bezplatné potvrzovací odpovědi validátorů dle CIP-0104 od Splice 0.5.11, zveřejnil 8 vývojářských průvodců k DPM závislostem a přiblížil architekturu Global Synchronizeru.</li>
-<li>Parity upozornila na open-source Statement Store pro bezserverovou výměnu podepsaných zpráv na Polkadotu, Vitalik Buterin sdílel schéma kryptografické obfuskace pomocí tenzorových součinů a Solana vykázala přes 32 miliard non-vote transakcí za rok 2026.</li>
-<li>Většina ostatních sledovaných projektů měla přes vánoční svátky technickou pauzu bez nových vydání.</li>
+<li>Na edgenetu Solany proběhla transakce se dvěma postkvantovými podpisy ML-DSA-44 přes Anchor escrow bez postkvantového kódu v programu.</li>
+<li>Canton Network zveřejnil průvodce modelem soukromí a multi-sig nastavením; Polygon popsal trojí schvalování aktualizací enkláv Polygon Wallets.</li>
+<li>Většina ostatních sledovaných projektů měla přes svátky technickou pauzu bez nových vydání.</li>
 </ul>
 
 <h2>Bitcoin (BTC)</h2>
-<ul>
-<li><strong>Kryptografická diskuse o 80bitové bezpečnosti secp256k1:</strong> Vývojář Bitcoin Core <a href="https://x.com/ajtowns/status/2135986826229973427">@ajtowns</a> otevřel technické ankety o tom, kdy podle komunity může bezpečnost křivek P-256 (HTTPS certifikáty) nebo secp256k1 (Bitcoin) klesnout na úroveň 80 bitů či níže.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Ethereum (ETH)</h2>
-<ul>
-<li><strong>Výzkumné schéma kryptografické obfuskace:</strong> <a href="https://x.com/VitalikButerin/status/2136355502506508365">@VitalikButerin</a> zveřejnil SVG diagram ilustrující fungování kryptografického návrhu „Obfuscation Using Tensor Products“ (Gentry, Jutla a Kane, 2018) postaveného na maticových větvících programech (matrix branching programs).</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Solana (SOL)</h2>
 <ul>
-<li><strong>Milníky propustnosti non-vote transakcí v roce 2026:</strong> Oficiální účet <a href="https://x.com/solana/status/2136122229972996470">@solana</a> oznámil, že síť v roce 2026 překročila 32 miliard non-vote transakcí (nárůst o 43 % oproti stejnému období roku 2025) a zaznamenala 86 dní s více než 100 miliony úspěšných non-vote transakcí oproti 0 takovým dnům v roce 2025 (<a href="https://x.com/solana/status/2135988225999282341">@solana</a>). Na úterý 29. prosince zároveň svolal závěrečný letošní Solana Ecosystem Call (<a href="https://x.com/solana/status/2136069406539047151">@solana</a>).</li>
+<li><strong>Postkvantové podpisy ML-DSA-44 na edgenetu:</strong> <a href="https://x.com/solana_devs/status/2136840770116375015">@solana_devs</a> sdílel ukázku, že „Solana jde postkvantově, a rychle“. Podle <a href="https://x.com/andrescorreia/status/2136644062585425930">@andrescorreia</a> na edgenetu proběhla transakce se dvěma podpisy ML-DSA-44, v níž si maker a taker vyměnili tokeny přes Anchor escrow; samotný program nemá žádný postkvantový kód, práci dělá validátor.</li>
 </ul>
 
 <h2>Hyperliquid (HYPE)</h2>
@@ -39,9 +34,8 @@
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>CIP-0104 a bezplatné potvrzovací odpovědi od Splice 0.5.11:</strong> Tým <a href="https://x.com/CantonNetwork/status/2136631580927869397">@CantonNetwork</a> vysvětlil změnu zavedenou návrhem CIP-0104 od verze Splice 0.5.11: validátor platí za síťový provoz pouze u transakcí, které sám podává, zatímco potvrzovací odpovědi v souladu s protokolem pro transakce ostatních nenesou žádný poplatek (<a href="https://x.com/CantonNetwork/status/2136631581859098874">2/3</a>).</li>
-<li><strong>Vývojářské průvodce pro DPM závislosti:</strong> <a href="https://x.com/CantonNetwork/status/2136593077154287743">@CantonNetwork</a> zveřejnil sérii osmi technických průvodců pro správu DPM závislostí — od nastavení vícebalíčkových projektů a data-dependencies přes instalaci z Gitu jedním příkazem až po publikování DAR balíčků na GitHub Releases.</li>
-<li><strong>Architektura Global Synchronizeru a multi-validátorů:</strong> Ve dvou technických přehledech <a href="https://x.com/CantonNetwork/status/2136550546785903056">@CantonNetwork</a> popsal, jak synchronizéry propojují nezávislé validátory, přičemž každý uzel uchovává pouze vlastní výsek dat (<a href="https://x.com/CantonNetwork/status/2136105363544133851">@CantonNetwork</a>) a žádný jednotlivý validátor nevidí všechny transakce v síti.</li>
+<li><strong>Průvodce modelem soukromí:</strong> <a href="https://x.com/CantonNetwork/status/2136830139187310861">@CantonNetwork</a> vysvětlil, že strana, která na Cantonu vidí určitou akci, vidí i kontrakty, které tato akce vytváří nebo archivuje, a může si tak výsledek sama ověřit; vývojáři Daml s tím mají počítat při modelování soukromí (odkaz na průvodce Privacy Model v dokumentaci).</li>
+<li><strong>Průvodce multi-sig:</strong> Podle <a href="https://x.com/CantonNetwork/status/2136883743243592009">@CantonNetwork</a> vyžadují podpisy tři druhy transakcí — submissions, confirmations a topology transakce — a multi-sig lze použít na kteroukoli z nich. Každá vrstva má vlastní nastavení: decentralizovaný namespace řídí změny topologie, decentralizovaný party hosting rozděluje potvrzování mezi uzly a odesílání příkazů může využít delegaci v Daml nebo externí podepisování (<a href="https://x.com/CantonNetwork/status/2136883744275300823">@CantonNetwork</a>).</li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
@@ -54,14 +48,10 @@
 <p>Dnes nic nového.</p>
 
 <h2>Polkadot (DOT)</h2>
-<ul>
-<li><strong>Open-source Statement Store pro bezserverové zasílání zpráv:</strong> Tým <a href="https://x.com/paritytech/status/2136481945794097267">@paritytech</a> představil open-source komponentu Statement Store pro aplikace potřebující vyměňovat podepsané zprávy bez provozu vlastního serveru. Aplikace publikují prohlášení do témat (topics) a odběratelé si je stahují přímo ze sítě; stejný základ pohání i chat v aplikaci Polkadot.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Kaspa (KAS)</h2>
-<ul>
-<li><strong>Nasazení Testnet14 s postkvantovými opkódy a QuHash:</strong> Vývojář <a href="https://x.com/OriNewman/status/2136461638140088690">@OriNewman</a> (sdíleno hlavním výzkumníkem <a href="https://x.com/michaelsuttonil/status/2136464800754336147">@michaelsuttonil</a>) oznámil nasazení sítě Testnet14. Testuje nový UTXO závazek QuHash a nové postkvantové opkódy pro schémata SPHINCS+, WOTS+C a operace nad konečnými tělesy; vývojáři mohou síť spustit příkazem kaspad --testnet --netsuffix=14 --utxoindex a zapojit se do připomínkování před finalizací.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Lighter (LIT)</h2>
 <p>Dnes nic nového.</p>
@@ -76,10 +66,14 @@
 <p>Dnes nic nového.</p>
 
 <h2>Polygon (POL)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Schvalování aktualizací enkláv Polygon Wallets:</strong> <a href="https://x.com/0xPolygon/status/2136511045569270095">@0xPolygon</a> uvedl, že každá aktualizace enklávy, která v Polygon Wallets pracuje s klíči uživatelů, vyžaduje schválení od Polygonu, @Quantstamp a @Coincoverglobal, takže poskytovatel nemůže kód měnit sám.</li>
+</ul>
 
 <h2>Monad (MON)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Ukázka vývojářských nástrojů s AI:</strong> <a href="https://x.com/monad_dev/status/2136534186257473779">@monad_dev</a> ukázal, jak Claude s přístupem k open-source frameworku monte za 28 minut a 41 sekund postavil market-making bota, otestoval ho na zaznamenaných datech a spustil simulaci nad živými daty z Kuru; postup popisuje @port_dev.</li>
+</ul>
 
 <h2>Robinhood Chain</h2>
 <p>Dnes nic nového.</p>
