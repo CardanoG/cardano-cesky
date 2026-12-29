@@ -1,0 +1,89 @@
+<h1 data-issue-date="2026-12-29">Cardano &amp; Midnight daily briefing – December 29, 2026</h1>
+
+<p><strong>Key points</strong></p>
+<ul>
+<li>After the Preview testnet entered the Dijkstra era, BLS keys for Linear Leios are being registered; TxPipe released Pallas 1.6.0, which can read Dijkstra blocks.</li>
+<li>Blockfrost shuts down its IPFS service on 30 December; Iagon wants to preserve over a million Cardano NFT files and NexusByGero offers to move pins.</li>
+<li>Governance: debate on separating DReps, coordinators and treasury vendors, and on EMURGO and Yoroi deregistering DRep delegations.</li>
+<li>Midnight: the UmbraDB 0.20.0 indexer, Passport SDK in beta, the Nightmode on TRON target date (29 December) and a planned 2027 livestream.</li>
+</ul>
+
+<h2>PART 1 — CARDANO COMMUNITY AND NEWS</h2>
+
+<h3>Main topics in the community</h3>
+<ul>
+<li><strong>Pallas 1.6.0 reads the Dijkstra era:</strong> <a href="https://x.com/txpipe_tools/status/2137621957818356008">@txpipe_tools</a> released the Rust library Pallas 1.6.0, which with the <em>dijkstra</em> feature on decodes the new era's blocks, headers and transactions, including nested transactions, node-to-node v16 and the Leios mini-protocols. According to <a href="https://x.com/txpipe_tools/status/2137621966085382204">@txpipe_tools</a>, version 1.5.2 cannot read Preview's first Dijkstra block (5003211), while 1.6.0 reads all 42 of its transactions. It does not yet validate Dijkstra transactions (<a href="https://x.com/txpipe_tools/status/2137621973324693567">@txpipe_tools</a>); the release also includes an experimental Plutus evaluator, pallas-plutus, and TxPipe thanks the Sundae Labs team for groundwork.</li>
+<li><strong>BLS key registration for Leios:</strong> According to <a href="https://x.com/LagyADA/status/2137629270004371460">@LagyADA</a>, nine pools holding about 83.7% of active stake have registered BLS keys for Linear Leios on Preview. The three largest pools hold 27.33%, 27.32% and 27.31%; if all of them vote, the 75% threshold is cleared, but if one sits out, the rest of the network would fall short.</li>
+<li><strong>Preview in the Dijkstra era:</strong> <a href="https://x.com/Lucasdb86/status/2137474560207307181">@Lucasdb86</a> summarised that Preview moved to protocol version 12 at 00:00 UTC on 28 December and Koios shows the tip in the Dijkstra era at epoch 1525. In <a href="https://x.com/Lucasdb86/status/2137535828251324625">@Lucasdb86</a> he added that the first Linear Leios blocks are possible from 31 December but not guaranteed – it depends on how many pools register keys in time.</li>
+<li><strong>Gravity: 160 swaps in one block:</strong> <a href="https://x.com/gravitycardano/status/2137651462842794482">@gravitycardano</a> ran 80 swaps both ways across five Gravity pools on the Leios testnet Musashi Dojo; all 160 transactions went through in the same block, #14665.</li>
+<li><strong>Dingo heads for an audit:</strong> <a href="https://x.com/blinklabs_io/status/2137656894235836889">@blinklabs_io</a> says the Dingo node is ready for the Dijkstra era and the team is working towards its mainnet readiness audit while testing Leios and post-quantum cryptography on testnets.</li>
+<li><strong>Gerolamo node on mainnet:</strong> <a href="https://x.com/agustinenada/status/2137560215184707770">@agustinenada</a> introduced the Japanese community to Gerolamo, an independent Cardano node written from scratch in TypeScript by Harmonic Labs. According to the post it already runs on mainnet and in epoch 676 produced blocks in all three of its assigned slots; <a href="https://x.com/maxalexweber/status/2137629602423959847">@maxalexweber</a> already uses it as a local node for a side project.</li>
+<li><strong>Moving a whole account to post-quantum keys:</strong> <a href="https://x.com/scasplte2/status/2137656526265348480">@scasplte2</a> described an attempt on quantum-dingo to move a whole Cardano account to post-quantum keys, not just its funds. ML-DSA, SLH-DSA and FN-DSA are native witness types there; the process has two steps – a private test network first, then the public chain.</li>
+<li><strong>Zero knowledge on Cardano:</strong> <a href="https://x.com/Cardano_CF/status/2137482734675320888">@Cardano_CF</a> started a series on building, from scratch, a zero-knowledge proof that shows you are allowed in without revealing who you are; according to the CF, Cardano already verifies such proofs on mainnet. <a href="https://x.com/Cardano_Prime/status/2137603785497403421">@Cardano_Prime</a> noted that on-chain ZK verification is enabled by Plutus V3.</li>
+<li><strong>The audit and the way forward:</strong> <a href="https://x.com/jasonappleton/status/2137587459533816152">@jasonappleton</a> shared a Cardano Foundation video in which Eric Waisanen (AlphaGrowth) says at TOKEN2049 that the audit was ugly but there is a way forward: grants and new standards now, capital deployments next.</li>
+<li><strong>Continuous auditing:</strong> <a href="https://x.com/Cardano/status/2137558701158347208">@Cardano</a> posted a Roundtable Talk short in which @phil_uplc explains why a single code change in a smart contract resets the previous audit.</li>
+<li><strong>Developer Office Hours: ADAStack:</strong> <a href="https://x.com/Cardano/status/2137647273907507630">@Cardano</a> announced Developer Office Hours with Tucker Triggs on the ADAStack ecosystem directory with 860 listings, a free API and a markdown endpoint for AI agents.</li>
+<li><strong>AI agents leave receipts:</strong> <a href="https://x.com/Cardano_CF/status/2137550965465354342">@Cardano_CF</a> shares CEO Frederik Gregaard's argument that AI agents on Cardano leave a verifiable record of their decisions, and the more autonomy they get, the more businesses will need that accountability (opinion).</li>
+</ul>
+
+<h3>News and announcements</h3>
+<ul>
+<li><strong>Iagon preserves NFT files:</strong> <a href="https://x.com/IagonOfficial/status/2137594031248933174">@IagonOfficial</a> said that with Blockfrost shutting down its IPFS service on 30 December it reviewed over 9 million NFTs and identified 1,042,719 files hosted there, which it wants to preserve with its own resources. It thanks the PinWatch initiative (<a href="https://x.com/IagonOfficial/status/2137595241527902336">@IagonOfficial</a>) and, replying to critics, says it also has all the related metadata (<a href="https://x.com/IagonOfficial/status/2137610801758568852">@IagonOfficial</a>).</li>
+<li><strong>Move your pins before 30 December:</strong> <a href="https://x.com/NexusByGero/status/2137571726489768424">@NexusByGero</a> warned that NFT images and metadata pinned on Blockfrost IPFS will not move by themselves and recommends exporting the pin list and pinning the same CIDs on Nexus before it closes.</li>
+<li><strong>Tonic RC3:</strong> <a href="https://x.com/stakenuts/status/2137603989134786765">@stakenuts</a> announced the third release candidate of Tonic.</li>
+<li><strong>Bursa wallet:</strong> <a href="https://x.com/wolf31o2/status/2137676411234103561">@wolf31o2</a> (Blink Labs) says he may turn Bursa's mobile builds back on, since a full-node wallet is ready for desktop, mobile and as a browser extension.</li>
+<li><strong>Plutus V4 cost model:</strong> <a href="https://x.com/Cerkoryn/status/2137608267404652886">@Cerkoryn</a> said he has submitted two Plutus V4 cost model challenges and is awaiting feedback.</li>
+<li><strong>CSWAP plans a Solana product:</strong> CSWAP's head <a href="https://x.com/CSWAP_Destroy/status/2137625044985786507">@CSWAP_Destroy</a> announced a Solana product for 20 January without further details.</li>
+</ul>
+
+<h3>Governance</h3>
+<ul>
+<li><strong>Should treasury recipients vote on it?</strong> <a href="https://x.com/Lucasdb86/status/2137619051476103206">@Lucasdb86</a> summarised @ESCOweb3's proposal to split treasury work into three layers – DReps, coordination (Intersect committees and boards) and vendors – with no individual taking part in more than one. As an example he quotes @RareRandCorp, who is not a DRep because his business aims to be a vendor.</li>
+<li><strong>EMURGO and Yoroi deregister DRep delegations:</strong> According to the community account <a href="https://x.com/TheRefreshCNFT/status/2137710403698282732">@TheRefreshCNFT</a>, EMURGO and Yoroi deregistered 553 million ADA in DRep delegations and the CAP-12 constitution reached mainnet; the author encourages smaller holders to become DReps themselves.</li>
+<li><strong>Treasury proposal for the Scarab node:</strong> <a href="https://x.com/scasplte2/status/2137651652257849466">@scasplte2</a> posted a draft treasury proposal for Scarab, his open-source node in Scala that syncs full mainnet history and produces blocks on three testnets. The proposal would add a layer for multi-step agreements settled on Cardano; he is asking for feedback.</li>
+<li><strong>Direct participation in consensus (opinion):</strong> <a href="https://x.com/InputEndorsers/status/2137535158156681689">@InputEndorsers</a> writes that SPOs and DReps should be evolutionary stages of decentralisation and the ideal is for every ADA holder to take part directly in consensus and governance.</li>
+<li><strong>Who decides what is a "must-have" (opinion):</strong> <a href="https://x.com/JaromirTesar/status/2137495050930233368">@JaromirTesar</a> criticises that Cardano has too many items labelled essential and no arbiter; leaving it to individual DReps is, in his view, a recipe for chaos.</li>
+</ul>
+
+<h3>Community sentiment</h3>
+<ul>
+<li><strong>Hoskinson: a year of fighting:</strong> <a href="https://x.com/Lucasdb86/status/2137535681731690895">@Lucasdb86</a> quotes Charles Hoskinson's Christmas broadcast: "The politics have yet again turned against us" and "we're going to have to fight for relevance because all the sexiness went to AI".</li>
+<li><strong>Poll defeat:</strong> According to <a href="https://x.com/Lucasdb86/status/2137667691997499782">@Lucasdb86</a>, Cardano was knocked out of a community "Layer 1 of the Year" poll by Flare, 25.9% to 74.1% with 615 votes; the author notes a few hundred votes decided it.</li>
+<li><strong>Growth and marketing:</strong> <a href="https://x.com/Nat_JSat/status/2137568719324717125">@Nat_JSat</a> writes that building on Cardano is hard, and building growth and marketing in an ecosystem still debating whether to invest in them is even harder; behind the milestones are people with full-time jobs.</li>
+</ul>
+
+<h2>PART 2 — MIDNIGHT COMMUNITY AND NEWS</h2>
+
+<h3>Main topics</h3>
+<ul>
+<li><strong>UmbraDB 0.20.0:</strong> According to <a href="https://x.com/ManuelOnchain/status/2137518933632786448">@ManuelOnchain</a>, Midnight published UmbraDB 0.20.0 on 27 December, the first public release of a modular indexer with private wallet sync; it is still in beta. <a href="https://x.com/Keyle_ada/status/2137521479944487060">@Keyle_ada</a> explains that the current GraphQL indexer requires handing over the viewing key, while UmbraDB's private-sync modules offer another way to look up shielded tokens and DUST.</li>
+<li><strong>Passport SDK in beta:</strong> <a href="https://x.com/visionandvibehq/status/2137519403704913989">@visionandvibehq</a> reports that the midnightntwrk GitHub organisation published Midnight Passport SDK v0.1.0-beta.0 on 17 December at 17:08 UTC, the first public beta letting apps and agents use limited account grants; not yet on mainnet.</li>
+<li><strong>The end of seed phrases?</strong> <a href="https://x.com/DaniVibesADA/status/2137615610041536728">@DaniVibesADA</a> writes that Midnight wants to remove reliance on 24 words: six proposals have been accepted that bring the network closer to wallet access without a seed phrase.</li>
+<li><strong>Sponsored DUST fees:</strong> <a href="https://x.com/neophyte_ada/status/2137573226129641820">@neophyte_ada</a> explains that with DUST sponsorship an app can pay the fee for the user, so even a new wallet with zero DUST can transact.</li>
+<li><strong>NIGHT and DUST:</strong> <a href="https://x.com/stanmunyasia/status/2137489567603101701">@stanmunyasia</a> describes the two-resource model: NIGHT is the unshielded native token for holding, trading and governance, and registering it generates shielded, non-transferable DUST that pays for the network.</li>
+<li><strong>Formal verification of circuits:</strong> <a href="https://x.com/SebastienGllmt/status/2137715277735543083">@SebastienGllmt</a> pointed to the tool clean, which supports automated research on Midnight circuits in Lean.</li>
+<li><strong>ZK proofs explained:</strong> <a href="https://x.com/visionandvibehq/status/2137590131544474049">@visionandvibehq</a> released an independent 12-minute community video on how a proof is made on Midnight, from a Compact contract to a proof, and where the network's privacy has limits.</li>
+</ul>
+
+<h3>News and announcements</h3>
+<ul>
+<li><strong>Nightmode on TRON:</strong> <a href="https://x.com/ManuelOnchain/status/2137443438446399919">@ManuelOnchain</a> noted that 29 December is the target date for Nightmode on TRON, taking Midnight's privacy layer beyond Ethereum.</li>
+<li><strong>2027 livestream:</strong> According to <a href="https://x.com/ManuelOnchain/status/2137564232048918913">@ManuelOnchain</a>, Midnight has a 2027 livestream lined up for January.</li>
+<li><strong>GalaxySwap back on Preprod:</strong> <a href="https://x.com/visionandvibehq/status/2137456353442472384">@visionandvibehq</a> reports that GalaxySwap Labs relaunched its DEX website on Midnight Preprod on 27 December with a fresh contract; testnet only. <a href="https://x.com/ingcripto/status/2137647274394034596">@ingcripto</a> pointed to the same.</li>
+<li><strong>CorvusZK v1.5:</strong> <a href="https://x.com/CMTITAN1MIL/status/2137635241309122647">@CMTITAN1MIL</a> described the open-source project CorvusZK, which uses Midnight ZK proofs to gate native XRPL escrows; the full flow runs on testnet, not mainnet. <a href="https://x.com/JennaXCrypto/status/2137675018062483569">@JennaXCrypto</a> mentions version 1.5 with k-of-n threshold release and token escrows.</li>
+<li><strong>Glacier Drop (community estimate):</strong> According to <a href="https://x.com/ADAProdigy/status/2137417797303197857">@ADAProdigy</a>, almost 82% of Glacier Drop claims for NIGHT are finalised; this is a community account's claim.</li>
+</ul>
+
+<h3>Integration with Cardano</h3>
+<ul>
+<li><strong>The first partner chain:</strong> <a href="https://x.com/CMTITAN1MIL/status/2137631418075288020">@CMTITAN1MIL</a> recalled that Midnight is Cardano's first partner chain, developed by Input Output with a focus on programmable privacy and selective disclosure.</li>
+</ul>
+
+<h3>Sentiment</h3>
+<ul>
+<li><strong>What will you build in 2027?</strong> <a href="https://x.com/MidnightNtwrk/status/2137536427336536471">@MidnightNtwrk</a> asks developers what they will build on Midnight in 2027.</li>
+<li><strong>Hoskinson's investment:</strong> <a href="https://x.com/StakeWithPride/status/2137568986103697701">@StakeWithPride</a> quotes Charles Hoskinson: "I spent $200 million of my own money building Midnight, and I gave it away for free."</li>
+<li><strong>Midnight + XRPL vs Canton (opinion):</strong> <a href="https://x.com/TheNode_Network/status/2137683596160712733">@TheNode_Network</a> points out that a Midnight–XRPL collaboration, which parts of the community call a "Canton killer", is so far only an unannounced idea, while Canton already runs in institutional production.</li>
+</ul>
+
+<p>Prepared by Grok from public X posts over the last 24 hours. Not investment advice.</p>

@@ -1,0 +1,89 @@
+<h1 data-issue-date="2026-12-29">Denní analýza Cardano &amp; Midnight – 29. prosince 2026</h1>
+
+<p><strong>Klíčové body dne</strong></p>
+<ul>
+<li>Po přechodu testnetu Preview do éry Dijkstra se registrují BLS klíče pro Linear Leios; TxPipe vydal knihovnu Pallas 1.6.0, která bloky Dijkstry umí číst.</li>
+<li>Blockfrost 30. prosince vypíná svou IPFS službu; Iagon chce zachránit přes milion souborů NFT z Cardana a NexusByGero nabízí přesun pinů.</li>
+<li>Governance: debata o oddělení DRepů, koordinátorů a dodavatelů pokladny a o odhlášení delegací EMURGO a Yoroi.</li>
+<li>Midnight: indexer UmbraDB 0.20.0, Passport SDK v betě, cílové datum Nightmode na TRONu (29. prosince) a ohlášený livestream k roku 2027.</li>
+</ul>
+
+<h2>ČÁST 1 — CARDANO KOMUNITA A NOVINKY</h2>
+
+<h3>Hlavní témata v komunitě</h3>
+<ul>
+<li><strong>Pallas 1.6.0 čte éru Dijkstra:</strong> <a href="https://x.com/txpipe_tools/status/2137621957818356008">@txpipe_tools</a> vydal Rust knihovnu Pallas 1.6.0, která po zapnutí funkce <em>dijkstra</em> dekóduje bloky, hlavičky a transakce nové éry včetně vnořených transakcí, node-to-node v16 a mini-protokolů Leios. Podle <a href="https://x.com/txpipe_tools/status/2137621966085382204">@txpipe_tools</a> první blok Dijkstry na Preview (5003211) verze 1.5.2 nepřečte, zatímco 1.6.0 načte všech 42 transakcí. Validaci transakcí Dijkstry zatím neumí (<a href="https://x.com/txpipe_tools/status/2137621973324693567">@txpipe_tools</a>); součástí je i experimentální Plutus evaluátor pallas-plutus a TxPipe děkuje týmu Sundae Labs za přípravné práce.</li>
+<li><strong>Registrace BLS klíčů pro Leios:</strong> Podle <a href="https://x.com/LagyADA/status/2137629270004371460">@LagyADA</a> už BLS klíče pro Linear Leios na Preview zaregistrovalo devět poolů s asi 83,7 % aktivního stake. Tři největší pooly drží 27,33 %, 27,32 % a 27,31 %; pokud budou hlasovat všechny, práh 75 % bude překonán, pokud jeden vynechá, zbytek sítě by nestačil.</li>
+<li><strong>Preview v éře Dijkstra:</strong> <a href="https://x.com/Lucasdb86/status/2137474560207307181">@Lucasdb86</a> shrnul, že Preview přešel 28. prosince v 00:00 UTC na protokol verze 12 a podle Koios je špička sítě v éře Dijkstra v epoše 1525. V <a href="https://x.com/Lucasdb86/status/2137535828251324625">@Lucasdb86</a> doplnil, že první bloky Linear Leios jsou možné od 31. prosince, ale nejsou zaručené – záleží na tom, kolik poolů klíče včas zaregistruje.</li>
+<li><strong>Gravity: 160 swapů v jednom bloku:</strong> <a href="https://x.com/gravitycardano/status/2137651462842794482">@gravitycardano</a> provedl na Leios testnetu Musashi Dojo 80 swapů v pěti poolech Gravity oběma směry; všech 160 transakcí prošlo ve stejném bloku #14665.</li>
+<li><strong>Dingo míří k auditu:</strong> <a href="https://x.com/blinklabs_io/status/2137656894235836889">@blinklabs_io</a> uvádí, že uzel Dingo je připravený na éru Dijkstra a tým pracuje na auditu připravenosti pro mainnet; zároveň testuje Leios i postkvantovou kryptografii na testnetech.</li>
+<li><strong>Uzel Gerolamo na mainnetu:</strong> <a href="https://x.com/agustinenada/status/2137560215184707770">@agustinenada</a> představil japonské komunitě Gerolamo, nezávislý uzel Cardana napsaný od nuly v TypeScriptu v Harmonic Labs. Podle příspěvku už běží na mainnetu a v epoše 676 vytvořil bloky ve všech třech přidělených slotech; <a href="https://x.com/maxalexweber/status/2137629602423959847">@maxalexweber</a> ho už používá jako lokální uzel pro vlastní projekt.</li>
+<li><strong>Postkvantový přechod celého účtu:</strong> <a href="https://x.com/scasplte2/status/2137656526265348480">@scasplte2</a> popsal pokus převést na síti quantum-dingo na postkvantové klíče celý účet Cardana, ne jen prostředky. ML-DSA, SLH-DSA a FN-DSA jsou tam nativní typy svědků; postup má dva kroky – nejdřív soukromá testovací síť, pak veřejný řetězec.</li>
+<li><strong>Zero-knowledge na Cardanu:</strong> <a href="https://x.com/Cardano_CF/status/2137482734675320888">@Cardano_CF</a> zahájil sérii o tom, jak od nuly postavit důkaz s nulovou znalostí, kterým lze prokázat oprávnění bez prozrazení identity; Cardano takové důkazy podle CF ověřuje už na mainnetu. <a href="https://x.com/Cardano_Prime/status/2137603785497403421">@Cardano_Prime</a> připomněl, že ověřování ZK důkazů na řetězci umožňuje Plutus V3.</li>
+<li><strong>Audit a cesta dál:</strong> <a href="https://x.com/jasonappleton/status/2137587459533816152">@jasonappleton</a> sdílel video Cardano Foundation, v němž Eric Waisanen (AlphaGrowth) na TOKEN2049 říká, že audit dopadl špatně, ale cesta vpřed existuje: nejdřív granty a nové standardy, pak nasazení kapitálu.</li>
+<li><strong>Kontinuální audity:</strong> <a href="https://x.com/Cardano/status/2137558701158347208">@Cardano</a> zveřejnil ukázku z Roundtable Talk, kde @phil_uplc vysvětluje, proč jediná změna kódu chytrého kontraktu ruší platnost předchozího auditu.</li>
+<li><strong>Developer Office Hours: ADAStack:</strong> <a href="https://x.com/Cardano/status/2137647273907507630">@Cardano</a> pozval na Developer Office Hours s Tuckerem Triggsem o adresáři ekosystému ADAStack s 860 položkami, bezplatným API a markdown endpointem pro AI agenty.</li>
+<li><strong>AI agenti s účtenkou:</strong> <a href="https://x.com/Cardano_CF/status/2137550965465354342">@Cardano_CF</a> sdílí argument CEO Fredrika Gregaarda, že AI agenti na Cardanu nechávají ověřitelnou stopu svých rozhodnutí a čím víc autonomie dostanou, tím víc budou firmy takovou odpovědnost potřebovat (názor).</li>
+</ul>
+
+<h3>Novinky a oznámení</h3>
+<ul>
+<li><strong>Iagon zachraňuje NFT soubory:</strong> <a href="https://x.com/IagonOfficial/status/2137594031248933174">@IagonOfficial</a> oznámil, že kvůli vypnutí IPFS služby Blockfrostu 30. prosince prošel přes 9 milionů NFT a našel 1 042 719 souborů, které jsou na ní hostované; chce je uchovat vlastními prostředky. Za upozornění děkuje iniciativě PinWatch (<a href="https://x.com/IagonOfficial/status/2137595241527902336">@IagonOfficial</a>) a v diskusi s kritiky tvrdí, že má i všechna související metadata (<a href="https://x.com/IagonOfficial/status/2137610801758568852">@IagonOfficial</a>).</li>
+<li><strong>Přesun pinů před 30. prosincem:</strong> <a href="https://x.com/NexusByGero/status/2137571726489768424">@NexusByGero</a> upozornil, že piny NFT obrázků a metadat se z Blockfrost IPFS samy nepřesunou; doporučuje před uzavřením exportovat seznam pinů a připnout stejné CID na Nexus.</li>
+<li><strong>Tonic RC3:</strong> <a href="https://x.com/stakenuts/status/2137603989134786765">@stakenuts</a> oznámil vydání třetího release candidate projektu Tonic.</li>
+<li><strong>Peněženka Bursa:</strong> <a href="https://x.com/wolf31o2/status/2137676411234103561">@wolf31o2</a> (Blink Labs) píše, že zvažuje znovu zapnout mobilní buildy Bursy, protože má připravenou peněženku s plným uzlem pro desktop, mobil i rozšíření prohlížeče.</li>
+<li><strong>Plutus V4 cost model:</strong> <a href="https://x.com/Cerkoryn/status/2137608267404652886">@Cerkoryn</a> uvedl, že podal dvě výzvy (challenges) k cost modelu Plutus V4 a čeká na zpětnou vazbu.</li>
+<li><strong>CSWAP chystá produkt na Solaně:</strong> Šéf CSWAP <a href="https://x.com/CSWAP_Destroy/status/2137625044985786507">@CSWAP_Destroy</a> ohlásil na 20. ledna produkt pro Solanu; podrobnosti zatím nesdělil.</li>
+</ul>
+
+<h3>Governance</h3>
+<ul>
+<li><strong>Kdo bere z pokladny, nemá o ní hlasovat?</strong> <a href="https://x.com/Lucasdb86/status/2137619051476103206">@Lucasdb86</a> shrnul návrh @ESCOweb3 rozdělit práci s pokladnou na tři vrstvy – DRepy, koordinaci (výbory a rady Intersectu) a dodavatele – s tím, že jeden člověk by nikdy neměl působit ve více vrstvách. Pro příklad cituje @RareRandCorp, který DRepem není, protože jeho firma chce být dodavatelem.</li>
+<li><strong>EMURGO a Yoroi odhlásily DRep delegace:</strong> Podle komunitního účtu <a href="https://x.com/TheRefreshCNFT/status/2137710403698282732">@TheRefreshCNFT</a> EMURGO a Yoroi odregistrovaly DRep delegace za 553 milionů ADA a na mainnet dorazila ústava CAP-12; autor vyzývá menší držitele, aby se sami stali DRepy.</li>
+<li><strong>Návrh pokladny pro uzel Scarab:</strong> <a href="https://x.com/scasplte2/status/2137651652257849466">@scasplte2</a> zveřejnil návrh žádosti z pokladny pro Scarab, svůj open-source uzel ve Scale, který synchronizuje celou historii mainnetu a tvoří bloky na třech testnetech. Návrh by přidal vrstvu pro vícekrokové dohody vypořádané na Cardanu; autor sbírá zpětnou vazbu.</li>
+<li><strong>Přímá účast v konsenzu (názor):</strong> <a href="https://x.com/InputEndorsers/status/2137535158156681689">@InputEndorsers</a> píše, že SPO a DRepové by měli být jen vývojovými stádii decentralizace a ideálem je, aby každý držitel ADA mohl přímo hlasovat i se podílet na konsenzu.</li>
+<li><strong>Kdo určí „must-have“ (názor):</strong> <a href="https://x.com/JaromirTesar/status/2137495050930233368">@JaromirTesar</a> kritizuje, že Cardano má příliš mnoho položek označených jako nezbytné a chybí arbitr; ponechat to na jednotlivých DRepech podle něj vede k chaosu.</li>
+</ul>
+
+<h3>Nálada v komunitě</h3>
+<ul>
+<li><strong>Hoskinson: rok boje:</strong> <a href="https://x.com/Lucasdb86/status/2137535681731690895">@Lucasdb86</a> cituje vánoční vysílání Charlese Hoskinsona: „Politika se proti nám opět obrátila“ a „budeme muset bojovat o relevanci, protože veškerá pozornost šla k AI“.</li>
+<li><strong>Prohra v anketě:</strong> Podle <a href="https://x.com/Lucasdb86/status/2137667691997499782">@Lucasdb86</a> Cardano vypadlo z komunitní ankety „Layer 1 roku“ s Flare poměrem 25,9 % ku 74,1 % při 615 hlasech; autor upozorňuje, že o výsledku rozhodlo pár set hlasů.</li>
+<li><strong>Růst a marketing:</strong> <a href="https://x.com/Nat_JSat/status/2137568719324717125">@Nat_JSat</a> píše, že stavět na Cardanu je těžké a budovat růst a marketing v ekosystému, který stále debatuje, zda do nich investovat, je ještě těžší; za milníky stojí lidé při plných úvazcích.</li>
+</ul>
+
+<h2>ČÁST 2 — MIDNIGHT KOMUNITA A NOVINKY</h2>
+
+<h3>Hlavní témata</h3>
+<ul>
+<li><strong>UmbraDB 0.20.0:</strong> Podle <a href="https://x.com/ManuelOnchain/status/2137518933632786448">@ManuelOnchain</a> Midnight 27. prosince vydal UmbraDB 0.20.0, první veřejnou verzi modulárního indexeru se soukromou synchronizací peněženky; je stále v betě. <a href="https://x.com/Keyle_ada/status/2137521479944487060">@Keyle_ada</a> vysvětluje, že současný GraphQL indexer vyžaduje předání viewing key, kdežto moduly UmbraDB pro soukromou synchronizaci nabízejí jiný způsob dohledání stíněných tokenů a DUST.</li>
+<li><strong>Passport SDK v betě:</strong> <a href="https://x.com/visionandvibehq/status/2137519403704913989">@visionandvibehq</a> uvádí, že organizace midnightntwrk na GitHubu vydala 17. prosince v 17:08 UTC Midnight Passport SDK v0.1.0-beta.0, první veřejnou betu, díky níž mohou aplikace a agenti používat omezená oprávnění k účtu; zatím ne na mainnetu.</li>
+<li><strong>Konec seed frází?</strong> <a href="https://x.com/DaniVibesADA/status/2137615610041536728">@DaniVibesADA</a> píše, že Midnight chce odstranit závislost na 24 slovech: bylo přijato šest návrhů, které síť přibližují k přístupu k peněžence bez seed fráze.</li>
+<li><strong>Sponzorované poplatky v DUST:</strong> <a href="https://x.com/neophyte_ada/status/2137573226129641820">@neophyte_ada</a> vysvětluje, že díky sponzorování DUST může aplikace zaplatit poplatek za uživatele, takže transakci provede i nová peněženka bez DUST.</li>
+<li><strong>NIGHT a DUST:</strong> <a href="https://x.com/stanmunyasia/status/2137489567603101701">@stanmunyasia</a> popisuje model dvou zdrojů: NIGHT je nestíněný nativní token pro držení, obchod a governance, registrací generuje stíněný a nepřenosný DUST, kterým se platí za síť.</li>
+<li><strong>Formální ověřování obvodů:</strong> <a href="https://x.com/SebastienGllmt/status/2137715277735543083">@SebastienGllmt</a> upozornil na nástroj clean, který podporuje automatizovaný výzkum obvodů Midnightu v jazyce Lean.</li>
+<li><strong>Vysvětlení ZK důkazů:</strong> <a href="https://x.com/visionandvibehq/status/2137590131544474049">@visionandvibehq</a> vydal nezávislé 12minutové komunitní video o tom, jak na Midnightu vzniká důkaz od kontraktu v Compactu a kde má soukromí sítě své hranice.</li>
+</ul>
+
+<h3>Novinky a oznámení</h3>
+<ul>
+<li><strong>Nightmode na TRONu:</strong> <a href="https://x.com/ManuelOnchain/status/2137443438446399919">@ManuelOnchain</a> připomněl, že cílovým datem spuštění Nightmode na TRONu je 29. prosinec; vrstva soukromí Midnightu se tak má dostat i mimo Ethereum.</li>
+<li><strong>Livestream k roku 2027:</strong> Podle <a href="https://x.com/ManuelOnchain/status/2137564232048918913">@ManuelOnchain</a> má Midnight v lednu naplánovaný livestream o roce 2027.</li>
+<li><strong>GalaxySwap zpět na Preprod:</strong> <a href="https://x.com/visionandvibehq/status/2137456353442472384">@visionandvibehq</a> uvádí, že GalaxySwap Labs 27. prosince znovu spustil web svého DEXu na Midnight Preprod s novým kontraktem; jde jen o testnet. Na totéž upozornil <a href="https://x.com/ingcripto/status/2137647274394034596">@ingcripto</a>.</li>
+<li><strong>CorvusZK v1.5:</strong> <a href="https://x.com/CMTITAN1MIL/status/2137635241309122647">@CMTITAN1MIL</a> popsal open-source projekt CorvusZK, který ZK důkazy Midnightu podmiňuje nativní escrow na XRPL; celý tok běží na testnetu, ne na mainnetu. <a href="https://x.com/JennaXCrypto/status/2137675018062483569">@JennaXCrypto</a> zmiňuje verzi 1.5 s prahovým uvolněním k-of-n a token escrow.</li>
+<li><strong>Glacier Drop (komunitní odhad):</strong> Podle <a href="https://x.com/ADAProdigy/status/2137417797303197857">@ADAProdigy</a> je finalizováno téměř 82 % nároků z Glacier Dropu na NIGHT; jde o tvrzení komunitního účtu.</li>
+</ul>
+
+<h3>Integrace s Cardanem</h3>
+<ul>
+<li><strong>První partnerský řetězec:</strong> <a href="https://x.com/CMTITAN1MIL/status/2137631418075288020">@CMTITAN1MIL</a> připomněl, že Midnight je první partnerský řetězec Cardana vyvíjený Input Output se zaměřením na programovatelné soukromí a selektivní zveřejnění.</li>
+</ul>
+
+<h3>Nálada</h3>
+<ul>
+<li><strong>Co postavíte v roce 2027?</strong> <a href="https://x.com/MidnightNtwrk/status/2137536427336536471">@MidnightNtwrk</a> se ptá vývojářů, co budou na Midnightu stavět v roce 2027.</li>
+<li><strong>Hoskinsonova investice:</strong> <a href="https://x.com/StakeWithPride/status/2137568986103697701">@StakeWithPride</a> cituje Charlese Hoskinsona: „Utratil jsem 200 milionů dolarů vlastních peněz na vybudování Midnightu a rozdal jsem ho zdarma.“</li>
+<li><strong>Midnight + XRPL proti Cantonu (názor):</strong> <a href="https://x.com/TheNode_Network/status/2137683596160712733">@TheNode_Network</a> upozorňuje, že spolupráce Midnightu s XRPL, kterou část komunity nazývá „zabijákem Cantonu“, je zatím jen neohlášený nápad, kdežto Canton už běží v institucionálním provozu.</li>
+</ul>
+
+<p>Přehled připravil Grok z veřejných příspěvků na X za posledních 24 hodin. Nejedná se o investiční doporučení.</p>
