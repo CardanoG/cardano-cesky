@@ -2,7 +2,7 @@
 
 <p><strong>Klíčové body dne</strong></p>
 <ul>
-<li>Ethereum: EIP-8151 v Hegotá změní chování ecRecover, EIP-8560 o pozastavení attester slashingů je v Last Call.</li>
+<li>Ethereum: EIP-8151 zvažovaný pro Hegotá by změnil chování ecRecover, EIP-8560 o pozastavení attester slashingů je v Last Call.</li>
 <li>Postkvantová práce pokračuje: Solana má PQ transakce na testnetu, Zcash ohlásil SNARK Hinoki, Algorand nabízí PQ peněženky.</li>
 <li>Canton zveřejnil technické průvodce k decentralizaci a vzorům Daml; většina projektů byla bez technických novinek.</li>
 </ul>
@@ -12,8 +12,8 @@
 
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>EIP-8151 mění ecRecover:</strong> <a href="https://x.com/ethdotorg/status/2137956832534757513">@ethdotorg</a> upozornil vývojáře aplikací, že EIP-8151, nově naplánovaný do Hegotá, mění ecRecover: adresu vrátí jen tehdy, když účet nemá kód nebo má standardní delegaci EIP-7702. Jakmile účet přejde na nové klíče, starý klíč už nemůže schvalovat permity. Kontrakty spoléhající jen na ecRecover, například multisig s pevným seznamem vlastníků, je podle <a href="https://x.com/ethdotorg/status/2137956833239425415">@ethdotorg</a> třeba zkontrolovat hned; core vývojáři žádají dotčené týmy, aby se ozvaly včas.</li>
-<li><strong>EIP-8560: pozastavení slashingu do Izaru:</strong> Podle <a href="https://x.com/ethdotorg/status/2137841081039688189">@ethdotorg</a> Ethereum plánuje pozastavit attester slashingy až do Izaru jako pojistku, dokud validátoři podepisují BLS: kdyby BLS zeslábl, jediný získaný agregovaný klíč by mohl slashovat až 131 072 validátorů. EIP-8560 je ve fázi Last Call a uvádí 7. leden.</li>
+<li><strong>EIP-8151 mění ecRecover:</strong> <a href="https://x.com/ethdotorg/status/2137956832534757513">@ethdotorg</a> upozornil vývojáře aplikací, že EIP-8151, zvažovaný pro Hegotá (v meta EIP-8081 je veden jako „considered for inclusion“), mění ecRecover: adresu vrátí jen tehdy, když účet nemá kód nebo má standardní delegaci EIP-7702. Jakmile účet přejde na nové klíče, starý klíč už nemůže schvalovat permity. Kontrakty spoléhající jen na ecRecover, například multisig s pevným seznamem vlastníků, je podle <a href="https://x.com/ethdotorg/status/2137956833239425415">@ethdotorg</a> třeba zkontrolovat hned; core vývojáři žádají dotčené týmy, aby se ozvaly včas.</li>
+<li><strong>EIP-8560: pozastavení slashingu do Izaru:</strong> Podle <a href="https://x.com/ethdotorg/status/2137841081039688189">@ethdotorg</a> Ethereum plánuje pozastavit attester slashingy až do Izaru jako pojistku, dokud validátoři podepisují BLS: kdyby BLS zeslábl, jediný získaný agregovaný klíč by mohl slashovat až 131 072 validátorů. EIP-8560 je ve fázi Last Call, která podle EIP končí 6. ledna 2027.</li>
 </ul>
 
 <h2>Solana (SOL)</h2>
@@ -27,7 +27,7 @@
 
 <h2>Zcash (ZEC)</h2>
 <ul>
-<li><strong>Hinoki – postkvantový SNARK:</strong> Podle sekundárního zdroje <a href="https://x.com/matthew_sigel/status/2137931288640147860">@matthew_sigel</a> oznámil kryptograf Sean Bowe postkvantové schéma SNARK pro Zcash s názvem Hinoki. Je založené na hashích, náklady na dokazování byly sníženy tak, aby ho peněženky ZEC zvládly; důkaz standardní platby má zhruba 68 KiB a iPhone ho vytvoří asi za půl sekundy. Hinoki navazuje na podpisové schéma Bonsai, které bylo na Zcashi spuštěno 14. prosince pro transparentní transakce.</li>
+<li><strong>Hinoki – postkvantový SNARK:</strong> Podle sekundárního zdroje <a href="https://x.com/matthew_sigel/status/2137931288640147860">@matthew_sigel</a> oznámil kryptograf Sean Bowe postkvantové schéma SNARK pro Zcash s názvem Hinoki. Je založené na hashích, podle příspěvku má být určené i pro peněženky ZEC. Konkrétní parametry (velikost důkazu, rychlost) se nepodařilo ověřit v primárním zdroji.</li>
 <li><strong>Bez nového poolu a migrace:</strong> <a href="https://x.com/Zcash/status/2137927136493391874">@Zcash</a> k tomu uvádí, že Zcash se stává kvantově připraveným bez nového poolu a bez migrace a Ironwood zůstává použitelný.</li>
 </ul>
 

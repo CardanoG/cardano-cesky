@@ -2,7 +2,7 @@
 
 <p><strong>Key points</strong></p>
 <ul>
-<li>Ethereum: EIP-8151 in Hegotá will change how ecRecover behaves, and EIP-8560 on pausing attester slashings is in Last Call.</li>
+<li>Ethereum: EIP-8151, considered for Hegotá, would change how ecRecover behaves, and EIP-8560 on pausing attester slashings is in Last Call.</li>
 <li>Post-quantum work continues: Solana has PQ transactions on testnet, Zcash announced the Hinoki SNARK and Algorand offers PQ wallets.</li>
 <li>Canton published technical guides on decentralisation and Daml patterns; most projects had no technical news.</li>
 </ul>
@@ -12,8 +12,8 @@
 
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>EIP-8151 changes ecRecover:</strong> <a href="https://x.com/ethdotorg/status/2137956832534757513">@ethdotorg</a> warned app developers that EIP-8151, now scheduled for Hegotá, changes ecRecover: it will return an address only if the account has no code or a standard EIP-7702 delegation. Once an account moves to new keys, its old key can no longer approve permits. Contracts relying on ecRecover alone, such as a multisig with a fixed owner list, should be reviewed now per <a href="https://x.com/ethdotorg/status/2137956833239425415">@ethdotorg</a>; core devs asked affected teams to reach out early.</li>
-<li><strong>EIP-8560: pausing slashing until Izar:</strong> According to <a href="https://x.com/ethdotorg/status/2137841081039688189">@ethdotorg</a>, Ethereum plans to pause attester slashings until Izar as a precaution while validators still sign with BLS: if BLS ever weakened, one recovered aggregate key could slash up to 131,072 validators. EIP-8560 is in Last Call and lists 7 January.</li>
+<li><strong>EIP-8151 changes ecRecover:</strong> <a href="https://x.com/ethdotorg/status/2137956832534757513">@ethdotorg</a> warned app developers that EIP-8151, being considered for Hegotá (listed as "considered for inclusion" in meta EIP-8081), changes ecRecover: it will return an address only if the account has no code or a standard EIP-7702 delegation. Once an account moves to new keys, its old key can no longer approve permits. Contracts relying on ecRecover alone, such as a multisig with a fixed owner list, should be reviewed now per <a href="https://x.com/ethdotorg/status/2137956833239425415">@ethdotorg</a>; core devs asked affected teams to reach out early.</li>
+<li><strong>EIP-8560: pausing slashing until Izar:</strong> According to <a href="https://x.com/ethdotorg/status/2137841081039688189">@ethdotorg</a>, Ethereum plans to pause attester slashings until Izar as a precaution while validators still sign with BLS: if BLS ever weakened, one recovered aggregate key could slash up to 131,072 validators. EIP-8560 is in Last Call, which per the EIP ends on 6 January 2027.</li>
 </ul>
 
 <h2>Solana (SOL)</h2>
@@ -27,7 +27,7 @@
 
 <h2>Zcash (ZEC)</h2>
 <ul>
-<li><strong>Hinoki – a post-quantum SNARK:</strong> According to secondary source <a href="https://x.com/matthew_sigel/status/2137931288640147860">@matthew_sigel</a>, cryptographer Sean Bowe announced a post-quantum SNARK scheme for Zcash called Hinoki. It is hash-based, with proving costs reduced so that ZEC wallets can support it; a standard payment proof is about 68 KiB and takes an iPhone about half a second. Hinoki follows the Bonsai signature scheme, which went live on Zcash on 14 December for transparent transactions.</li>
+<li><strong>Hinoki – a post-quantum SNARK:</strong> According to secondary source <a href="https://x.com/matthew_sigel/status/2137931288640147860">@matthew_sigel</a>, cryptographer Sean Bowe announced a post-quantum SNARK scheme for Zcash called Hinoki. It is hash-based, and the post says it is meant to be usable in ZEC wallets. The specific parameters (proof size, speed) could not be verified in a primary source.</li>
 <li><strong>No new pool, no migration:</strong> <a href="https://x.com/Zcash/status/2137927136493391874">@Zcash</a> adds that Zcash is becoming quantum-ready with no new pool and no migration, and Ironwood stays usable.</li>
 </ul>
 
