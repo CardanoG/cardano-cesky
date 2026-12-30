@@ -1,10 +1,10 @@
-<h1 data-issue-date="2026-12-29">Daily crypto tech briefing – December 29, 2026</h1>
+<h1 data-issue-date="2026-12-30">Daily crypto tech briefing – December 30, 2026</h1>
 
 <p><strong>Key points</strong></p>
 <ul>
-<li>Ethereum: dev calls on 28 and 29 December work on the Hegotá upgrade (validator post-quantum key registration); PQ Orbit was chosen for Izar.</li>
-<li>NEAR, Sui, Avalanche and Monad also addressed post-quantum security; Canton explained two-phase contract upgrades.</li>
-<li>Most tracked projects had no technical news over the holidays.</li>
+<li>Ethereum: EIP-8151 in Hegotá will change how ecRecover behaves, and EIP-8560 on pausing attester slashings is in Last Call.</li>
+<li>Post-quantum work continues: Solana has PQ transactions on testnet, Zcash announced the Hinoki SNARK and Algorand offers PQ wallets.</li>
+<li>Canton published technical guides on decentralisation and Daml patterns; most projects had no technical news.</li>
 </ul>
 
 <h2>Bitcoin (BTC)</h2>
@@ -12,18 +12,24 @@
 
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>Two public dev calls on Hegotá:</strong> <a href="https://x.com/ethdotorg/status/2137487503389045175">@ethdotorg</a> said two core dev calls on 28 and 29 December work on Hegotá, the upgrade scheduled to add validator post-quantum key registration: ACDT #109 on 28 Dec on making Ethereum "PQAI-safe", and ACDE #252 on 29 Dec, the target date (not guaranteed) for a Hegotá spec freeze. Hegotá has no mainnet date yet.</li>
-<li><strong>PQ Orbit for Izar:</strong> According to the weekly recap by <a href="https://x.com/ethdotorg/status/2137299637539107267">@ethdotorg</a>, core devs chose PQ Orbit as the lead change for Izar, the upgrade planned to switch validators to post-quantum signatures; a precautionary pause on attester slashings until Izar moved to Last Call.</li>
+<li><strong>EIP-8151 changes ecRecover:</strong> <a href="https://x.com/ethdotorg/status/2137956832534757513">@ethdotorg</a> warned app developers that EIP-8151, now scheduled for Hegotá, changes ecRecover: it will return an address only if the account has no code or a standard EIP-7702 delegation. Once an account moves to new keys, its old key can no longer approve permits. Contracts relying on ecRecover alone, such as a multisig with a fixed owner list, should be reviewed now per <a href="https://x.com/ethdotorg/status/2137956833239425415">@ethdotorg</a>; core devs asked affected teams to reach out early.</li>
+<li><strong>EIP-8560: pausing slashing until Izar:</strong> According to <a href="https://x.com/ethdotorg/status/2137841081039688189">@ethdotorg</a>, Ethereum plans to pause attester slashings until Izar as a precaution while validators still sign with BLS: if BLS ever weakened, one recovered aggregate key could slash up to 131,072 validators. EIP-8560 is in Last Call and lists 7 January.</li>
 </ul>
 
 <h2>Solana (SOL)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Post-quantum transactions on testnet:</strong> <a href="https://x.com/solana/status/2137977124237492612">@solana</a> says post-quantum transactions are already live on testnet, and @jacobvcreech explains the roadmap to post-quantum security on mainnet by February 2027.</li>
+<li><strong>Network health report:</strong> <a href="https://x.com/solana/status/2137875212217856475">@solana</a> published its 2026 Network Health Report; the post gives no details.</li>
+</ul>
 
 <h2>Hyperliquid (HYPE)</h2>
 <p>Nothing new today.</p>
 
 <h2>Zcash (ZEC)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Hinoki – a post-quantum SNARK:</strong> According to secondary source <a href="https://x.com/matthew_sigel/status/2137931288640147860">@matthew_sigel</a>, cryptographer Sean Bowe announced a post-quantum SNARK scheme for Zcash called Hinoki. It is hash-based, with proving costs reduced so that ZEC wallets can support it; a standard payment proof is about 68 KiB and takes an iPhone about half a second. Hinoki follows the Bonsai signature scheme, which went live on Zcash on 14 December for transparent transactions.</li>
+<li><strong>No new pool, no migration:</strong> <a href="https://x.com/Zcash/status/2137927136493391874">@Zcash</a> adds that Zcash is becoming quantum-ready with no new pool and no migration, and Ironwood stays usable.</li>
+</ul>
 
 <h2>Monero (XMR)</h2>
 <p>Nothing new today.</p>
@@ -32,25 +38,20 @@
 <p>Nothing new today.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<ul>
-<li><strong>Post-quantum roadmap:</strong> <a href="https://x.com/NEARProtocol/status/2137669938508882048">@NEARProtocol</a> recalled that post-quantum signing came to mainnet on 20 July with the 2.13 upgrade; the next step is hardened hybrid consensus in Q1 2027.</li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>Two-phase contract upgrades:</strong> <a href="https://x.com/CantonNetwork/status/2137680995553824787">@CantonNetwork</a> explained that Canton smart contract upgrades run in two phases: the app provider and its users first deploy v2 support on their own timelines, then on a published date they all vet the new package together and it goes active.</li>
-<li><strong>Data within one jurisdiction:</strong> According to <a href="https://x.com/CantonNetwork/status/2137554663276962231">@CantonNetwork</a>, a firm can run a dedicated synchronizer in its chosen region so data stays within one jurisdiction, while its validators can also connect to the Global Synchronizer.</li>
+<li><strong>Decentralisation in layers:</strong> <a href="https://x.com/CantonNetwork/status/2137915793392144605">@CantonNetwork</a> explained that an app can start on a single validator and decentralise over time at three layers – hosting the app's parties, running the synchronizer and choosing the Global or its own synchronizer; each added layer, per <a href="https://x.com/CantonNetwork/status/2137915794390396947">@CantonNetwork</a>, reduces reliance on a single entity at the cost of more operational complexity.</li>
+<li><strong>Multi-party agreement pattern:</strong> According to <a href="https://x.com/CantonNetwork/status/2138042880350380399">@CantonNetwork</a>, in Daml's multiple party agreement pattern a pending contract tracks who has signed; parties sign in any order and once all have signed any of them can finalise (<a href="https://x.com/CantonNetwork/status/2138042881394810943">@CantonNetwork</a>).</li>
+<li><strong>Guide for Solana developers:</strong> <a href="https://x.com/CantonNetwork/status/2138000601598603614">@CantonNetwork</a> released docs that set Solana programs beside Daml templates, where each contract keeps its data and logic together and stays visible only to the parties involved.</li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
-<ul>
-<li><strong>Plan for post-quantum threats:</strong> According to <a href="https://x.com/avax/status/2137594924946038812">@avax</a>, the Ava Labs CTO described in an interview Avalanche's approach to frontier threats: a plan to protect users and assets is in place whether a post-quantum world is two years away or closer.</li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Sui (SUI)</h2>
-<ul>
-<li><strong>Post-quantum signatures on mainnet:</strong> <a href="https://x.com/SuiNetwork/status/2137548678495936655">@SuiNetwork</a> posted an explainer on how and why Sui brought post-quantum signatures to mainnet before the threat becomes urgent.</li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Internet Computer (ICP)</h2>
 <p>Nothing new today.</p>
@@ -65,7 +66,9 @@
 <p>Nothing new today.</p>
 
 <h2>Algorand (ALGO)</h2>
-<p>Nothing new today.</p>
+<ul>
+<li><strong>Post-quantum wallets for institutions:</strong> <a href="https://x.com/Algorand/status/2137613326775661040">@Algorand</a> says every custodian and exchange will need post-quantum wallets; Algorand's CEO describes the plan to bring its PQ technology to as many people as quickly as possible, and sandbox access to its post-quantum enterprise wallets can be requested (<a href="https://x.com/Algorand/status/2137613338603561322">@Algorand</a>).</li>
+</ul>
 
 <h2>Base</h2>
 <p>Nothing new today.</p>
@@ -74,14 +77,10 @@
 <p>Nothing new today.</p>
 
 <h2>Polygon (POL)</h2>
-<ul>
-<li><strong>Wallet security challenge:</strong> <a href="https://x.com/0xPolygon/status/2137566769883894209">@0xPolygon</a> invited the public to try to break its wallet; participants may even simulate a bug in the first security check.</li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Monad (MON)</h2>
-<ul>
-<li><strong>Quantum resistance:</strong> <a href="https://x.com/monad/status/2137621413469266275">@monad</a> said it is "one day closer to a quantum-resistant Monad"; the post gives no technical details.</li>
-</ul>
+<p>Nothing new today.</p>
 
 <h2>Robinhood Chain</h2>
 <p>Nothing new today.</p>

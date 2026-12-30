@@ -1,10 +1,10 @@
-<h1 data-issue-date="2026-12-29">Denní technický přehled krypta – 29. prosince 2026</h1>
+<h1 data-issue-date="2026-12-30">Denní technický přehled krypta – 30. prosince 2026</h1>
 
 <p><strong>Klíčové body dne</strong></p>
 <ul>
-<li>Ethereum: 28. a 29. prosince proběhnou dev calls k upgradu Hegotá (registrace postkvantových klíčů validátorů); pro Izar byl zvolen PQ Orbit.</li>
-<li>Postkvantové zabezpečení řešily i NEAR, Sui, Avalanche a Monad; Canton vysvětlil dvoufázové upgrady kontraktů.</li>
-<li>Většina sledovaných projektů byla přes svátky technicky bez novinek.</li>
+<li>Ethereum: EIP-8151 v Hegotá změní chování ecRecover, EIP-8560 o pozastavení attester slashingů je v Last Call.</li>
+<li>Postkvantová práce pokračuje: Solana má PQ transakce na testnetu, Zcash ohlásil SNARK Hinoki, Algorand nabízí PQ peněženky.</li>
+<li>Canton zveřejnil technické průvodce k decentralizaci a vzorům Daml; většina projektů byla bez technických novinek.</li>
 </ul>
 
 <h2>Bitcoin (BTC)</h2>
@@ -12,18 +12,24 @@
 
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>Dvě veřejné dev calls k Hegotá:</strong> <a href="https://x.com/ethdotorg/status/2137487503389045175">@ethdotorg</a> uvedl, že na 28. a 29. prosince jsou svolány dva hovory core vývojářů k upgradu Hegotá, který má přidat registraci postkvantových klíčů validátorů: 28. 12. ACDT #109 o tom, jak učinit Ethereum „PQAI-safe“, a 29. 12. ACDE #252, cílové datum (nezaručené) pro zmrazení specifikace Hegotá. Datum pro mainnet zatím není.</li>
-<li><strong>PQ Orbit pro Izar:</strong> Podle týdenního přehledu <a href="https://x.com/ethdotorg/status/2137299637539107267">@ethdotorg</a> core vývojáři zvolili PQ Orbit jako hlavní změnu upgradu Izar, který má převést validátory na postkvantové podpisy; preventivní pozastavení attester slashingů do Izaru se posunulo do fáze Last Call.</li>
+<li><strong>EIP-8151 mění ecRecover:</strong> <a href="https://x.com/ethdotorg/status/2137956832534757513">@ethdotorg</a> upozornil vývojáře aplikací, že EIP-8151, nově naplánovaný do Hegotá, mění ecRecover: adresu vrátí jen tehdy, když účet nemá kód nebo má standardní delegaci EIP-7702. Jakmile účet přejde na nové klíče, starý klíč už nemůže schvalovat permity. Kontrakty spoléhající jen na ecRecover, například multisig s pevným seznamem vlastníků, je podle <a href="https://x.com/ethdotorg/status/2137956833239425415">@ethdotorg</a> třeba zkontrolovat hned; core vývojáři žádají dotčené týmy, aby se ozvaly včas.</li>
+<li><strong>EIP-8560: pozastavení slashingu do Izaru:</strong> Podle <a href="https://x.com/ethdotorg/status/2137841081039688189">@ethdotorg</a> Ethereum plánuje pozastavit attester slashingy až do Izaru jako pojistku, dokud validátoři podepisují BLS: kdyby BLS zeslábl, jediný získaný agregovaný klíč by mohl slashovat až 131 072 validátorů. EIP-8560 je ve fázi Last Call a uvádí 7. leden.</li>
 </ul>
 
 <h2>Solana (SOL)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Postkvantové transakce na testnetu:</strong> <a href="https://x.com/solana/status/2137977124237492612">@solana</a> uvádí, že postkvantové transakce už běží na testnetu a @jacobvcreech vysvětluje roadmapu k postkvantovému zabezpečení mainnetu do února 2027.</li>
+<li><strong>Zpráva o zdraví sítě:</strong> <a href="https://x.com/solana/status/2137875212217856475">@solana</a> zveřejnil Network Health Report za rok 2026; podrobnosti příspěvek neuvádí.</li>
+</ul>
 
 <h2>Hyperliquid (HYPE)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>Zcash (ZEC)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Hinoki – postkvantový SNARK:</strong> Podle sekundárního zdroje <a href="https://x.com/matthew_sigel/status/2137931288640147860">@matthew_sigel</a> oznámil kryptograf Sean Bowe postkvantové schéma SNARK pro Zcash s názvem Hinoki. Je založené na hashích, náklady na dokazování byly sníženy tak, aby ho peněženky ZEC zvládly; důkaz standardní platby má zhruba 68 KiB a iPhone ho vytvoří asi za půl sekundy. Hinoki navazuje na podpisové schéma Bonsai, které bylo na Zcashi spuštěno 14. prosince pro transparentní transakce.</li>
+<li><strong>Bez nového poolu a migrace:</strong> <a href="https://x.com/Zcash/status/2137927136493391874">@Zcash</a> k tomu uvádí, že Zcash se stává kvantově připraveným bez nového poolu a bez migrace a Ironwood zůstává použitelný.</li>
+</ul>
 
 <h2>Monero (XMR)</h2>
 <p>Dnes nic nového.</p>
@@ -32,25 +38,20 @@
 <p>Dnes nic nového.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<ul>
-<li><strong>Postkvantová roadmapa:</strong> <a href="https://x.com/NEARProtocol/status/2137669938508882048">@NEARProtocol</a> připomněl, že postkvantové podepisování přišlo na mainnet 20. července s upgradem 2.13; dalším krokem je zesílený hybridní konsenzus v 1. čtvrtletí 2027.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>Dvoufázové upgrady kontraktů:</strong> <a href="https://x.com/CantonNetwork/status/2137680995553824787">@CantonNetwork</a> vysvětlil, že upgrady smart kontraktů na Cantonu probíhají ve dvou fázích: poskytovatel aplikace a uživatelé nejdřív nasadí podporu v2 ve vlastním tempu, potom ve zveřejněný den nový balíček společně prověří a ten se aktivuje.</li>
-<li><strong>Data v jedné jurisdikci:</strong> Podle <a href="https://x.com/CantonNetwork/status/2137554663276962231">@CantonNetwork</a> může firma provozovat vyhrazený synchronizer ve zvoleném regionu, aby data zůstala v jedné jurisdikci, a její validátory se zároveň mohou připojit ke Global Synchronizeru.</li>
+<li><strong>Decentralizace po vrstvách:</strong> <a href="https://x.com/CantonNetwork/status/2137915793392144605">@CantonNetwork</a> vysvětlil, že aplikace může začít na jednom validátoru a decentralizovat se postupně ve třech vrstvách – hostování stran aplikace, provoz synchronizeru a volba Global nebo vlastního synchronizeru; každá další vrstva podle <a href="https://x.com/CantonNetwork/status/2137915794390396947">@CantonNetwork</a> snižuje závislost na jediné entitě za cenu větší provozní složitosti.</li>
+<li><strong>Vzor smlouvy více stran:</strong> Podle <a href="https://x.com/CantonNetwork/status/2138042880350380399">@CantonNetwork</a> v Daml vzoru pro smlouvu více stran sleduje čekající kontrakt, kdo už podepsal; strany podepisují v libovolném pořadí a po podpisu všech může kterákoli dohodu dokončit (<a href="https://x.com/CantonNetwork/status/2138042881394810943">@CantonNetwork</a>).</li>
+<li><strong>Průvodce pro vývojáře ze Solany:</strong> <a href="https://x.com/CantonNetwork/status/2138000601598603614">@CantonNetwork</a> vydal dokumentaci, která staví programy Solany vedle šablon Daml, kde každý kontrakt drží data i logiku pohromadě a je viditelný jen zúčastněným stranám.</li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
-<ul>
-<li><strong>Plán pro postkvantové hrozby:</strong> Podle <a href="https://x.com/avax/status/2137594924946038812">@avax</a> CTO Ava Labs v rozhovoru popsal přístup Avalanche k „hraničním hrozbám“: plán na ochranu uživatelů a aktiv před kvantovými počítači je připraven bez ohledu na to, zda přijdou za dva roky, nebo dřív.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Sui (SUI)</h2>
-<ul>
-<li><strong>Postkvantové podpisy na mainnetu:</strong> <a href="https://x.com/SuiNetwork/status/2137548678495936655">@SuiNetwork</a> zveřejnil vysvětlení, jak a proč Sui zavedla postkvantové podpisy na mainnet dřív, než se hrozba stane naléhavou.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Internet Computer (ICP)</h2>
 <p>Dnes nic nového.</p>
@@ -65,7 +66,9 @@
 <p>Dnes nic nového.</p>
 
 <h2>Algorand (ALGO)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Postkvantové peněženky pro instituce:</strong> <a href="https://x.com/Algorand/status/2137613326775661040">@Algorand</a> uvádí, že každý custodian a burza budou potřebovat postkvantové peněženky; CEO Algorand popisuje plán rozšířit PQ technologii co nejrychleji a zájemci si mohou vyžádat sandbox pro postkvantové enterprise peněženky (<a href="https://x.com/Algorand/status/2137613338603561322">@Algorand</a>).</li>
+</ul>
 
 <h2>Base</h2>
 <p>Dnes nic nového.</p>
@@ -74,14 +77,10 @@
 <p>Dnes nic nového.</p>
 
 <h2>Polygon (POL)</h2>
-<ul>
-<li><strong>Bezpečnostní výzva pro peněženku:</strong> <a href="https://x.com/0xPolygon/status/2137566769883894209">@0xPolygon</a> vyzval veřejnost, ať se pokusí prolomit jeho peněženku; účastníci mohou dokonce simulovat chybu v první bezpečnostní kontrole.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Monad (MON)</h2>
-<ul>
-<li><strong>Kvantová odolnost:</strong> <a href="https://x.com/monad/status/2137621413469266275">@monad</a> uvedl, že je „o den blíž kvantově odolnému Monadu“; konkrétní technické detaily příspěvek neuvádí.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Robinhood Chain</h2>
 <p>Dnes nic nového.</p>
