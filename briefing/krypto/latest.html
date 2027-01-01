@@ -1,37 +1,34 @@
-<h1 data-issue-date="2026-12-31">Denní technický přehled krypta – 31. prosince 2026</h1>
+<h1 data-issue-date="2027-01-01">Denní technický přehled krypta – 1. ledna 2027</h1>
 
 <p><strong>Klíčové body dne</strong></p>
 <ul>
-<li>Ethereum: postkvantový plán ve třech upgradech, registrace PQ klíčů validátorů bez poplatku a přepracovaný návrh PQ účtů na EIP-8141.</li>
-<li>Bitcoin: návrh Waystone přidává samostatný secp256k1 (sekundární zdroj).</li>
-<li>Canton zveřejnil postkvantové kroky od CertiKu, Sui spustil betu Agent Payments; většina projektů bez technických novinek.</li>
+<li>Ethereum: provozovatelé uzlů mají do 7. ledna aktualizovat konsenzuální klienty kvůli pauze attester slashingu (EIP-8560).</li>
+<li>Postkvantová vlna: tři návrhy PQ BIP pro Bitcoin (sekundární zdroj), NEAR cílí s ochranou konsenzu na 1. čtvrtletí, Monad představil Flexible Auth, Algorand chystá další podpisy.</li>
+<li>Polkadot ukázal publikaci ověřovanou light clientem v prohlížeči; většina projektů bez technických novinek.</li>
 </ul>
 
 <h2>Bitcoin (BTC)</h2>
 <ul>
-<li><strong>Waystone přidává samostatný secp256k1:</strong> Podle sekundárního zdroje <a href="https://x.com/WuBlockchain/status/2138384197937156533">@WuBlockchain</a> vývojář Matt Corallo uvedl, že navrhovaný kryptografický upgrade Waystone umožní v novém typu výstupu i samostatné podpisy secp256k1, aby získal širší shodu, a dál doporučuje silnější schémata; změna zmenšuje rozdíl oproti konkurenčnímu návrhu Hashstone. Corallo podle zprávy zmínil, že nedávné pokroky v řešení ECDLP mohou být průlom, ale známé algoritmy zatím 128bitovou bezpečnost secp256k1 neprolomily.</li>
-<li><strong>Reakce:</strong> <a href="https://x.com/nic_carter/status/2138402325592989999">@nic_carter</a> kritizuje vracení secp256k1 do nového PQ BIP ve stejný den, kdy vyšlo nové doporučení NSA, nový návrh ale podporuje jako ten s nejvyšší šancí na úspěch (<a href="https://x.com/nic_carter/status/2138425608560669148">@nic_carter</a>); jde o sekundární zdroj a názor autora.</li>
+<li><strong>Postkvantové BIP zveřejněny:</strong> Podle sekundárního zdroje <a href="https://x.com/matthew_sigel/status/2138591213242475003">@matthew_sigel</a> byly na GitHubu o měsíc dřív zveřejněny tři návrhy Bitcoin Improvement Proposals pro postkvantový upgrade k veřejnému připomínkování. <a href="https://x.com/decypher_xyz/status/2138565306310369686">@decypher_xyz</a> sdílel příspěvek, podle kterého bylo dosaženo shody na „Waystone v3“ s časovým plánem BIP a referenčního kódu na leden 2027 (sekundární zdroj).</li>
+<li><strong>Tlak na migraci:</strong> <a href="https://x.com/nic_carter/status/2138641464041316780">@nic_carter</a> upozorňuje, že NIST od 30. prosince označil ECC256 za zastaralé, ačkoli se počítalo s termínem 2030; jde o sekundární zdroj a názor autora.</li>
 </ul>
 
 <h2>Ethereum (ETH)</h2>
 <ul>
-<li><strong>Postkvantový plán ve třech upgradech:</strong> <a href="https://x.com/ethdotorg/status/2138253494029074861">@ethdotorg</a> shrnul, že plán je rozložen do tří upgradů: Heze (validátoři registrují postkvantové klíče), Izar (PQ Orbit, první postkvantový konsenzus) a Bogotá (Frame transakce pro volitelné postkvantové účty). Termíny na mainnetu zatím nejsou potvrzené.</li>
-<li><strong>Registrace PQ klíčů validátorů bez poplatku:</strong> Podle <a href="https://x.com/ethdotorg/status/2138349405728337929">@ethdotorg</a> core vývojáři 22. prosince na ACDC #194 rozhodli odstranit z EIP-8483 provizorní poplatek 0,0005 ETH za registraci postkvantových klíčů, aby byl kontrakt pro staking pooly jednodušší. Nic zatím neběží a registrační kontrakt není nasazený (<a href="https://x.com/ethdotorg/status/2138349406424645908">@ethdotorg</a>).</li>
-<li><strong>Aktualizovaný návrh PQ účtů:</strong> <a href="https://x.com/VitalikButerin/status/2138304053960679587">@VitalikButerin</a> popsal výrazně přepracovaný návrh nativních postkvantově bezpečných účtů v exekuční vrstvě založený na EIP-8141 (Frames); podle shrnutí <a href="https://x.com/WuBlockchain/status/2138310190181261700">@WuBlockchain</a> umožní upgrade stávajících ECDSA EOA a větší flexibilitu pro multisig, alternativní podpisy a privátní protokoly.</li>
-<li><strong>Alfa verze EVM verifikátorů:</strong> <a href="https://x.com/VitalikButerin/status/2138306704278475155">@VitalikButerin</a> sdílel alfa implementace verifikátorů hlavních podpisových algoritmů v EVM použitelné v EIP-8141; ověřování stále probíhá a plyn je většinou jen mírně nad cenovým minimem calldata (48 za bajt pro proof frames).</li>
-<li><strong>Kryptografové EF a útok na ECC:</strong> Podle sekundárního zdroje <a href="https://x.com/WuBlockchain/status/2138440005085528490">@WuBlockchain</a> Haseeb Qureshi uvedl, že kryptografové Ethereum Foundation pomocí otevřených AI modelů během týdnů znovu odvodili klasický útok na eliptické křivky, který podle nich odpovídá útoku identifikovanému NSA; shoda není potvrzená a výzkumníci skončili u důkazu, že útok překoná Pollardovu rho.</li>
+<li><strong>Aktualizujte klienty do 7. ledna:</strong> <a href="https://x.com/ethdotorg/status/2138602730407027021">@ethdotorg</a> vyzval provozovatele uzlů, aby aktualizovali konsenzuálního klienta (beacon node i validator client) před 7. lednem 06:27:35 UTC, kdy na mainnetu začne pauza attester slashingu (EIP-8560). Vydání jsou k dispozici pro Grandine, Lighthouse, Lodestar, Nimbus, Prysm a Teku.</li>
+<li><strong>Riziko v privátních protokolech:</strong> Podle sekundárního zdroje <a href="https://x.com/WuBlockchain/status/2138586641082220953">@WuBlockchain</a> výzkumník Justin Drake vyzval uživatele Tornado Cash, RAILGUN a Privacy Pools, aby co nejdřív bezpečně vybrali prostředky; v ohrožení má být zhruba 500 mil. USD.</li>
 </ul>
 
 <h2>Solana (SOL)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Rozbor incidentu Coinbase:</strong> Podle sekundárního zdroje <a href="https://x.com/WuBlockchain/status/2138696704987955342">@WuBlockchain</a> šéf bezpečnosti Coinbase Jeff Lunglhofer v rozhovoru pro CNBC uvedl, že vánoční bezpečnostní incident využil rozdílů v tom, jak Solana a Coinbase zpracovávají on-chain převody.</li>
+</ul>
 
 <h2>Hyperliquid (HYPE)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>Zcash (ZEC)</h2>
-<ul>
-<li><strong>Kvantová připravenost bez migrace:</strong> <a href="https://x.com/Zcash/status/2137927136493391874">@Zcash</a> uvádí, že Zcash se stává kvantově připraveným bez nového poolu a bez migrace a Ironwood zůstává použitelný; podrobnosti příspěvek neuvádí.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Monero (XMR)</h2>
 <p>Dnes nic nového.</p>
@@ -40,30 +37,30 @@
 <p>Dnes nic nového.</p>
 
 <h2>NEAR Protocol (NEAR)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Postkvantové podepisování a další krok:</strong> <a href="https://x.com/NEARProtocol/status/2138673442992042323">@NEARProtocol</a> uvádí, že postkvantové podepisování účtů už běží na mainnetu NEAR a ochrana konsenzu má následovat s cílem v 1. čtvrtletí 2027.</li>
+<li><strong>Postkvantové šifrování pro privátní AI:</strong> Podle <a href="https://x.com/NEARProtocol/status/2138799024756986308">@NEARProtocol</a> přináší @near_ai postkvantové šifrování do privátní AI; za posledních 30 dní bylo podle <a href="https://x.com/NEARProtocol/status/2138375824004800806">@NEARProtocol</a> 95 % využití NEAR AI Cloud ověřitelná důvěrná inference.</li>
+</ul>
 
 <h2>Canton Network (CC)</h2>
 <ul>
-<li><strong>Postkvantové kroky od CertiKu:</strong> Podle <a href="https://x.com/CantonNetwork/status/2138363492872617995">@CantonNetwork</a> CertiK doporučuje builderům na Cantonu: strany mohou ponechat současné klíče, dokud nebudou vyzvány ke změně, vývojáři mají ověřit, že jejich Ledger API a podpisové knihovny zvládnou postkvantové podpisy, a testovat mimo MainNet.</li>
-<li><strong>Autorizační vzor v Daml:</strong> <a href="https://x.com/CantonNetwork/status/2138406526419452246">@CantonNetwork</a> popsal, jak může emitent omezit příjemce svého aktiva: schváleným vlastníkům vydá autorizační kontrakt a převod bez něj neprojde; při přijetí nový vlastník předloží token a kontrakt ověří stejného emitenta i vlastníka (<a href="https://x.com/CantonNetwork/status/2138406527413391360">@CantonNetwork</a>).</li>
+<li><strong>Poplatky Global Synchronizeru:</strong> <a href="https://x.com/CantonNetwork/status/2138279188025012501">@CantonNetwork</a> vysvětlil, že použití Global Synchronizeru má bezplatný základ obnovovaný v časovém okně; nad něj validátoři platí poplatky v Canton Coin denominované v USD za megabajt na provoz Super Validátorů.</li>
+<li><strong>Autorizace převodů a hosting stran:</strong> <a href="https://x.com/CantonNetwork/status/2138406526419452246">@CantonNetwork</a> popsal vzor autorizace v Damlu, kdy emitent omezí příjemce aktiva autorizačním kontraktem; <a href="https://x.com/CantonNetwork/status/2138642330949161118">@CantonNetwork</a> vysvětlil, že topologické transakce určují, kde je strana hostovaná a co za ni může který host dělat, a <a href="https://x.com/CantonNetwork/status/2138767907655925809">@CantonNetwork</a>, že každý validátor drží úplnou append-only historii svých stran.</li>
+<li><strong>Rytmus vydání Registry:</strong> Podle <a href="https://x.com/digitalasset/status/2138659947919426044">@digitalasset</a> Digital Asset vydává novou verzi Registry App postupně na DevNet, TestNet a MainNet v týdenních intervalech, nejvýš jedno vydání měsíčně.</li>
 </ul>
 
 <h2>Avalanche (AVAX)</h2>
 <p>Dnes nic nového.</p>
 
 <h2>Sui (SUI)</h2>
-<ul>
-<li><strong>Sui Agent Payments v betě:</strong> <a href="https://x.com/SuiNetwork/status/2138318453950005611">@SuiNetwork</a> spustil veřejnou betu na mainnetu: agent se připojí přes MCP, uživatel se přihlásí peněženkou Sui a naplní USDC trezor, volání za 0,05 USD stojí právě 0,05 USD. Katalog má přes 50 služeb včetně LLM inference od více poskytovatelů (<a href="https://x.com/SuiNetwork/status/2138318466067451921">@SuiNetwork</a>).</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Internet Computer (ICP)</h2>
-<ul>
-<li><strong>Deploy from CI:</strong> <a href="https://x.com/dfinity/status/2138214036659483022">@dfinity</a> upozornil na funkci „Deploy from CI“ v Cloud Engines, s níž merge do hlavní větve na GitHubu automaticky aktualizuje i běžící aplikaci.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Polkadot (DOT)</h2>
 <ul>
-<li><strong>Specifikace JAM v0.8.1:</strong> Podle ročního shrnutí <a href="https://x.com/paritytech/status/2138277333748343236">@paritytech</a> dosáhla specifikace JAM verze 0.8.1 a podle ní staví nezávislé týmy po celém světě; chytré kontrakty běží na Polkadot Hub od ledna.</li>
+<li><strong>Článek přes light client:</strong> Podle <a href="https://x.com/paritytech/status/2138671595619049507">@paritytech</a> otevření letošního ročního shrnutí Gavina Wooda spustí v prohlížeči light client Smoldot a publikační aplikace přes TrUAPI načte obsah, dohledá autora a ověří autorství, bez centralizovaného serveru; <a href="https://x.com/PolkadotDevs/status/2138672471096299696">@PolkadotDevs</a> dodává, že nejde přes centralizované RPC ani běžný webhosting.</li>
 </ul>
 
 <h2>Kaspa (KAS)</h2>
@@ -74,7 +71,7 @@
 
 <h2>Algorand (ALGO)</h2>
 <ul>
-<li><strong>Postkvantové účty v provozu:</strong> <a href="https://x.com/Algorand/status/2138337621420179759">@Algorand</a> v ročním shrnutí uvádí nativní postkvantové účty a přes 6 milionů postkvantových transakcí na mainnetu.</li>
+<li><strong>Další podpisová schémata v lednu:</strong> <a href="https://x.com/Algorand/status/2138665993035809010">@Algorand</a> po nových amerických doporučeních k postkvantové migraci uvedl, že vedle již spuštěných nativních PQ účtů plánuje na leden další možnosti podpisů.</li>
 </ul>
 
 <h2>Base</h2>
@@ -84,12 +81,12 @@
 <p>Dnes nic nového.</p>
 
 <h2>Polygon (POL)</h2>
-<ul>
-<li><strong>Blok 100 000 000:</strong> <a href="https://x.com/0xPolygon/status/2138379862884929880">@0xPolygon</a> uvádí, že Polygon Chain se o silvestrovské noci blíží bloku 100 000 000.</li>
-</ul>
+<p>Dnes nic nového.</p>
 
 <h2>Monad (MON)</h2>
-<p>Dnes nic nového.</p>
+<ul>
+<li><strong>Návrh Flexible Auth:</strong> Podle <a href="https://x.com/monad_dev/status/2138667530508186105">@monad_dev</a> by návrh Flexible Auth umožnil uživatelům přejít na postkvantové klíče a zachovat si adresu, zůstatky i pozice; je součástí plánů Monadu na kvantově odolné účty.</li>
+</ul>
 
 <h2>Robinhood Chain</h2>
 <p>Dnes nic nového.</p>

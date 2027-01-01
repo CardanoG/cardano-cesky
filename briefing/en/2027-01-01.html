@@ -1,0 +1,83 @@
+<h1 data-issue-date="2027-01-01">Cardano &amp; Midnight daily briefing – January 1, 2027</h1>
+
+<p><strong>Key points</strong></p>
+<ul>
+<li>The Preview testnet produced the first certified Linear Leios block on December 31 at 00:01:56 UTC (block 5,014,803).</li>
+<li>Minswap resumed trading after 11 hours; according to the project it was not a smart contract exploit and the attack hit only farming and staking rewards.</li>
+<li>Intersect proposes cutting the 2027 treasury Net Change Limit from 520 to 315 million ada, feedback by January 9.</li>
+<li>Djed and SHEN ended on December 31 at 23:59 UTC; 398,996 DJED were still in circulation on New Year's Eve.</li>
+<li>Midnight: Sebastien Guillemot described post-quantum protection via private zswap addresses; official accounts were otherwise quiet on New Year's Eve.</li>
+</ul>
+
+<h2>PART 1 — CARDANO COMMUNITY AND NEWS</h2>
+
+<h3>Main topics in the community</h3>
+<ul>
+<li><strong>First certified Linear Leios block:</strong> According to <a href="https://x.com/IntersectMBO/status/2138591150214729744">@IntersectMBO</a>, block 5,014,803 on the Preview testnet (December 31, 2026, 00:01:56 UTC) contained the first certification of an Endorser Block (EB), announced one block earlier in block 5,014,802. It is the first live demonstration of Linear Leios on a public Cardano testnet.</li>
+<li><strong>Who voted:</strong> According to <a href="https://x.com/IntersectMBO/status/2138591151766606157">@IntersectMBO</a>, 11 pools with 84.2% of stake voted on the announced EB; four signatures with 82.2% of stake weight made it into the on-chain certificate in block 5,014,803. <a href="https://x.com/DaniVibesADA/status/2138601529447682123">@DaniVibesADA</a> added that the four signers alone exceeded the required 75% threshold and the certificate landed 116 seconds into the new epoch; his team analyzed all 84 certificates and 16,631 transactions.</li>
+<li><strong>Load test after the epoch boundary:</strong> During a one-hour load generation event, <a href="https://x.com/IntersectMBO/status/2138591153242955920">@IntersectMBO</a> reports 159 EB announcements, 84 blocks carrying Leios certificates and a biggest block of 201 transactions. Intersect notes these are first-hours numbers and that the Musashi network gives better insight into sustained load.</li>
+<li><strong>What a certified block looks like:</strong> <a href="https://x.com/txpipe_tools/status/2138626914411520432">@txpipe_tools</a> explained that block 5014803 carries 199 transactions but its body is only 131 bytes: it holds just the certificate for the EB announced one block earlier, which lists the transactions by hash, and nodes fetch them from peers over the LeiosFetch mini-protocol.</li>
+<li><strong>Ed25519 and NIST's new schedule:</strong> <a href="https://x.com/Lucasdb86/status/2138656294642794931">@Lucasdb86</a> pointed out that under NIST's revised timeline curves under 384 bits, including Ed25519, are now deprecated and become disallowed after December 31, 2027 (except to verify existing signatures); Cardano wallets sign with Ed25519. The agencies call pairing-based crypto among the most vulnerable, which on Cardano means BLS12-381 (Plutus V3 ZK builtins and the keys behind Leios votes); this is US guidance for organizations, not a protocol rule.</li>
+<li><strong>Post-quantum HD wallets:</strong> <a href="https://x.com/scasplte2/status/2138639025887920604">@scasplte2</a> tested on the quantum-dingo testnet how to keep watch-only address derivation and unlinkable addresses with ML-DSA, SLH-DSA and FN-DSA signatures under existing ledger rules: each child address is a 71-byte native script (account key hash plus a salt), a watcher derives it from 60 bytes, and one signature covers inputs from all of the account's children (tested up to 20).</li>
+<li><strong>Post-quantum path in 11 steps:</strong> <a href="https://x.com/Cerkoryn/status/2138656282680979946">@Cerkoryn</a> posted an overview of "how to speedrun post-quantum Cardano in 11 easy steps"; <a href="https://x.com/blinklabs_io/status/2138616533194609008">@blinklabs_io</a> added to the debate that integrating the new cryptography is not the blocker, the migration path and choice of trade-offs are.</li>
+<li><strong>Contract security in the LLM era:</strong> <a href="https://x.com/Cardano/status/2138521042373038531">@Cardano</a> highlighted the roundtable "Smart Contract Security, and Continuous Auditing: Why One Check Is No Longer Enough" on attackers and builders using the same LLMs and what that does to audits; according to the panel, a one-time check is no longer enough.</li>
+<li><strong>Looking back at 2026:</strong> In a thread, <a href="https://x.com/astroboysoup/status/2138620930796744989">@astroboysoup</a> listed what he sees as the seven biggest things of the year: USDCx via xReserve from February 27, the Midnight mainnet launch, Pyth and Dune integrations, the Cardano PRIME fund with 120M ADA, five independent node implementations producing mainnet blocks, the Leios Musashi Dojo testnet and the CIP-113 programmable token standard. USDC supply on Cardano grew from $3.6M at the end of 2025 to $35.5M, he says (<a href="https://x.com/astroboysoup/status/2138620935838355768">@astroboysoup</a>); this is his assessment, and he discloses he works for the team behind Cardano PRIME.</li>
+</ul>
+
+<h3>News and announcements</h3>
+<ul>
+<li><strong>Minswap back online:</strong> According to <a href="https://x.com/Lucasdb86/status/2138545954596761859">@Lucasdb86</a>, Minswap resumed trading 11 hours after pausing it, live again since 03:29 CET on December 31. Per @MinswapDEX it was not a smart contract exploit, the contracts' code was not compromised, liquidity pools, LP in yield farming, staked MIN and user deposits were not touched and the attack hit only farming and staking rewards; pending orders are being processed. <a href="https://x.com/DaniVibesADA/status/2138556516454015029">@DaniVibesADA</a> also confirmed the restart.</li>
+<li><strong>End of Djed:</strong> <a href="https://x.com/Lucasdb86/status/2138572175527313790">@Lucasdb86</a> reported that COTI ended DJED and SHEN on December 31 at 23:59 UTC. As of 10:27 CET, 398,996 DJED were still out (1,030,056 on November 18, a drop of 61.3%), the reserve held 12,303,777 ADA and 19,724,137 SHEN remained, which cannot be redeemed while the reserve ratio is below 400%. Djed said on November 17 that remaining funds go to outstanding holders after the wind-down, with details "at a later stage".</li>
+<li><strong>Kupo ready for Dijkstra:</strong> <a href="https://x.com/therealdisasm/status/2138678751458140531">@therealdisasm</a> announced that the Kupo indexer has a release ready for the Dijkstra upgrade.</li>
+<li><strong>Nested transactions in Dijkstra:</strong> <a href="https://x.com/Sssebi/status/2138562267142566129">@Sssebi</a> explained how nested transactions in the Dijkstra upgrade allow a swap without a centralized exchange: one side signs half a deal ("I give 100 of token X, I want 50 ADA") that cannot go on-chain alone, the other wraps it in a bigger transaction with its own side, and both settle together in one step or not at all.</li>
+<li><strong>HydraOne Game Devkit:</strong> According to <a href="https://x.com/Lucasdb86/status/2138709845997973928">@Lucasdb86</a>, a new toolkit from @VtechcomLabs lets you build games with an AI coding agent, with players paying for turns through Hydra; you describe the game and approve the design before the agent writes code. Payments use test ADA and the Apache-2.0 project is in early development.</li>
+<li><strong>Gravity heading to mainnet:</strong> <a href="https://x.com/gravitycardano/status/2138718509064753416">@gravitycardano</a> announced it will launch on Cardano mainnet "next year" and answered "when" with "January" (<a href="https://x.com/gravitycardano/status/2138693346205839723">@gravitycardano</a>). The project presents itself as direct swaps with zero batchers.</li>
+<li><strong>Iagon and Würth:</strong> According to <a href="https://x.com/NaVi_GaT0R/status/2138731005309518283">@NaVi_GaT0R</a>, Iagon is live in production with the Würth Group and Würth Japan, and in April 2027 they will demonstrate an IP monetization product to OEMs together at TEAMZ Summit in Japan.</li>
+<li><strong>Iagon on storage pricing:</strong> <a href="https://x.com/NaVi_GaT0R/status/2138604776921165845">@NaVi_GaT0R</a> said Iagon's storage prices will start at around $2 per TB per month; the access layer is on-chain while encrypted files sit on off-chain nodes, and per <a href="https://x.com/NaVi_GaT0R/status/2138639820851220799">@NaVi_GaT0R</a> the architecture does not inherently require Cardano, with the team planning to be chain agnostic.</li>
+<li><strong>Cashtag campaign:</strong> <a href="https://x.com/IagonOfficial/status/2138590820584370427">@IagonOfficial</a> urged the community to start 2027 by pushing for Cardano projects to get Smart Cashtags on X, which show asset prices directly on X.</li>
+<li><strong>Materios:</strong> <a href="https://x.com/materios_ntwrk/status/2138660360311972101">@materios_ntwrk</a> replied that the end-of-December liquidity plan ran through SaturnSwap, which is now offline, and the team is working on a new plan with no date yet. <a href="https://x.com/wolf__nomadic/status/2138706766607135184">@wolf__nomadic</a> called the project Cardano's second partnerchain.</li>
+<li><strong>CSWAP and Ebecca:</strong> <a href="https://x.com/CSWAP_Destroy/status/2138524119318896900">@CSWAP_Destroy</a> promotes the presale of RWA project Ebecca on Solana, opening January 20, 2027. On funding, he said the Builder DAO grant yielded about $60k after selling the ADA, half spent on BTC Karma Phase 1 and half on RWA work on Cardano preprod (<a href="https://x.com/CSWAP_Destroy/status/2138688637495849189">@CSWAP_Destroy</a>).</li>
+<li><strong>Fact-checking an XRP claim:</strong> <a href="https://x.com/Lucasdb86/status/2138687942503584249">@Lucasdb86</a> checked a viral "BREAKING" claim that Charles Hoskinson named XRP a replacement for SWIFT: it comes from a 54-second clip from an X Space in which Hoskinson said XRP is "the best replacement I can think of for something like a SWIFT"; the original post gave no source.</li>
+</ul>
+
+<h3>Governance</h3>
+<ul>
+<li><strong>2027 Net Change Limit cut to 315M ada:</strong> After collecting DReps' budget circles, <a href="https://x.com/IntersectMBO/status/2138732009891807232">@IntersectMBO</a> published a refined draft of the 2027 treasury Net Change Limit: 315 million ada instead of the 520 million first proposed. DReps can take the Ekklesia poll until January 9, 12:00 UTC; Intersect aims to submit a new limit on-chain after the current info action expires on January 9.</li>
+<li><strong>More treasury requests expired:</strong> According to <a href="https://x.com/Lucasdb86/status/2138671200767275382">@Lucasdb86</a>, two more requests expired at the epoch boundary: Mithril maintenance (2,317,500 ADA) with 30.84% DRep Yes against 67% needed, and Republic integration (3,120,000 ADA) with 0.94%; the Constitutional Committee voted 7 of 7 Yes on both. Of requests filed after July 9, all 10 whose voting ended have expired; in 2026, 30 of 67 requests were approved for 457,395,629 ADA, and a revised Mithril request (1,917,224 ADA) is open until January 24.</li>
+<li><strong>Debate on project funding:</strong> <a href="https://x.com/mr_cata/status/2138684644631474260">@mr_cata</a> noted that Builder DAO sent CSWAP 378,215 ADA in March and argues the treasury is not obliged to retroactively build utility for private tokens; <a href="https://x.com/CSWAP_Destroy/status/2138747413313769768">@CSWAP_Destroy</a> counters that most Cardano projects are not cash-flow positive because the market is small and fees are low (authors' opinions). <a href="https://x.com/InputEndorsers/status/2138791050772935052">@InputEndorsers</a> commented on the limit proposal that the treasury "needs adult supervision".</li>
+</ul>
+
+<h3>Community sentiment</h3>
+<ul>
+<li><strong>Is it still DeFi?</strong> The Minswap trading pause is still debated: <a href="https://x.com/InputEndorsers/status/2138662149623050561">@InputEndorsers</a> shared the view that a DEX that can be paused quickly is not a DEX, <a href="https://x.com/mr_cata/status/2138651872764326272">@mr_cata</a> compared it to the earlier LQ situation, and <a href="https://x.com/pyro_ae/status/2138526577067700630">@pyro_ae</a> argues every app has a control button somewhere (authors' opinions).</li>
+<li><strong>"The year of unstoppable DeFi":</strong> <a href="https://x.com/MicheleHarmonic/status/2138697440114966585">@MicheleHarmonic</a> and <a href="https://x.com/gravitycardano/status/2138696241383190585">@gravitycardano</a> proclaim 2027 the year of unstoppable DeFi built on eUTxO and permissionless design.</li>
+<li><strong>Debate on the pace of post-quantum migration:</strong> <a href="https://x.com/mr_cata/status/2138655761316421912">@mr_cata</a> plays down fears that Cardano won't be ready in time, while <a href="https://x.com/wolf31o2/status/2138660037622919225">@wolf31o2</a> rejects slowing down and wants to go "for the frontier".</li>
+<li><strong>Worries about AI attacks:</strong> <a href="https://x.com/decypher_xyz/status/2138564881662284178">@decypher_xyz</a> expects crypto theft, which per the quoted post hit a record $10B in 2026, to get worse with AI, and hopes AI will also help defense.</li>
+</ul>
+
+<h2>PART 2 — MIDNIGHT COMMUNITY AND NEWS</h2>
+
+<h3>Main topics</h3>
+<ul>
+<li><strong>Post-quantum protection on Midnight:</strong> <a href="https://x.com/SebastienGllmt/status/2138694158751797575">@SebastienGllmt</a> said you can get post-quantum security on Midnight today by placing funds in a private zswap address; the team will roll out full end-to-end post-quantum address types to make migration easier for users.</li>
+<li><strong>Connected chains:</strong> Asked whether Midnight can be post-quantum before Cardano, <a href="https://x.com/SebastienGllmt/status/2138694410187768165">@SebastienGllmt</a> replied that any two connected chains will likely want both sides to be post-quantum; this is not unique to Midnight.</li>
+</ul>
+
+<h3>News and announcements</h3>
+<ul>
+<li><strong>Midnight 2027 in January:</strong> <a href="https://x.com/Cardano/status/2138598494994924000">@Cardano</a> reacted to Midnight's announcement that "Midnight 2027" kicks off this January with big announcements and keynotes.</li>
+<li><strong>Privacy lending on mainnet:</strong> <a href="https://x.com/FluidTokens/status/2138771934531965311">@FluidTokens</a> invites users to try privacy lending on Midnight mainnet: connect a Lace or OneAm wallet, get tokens from the faucet and try it out.</li>
+<li><strong>Midnight in 2026:</strong> According to the year-end recap by <a href="https://x.com/astroboysoup/status/2138620938082246695">@astroboysoup</a>, Midnight launched mainnet in March with Google Cloud, MoneyGram and Worldpay among its initial node operators, and Monument Bank launched tokenised retail deposits on Midnight in November (<a href="https://x.com/astroboysoup/status/2138620942637019568">@astroboysoup</a>); the author discloses he is a Midnight ambassador.</li>
+</ul>
+
+<h3>Integration with Cardano</h3>
+<ul>
+<li><strong>USDCx in NIGHT and ADA pools:</strong> <a href="https://x.com/surfcardano/status/2138631377843032355">@surfcardano</a> added fresh USDCx to the NIGHT and ADA pools: borrow USDCx against NIGHT or ADA without selling, or open a one-click leveraged long on NIGHT or ADA against the dollar.</li>
+</ul>
+
+<h3>Sentiment</h3>
+<ul>
+<li><a href="https://x.com/StakeWithPride/status/2138675000907637055">@StakeWithPride</a> believes the world is underestimating privacy and Midnight and that 2027 will be "wild" (opinion); <a href="https://x.com/MidnightNtwrk/status/2138591010858971144">@MidnightNtwrk</a> otherwise spent New Year's Eve greeting the new year across time zones.</li>
+</ul>
+
+<p>Prepared by Grok from public X posts over the last 24 hours. Not investment advice.</p>

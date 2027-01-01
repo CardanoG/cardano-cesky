@@ -1,0 +1,83 @@
+<h1 data-issue-date="2027-01-01">Denní analýza Cardano &amp; Midnight – 1. ledna 2027</h1>
+
+<p><strong>Klíčové body dne</strong></p>
+<ul>
+<li>Na testnetu Preview vznikl 31. prosince v 00:01:56 UTC první certifikovaný blok Linear Leios (blok 5 014 803).</li>
+<li>Minswap po 11 hodinách obnovil obchodování; podle projektu nešlo o exploit chytrého kontraktu a útok zasáhl jen odměny z farmingu a stakingu.</li>
+<li>Intersect navrhuje snížit limit čistých změn pokladny na rok 2027 z 520 na 315 mil. ADA, zpětná vazba do 9. ledna.</li>
+<li>Djed a SHEN skončily 31. prosince ve 23:59 UTC; na Silvestra zůstávalo v oběhu 398 996 DJED.</li>
+<li>Midnight: Sebastien Guillemot popsal postkvantovou ochranu přes privátní zswap adresy; silvestrovský den byl u oficiálních účtů jinak klidný.</li>
+</ul>
+
+<h2>ČÁST 1 — CARDANO KOMUNITA A NOVINKY</h2>
+
+<h3>Hlavní témata v komunitě</h3>
+<ul>
+<li><strong>První certifikovaný blok Linear Leios:</strong> Podle <a href="https://x.com/IntersectMBO/status/2138591150214729744">@IntersectMBO</a> obsahoval blok 5 014 803 na testnetu Preview (31. prosince 2026 v 00:01:56 UTC) první certifikaci Endorser Blocku (EB), který byl ohlášen o blok dříve, v bloku 5 014 802. Jde o první ostrou ukázku Linear Leios na veřejném testnetu Cardana.</li>
+<li><strong>Kdo hlasoval:</strong> Na ohlášený EB hlasovalo podle <a href="https://x.com/IntersectMBO/status/2138591151766606157">@IntersectMBO</a> 11 poolů s 84,2 % stake; do on-chain certifikátu v bloku 5 014 803 se dostaly čtyři podpisy s váhou 82,2 % stake. <a href="https://x.com/DaniVibesADA/status/2138601529447682123">@DaniVibesADA</a> doplnil, že čtyři signatáři sami překročili požadovaný práh 75 % a certifikát padl 116 sekund po začátku nové epochy; jeho tým prošel všech 84 certifikátů a 16 631 transakcí.</li>
+<li><strong>Zátěžový test po hranici epochy:</strong> Během hodinové generace zátěže podle <a href="https://x.com/IntersectMBO/status/2138591153242955920">@IntersectMBO</a> proběhlo 159 ohlášení EB, 84 bloků neslo certifikáty Leios a největší blok obsahoval 201 transakcí. Intersect upozorňuje, že jde o čísla z prvních hodin a dlouhodobou zátěž lépe ukazuje síť Musashi.</li>
+<li><strong>Jak vypadá certifikovaný blok:</strong> <a href="https://x.com/txpipe_tools/status/2138626914411520432">@txpipe_tools</a> rozebral, že blok 5014803 nese 199 transakcí, ale jeho tělo má jen 131 bajtů: obsahuje pouze certifikát EB ohlášeného o blok dříve, ten transakce vypisuje podle hashů a uzly si je stahují od peerů přes mini-protokol LeiosFetch.</li>
+<li><strong>Ed25519 a nový harmonogram NIST:</strong> <a href="https://x.com/Lucasdb86/status/2138656294642794931">@Lucasdb86</a> upozornil, že podle revidovaného harmonogramu NIST jsou křivky pod 384 bitů včetně Ed25519 už nyní „deprecated“ a po 31. prosinci 2027 budou „disallowed“ (kromě ověřování existujících podpisů); peněženky Cardana podepisují právě Ed25519. Agentury podle něj označují kryptografii založenou na párování za nejzranitelnější, což se na Cardanu týká BLS12-381 (ZK builtiny Plutus V3 a klíče pro hlasy Leios); jde o americká doporučení pro organizace, ne o pravidlo protokolu.</li>
+<li><strong>Postkvantové HD peněženky:</strong> <a href="https://x.com/scasplte2/status/2138639025887920604">@scasplte2</a> na testnetu quantum-dingo vyzkoušel, jak zachovat watch-only odvozování adres a nepropojitelné adresy i s postkvantovými podpisy ML-DSA, SLH-DSA a FN-DSA podle stávajících pravidel ledgeru: každá dětská adresa je 71bajtový native script (hash klíče účtu plus sůl), pozorovatel ji odvodí z 60 bajtů a jeden podpis pokryje vstupy ze všech dětských adres účtu (testováno do 20).</li>
+<li><strong>Postkvantová cesta v 11 krocích:</strong> <a href="https://x.com/Cerkoryn/status/2138656282680979946">@Cerkoryn</a> zveřejnil přehled „jak rychle projít k postkvantovému Cardanu v 11 krocích“; <a href="https://x.com/blinklabs_io/status/2138616533194609008">@blinklabs_io</a> k debatě dodal, že blokujícím bodem není integrace nové kryptografie, ale migrační cesta a volba kompromisů.</li>
+<li><strong>Bezpečnost kontraktů v éře LLM:</strong> <a href="https://x.com/Cardano/status/2138521042373038531">@Cardano</a> připomněl kulatý stůl „Smart Contract Security, and Continuous Auditing: Why One Check Is No Longer Enough“ o tom, že útočníci i vývojáři používají stejné jazykové modely, a co to dělá s audity; jednorázová kontrola podle diskutujících už nestačí.</li>
+<li><strong>Ohlédnutí za rokem 2026:</strong> <a href="https://x.com/astroboysoup/status/2138620930796744989">@astroboysoup</a> ve vlákně sepsal sedm podle něj nejdůležitějších věcí roku: USDCx přes xReserve od 27. února, start mainnetu Midnightu, integrace Pyth a Dune, fond Cardano PRIME se 120 mil. ADA, pět nezávislých implementací uzlu s bloky na mainnetu, testnet Leios Musashi Dojo a standard programovatelných tokenů CIP-113. Nabídka USDC na Cardanu podle něj vzrostla z 3,6 mil. USD na konci roku 2025 na 35,5 mil. USD (<a href="https://x.com/astroboysoup/status/2138620935838355768">@astroboysoup</a>); jde o jeho hodnocení, autor uvádí, že pracuje pro tým za Cardano PRIME.</li>
+</ul>
+
+<h3>Novinky a oznámení</h3>
+<ul>
+<li><strong>Minswap znovu v provozu:</strong> Podle <a href="https://x.com/Lucasdb86/status/2138545954596761859">@Lucasdb86</a> Minswap obnovil obchodování 11 hodin po pozastavení, od 03:29 SEČ 31. prosince. Podle @MinswapDEX nešlo o exploit chytrého kontraktu, kód kontraktů nebyl kompromitován, pooly likvidity, LP ve farmingu, stakovaný MIN ani vklady uživatelů nebyly zasaženy a útok se týkal jen odměn z farmingu a stakingu; čekající objednávky se zpracovávají. Návrat potvrdil i <a href="https://x.com/DaniVibesADA/status/2138556516454015029">@DaniVibesADA</a>.</li>
+<li><strong>Konec Djedu:</strong> <a href="https://x.com/Lucasdb86/status/2138572175527313790">@Lucasdb86</a> uvedl, že COTI ukončila DJED a SHEN 31. prosince ve 23:59 UTC. K 10:27 SEČ bylo v oběhu ještě 398 996 DJED (18. listopadu 1 030 056, pokles o 61,3 %), rezerva činila 12 303 777 ADA a v oběhu zůstávalo 19 724 137 SHEN, které nelze vyměnit, dokud je poměr rezervy pod 400 %. Djed 17. listopadu slíbil, že zbylé prostředky po ukončení připadnou držitelům, podrobnosti „později“.</li>
+<li><strong>Kupo připravené na Dijkstru:</strong> <a href="https://x.com/therealdisasm/status/2138678751458140531">@therealdisasm</a> oznámil, že indexer Kupo má vydání připravené na upgrade Dijkstra.</li>
+<li><strong>Vnořené transakce v Dijkstře:</strong> <a href="https://x.com/Sssebi/status/2138562267142566129">@Sssebi</a> vysvětlil, jak s vnořenými transakcemi v upgradu Dijkstra může proběhnout swap bez centralizované burzy: jedna strana podepíše polovinu obchodu („dám 100 tokenů X, chci 50 ADA“), která sama na řetězec nejde, druhá ji zabalí do větší transakce se svou stranou a obě se vypořádají najednou, nebo vůbec.</li>
+<li><strong>HydraOne Game Devkit:</strong> Podle <a href="https://x.com/Lucasdb86/status/2138709845997973928">@Lucasdb86</a> umožňuje nová sada od @VtechcomLabs stavět hry s AI agentem, přičemž hráči platí za tahy přes Hydru; hru popíšete, schválíte návrh a teprve pak agent píše kód. Platí se testovacími ADA, projekt pod licencí Apache-2.0 je v rané fázi vývoje.</li>
+<li><strong>Gravity míří na mainnet:</strong> <a href="https://x.com/gravitycardano/status/2138718509064753416">@gravitycardano</a> oznámil, že spustí na mainnetu Cardana „příští rok“, a na dotaz „kdy“ odpověděl „v lednu“ (<a href="https://x.com/gravitycardano/status/2138693346205839723">@gravitycardano</a>). Projekt se prezentuje přímými swapy bez batcherů.</li>
+<li><strong>Iagon a Würth:</strong> Podle <a href="https://x.com/NaVi_GaT0R/status/2138731005309518283">@NaVi_GaT0R</a> Iagon se skupinou Würth a Würth Japan běží v produkci a v dubnu 2027 spolu na TEAMZ Summit v Japonsku předvedou produkt pro monetizaci duševního vlastnictví výrobcům OEM.</li>
+<li><strong>Iagon o cenách úložiště:</strong> <a href="https://x.com/NaVi_GaT0R/status/2138604776921165845">@NaVi_GaT0R</a> uvedl, že ceny úložiště Iagonu začnou zhruba na 2 USD za TB měsíčně; přístupová vrstva je na řetězci, šifrované soubory leží na off-chain uzlech a architektura podle <a href="https://x.com/NaVi_GaT0R/status/2138639820851220799">@NaVi_GaT0R</a> Cardano nutně nevyžaduje, tým plánuje být nezávislý na řetězci.</li>
+<li><strong>Kampaň za cashtagy:</strong> <a href="https://x.com/IagonOfficial/status/2138590820584370427">@IagonOfficial</a> vyzval komunitu, aby na začátku roku 2027 tlačila na to, aby projekty z Cardana dostaly na X tzv. Smart Cashtags, které ukazují ceny aktiv přímo na X.</li>
+<li><strong>Materios:</strong> <a href="https://x.com/materios_ntwrk/status/2138660360311972101">@materios_ntwrk</a> odpověděl, že plán přidat likviditu do konce prosince počítal se SaturnSwapem, který je teď offline, a tým připravuje nový plán bez data. <a href="https://x.com/wolf__nomadic/status/2138706766607135184">@wolf__nomadic</a> projekt označil za druhý partnerchain Cardana.</li>
+<li><strong>CSWAP a Ebecca:</strong> <a href="https://x.com/CSWAP_Destroy/status/2138524119318896900">@CSWAP_Destroy</a> propaguje presale RWA projektu Ebecca na Solaně, který začíná 20. ledna 2027. K financování uvedl, že z grantu Builder DAO po prodeji ADA získali asi 60 tisíc USD, polovinu použili na BTC Karma fázi 1 a polovinu na RWA práci na preprodu Cardana (<a href="https://x.com/CSWAP_Destroy/status/2138688637495849189">@CSWAP_Destroy</a>).</li>
+<li><strong>Ověření výroku o XRP:</strong> <a href="https://x.com/Lucasdb86/status/2138687942503584249">@Lucasdb86</a> prověřil virální „BREAKING“ tvrzení, že Charles Hoskinson označil XRP za náhradu SWIFTu: jde o 54sekundový klip ze Space, kde Hoskinson řekl, že XRP je „nejlepší náhrada, jakou si umí představit pro něco jako SWIFT“; původní příspěvek neuváděl zdroj.</li>
+</ul>
+
+<h3>Governance</h3>
+<ul>
+<li><strong>Limit čistých změn 2027 sníženo na 315 mil. ADA:</strong> <a href="https://x.com/IntersectMBO/status/2138732009891807232">@IntersectMBO</a> po zpracování „rozpočtových kruhů“ DRepů zveřejnil upravený návrh limitu čistých změn pokladny na rok 2027: 315 mil. ADA místo původních 520 mil. DRepové mohou hlasovat v anketě na Ekklesii do 9. ledna 12:00 UTC; po vypršení současné informační akce 9. ledna chce Intersect podat nový limit na řetězec.</li>
+<li><strong>Další žádosti z pokladny propadly:</strong> Podle <a href="https://x.com/Lucasdb86/status/2138671200767275382">@Lucasdb86</a> na hranici epochy vypršely další dvě žádosti: údržba Mithrilu (2 317 500 ADA) se 30,84 % hlasů DRepů pro při potřebných 67 % a integrace Republic (3 120 000 ADA) s 0,94 %; ústavní výbor hlasoval u obou 7 ze 7 pro. Ze žádostí podaných po 9. červenci všech 10 s ukončeným hlasováním propadlo; za rok 2026 bylo schváleno 30 ze 67 žádostí za 457 395 629 ADA a revidovaná žádost Mithrilu (1 917 224 ADA) je otevřená do 24. ledna.</li>
+<li><strong>Debata o financování projektů:</strong> <a href="https://x.com/mr_cata/status/2138684644631474260">@mr_cata</a> připomněl, že Builder DAO poslal CSWAP v březnu 378 215 ADA a pokladna podle něj nemá dodatečně zajišťovat užitek soukromých tokenů; <a href="https://x.com/CSWAP_Destroy/status/2138747413313769768">@CSWAP_Destroy</a> namítá, že většina projektů na Cardanu není cash-flow pozitivní, protože trh je malý a poplatky nízké (názory autorů). <a href="https://x.com/InputEndorsers/status/2138791050772935052">@InputEndorsers</a> k návrhu limitu poznamenal, že pokladna „potřebuje dohled dospělých“.</li>
+</ul>
+
+<h3>Nálada v komunitě</h3>
+<ul>
+<li><strong>Je to ještě DeFi?</strong> Pozastavení obchodování na Minswapu dál vyvolává spor: <a href="https://x.com/InputEndorsers/status/2138662149623050561">@InputEndorsers</a> sdílel názor, že DEX, který jde rychle pozastavit, není DEX, <a href="https://x.com/mr_cata/status/2138651872764326272">@mr_cata</a> to přirovnal k dřívější situaci kolem LQ a <a href="https://x.com/pyro_ae/status/2138526577067700630">@pyro_ae</a> oponuje, že ovládací tlačítko má někde každá aplikace (názory autorů).</li>
+<li><strong>„Rok nezastavitelného DeFi“:</strong> <a href="https://x.com/MicheleHarmonic/status/2138697440114966585">@MicheleHarmonic</a> a <a href="https://x.com/gravitycardano/status/2138696241383190585">@gravitycardano</a> vyhlašují rok 2027 rokem nezastavitelného DeFi postaveného na eUTxO a permissionless designu.</li>
+<li><strong>Spor o tempo postkvantové migrace:</strong> <a href="https://x.com/mr_cata/status/2138655761316421912">@mr_cata</a> tlumí obavy, že Cardano nebude včas připravené, <a href="https://x.com/wolf31o2/status/2138660037622919225">@wolf31o2</a> naopak odmítá zpomalování a chce jít „na hranici výzkumu“.</li>
+<li><strong>Obavy z AI útoků:</strong> <a href="https://x.com/decypher_xyz/status/2138564881662284178">@decypher_xyz</a> čeká, že krádeže kryptoměn, které podle citovaného příspěvku v roce 2026 dosáhly rekordních 10 mld. USD, se s AI ještě zhorší, a doufá, že AI pomůže i obraně.</li>
+</ul>
+
+<h2>ČÁST 2 — MIDNIGHT KOMUNITA A NOVINKY</h2>
+
+<h3>Hlavní témata</h3>
+<ul>
+<li><strong>Postkvantová ochrana na Midnightu:</strong> <a href="https://x.com/SebastienGllmt/status/2138694158751797575">@SebastienGllmt</a> uvedl, že postkvantovou bezpečnost lze na Midnightu získat už dnes uložením prostředků na privátní zswap adresu; tým podle něj zavede plně end-to-end postkvantové typy adres, aby uživatelům usnadnil migraci.</li>
+<li><strong>Propojené řetězce:</strong> Na dotaz, zda Midnight může být postkvantový dřív než Cardano, <a href="https://x.com/SebastienGllmt/status/2138694410187768165">@SebastienGllmt</a> odpověděl, že dva propojené řetězce budou pravděpodobně chtít mít postkvantové obě strany; netýká se to jen Midnightu.</li>
+</ul>
+
+<h3>Novinky a oznámení</h3>
+<ul>
+<li><strong>Midnight 2027 v lednu:</strong> <a href="https://x.com/Cardano/status/2138598494994924000">@Cardano</a> reagoval na oznámení Midnightu, podle kterého akce „Midnight 2027“ začne letos v lednu a slibuje velká oznámení a keynote.</li>
+<li><strong>Privátní půjčky na mainnetu:</strong> <a href="https://x.com/FluidTokens/status/2138771934531965311">@FluidTokens</a> vyzývá k vyzkoušení privátních půjček na mainnetu Midnightu: připojit peněženku Lace nebo OneAm, vzít tokeny z faucetu a vyzkoušet.</li>
+<li><strong>Midnight v roce 2026:</strong> Podle ročního shrnutí <a href="https://x.com/astroboysoup/status/2138620938082246695">@astroboysoup</a> spustil Midnight mainnet v březnu s Google Cloud, MoneyGram a Worldpay mezi prvními provozovateli uzlů a Monument Bank v listopadu spustila tokenizované retailové vklady na Midnightu (<a href="https://x.com/astroboysoup/status/2138620942637019568">@astroboysoup</a>); autor uvádí, že je ambasadorem Midnightu.</li>
+</ul>
+
+<h3>Integrace s Cardanem</h3>
+<ul>
+<li><strong>USDCx v poolech NIGHT a ADA:</strong> <a href="https://x.com/surfcardano/status/2138631377843032355">@surfcardano</a> přidal čerstvé USDCx do poolů NIGHT a ADA: lze si půjčit USDCx proti NIGHT nebo ADA bez prodeje, nebo jedním kliknutím otevřít pákovou pozici na NIGHT či ADA proti dolaru.</li>
+</ul>
+
+<h3>Nálada</h3>
+<ul>
+<li><a href="https://x.com/StakeWithPride/status/2138675000907637055">@StakeWithPride</a> věří, že svět podceňuje soukromí i Midnight a rok 2027 bude „divoký“ (názor); <a href="https://x.com/MidnightNtwrk/status/2138591010858971144">@MidnightNtwrk</a> jinak na Silvestra jen vítal nový rok napříč časovými pásmy.</li>
+</ul>
+
+<p>Přehled připravil Grok z veřejných příspěvků na X za posledních 24 hodin. Nejedná se o investiční doporučení.</p>
